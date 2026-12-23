@@ -1,0 +1,590 @@
+{
+  "properties": [
+    [
+      "Changing repeat count preserves whether write counts are reported in bytes for binary modes and characters for text mode, before or after rollover.",
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          8,
+          12,
+          16
+        ]
+      ],
+      1
+    ],
+    [
+      "Changing symbol preserves the write count\u2019s unit: bytes for binary modes and characters for text mode, before or after rollover.",
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          8,
+          12,
+          16
+        ]
+      ],
+      3
+    ],
+    [
+      "Changing rollover threshold preserves write counts in the appropriate unit and final contents.",
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          8,
+          12,
+          16
+        ]
+      ],
+      3
+    ],
+    [
+      "Changing text seek distance preserves rejection of seeks before the beginning without changing position.",
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          8,
+          12,
+          16
+        ]
+      ],
+      4
+    ]
+  ],
+  "summary": {
+    "accepted": true,
+    "author_valid": true,
+    "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+    "candidates": [
+      {
+        "failed": 1062,
+        "gate": true,
+        "gate_detail": "",
+        "passed": 1362,
+        "properties": [
+          {
+            "example": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "property": "Normalized output invariant under coordinate 0",
+            "supported_pairs": 1296,
+            "unsupported_pairs": 0,
+            "violations": 850
+          },
+          {
+            "example": [
+              [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "property": "Normalized output invariant under coordinate 1",
+            "supported_pairs": 1728,
+            "unsupported_pairs": 0,
+            "violations": 850
+          },
+          {
+            "example": [
+              [
+                2,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                1,
+                0,
+                1
+              ]
+            ],
+            "property": "Normalized output invariant under coordinate 2",
+            "supported_pairs": 1458,
+            "unsupported_pairs": 0,
+            "violations": 214
+          },
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 3",
+            "supported_pairs": 972,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": [
+              [
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                0,
+                0,
+                1
+              ]
+            ],
+            "property": "Normalized output invariant under coordinate 4",
+            "supported_pairs": 1728,
+            "unsupported_pairs": 0,
+            "violations": 274
+          },
+          {
+            "example": [
+              [
+                2,
+                1,
+                3,
+                0,
+                4
+              ],
+              [
+                2,
+                2,
+                3,
+                0,
+                4
+              ]
+            ],
+            "property": "Changing repeat count preserves whether write counts are reported in bytes for binary modes and characters for text mode, before or after rollover.",
+            "supported_pairs": 1320,
+            "unsupported_pairs": 0,
+            "violations": 154
+          },
+          {
+            "example": null,
+            "property": "Changing symbol preserves the write count\u2019s unit: bytes for binary modes and characters for text mode, before or after rollover.",
+            "supported_pairs": 720,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Changing rollover threshold preserves write counts in the appropriate unit and final contents.",
+            "supported_pairs": 720,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": [
+              [
+                2,
+                2,
+                3,
+                0,
+                0
+              ],
+              [
+                2,
+                2,
+                3,
+                0,
+                4
+              ]
+            ],
+            "property": "Changing text seek distance preserves rejection of seeks before the beginning without changing position.",
+            "supported_pairs": 1152,
+            "unsupported_pairs": 0,
+            "violations": 154
+          }
+        ],
+        "role": "A",
+        "sha256": "cc21b7f65a2bb3d85b0ce9c2dbc106c8c1a630d08ce252347e089359f7918165",
+        "unverified": 0
+      },
+      {
+        "failed": 1544,
+        "gate": true,
+        "gate_detail": "",
+        "passed": 880,
+        "properties": [
+          {
+            "example": [
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "property": "Normalized output invariant under coordinate 0",
+            "supported_pairs": 1296,
+            "unsupported_pairs": 0,
+            "violations": 1224
+          },
+          {
+            "example": [
+              [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                0,
+                0
+              ]
+            ],
+            "property": "Normalized output invariant under coordinate 1",
+            "supported_pairs": 1728,
+            "unsupported_pairs": 0,
+            "violations": 1152
+          },
+          {
+            "example": [
+              [
+                2,
+                1,
+                0,
+                0,
+                1
+              ],
+              [
+                2,
+                1,
+                1,
+                0,
+                1
+              ]
+            ],
+            "property": "Normalized output invariant under coordinate 2",
+            "supported_pairs": 1458,
+            "unsupported_pairs": 0,
+            "violations": 264
+          },
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 3",
+            "supported_pairs": 972,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "property": "Normalized output invariant under coordinate 4",
+            "supported_pairs": 1728,
+            "unsupported_pairs": 0,
+            "violations": 576
+          },
+          {
+            "example": [
+              [
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                2,
+                0,
+                0,
+                0
+              ]
+            ],
+            "property": "Changing repeat count preserves whether write counts are reported in bytes for binary modes and characters for text mode, before or after rollover.",
+            "supported_pairs": 1320,
+            "unsupported_pairs": 0,
+            "violations": 440
+          },
+          {
+            "example": null,
+            "property": "Changing symbol preserves the write count\u2019s unit: bytes for binary modes and characters for text mode, before or after rollover.",
+            "supported_pairs": 720,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Changing rollover threshold preserves write counts in the appropriate unit and final contents.",
+            "supported_pairs": 720,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": [
+              [
+                2,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                0,
+                0,
+                4
+              ]
+            ],
+            "property": "Changing text seek distance preserves rejection of seeks before the beginning without changing position.",
+            "supported_pairs": 1152,
+            "unsupported_pairs": 0,
+            "violations": 384
+          }
+        ],
+        "role": "B",
+        "sha256": "194f429f7eba954ab87e020ed41c3e8e739d4f21ec55f8c60bd4f5dc4a493465",
+        "unverified": 0
+      },
+      {
+        "failed": 0,
+        "gate": true,
+        "gate_detail": "",
+        "passed": 2424,
+        "properties": [
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 0",
+            "supported_pairs": 1296,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 1",
+            "supported_pairs": 1728,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 2",
+            "supported_pairs": 1458,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 3",
+            "supported_pairs": 972,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 4",
+            "supported_pairs": 1728,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Changing repeat count preserves whether write counts are reported in bytes for binary modes and characters for text mode, before or after rollover.",
+            "supported_pairs": 1320,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Changing symbol preserves the write count\u2019s unit: bytes for binary modes and characters for text mode, before or after rollover.",
+            "supported_pairs": 720,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Changing rollover threshold preserves write counts in the appropriate unit and final contents.",
+            "supported_pairs": 720,
+            "unsupported_pairs": 0,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Changing text seek distance preserves rejection of seeks before the beginning without changing position.",
+            "supported_pairs": 1152,
+            "unsupported_pairs": 0,
+            "violations": 0
+          }
+        ],
+        "role": "synthesis",
+        "sha256": "219e339f1193a6ab0a30d0a1930fa676fb21f1d28839100ea4736ee040a30f92",
+        "unverified": 0
+      }
+    ],
+    "cases": 2424,
+    "disagreements": 808,
+    "domain_verified": false,
+    "exhaustive": false,
+    "path": "boltons/ioutils.py",
+    "recalled": 0,
+    "resolved": 808,
+    "selected": "synthesis",
+    "synthesis_regressions": []
+  }
+}

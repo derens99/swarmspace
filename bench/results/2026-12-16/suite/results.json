@@ -1,0 +1,937 @@
+[
+  {
+    "group": "A",
+    "rep": 1,
+    "arm": "solo",
+    "tip": "2ae4f7cd3dc386a18202853d078a07fdb817a6a2",
+    "changed": [
+      "boltons/iterutils.py",
+      "boltons/statsutils.py",
+      "boltons/strutils.py",
+      "boltons/tbutils.py",
+      "boltons/timeutils.py"
+    ],
+    "seconds": 42.58,
+    "scope": true,
+    "runner_status": 0,
+    "reported": true,
+    "codes": {
+      "B01": 0,
+      "private-B01": 0,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 0,
+      "private-B03": 1,
+      "B04": 0,
+      "private-B04": 0,
+      "B05": 1,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "solved": [
+      "B01",
+      "B02",
+      "B04"
+    ],
+    "total": 5,
+    "scopes": [
+      [
+        "boltons/iterutils.py",
+        "boltons/strutils.py",
+        "boltons/tbutils.py",
+        "boltons/statsutils.py",
+        "boltons/timeutils.py"
+      ]
+    ],
+    "units": 300548,
+    "input": 139230,
+    "cached": 128328,
+    "output": 1264,
+    "calls": 1
+  },
+  {
+    "group": "A",
+    "rep": 1,
+    "arm": "team",
+    "tip": "2dfb85cf2558d3aa78f87bc2c3a360ad9fabdd53",
+    "changed": [
+      "boltons/iterutils.py",
+      "boltons/statsutils.py",
+      "boltons/strutils.py",
+      "boltons/tbutils.py",
+      "boltons/timeutils.py"
+    ],
+    "seconds": 32.3,
+    "scope": true,
+    "runner_status": 1,
+    "reported": false,
+    "codes": {
+      "B01": 0,
+      "private-B01": 0,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 0,
+      "private-B03": 1,
+      "B04": 0,
+      "private-B04": 0,
+      "B05": 1,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "solved": [
+      "B01",
+      "B02",
+      "B04"
+    ],
+    "total": 5,
+    "scopes": [
+      [
+        "boltons/iterutils.py",
+        "boltons/timeutils.py"
+      ],
+      [
+        "boltons/strutils.py",
+        "boltons/statsutils.py"
+      ],
+      [
+        "boltons/tbutils.py"
+      ]
+    ],
+    "units": 685182,
+    "input": 231174,
+    "cached": 192462,
+    "output": 2112,
+    "calls": 3
+  },
+  {
+    "group": "B",
+    "rep": 1,
+    "arm": "team",
+    "tip": "0726e3551c987b7c08995c70231015b1699a976c",
+    "changed": [
+      "boltons/iterutils.py",
+      "boltons/listutils.py",
+      "boltons/mathutils.py",
+      "boltons/setutils.py",
+      "boltons/tableutils.py"
+    ],
+    "seconds": 37.72,
+    "scope": true,
+    "runner_status": 1,
+    "reported": false,
+    "codes": {
+      "B06": 1,
+      "private-B06": 1,
+      "B07": 0,
+      "private-B07": 1,
+      "B08": 0,
+      "private-B08": 0,
+      "B09": 0,
+      "private-B09": 1,
+      "B10": 0,
+      "private-B10": 0,
+      "B14": 0,
+      "private-B14": 0,
+      "B15": 0,
+      "private-B15": 0,
+      "gate": 0
+    },
+    "solved": [
+      "B08",
+      "B10",
+      "B14",
+      "B15"
+    ],
+    "total": 7,
+    "scopes": [
+      [
+        "boltons/tableutils.py",
+        "boltons/listutils.py"
+      ],
+      [
+        "boltons/iterutils.py"
+      ],
+      [
+        "boltons/mathutils.py",
+        "boltons/setutils.py"
+      ]
+    ],
+    "units": 739164,
+    "input": 237188,
+    "cached": 192524,
+    "output": 2000,
+    "calls": 3
+  },
+  {
+    "group": "B",
+    "rep": 1,
+    "arm": "solo",
+    "tip": "45c3fb99151e53c506a9f639013d71082b79786f",
+    "changed": [
+      "boltons/iterutils.py",
+      "boltons/mathutils.py"
+    ],
+    "seconds": 26.59,
+    "scope": true,
+    "runner_status": 0,
+    "reported": false,
+    "codes": {
+      "B06": 1,
+      "private-B06": 1,
+      "B07": 0,
+      "private-B07": 0,
+      "B08": 0,
+      "private-B08": 0,
+      "B09": 1,
+      "private-B09": 1,
+      "B10": 1,
+      "private-B10": 1,
+      "B14": 0,
+      "private-B14": 0,
+      "B15": 0,
+      "private-B15": 0,
+      "gate": 0
+    },
+    "solved": [
+      "B07",
+      "B08",
+      "B14",
+      "B15"
+    ],
+    "total": 7,
+    "scopes": [
+      [
+        "boltons/tableutils.py",
+        "boltons/iterutils.py",
+        "boltons/mathutils.py",
+        "boltons/setutils.py",
+        "boltons/listutils.py"
+      ]
+    ],
+    "units": 373673,
+    "input": 123434,
+    "cached": 99663,
+    "output": 726,
+    "calls": 1
+  },
+  {
+    "group": "C",
+    "rep": 1,
+    "arm": "solo",
+    "tip": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+    "changed": [],
+    "seconds": 14.57,
+    "scope": true,
+    "runner_status": 0,
+    "reported": false,
+    "codes": {
+      "B11": 1,
+      "private-B11": 1,
+      "B12": 1,
+      "private-B12": 1,
+      "B13": 1,
+      "private-B13": 1,
+      "B16": 1,
+      "private-B16": 1,
+      "B17": 1,
+      "private-B17": 1,
+      "B18": 1,
+      "private-B18": 1,
+      "B19": 1,
+      "private-B19": 1,
+      "B20": 1,
+      "private-B20": 1,
+      "gate": 0
+    },
+    "solved": [],
+    "total": 8,
+    "scopes": [
+      [
+        "boltons/urlutils.py",
+        "boltons/dictutils.py",
+        "boltons/namedutils.py",
+        "boltons/setutils.py",
+        "boltons/statsutils.py",
+        "boltons/ioutils.py",
+        "boltons/excutils.py",
+        "boltons/fileutils.py"
+      ]
+    ],
+    "units": 162954,
+    "input": 48883,
+    "cached": 38264,
+    "output": 370,
+    "calls": 1
+  },
+  {
+    "group": "C",
+    "rep": 1,
+    "arm": "team",
+    "tip": "11dda8da45aaa4e808e7c9637e560983a63d979e",
+    "changed": [
+      "boltons/dictutils.py",
+      "boltons/excutils.py",
+      "boltons/fileutils.py",
+      "boltons/ioutils.py",
+      "boltons/namedutils.py",
+      "boltons/setutils.py",
+      "boltons/statsutils.py",
+      "boltons/urlutils.py"
+    ],
+    "seconds": 36.2,
+    "scope": true,
+    "runner_status": 1,
+    "reported": false,
+    "codes": {
+      "B11": 0,
+      "private-B11": 0,
+      "B12": 0,
+      "private-B12": 0,
+      "B13": 0,
+      "private-B13": 0,
+      "B16": 0,
+      "private-B16": 0,
+      "B17": 0,
+      "private-B17": 0,
+      "B18": 0,
+      "private-B18": 1,
+      "B19": 1,
+      "private-B19": 1,
+      "B20": 0,
+      "private-B20": 0,
+      "gate": 0
+    },
+    "solved": [
+      "B11",
+      "B12",
+      "B13",
+      "B16",
+      "B17",
+      "B20"
+    ],
+    "total": 8,
+    "scopes": [
+      [
+        "boltons/namedutils.py",
+        "boltons/ioutils.py",
+        "boltons/excutils.py"
+      ],
+      [
+        "boltons/urlutils.py",
+        "boltons/dictutils.py",
+        "boltons/statsutils.py"
+      ],
+      [
+        "boltons/setutils.py",
+        "boltons/fileutils.py"
+      ]
+    ],
+    "units": 621930,
+    "input": 229058,
+    "cached": 197950,
+    "output": 2258,
+    "calls": 3
+  },
+  {
+    "group": "F",
+    "rep": 1,
+    "arm": "team",
+    "tip": "892d7e8e8e31ce272b9931ec3c96b1f162e7b799",
+    "changed": [
+      "faker/cli.py",
+      "faker/factory.py",
+      "faker/providers/address/en_GB/__init__.py",
+      "faker/providers/address/pt_PT/__init__.py",
+      "faker/providers/company/fr_FR/__init__.py",
+      "faker/providers/date_time/__init__.py",
+      "faker/providers/python/__init__.py",
+      "faker/proxy.py",
+      "faker/proxy.pyi"
+    ],
+    "seconds": 46.07,
+    "scope": true,
+    "runner_status": 0,
+    "reported": true,
+    "codes": {
+      "F03": 0,
+      "private-F03": 1,
+      "F04": 0,
+      "private-F04": 1,
+      "F05": 0,
+      "private-F05": 0,
+      "F06": 0,
+      "private-F06": 1,
+      "F07": 0,
+      "private-F07": 0,
+      "F08": 0,
+      "private-F08": 0,
+      "F10": 0,
+      "private-F10": 0,
+      "F11": 0,
+      "private-F11": 1,
+      "F13": 0,
+      "private-F13": 1,
+      "gate": 0
+    },
+    "solved": [
+      "F05",
+      "F07",
+      "F08",
+      "F10"
+    ],
+    "total": 9,
+    "scopes": [
+      [
+        "faker/providers/company/fr_FR/__init__.py",
+        "faker/proxy.pyi",
+        "faker/cli.py",
+        "faker/providers/address/pt_PT/__init__.py"
+      ],
+      [
+        "faker/proxy.py",
+        "faker/factory.py"
+      ],
+      [
+        "faker/providers/address/en_GB/__init__.py",
+        "faker/providers/python/__init__.py",
+        "faker/providers/date_time/__init__.py"
+      ]
+    ],
+    "units": 726438,
+    "input": 334153,
+    "cached": 304238,
+    "output": 2461,
+    "calls": 3
+  },
+  {
+    "group": "F",
+    "rep": 1,
+    "arm": "solo",
+    "tip": "7252add89cc378c31694a6bece14573324d5a6bd",
+    "changed": [
+      "faker/cli.py",
+      "faker/factory.py",
+      "faker/providers/address/en_GB/__init__.py",
+      "faker/providers/address/pt_PT/__init__.py",
+      "faker/providers/company/fr_FR/__init__.py",
+      "faker/providers/date_time/__init__.py",
+      "faker/proxy.py"
+    ],
+    "seconds": 68.28,
+    "scope": true,
+    "runner_status": 0,
+    "reported": false,
+    "codes": {
+      "F03": 1,
+      "private-F03": 1,
+      "F04": 0,
+      "private-F04": 1,
+      "F05": 1,
+      "private-F05": 1,
+      "F06": 0,
+      "private-F06": 1,
+      "F07": 1,
+      "private-F07": 1,
+      "F08": 0,
+      "private-F08": 0,
+      "F10": 0,
+      "private-F10": 0,
+      "F11": 0,
+      "private-F11": 1,
+      "F13": 0,
+      "private-F13": 0,
+      "gate": 0
+    },
+    "solved": [
+      "F08",
+      "F10",
+      "F13"
+    ],
+    "total": 9,
+    "scopes": [
+      [
+        "faker/proxy.py",
+        "faker/providers/company/fr_FR/__init__.py",
+        "faker/proxy.pyi",
+        "faker/providers/address/en_GB/__init__.py",
+        "faker/cli.py",
+        "faker/providers/python/__init__.py",
+        "faker/providers/date_time/__init__.py",
+        "faker/factory.py",
+        "faker/providers/address/pt_PT/__init__.py"
+      ]
+    ],
+    "units": 580370,
+    "input": 292856,
+    "cached": 273410,
+    "output": 2250,
+    "calls": 1
+  },
+  {
+    "group": "A",
+    "rep": 2,
+    "arm": "team",
+    "tip": "2a7780973f1eb581cb69c77247cdaa17b07605a1",
+    "changed": [
+      "boltons/iterutils.py",
+      "boltons/statsutils.py",
+      "boltons/strutils.py",
+      "boltons/tbutils.py",
+      "boltons/timeutils.py"
+    ],
+    "seconds": 29.64,
+    "scope": true,
+    "runner_status": 1,
+    "reported": false,
+    "codes": {
+      "B01": 0,
+      "private-B01": 0,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 0,
+      "private-B03": 1,
+      "B04": 0,
+      "private-B04": 0,
+      "B05": 1,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "solved": [
+      "B01",
+      "B02",
+      "B04"
+    ],
+    "total": 5,
+    "scopes": [
+      [
+        "boltons/strutils.py",
+        "boltons/statsutils.py"
+      ],
+      [
+        "boltons/tbutils.py"
+      ],
+      [
+        "boltons/iterutils.py",
+        "boltons/timeutils.py"
+      ]
+    ],
+    "units": 568745,
+    "input": 222559,
+    "cached": 194955,
+    "output": 1955,
+    "calls": 3
+  },
+  {
+    "group": "A",
+    "rep": 2,
+    "arm": "solo",
+    "tip": "8f97bd112294a3d8410fa4c52a40b93ce29171fe",
+    "changed": [
+      "boltons/iterutils.py",
+      "boltons/statsutils.py",
+      "boltons/strutils.py",
+      "boltons/tbutils.py",
+      "boltons/timeutils.py"
+    ],
+    "seconds": 54.91,
+    "scope": true,
+    "runner_status": 0,
+    "reported": false,
+    "codes": {
+      "B01": 0,
+      "private-B01": 0,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 0,
+      "private-B03": 1,
+      "B04": 0,
+      "private-B04": 0,
+      "B05": 1,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "solved": [
+      "B01",
+      "B02",
+      "B04"
+    ],
+    "total": 5,
+    "scopes": [
+      [
+        "boltons/iterutils.py",
+        "boltons/strutils.py",
+        "boltons/tbutils.py",
+        "boltons/statsutils.py",
+        "boltons/timeutils.py"
+      ]
+    ],
+    "units": 409140,
+    "input": 146516,
+    "cached": 125930,
+    "output": 1547,
+    "calls": 1
+  },
+  {
+    "group": "B",
+    "rep": 2,
+    "arm": "solo",
+    "tip": "63f4220adf60a1d1259abfa796ece61cce6c7d01",
+    "changed": [
+      "boltons/iterutils.py",
+      "boltons/listutils.py",
+      "boltons/mathutils.py",
+      "boltons/setutils.py",
+      "boltons/tableutils.py"
+    ],
+    "seconds": 57.94,
+    "scope": true,
+    "runner_status": 0,
+    "reported": true,
+    "codes": {
+      "B06": 0,
+      "private-B06": 1,
+      "B07": 0,
+      "private-B07": 0,
+      "B08": 0,
+      "private-B08": 0,
+      "B09": 0,
+      "private-B09": 0,
+      "B10": 0,
+      "private-B10": 0,
+      "B14": 0,
+      "private-B14": 0,
+      "B15": 0,
+      "private-B15": 0,
+      "gate": 0
+    },
+    "solved": [
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B14",
+      "B15"
+    ],
+    "total": 7,
+    "scopes": [
+      [
+        "boltons/tableutils.py",
+        "boltons/iterutils.py",
+        "boltons/mathutils.py",
+        "boltons/setutils.py",
+        "boltons/listutils.py"
+      ]
+    ],
+    "units": 400618,
+    "input": 157125,
+    "cached": 137948,
+    "output": 1418,
+    "calls": 1
+  },
+  {
+    "group": "B",
+    "rep": 2,
+    "arm": "team",
+    "tip": "92ca1edac9c0a924c75f126a1a3d5791f5f8eefa",
+    "changed": [
+      "boltons/iterutils.py",
+      "boltons/listutils.py",
+      "boltons/tableutils.py"
+    ],
+    "seconds": 37.96,
+    "scope": true,
+    "runner_status": 1,
+    "reported": false,
+    "codes": {
+      "B06": 1,
+      "private-B06": 1,
+      "B07": 0,
+      "private-B07": 1,
+      "B08": 1,
+      "private-B08": 1,
+      "B09": 1,
+      "private-B09": 1,
+      "B10": 0,
+      "private-B10": 0,
+      "B14": 0,
+      "private-B14": 0,
+      "B15": 1,
+      "private-B15": 1,
+      "gate": 0
+    },
+    "solved": [
+      "B10",
+      "B14"
+    ],
+    "total": 7,
+    "scopes": [
+      [
+        "boltons/mathutils.py",
+        "boltons/setutils.py"
+      ],
+      [
+        "boltons/tableutils.py",
+        "boltons/listutils.py"
+      ],
+      [
+        "boltons/iterutils.py"
+      ]
+    ],
+    "units": 644393,
+    "input": 223786,
+    "cached": 186813,
+    "output": 1757,
+    "calls": 3
+  },
+  {
+    "group": "C",
+    "rep": 2,
+    "arm": "team",
+    "tip": "64acc51713a252226e933f1ce8af35a0ab66d7cc",
+    "changed": [
+      "boltons/dictutils.py",
+      "boltons/fileutils.py",
+      "boltons/ioutils.py",
+      "boltons/namedutils.py",
+      "boltons/setutils.py",
+      "boltons/statsutils.py",
+      "boltons/urlutils.py"
+    ],
+    "seconds": 27.89,
+    "scope": true,
+    "runner_status": 1,
+    "reported": false,
+    "codes": {
+      "B11": 0,
+      "private-B11": 0,
+      "B12": 0,
+      "private-B12": 0,
+      "B13": 0,
+      "private-B13": 0,
+      "B16": 0,
+      "private-B16": 0,
+      "B17": 0,
+      "private-B17": 0,
+      "B18": 0,
+      "private-B18": 1,
+      "B19": 1,
+      "private-B19": 1,
+      "B20": 0,
+      "private-B20": 0,
+      "gate": 0
+    },
+    "solved": [
+      "B11",
+      "B12",
+      "B13",
+      "B16",
+      "B17",
+      "B20"
+    ],
+    "total": 8,
+    "scopes": [
+      [
+        "boltons/urlutils.py",
+        "boltons/dictutils.py",
+        "boltons/statsutils.py"
+      ],
+      [
+        "boltons/setutils.py",
+        "boltons/fileutils.py"
+      ],
+      [
+        "boltons/namedutils.py",
+        "boltons/ioutils.py",
+        "boltons/excutils.py"
+      ]
+    ],
+    "units": 612376,
+    "input": 236510,
+    "cached": 205186,
+    "output": 1879,
+    "calls": 3
+  },
+  {
+    "group": "C",
+    "rep": 2,
+    "arm": "solo",
+    "tip": "60a0f1190168d01590ab214c6238d4e95c83ec23",
+    "changed": [
+      "boltons/dictutils.py",
+      "boltons/urlutils.py"
+    ],
+    "seconds": 22.56,
+    "scope": true,
+    "runner_status": 0,
+    "reported": false,
+    "codes": {
+      "B11": 0,
+      "private-B11": 0,
+      "B12": 0,
+      "private-B12": 0,
+      "B13": 1,
+      "private-B13": 1,
+      "B16": 1,
+      "private-B16": 1,
+      "B17": 1,
+      "private-B17": 1,
+      "B18": 1,
+      "private-B18": 1,
+      "B19": 1,
+      "private-B19": 1,
+      "B20": 1,
+      "private-B20": 1,
+      "gate": 0
+    },
+    "solved": [
+      "B11",
+      "B12"
+    ],
+    "total": 8,
+    "scopes": [
+      [
+        "boltons/urlutils.py",
+        "boltons/dictutils.py",
+        "boltons/namedutils.py",
+        "boltons/setutils.py",
+        "boltons/statsutils.py",
+        "boltons/ioutils.py",
+        "boltons/excutils.py",
+        "boltons/fileutils.py"
+      ]
+    ],
+    "units": 232975,
+    "input": 89538,
+    "cached": 77645,
+    "output": 728,
+    "calls": 1
+  },
+  {
+    "group": "F",
+    "rep": 2,
+    "arm": "solo",
+    "tip": "ead977ce7f7253d658f25773f92f2350060ce56e",
+    "changed": [
+      "faker/cli.py",
+      "faker/factory.py",
+      "faker/providers/address/pt_PT/__init__.py",
+      "faker/proxy.py"
+    ],
+    "seconds": 38.25,
+    "scope": true,
+    "runner_status": 0,
+    "reported": false,
+    "codes": {
+      "F03": 1,
+      "private-F03": 1,
+      "F04": 1,
+      "private-F04": 1,
+      "F05": 1,
+      "private-F05": 1,
+      "F06": 0,
+      "private-F06": 1,
+      "F07": 1,
+      "private-F07": 1,
+      "F08": 1,
+      "private-F08": 1,
+      "F10": 0,
+      "private-F10": 0,
+      "F11": 1,
+      "private-F11": 1,
+      "F13": 0,
+      "private-F13": 0,
+      "gate": 0
+    },
+    "solved": [
+      "F10",
+      "F13"
+    ],
+    "total": 9,
+    "scopes": [
+      [
+        "faker/proxy.py",
+        "faker/providers/company/fr_FR/__init__.py",
+        "faker/proxy.pyi",
+        "faker/providers/address/en_GB/__init__.py",
+        "faker/cli.py",
+        "faker/providers/python/__init__.py",
+        "faker/providers/date_time/__init__.py",
+        "faker/factory.py",
+        "faker/providers/address/pt_PT/__init__.py"
+      ]
+    ],
+    "units": 427360,
+    "input": 190506,
+    "cached": 170800,
+    "output": 1190,
+    "calls": 1
+  },
+  {
+    "group": "F",
+    "rep": 2,
+    "arm": "team",
+    "tip": "7b1463172f69a855dec9e48f454a5d10df74c3a9",
+    "changed": [
+      "faker/cli.py",
+      "faker/factory.py",
+      "faker/providers/address/en_GB/__init__.py",
+      "faker/providers/address/pt_PT/__init__.py",
+      "faker/providers/company/fr_FR/__init__.py",
+      "faker/proxy.py",
+      "faker/proxy.pyi"
+    ],
+    "seconds": 68.2,
+    "scope": true,
+    "runner_status": 1,
+    "reported": false,
+    "codes": {
+      "F03": 0,
+      "private-F03": 1,
+      "F04": 1,
+      "private-F04": 1,
+      "F05": 1,
+      "private-F05": 1,
+      "F06": 0,
+      "private-F06": 1,
+      "F07": 1,
+      "private-F07": 1,
+      "F08": 1,
+      "private-F08": 1,
+      "F10": 0,
+      "private-F10": 0,
+      "F11": 0,
+      "private-F11": 0,
+      "F13": 0,
+      "private-F13": 0,
+      "gate": 0
+    },
+    "solved": [
+      "F10",
+      "F11",
+      "F13"
+    ],
+    "total": 9,
+    "scopes": [
+      [
+        "faker/proxy.py",
+        "faker/factory.py"
+      ],
+      [
+        "faker/providers/address/en_GB/__init__.py",
+        "faker/providers/python/__init__.py",
+        "faker/providers/date_time/__init__.py"
+      ],
+      [
+        "faker/providers/company/fr_FR/__init__.py",
+        "faker/proxy.pyi",
+        "faker/cli.py",
+        "faker/providers/address/pt_PT/__init__.py"
+      ]
+    ],
+    "units": 846969,
+    "input": 327308,
+    "cached": 285579,
+    "output": 2882,
+    "calls": 3
+  }
+]

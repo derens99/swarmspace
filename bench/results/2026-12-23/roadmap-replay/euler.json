@@ -1,0 +1,179 @@
+{
+  "plan": {
+    "model": "reference",
+    "effort": "medium",
+    "version": "swarm 0.4.0-dev (bfb83b3937b4)",
+    "platform": "darwin",
+    "node": null,
+    "qualification": {
+      "networkx": "2f8c380ee5cb171fa604f91521dbe4b10096606d3332f805e4d14e982d8f8c73"
+    },
+    "swarm_sha256": "893423e26d8ec35c9e2746db3293da4be5fb3473b80f8a64d64eb6d91b8ed2af",
+    "plan": [
+      [
+        1,
+        "networkx",
+        "solo"
+      ],
+      [
+        1,
+        "networkx",
+        "script"
+      ],
+      [
+        1,
+        "networkx",
+        "swarm"
+      ]
+    ],
+    "arms": [
+      "solo",
+      "script",
+      "swarm"
+    ],
+    "issues": {
+      "networkx": [
+        "euler"
+      ]
+    },
+    "baseline_sha256": null,
+    "helper_sha256": "ebaf6f5a892ec7e03ab14f52654eb15e3e74e2fa4d508e71d452f8d30bc42119",
+    "timeout_s": 180,
+    "independent": true,
+    "sessions_dynamic": false,
+    "shared_baseline_planner": false,
+    "independent_sha256": {
+      "networkx/euler.md": "cf2d150d873c731bb35860bd735ef68b853f1f1266ad3cd3d9a8a97c226608d0"
+    },
+    "policy": "group-checked, split unresolved on retry",
+    "references": {
+      "networkx": "ae9fbdc161c8311ac480098515d8ecc7ea237663"
+    },
+    "python": "3.12.16"
+  },
+  "trials": [
+    {
+      "groups": null,
+      "project": "networkx",
+      "arm": "solo",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-euler",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "2-euler",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "euler": true
+        },
+        "hidden": {
+          "euler": true
+        },
+        "independent": {
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "ae9fbdc161c8311ac480098515d8ecc7ea237663",
+      "setup_s": 0.8249855419853702,
+      "run_s": 6.486264665960334,
+      "grading_s": 5.557908084010705,
+      "total_s": 12.869158416986465
+    },
+    {
+      "groups": null,
+      "project": "networkx",
+      "arm": "script",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-euler",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "2-euler",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "euler": true
+        },
+        "hidden": {
+          "euler": true
+        },
+        "independent": {
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "ae9fbdc161c8311ac480098515d8ecc7ea237663",
+      "setup_s": 0.8253456660313532,
+      "run_s": 6.625182333984412,
+      "grading_s": 5.716812583035789,
+      "total_s": 13.16734066605568
+    },
+    {
+      "groups": [
+        [
+          "euler"
+        ]
+      ],
+      "project": "networkx",
+      "arm": "swarm",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "replay",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": null
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "euler": true
+        },
+        "hidden": {
+          "euler": true
+        },
+        "independent": {
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "ae9fbdc161c8311ac480098515d8ecc7ea237663",
+      "setup_s": 0.8158378340303898,
+      "run_s": 8.545504249981605,
+      "grading_s": 5.630283000064082,
+      "total_s": 14.991625167080201
+    }
+  ]
+}

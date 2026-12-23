@@ -1,0 +1,16 @@
+{
+  "fresh": {
+    "tip": "742e83603361369972f4a6c11d25374bb8cc7ba5",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true
+  },
+  "correction": {
+    "tip": "3fb4b8c79824defb6e8ec17ed6dd9607bddf4a9b",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true
+  }
+}

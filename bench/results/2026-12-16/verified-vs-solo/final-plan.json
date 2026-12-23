@@ -1,0 +1,48 @@
+{
+  "order": [
+    [
+      "W2",
+      "team"
+    ],
+    [
+      "W4",
+      "team"
+    ],
+    [
+      "W5",
+      "team"
+    ],
+    [
+      "W3",
+      "team"
+    ],
+    [
+      "W6",
+      "team"
+    ],
+    [
+      "W1",
+      "team"
+    ],
+    [
+      "R1",
+      "team"
+    ]
+  ],
+  "hashes": {
+    "swarm": "5a59b29aeffe26f0eac12bd085cf79ce4fe5719484d46153df51da9437dbb03a",
+    "compare.py": "e3bc8cfe7dd6a33120bbff9d105b3b851a86d3c542dc77d4b775e7440029f987",
+    "replay.py": "cfba35f61b9a412f70d3dacf5a75b70f134c02c3243a313d93d06a122342ea30",
+    "goals.py": "71370767ba5a5d52f0cb4bf952cf61629c3d42c559b0f61fe11abdd0ea3b7b49",
+    "run.py": "8b0f4f21c7a8cb71c927c2e804fc905aaa60dd39eaf1d3bb93bf8fac26cf859f",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "final.py": "4b43bbaa59ca1d725c7d3017f827021133138be7669d8c7ae2dbbf2eac1aa32f"
+  },
+  "model": "codex:gpt-6-luna@medium",
+  "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+  "replay_base": "1b4377d35e9beaa5d609db075db4f6c59172f5f2",
+  "independent_review": true,
+  "public_check_feedback": true,
+  "limit_s": 360,
+  "limit_units": 2500000
+}

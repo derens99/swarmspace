@@ -1,0 +1,42 @@
+{
+  "attempts": 21,
+  "reproduced": 19,
+  "reference_passed": 19,
+  "coverage": 0.9047619047619048,
+  "reference_agreement": 1.0,
+  "projects": {
+    "more-itertools/more-itertools": {
+      "attempts": 9,
+      "reproduced": 8,
+      "reference_passed": 8,
+      "outcomes": {
+        "reproduced": 8,
+        "not_reproduced": 1
+      }
+    },
+    "msiemens/tinydb": {
+      "attempts": 9,
+      "reproduced": 9,
+      "reference_passed": 9,
+      "outcomes": {
+        "reproduced": 9
+      }
+    },
+    "tailhook/humantime": {
+      "attempts": 1,
+      "reproduced": 0,
+      "reference_passed": 0,
+      "outcomes": {
+        "error": 1
+      }
+    },
+    "theskumar/python-dotenv": {
+      "attempts": 2,
+      "reproduced": 2,
+      "reference_passed": 2,
+      "outcomes": {
+        "reproduced": 2
+      }
+    }
+  }
+}

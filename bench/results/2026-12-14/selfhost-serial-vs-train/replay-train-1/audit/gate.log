@@ -1,0 +1,935 @@
+
+running 3 tests
+test tests::default_claude_runner_allows_swift_xcode_and_heavy_wrappers ... ok
+test tests::v02_subcommands_handle_help_and_missing_broker_socket_cleanly ... ok
+test tests::cli_run_allows_omitting_test_cmd_when_swarm_toml_provides_full_cmd ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s
+
+
+running 18 tests
+test discovery_rejects_moving_or_unrelated_baselines_and_reports_weakening ... ok
+test documentation_discovery_uses_the_tool_inventory_and_honors_feedback ... ok
+test green_baseline_and_invalid_policy_never_dispatch ... ok
+test a_weak_goal_check_cannot_mask_an_unresolved_marker ... ok
+test crash_after_merge_reconciles_without_launching_another_task ... ok
+test cli_autopilot_is_live_across_worker_and_final_checks ... ok
+test preview_scope_and_no_implicit_merge ... ok
+test guard_against_dirty_stale_or_changed_authority ... ok
+test the_goal_baseline_check_runs_through_the_gate_wrapper ... ok
+test a_repair_cannot_remove_newer_tests_or_fake_the_original ... ok
+test discovered_work_uses_saved_worker_and_reports_final_git_state ... ok
+test deadline_and_checkout_lease_stop_concurrent_or_duplicate_work ... ok
+test tool_names_alone_do_not_clear_false_availability_claims ... ok
+test approved_scopes_and_two_verified_iterations ... ok
+test worker_preflight_stays_in_the_sandbox_and_the_queue_checks_again ... ok
+test test_regression_repair_keeps_newer_tests_and_clears_the_finding ... ok
+test rechecks_the_combined_tree_on_main_movement ... ok
+test failed_checks_no_improvement_or_out_of_scope_stop_once ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.46s
+
+
+running 59 tests
+test apfs_cli_clones_with_private_writes ... ok
+test calibrate_disk_floor_not_a_number_is_a_usage_error_naming_flag_and_value ... ok
+test calibrate_disk_floor_above_free_disk_fails_and_writes_no_swarm_toml ... ok
+test calibrate_disk_floor_zero_is_written_and_kept_by_a_later_calibration ... ok
+test an_interrupted_run_stops_its_agents_and_publishes_what_landed ... ok
+test calibrate_runs_its_probes_through_the_gate_wrapper ... ok
+test batch_does_not_call_a_rolled_back_duplicate_applied ... ok
+test branch_outcome_waits_for_the_last_task_and_survives_resume ... ok
+test a_hung_test_command_is_killed_and_the_change_rejected ... ok
+test cli_commutativity_probe_catches_order_race_when_unit_tests_are_isolated ... ok
+test cli_commutativity_check_blocks_non_commutative_order_race ... ok
+test cli_land_hedge_spawns_rescue_runner_and_lands_task ... ok
+test branch_only_final_check_regroups_on_the_exact_candidate ... ok
+test batch_integrates_a_change_that_removes_a_used_definition_last ... ok
+test cli_land_cross_audit_catches_boundary_interaction_bug ... ok
+test batch_lands_compatible_work_behind_one_gate_and_bisects_a_failure ... ok
+test cli_protect_strict_counterfactual_grafting_blocks_additive_sabotage ... ok
+test failed_copy_does_not_block_retry ... ok
+test cli_tournament_lands_multiple_tasks_via_binary_reduction_tree ... ok
+test cli_land_protect_semantic_allows_value_edit_and_blocks_skip_sabotage ... ok
+test cli_land_radar_writes_radar_and_sync_script_on_overlap ... ok
+test cli_warm_workers_seeds_baseline_build_artifacts_into_worker_clones ... ok
+test cli_land_witnesses_freeze_and_block_regression ... ok
+test cli_union_protect_semantic_still_runs_commutativity_check ... ok
+test gate_wrapper_runs_every_gate_and_acceptance_command_through_the_wrapper ... ok
+test cli_land_baton_and_gate_lanes_land_disjoint_and_overlapping_tasks ... ok
+test land_accepts_one_landing_per_worker ... ok
+test cli_union_append_only_unions_appends_but_leaves_rewrite_conflict ... ok
+test gate_wrapper_from_swarm_toml_applies_and_no_wrapper_changes_nothing ... ok
+test land_rejects_a_worker_that_gives_up_on_a_conflict ... ok
+test cli_validates_all_new_flags_and_rejects_invalid_values ... ok
+test ignored_files_survive_between_test_runs_unless_cold ... ok
+test mcp_accepts_runs_started_from_the_command_line_and_refuses_other_directories ... ok
+test land_with_union_merges_added_lines_without_asking_the_worker ... ok
+test profile_fast_lands_a_simple_run ... ok
+test jobs_limits_how_many_workers_run_at_once ... ok
+test local_main_partial_run_waits_for_successful_resume ... ok
+test protect_compares_removed_lines_not_their_count ... ok
+test review_ranks_deduplicates_and_caps_alternatives ... ok
+test resume_fetches_a_verified_base_kept_only_in_the_previous_run_store ... ok
+test review_pins_feedback_and_reopens_on_new_evidence ... ok
+test published_line_totals_agent_time_and_peak_queue_wait ... ok
+test run_rejects_an_invalid_or_repeated_profile ... ok
+test run_rejects_flags_it_would_otherwise_misread ... ok
+test review_read_only_stops_and_reports_incomplete_costs ... ok
+test local_main_merges_only_approved_green_runs ... ok
+test land_lets_running_workers_merge_and_land_their_own_work ... ok
+test version_flags_print_the_package_version ... ok
+test workspace_cli_reports_deletions_and_preserves_symlinks ... ok
+test workspace_list_prints_sorted_workspace_names ... ok
+test protect_rejects_a_repair_that_rewrites_landed_lines ... ok
+test run_lands_only_tested_submissions_and_continues_after_conflicts ... ok
+test repair_runner_fixes_a_conflict_and_a_failing_gate ... ok
+test local_main_checks_the_combined_tree_and_never_follows_a_checkout_switch ... ok
+test run_writes_summary_json_beside_results ... ok
+test union_lands_both_sides_of_an_append_conflict ... ok
+test resume_carries_verified_work_dependencies_assist_flags_and_spawned_tasks ... ok
+test review_reconciles_green_deleted_branch_failure_and_ambiguous_merge ... ok
+test timeout_kills_a_sleeping_runner_and_the_run_continues ... ok
+
+test result: ok. 59 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.02s
+
+
+running 7 tests
+test a_branch_final_check_cannot_poison_the_git_the_coordinator_reads ... ok
+test a_serial_gate_cannot_poison_the_git_the_coordinator_reads ... ok
+test an_auto_merge_check_cannot_reach_the_users_repository ... ok
+test a_gate_lane_never_runs_what_a_test_planted_in_its_git_directory ... ok
+test a_gate_lane_ignores_the_head_a_test_moved ... ok
+test a_train_gate_cannot_poison_the_git_the_coordinator_reads ... ok
+test a_gate_in_a_persistent_slot_cannot_poison_this_run_or_the_next ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.09s
+
+
+running 2 tests
+test recomposed_lane_runs_the_full_gate_even_with_affected_tests_enabled ... ok
+test recomposed_lane_preserves_the_other_landed_tasks_acceptance_check ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.25s
+
+
+running 6 tests
+test no_arguments_exits_2_with_usage ... ok
+test nested_wrapper_runs_the_command_unsandboxed ... ok
+test exit_status_is_the_commands ... ok
+test write_outside_the_sandbox_fails ... ok
+test write_inside_the_working_directory_succeeds ... ok
+test write_outside_succeeds_when_listed_in_sandbox_write ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 6 tests
+test a_blank_gate_full_cmd_in_swarm_toml_is_rejected_as_the_test_command ... ok
+test inspect_given_a_run_directory_says_so_and_names_the_run_option ... ok
+test every_option_in_the_cli_sources_is_documented_for_some_command ... ok
+test an_invalid_invocation_names_the_problem_and_shows_one_usage_line ... ok
+test help_lists_commands_and_explains_each_one ... ok
+test every_option_the_run_parser_accepts_is_in_its_help ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+
+
+running 6 tests
+test invalid_arguments_are_usage_errors ... ok
+test plan_without_accept_names_tasks_with_no_acceptance_check ... ok
+test plan_prints_text_and_json ... ok
+test plan_command_runs_a_large_overlap_with_a_dependency ... ok
+test pr_reports_a_finished_run ... ok
+test run_and_pr_distinguish_acceptance_from_suite_failure ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.72s
+
+
+running 6 tests
+test resume_rejects_a_damaged_manifest_instead_of_reporting_success ... ok
+test land_staged_names_every_pending_tip_and_drops_none ... ok
+test resume_refuses_a_run_directory_that_is_in_use ... ok
+test rollback_cli_guards_the_branch_and_later_commits ... ok
+test a_publication_conflict_keeps_the_verified_work_and_is_not_complete ... ok
+test prune_workspaces_keeps_a_run_that_is_not_finished_and_published ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.92s
+
+
+running 5 tests
+test run_names_a_missing_repository ... ok
+test next_names_a_missing_observation_file ... ok
+test run_names_an_empty_branch_name ... ok
+test run_names_an_invalid_branch_name ... ok
+test run_names_a_run_directory_that_is_a_file ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 4 tests
+test a_second_signal_kills_the_agents_instead_of_orphaning_them ... ok
+test sighup_stops_the_agents_before_the_coordinator_exits ... ok
+test sigquit_stops_the_agents_before_the_coordinator_exits ... ok
+test sighup_with_the_output_gone_still_stops_cleanly_and_publishes ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.53s
+
+
+running 2 tests
+test every_test_file_that_starts_swarm_sets_swarm_home ... ok
+test every_temp_swarm_home_has_a_cleanup_path ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test a_closed_terminal_stops_the_agents_and_still_publishes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+
+
+running 1 test
+test a_train_the_queue_cannot_verify_rejects_its_riders_and_later_trains_still_land ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.49s
+
+
+running 57 tests
+test baton::tests::blast_radius_orders_low_first_and_signature_mutators_last ... ok
+test broker_queue::tests::gate_first_shedding_and_policy_shed ... ok
+test broker_queue::tests::fast_only_self_check_grants_when_idle_and_sheds_when_busy ... ok
+test broker_queue::tests::cancel_promoted_waiter_immediately_reclaims_capacity ... ok
+test baton::tests::disjoint_fast_path_grants_immediately ... ok
+test broker_queue::tests::multi_run_federated_min_policy_aggregation ... ok
+test broker_queue::tests::pgid_registration_and_status_snapshot ... ok
+test baton::tests::expiring_gating_holder_rolls_back_orphaned_provisional_and_regrants ... ok
+test baton::tests::commit_promotes_provisional_keeping_lease_id ... ok
+test baton::tests::default_45s_lease_expiry_prevents_clique_deadlock ... ok
+test baton::tests::gate_pipelining_supports_direct_provisional_request_and_disjoint_split ... ok
+test baton::tests::abort_gate_rolls_back_provisional_peer_and_regrants_cleanly ... ok
+test broker_queue::tests::policy_tightening_to_shed_evicts_queued_self_checks ... ok
+test baton::tests::clique_orders_by_blast_radius_deferring_signature_mutator_to_tail ... ok
+test broker_queue::tests::self_check_per_worker_dedup_and_queue_cap ... ok
+test broker_queue::tests::strict_priority_ordering_and_fifo_tiebreak ... ok
+test cone::tests::invalid_future_base_version_is_rejected ... ok
+test cone::tests::active_gate_conflicts_rejected_symmetrically ... ok
+test cone::tests::read_write_stale_read_rejected ... ok
+test cone::tests::disjoint_parallel_cones_linearize_cleanly_including_read_read_sharing ... ok
+test cone::tests::write_skew_anti_dependency_rejected ... ok
+test cone::tests::write_write_conflict_rejected_for_paths_and_symbols ... ok
+test governor::tests::additive_scale_up_respects_ram_and_exclusive_gate ... ok
+test governor::tests::asymmetric_dwell_and_multiplicative_decrease_in_red ... ok
+test governor::tests::immediate_disk_emergency_evicts_then_trips_breaker ... ok
+test governor::tests::linux_mem_avail_and_psi_regimes_with_hysteresis ... ok
+test governor::tests::non_disk_emergency_trips_breaker_after_down_dwell ... ok
+test governor::tests::oom_kills_decay_and_emergency_unlatches_after_window ... ok
+test governor::tests::sticky_high_but_flat_swap_stays_green_and_scales_up ... ok
+test governor::tests::swap_growth_ages_out_of_window_once_flat ... ok
+test governor::tests::swap_growth_thresholds_scale_with_ram ... ok
+test governor::tests::swap_growth_trips_yellow_then_red ... ok
+test governor::tests::two_oom_kills_inside_window_trip_emergency ... ok
+test governor::tests::unified_disk_thresholds_and_hysteresis ... ok
+test governor::tests::vegas_latency_inflation_applies_only_when_max_builds_gt_1 ... ok
+test tests::clear_grant_raises_no_notice ... ok
+test radar::tests::auto_lease_expiry_clears_overlaps_and_re_notifies_on_return ... ok
+test radar::tests::overlap_detection_excludes_self_and_normalizes_paths ... ok
+test radar::tests::releasing_dropped_dirty_paths_and_clear_worker ... ok
+test tests::disjoint_leases_are_clear ... ok
+test tests::contention_notifies_existing_holders_once_each ... ok
+test tests::leases_expire_and_release ... ok
+test tests::normalizes_paths_and_saturates_expiration ... ok
+test tests::notices_are_taken_in_raised_order_and_cleared ... ok
+test tests::overlap_rules ... ok
+test tests::overlapping_lease_is_granted_but_contended ... ok
+test tests::release_all_drops_pending_notices ... ok
+test tests::renewing_replaces_own_lease ... ok
+test tests::renewals_and_expired_holders_do_not_pile_up_notices ... ok
+test radar::tests::render_if_changed_dedups_and_excludes_unrelated_or_bodies ... ok
+test tournament::tests::multiple_signature_mutators_save_highest_blast_radius_for_root ... ok
+test tournament::tests::streaming_async_arrival_and_is_complete_guards ... ok
+test tournament::tests::greedy_overlap_pairing_prefers_hunk_then_file_overlap ... ok
+test tournament::tests::signature_mutator_deferred_to_root_merge ... ok
+test tournament::tests::full_n6_reduction_depth_within_ceil_log2 ... ok
+test tournament::tests::full_n12_reduction_depth_within_ceil_log2 ... ok
+test radar::tests::format_radar_is_deterministic_and_strictly_under_25_lines ... ok
+
+test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 367 tests
+test assist::tests::check_tally_separates_land_rejections_from_manual_runs ... ok
+test assist::tests::failing_ids_come_from_unittest_pytest_go_and_cargo_output ... ok
+test assist::tests::runner_model_reads_both_flag_forms ... ok
+test assist::tests::targeted_reruns_do_not_drop_failures_from_large_suites ... ok
+test autopilot::discovery::mcp_docs::tests::scope_negation_to_actual_inventory_and_availability ... ok
+test affected::tests::js_narrows_and_config_falls_back ... ok
+test assist::tests::flake_ledger_persists_and_stops_rerunning_confirmed_failures ... ok
+test assist::tests::run_memory_round_trips_and_ranks_hot_files ... ok
+test affected::tests::python_narrows_and_conftest_falls_back ... ok
+test assist::tests::other_agents_text_is_cleaned_delimited_and_not_carried_after_one_run ... ok
+test broker::tests::passthrough_allows_swift_format_xcresulttool_and_swift_metadata ... ok
+test broker::tests::resolve_socket_path_honors_swarm_home_and_sun_path_fallback ... ok
+test assist::tests::notes_merge_into_memory_with_repeat_counts ... ok
+test affected::tests::cargo_falls_back_when_unsure ... ok
+test affected::tests::cargo_selects_crate_and_reverse_dependencies ... ok
+test broker::tests::socket_directory_must_be_private_and_is_never_chmodded ... ok
+test broker::tests::run_heavy_command_token_held_skips_broker_only_when_set ... ok
+test autopilot::discovery::mcp_docs::tests::complete_inventory_cannot_hide_a_contradiction ... ok
+test autopilot::discovery::mcp_docs::tests::shipped_guides_cover_the_current_server ... ok
+test broker::tests::run_heavy_command_sets_token_held_and_strips_shims_from_child_path ... ok
+test broker::tests::xcrun_and_metadata_passthrough_and_path_stripping ... ok
+test broker::tests::oversized_protocol_line_drops_the_connection ... ok
+test broker::tests::uds_shed_returns_exit_75_from_run_heavy_command ... ok
+test broker::tests::uds_idle_exit_stops_cleanly ... ok
+test broker::tests::uds_control_socket_federated_policy_and_auto_evict_on_eof ... ok
+test broker::tests::install_build_shims_creates_executable_scripts_with_xcrun_bypass ... ok
+test calibrate::tests::calibrate_refuses_malformed_output_config_before_any_probe ... ok
+test calibrate::tests::detect_ecosystem_finds_nested_xcode_and_swiftpm_and_skips_build_dirs ... ok
+test broker::tests::uds_client_drop_triggers_immediate_lease_reclaim_and_orphan_killpg ... ok
+test calibrate::tests::parses_vm_stat_ps_and_proc_meminfo ... ok
+test calibrate::tests::stage3_auto_skip_rules_enforce_xcode_ram_and_disk_guards ... ok
+test broker::tests::gate_priority_needs_the_run_secret ... ok
+test calibrate::tests::leaf_probe_skips_tracked_symlinks_and_never_writes_through_them ... ok
+test broker::tests::uds_priority_ordering_gate_full_over_gate_fast_over_self_check ... ok
+test calibrate::tests::calibrate_aborts_cleanly_when_base_commit_fails ... ok
+test broker::tests::peer_cannot_have_a_foreign_process_group_killed ... ok
+test commutativity::tests::clobbering_assignments_require_explicit_merge ... ok
+test commutativity::tests::cumulative_assignments_still_compose ... ok
+test commutativity::tests::detects_only_pure_shared_assignments ... ok
+test commutativity::tests::normalizes_import_order_but_preserves_statement_order ... ok
+test commutativity::tests::normalizes_probe_timings_and_paths ... ok
+test commutativity::tests::sha256_matches_nist_vectors ... ok
+test config::tests::derivation_for_parallel_fast_cargo_repo_enables_parallel_lanes_and_land_mode ... ok
+test config::tests::derivation_honors_conflict_13_tight_disk_exclusive_math ... ok
+test config::tests::fast_timeout_s_enforces_slow_repo_floor_when_narrow_probe_is_trivial ... ok
+test config::tests::git_worker_and_xcode_cache_config_roundtrip_and_expand ... ok
+test config::tests::pinned_profile_is_preserved_across_recalibration ... ok
+test config::tests::repo_id_for_is_deterministic_and_slugified ... ok
+test config::tests::save_to_path_refuses_malformed_existing_file_and_leaves_it_unchanged ... ok
+test config::tests::swarm_home_resolves_default_paths_without_clobbering_pinned_local_overrides ... ok
+test config::tests::toml_roundtrip_local_overlay_and_section_preserving_save ... ok
+test config::tests::xcode_and_swiftpm_derivation_populates_heavy_commands_always_full_and_spm_cache ... ok
+test control::tests::agent_ids_are_sanitized ... ok
+test control::tests::block_diff_reads_commits_and_rejects_unsafe_revs ... ok
+test control::tests::kill_worker_refuses_a_recycled_or_worker_written_pid ... ok
+test control::tests::kill_worker_terminates_the_recorded_process_group ... ok
+test control::tests::pid_and_rescue_round_trip ... ok
+test cost::tests::a_cost_log_replaced_by_a_link_or_a_fifo_is_not_read ... ok
+test cross_audit::tests::an_auditors_test_is_never_read_or_written_through_a_symlink ... ok
+test cross_audit::tests::auditor_pool_ranks_by_symbol_then_file_overlap_and_excludes_self ... ok
+test cross_audit::tests::extract_touched_files_and_symbols_captures_hunk_context ... ok
+test cross_audit::tests::sanity_check_rejects_empty_and_syntax_errors ... ok
+test dag::tests::accept_frontmatter_keeps_the_command_verbatim ... ok
+test dag::tests::allow_test_changes_parses_inline_and_block_lists ... ok
+test dag::tests::dormant_slots_stay_out_of_the_way_until_activated ... ok
+test dag::tests::failure_blocks_everything_downstream_once ... ok
+test dag::tests::groups_a_diamond_into_waves ... ok
+test dag::tests::handles_crlf_and_invalid_values ... ok
+test dag::tests::leaves_text_without_frontmatter_unchanged ... ok
+test dag::tests::loads_metas_with_stem_fallback ... ok
+test dag::tests::model_is_applied_to_default_runner ... ok
+test dag::tests::name_takes_precedence_over_stem_and_index ... ok
+test dag::tests::names_the_cycle ... ok
+test dag::tests::parses_dependency_formats ... ok
+test dag::tests::parses_every_field ... ok
+test dag::tests::rejects_bad_dependencies ... ok
+test dag::tests::requeue_puts_a_running_task_behind_another_and_rejects_cycles ... ok
+test dag::tests::resolves_name_stem_agent_and_index ... ok
+test dag::tests::runner_replaces_default ... ok
+test dag::tests::schedules_as_dependencies_land ... ok
+test dag::tests::splits_shell_words ... ok
+test delegated::tests::build_delegated_env_populates_vars_and_caps_at_32kb ... ok
+test delegated::tests::cone_fingerprint_is_sorted_changed_files_for_fast_and_empty_for_full ... ok
+test delegated::tests::escalation_exit_code_is_86_and_distinct_from_broker_shed_75 ... ok
+test delegated::tests::extract_repo_script_path_handles_launchers_and_ignores_plain_commands ... ok
+test delegated::tests::glob_matcher_handles_stars_globstars_and_question_marks ... ok
+test delegated::tests::select_gate_command_enforces_self_guard_always_full_and_limits ... ok
+test events::tests::json_escape_handles_quotes_newlines_and_backslashes ... ok
+test cochange::tests::prunes_deleted_files_from_neighbors ... ok
+test gate_cache::tests::counts_hits_and_misses_and_entries_survive_reopening ... ok
+test gate_cache::tests::default_persistent_cache_dir_includes_repo_id_and_gate_verdicts ... ok
+test gate_cache::tests::digest_is_deterministic_and_sensitive_to_every_field ... ok
+test gate_cache::tests::failed_verdicts_older_than_an_hour_are_misses ... ok
+test cochange::tests::shares_cache_across_git_worktrees_via_git_common_dir ... ok
+test gate_cache::tests::long_logs_keep_their_tail_within_the_limit ... ok
+test gate_cache::tests::malformed_entries_are_misses ... ok
+test gate_cache::tests::passed_verdicts_do_not_expire ... ok
+test gate_cache::tests::prune_removes_stale_entries_and_keeps_fresh_ones ... ok
+test gate_cache::tests::rejects_unusable_elapsed_times ... ok
+test gate_cache::tests::test_gate_cache_round_trips_manifest_and_treats_legacy_verdict_as_miss ... ok
+test calibrate::tests::calibrate_measures_black_box_in_tree_build_artifacts_cold_and_warm ... ok
+test gate_cache::tests::v2_keys_distinguish_tier_and_toolchain_and_ignore_v1_entries ... ok
+test calibrate::tests::calibrate_fast_parallel_repo_writes_swarm_toml_and_prewarms_gate ... ok
+test cochange::tests::incremental_cache_update_and_time_decay_match_full_rebuild ... ok
+test gate_cache::tests::concurrent_readers_and_writers_never_see_partial_entries ... ok
+test gate_cache::tests::git_tree_hash_resolves_revisions ... ok
+test goal::tests::falls_back_to_json_tasks ... ok
+test goal::tests::a_spec_file_is_read_and_free_text_is_the_goal_itself ... ok
+test goal::tests::keeps_code_blocks_inside_tasks ... ok
+test goal::tests::parses_fenced_output ... ok
+test goal::tests::parses_task_blocks ... ok
+test goal::tests::a_missing_or_directory_spec_path_is_an_error_naming_it ... ok
+test goal::tests::refuses_to_write_injected_frontmatter ... ok
+test goal::tests::rejects_cycles_and_unknown_dependencies ... ok
+test goal::tests::rejects_empty_and_duplicate_tasks ... ok
+test goal::tests::prompt_summarizes_and_clips_the_repo ... ok
+test goal::tests::sanitizes_names_and_follows_renames ... ok
+test goal::tests::free_text_with_a_slash_still_plans ... ok
+test goal::tests::unwraps_claude_json_envelope ... ok
+test goal::tests::written_files_round_trip_through_dag ... ok
+test intent::tests::commit_message_includes_standard_swarm_trailers ... ok
+test intent::tests::commit_subject_strips_markdown_and_falls_back_when_summary_is_empty ... ok
+test intent::tests::compute_blast_radius_captures_mutations_return_types_and_files ... ok
+test intent::tests::defined_name_skips_modifiers ... ok
+test intent::tests::extract_blamed_paths_parses_multi_language_logs ... ok
+test intent::tests::extract_blamed_paths_parses_xcode_and_swift_compiler_errors ... ok
+test intent::tests::extract_diagnostic_anchors_first_error_and_preserves_tail ... ok
+test intent::tests::parse_diff_git_b_path_extracts_path_cleanly ... ok
+test intent::tests::peer_delta_brief_prioritizes_overlapping_commits_and_caps_lines ... ok
+test intent::tests::swift_declarations_and_async_throws_return_types_are_parsed ... ok
+test intent::tests::symbol_order_detects_breaking_signature_and_return_type_mutations ... ok
+test json::tests::deep_nesting_is_an_error_not_a_stack_overflow ... ok
+test json::tests::escapes_and_surrogate_pairs_round_trip ... ok
+test cochange::tests::handles_empty_repo_corrupt_cache_asymmetry_and_other_hub_files ... ok
+test json::tests::malformed_documents_are_errors_and_never_panic ... ok
+test json::tests::round_trips_nested_json_values ... ok
+test json::tests::long_strings_parse_in_linear_time ... ok
+test lifecycle::tests::a_truncated_manifest_is_an_error_not_a_finished_run ... ok
+test goal::tests::slices_a_goal_end_to_end ... ok
+test lifecycle::tests::manifest_extra_roundtrip ... ok
+test lifecycle::tests::manifest_roundtrip_and_resume_filter ... ok
+test lifecycle::tests::manifest_without_flags_loads_none ... ok
+test lifecycle::tests::prune_workspaces_removes_heavy_dirs_keeps_logs ... ok
+test calibrate::tests::calibrate_exclusive_repo_detects_lock_contention_and_local_flag ... ok
+test calibrate::tests::calibrate_writes_swarm_toml_when_stage2c_fast_probe_times_out ... ok
+test lifecycle::tests::run_flags_roundtrip_all_fields ... ok
+test goal::tests::reports_planner_failures ... ok
+test mcp::tests::app_block_diff_truncates_large_diffs ... ok
+test mcp::tests::app_block_diff_shows_commits_and_rejects_unsafe_refs ... ok
+test mcp::tests::json_parser_handles_nested_mcp_request ... ok
+test mcp::tests::mcp_initialize_lists_tools_and_reads_ui_resource ... ok
+test mcp::tests::app_worker_controls_act_on_agents_and_reject_unsafe_ids ... ok
+test lifecycle::tests::auto_merge_refuses_to_overwrite_an_ignored_local_file ... ok
+test mcp::tests::resume_run_ids_keep_their_prefix_and_stay_distinct ... ok
+test mcp::tests::rpc_request_that_is_not_an_object_gets_invalid_request ... ok
+test mcp::tests::rpc_request_without_method_gets_invalid_request ... ok
+test mcp::tests::stdio_loop_answers_non_utf8_line_and_keeps_serving ... ok
+test mcp::tests::positional_arguments_cannot_be_read_as_flags ... ok
+test mcp::tests::swarm_goal_writes_tasks_from_the_planner ... ok
+test mcp::tests::swarm_plan_analyzes_inline_tasks_with_dependencies ... ok
+test lifecycle::tests::rollback_of_a_ref_without_a_merge_record_never_drops_commits_silently ... ok
+test mcp::tests::swarm_start_forwards_budget_and_affected_tests ... ok
+test mcp::tests::swarm_start_forwards_gate_cache_and_trunk_sync ... ok
+test mcp::tests::swarm_start_forwards_v02_flags ... ok
+test mcp::tests::swarm_start_reports_repo_config_load_error ... ok
+test mcp::tests::swarm_start_writes_frontmatter_that_dag_parses ... ok
+test mcp::tests::unique_run_ids_do_not_repeat_within_one_second ... ok
+test plan::tests::ambiguous_paths_and_exclusions_do_not_claim_every_matching_file ... ok
+test plan::tests::analyze_plan_is_non_fatal_on_tiny_single_commit_repo ... ok
+test mcp::tests::swarm_plan_recommends_baton_for_large_overlap_with_dependencies ... ok
+test plan::tests::bad_dependencies_are_rejected ... ok
+test gate_pool::tests::swift_extract_dep_cone_with_cochange_serializes_coupled_writers ... ok
+test plan::tests::dependencies_make_waves_and_remove_conflicts ... ok
+test plan::tests::disjoint_tasks_are_low_risk_and_fast ... ok
+test plan::tests::imports_expand_one_hop_and_create_overlap ... ok
+test plan::tests::json_output_is_valid_and_escaped ... ok
+test plan::tests::inferred_overlap_on_a_core_file_is_not_a_direct_collision ... ok
+test plan::tests::large_clique_is_high_and_runs_a_tournament ... ok
+test plan::tests::read_only_and_forbidden_mentions_are_references_not_changes ... ok
+test lifecycle::tests::auto_merge_fast_forwards_saves_rollback_and_rolls_back ... ok
+test plan::tests::new_files_named_in_backticks_can_collide ... ok
+test plan::tests::overlap_on_core_files_is_high_with_baton ... ok
+test mcp::tests::merge_surfaces_rollback_ref_and_pr_reports_it ... ok
+test plan::tests::shared_read_only_file_is_not_an_overlap ... ok
+test plan::tests::small_overlap_is_medium_with_baton_and_protect ... ok
+test plan::tests::without_accept_is_silent_when_every_task_has_a_check ... ok
+test plan::tests::swift_xcode_and_build_manifests_are_core_files ... ok
+test plan::tests::without_accept_json_escapes_task_names ... ok
+test plan::tests::train_settings_control_the_executable_recommendation ... ok
+test plan::tests::without_accept_lists_tasks_missing_a_check_in_task_order ... ok
+test lifecycle::tests::rollback_only_undoes_the_recorded_merge_and_keeps_later_work ... ok
+test gate_pool::tests::expand_cone_excludes_write_paths_and_enforces_conf_and_top_k ... ok
+test gate_pool::tests::swift_cochange_allows_read_read_parallelism_and_blocks_shared_writer ... ok
+test pr::tests::cost_file_overrides_total_and_summary_is_optional ... ok
+test pr::tests::builds_gh_arguments ... ok
+test pr::tests::body_has_all_sections ... ok
+test pr::tests::extracts_trailers_files_and_costs ... ok
+test pr::tests::missing_results_is_an_error ... ok
+test process::tests::run_context_instances_are_isolated ... ok
+test process::tests::the_wrapper_fingerprint_follows_the_files_the_wrapper_names ... ok
+test process::tests::a_clean_exit_takes_the_rest_of_the_process_group_with_it ... ok
+test protect::tests::collects_coverage_from_pre_generated_reports ... ok
+test process::tests::wait_limited_stops_on_context_stop ... ok
+test protect::tests::detects_coverage_ecosystems ... ok
+test protect::tests::detects_jsts_skip_variants_and_dropped_expect ... ok
+test protect::tests::detects_go_test_skip_and_erosion ... ok
+test protect::tests::go_coverprofile_matches_file_suffix_without_go_mod ... ok
+test protect::tests::parses_lcov_and_simple_coverage ... ok
+test protect::tests::parses_multi_language_coverage_reports ... ok
+test protect::tests::parses_go_coverprofile ... ok
+test protect::tests::parses_python_rust_and_js_tests ... ok
+test protect::tests::test_scanners_preserve_utf8_and_byte_offsets ... ok
+test pr::tests::includes_rollback_command_when_ref_is_known ... ok
+test process::tests::kill_group_terminates_descendants_without_fork_race ... ok
+test process::tests::only_groups_this_process_spawned_are_ever_signalled ... ok
+test cochange::tests::mines_cochange_excludes_pbxproj_hubs_and_filters_bulk_commits ... ok
+test pr::tests::reads_commits_after_branch_is_deleted ... ok
+test plan::tests::swift_repo_cochange_expands_cones_and_detects_cliques_without_import_parser ... ok
+test publish::tests::checked_out_main_with_unrelated_dirty_file_fast_forwards_and_preserves_dirty_file ... ok
+test publish::tests::landing_a_staged_new_branch_creates_only_the_requested_branch ... ok
+test publish::tests::busy_git_state_and_stage_ref_and_detach_blocked_never_mutate_worktree ... ok
+test publish::tests::parses_worktree_list_porcelain_for_multiple_worktrees ... ok
+test publish::tests::publish_policy_parses_all_variants ... ok
+test publish::tests::fast_forward_never_overwrites_a_git_ignored_local_file ... ok
+test publish::tests::run_ref_ids_tell_apart_runs_that_share_a_directory_name ... ok
+test plan::tests::swift_cochange_respects_confidence_threshold_and_tracked_filter ... ok
+test publish::tests::checked_out_main_with_overlapping_dirty_or_staged_edit_does_not_mutate_and_stages_ref ... ok
+test review::tests::deferrals_expire_at_midnight_utc ... ok
+test run::batch::tests::a_failed_batch_falls_back_to_the_members_without_an_outcome ... ok
+test run::batch::tests::blame_splits_a_failed_batch_only_when_it_separates_it ... ok
+test run::batch::tests::halving_keeps_order_and_always_makes_progress ... ok
+test run::batch::tests::solo_landing_puts_every_submission_alone_in_submission_order ... ok
+test publish::tests::a_paused_rebase_or_bisect_on_the_target_blocks_direct_publication ... ok
+test run::config::tests::config_defaults_match_the_defaults_of_a_run_without_a_config_file ... ok
+test run::config::tests::cost_logs_are_read_incrementally_and_only_whole_lines_count ... ok
+test run::config::tests::a_cap_that_cannot_be_enforced_is_reported_once ... ok
+test run::gate::tests::a_delegated_gate_is_narrowed_or_escalated_never_both ... ok
+test run::gate::tests::a_failed_test_next_to_a_build_error_is_not_rerun_targeted ... ok
+test run::config::tests::with_temp_preserves_tmpdir_when_enabled_and_overrides_when_disabled ... ok
+test run::gate::tests::a_failure_that_names_no_test_is_never_rerun ... ok
+test run::gate::tests::a_failed_test_next_to_a_kill_or_crash_is_not_rerun_targeted ... ok
+test run::gate::tests::a_manifest_that_does_not_account_for_the_failure_is_not_rerun_targeted ... ok
+test publish::tests::linked_worktree_checkout_is_detected_and_respected ... ok
+test run::gate::tests::a_runner_that_counts_more_failures_than_are_named_is_not_rerun_targeted ... ok
+test run::gate::tests::a_signal_kill_next_to_a_failed_test_is_not_rerun ... ok
+test run::gate::tests::a_test_binary_that_fails_without_naming_a_test_is_not_rerun_targeted ... ok
+test run::gate::tests::a_fully_explained_failure_is_cleared_by_a_passing_targeted_rerun ... ok
+test run::gate::tests::diff_paths_are_split_on_nul_and_keep_odd_names ... ok
+test run::gate::tests::one_failed_test_that_explains_the_failure_is_rerun_targeted ... ok
+test run::gate::tests::only_a_live_delegated_fast_gate_escalates_on_the_escalation_code ... ok
+test run::gate::tests::the_affected_cone_is_sorted_and_deduplicated ... ok
+test run::gate::tests::the_fast_tier_uses_its_own_timeout_when_one_is_set ... ok
+test run::gate::tests::the_requested_tier_is_baseline_without_a_tip ... ok
+test run::gate::tests::without_a_targeted_command_named_failures_rerun_the_complete_command ... ok
+test run::integrate::tests::a_repair_keeps_the_union_it_followed ... ok
+test run::integrate::tests::a_task_without_changes_is_judged_by_its_acceptance_check ... ok
+test run::integrate::tests::the_integration_outcome_names_what_stopped_a_submission ... ok
+test run::report::tests::a_publish_policy_applies_to_an_existing_branch_or_always_for_stage_ref ... ok
+test run::report::tests::acceptance_is_replayed_only_where_a_rebased_candidate_can_exist ... ok
+test run::report::tests::an_accepted_row_ends_landed_verified_unverified_or_quarantined ... ok
+test run::report::tests::publication_records_for_a_conflict_and_for_nothing_new ... ok
+test run::report::tests::rates_never_divide_by_zero ... ok
+test run::report::tests::the_trunk_is_followed_only_with_fully_verified_landed_work ... ok
+test run::scheduler::tests::a_dead_worker_is_killed_failed_or_interrupted ... ok
+test run::scheduler::tests::a_dispatched_task_is_landed_pending_or_failed ... ok
+test run::scheduler::tests::a_task_is_rescued_once_and_only_before_it_lands ... ok
+test run::scheduler::tests::job_slots_count_every_running_worker_including_rescues ... ok
+test run::scheduler::tests::only_an_unhedged_live_primary_may_requeue_behind_a_blocker ... ok
+test run::scheduler::tests::outcome_labels_map_to_done_rejected_or_held ... ok
+test run::scheduler::tests::the_hedge_monitor_watches_only_started_running_unlanded_primaries ... ok
+test run::tests::git_version_is_parsed_and_checked_against_the_requested_features ... ok
+test run::tests::governor_event_dedup_emits_on_change_or_heartbeat_only ... ok
+test run::train_loop::tests::a_waiver_or_solo_landing_cuts_the_train ... ok
+test run::train_loop::tests::derive_initial_gate_s_guards_degenerate_fast_probe_and_keeps_fast_tests_instant ... ok
+test run::train_loop::tests::requeued_riders_keep_their_order_and_exclude_the_settled ... ok
+test publish::tests::concurrent_outside_commit_triggers_rebase_verify_tail_replay_and_cas_retry ... ok
+test run::train_loop::tests::update_gate_slot_meta_tracks_fast_tip_and_verified_watermark ... ok
+test run::worker::tests::a_spawned_task_is_recognised_however_the_run_directory_was_named ... ok
+test run::worker::tests::a_spawned_task_is_recognised_through_a_linked_run_directory ... ok
+test run::worker::tests::land_wait_decisec_scales_with_test_timeout_and_has_600s_floor ... ok
+test run::worker::tests::the_slot_tree_record_is_gone_once_its_guard_is_dropped ... ok
+test run_registry::tests::registration_collapses_duplicate_lines_keeping_the_newest ... ok
+test run_registry::tests::registration_is_not_blocked_by_a_lock_file_left_by_a_dead_process ... ok
+test run_registry::tests::registration_prunes_lines_whose_run_directory_is_gone ... ok
+test run::gate::tests::an_unexplained_failure_is_cleared_only_by_the_complete_command ... ok
+test run_results::tests::final_dispositions_include_verified_no_change_and_pending ... ok
+test run_results::tests::legacy_stage_and_quarantine_override_tentative_results ... ok
+test telemetry::tests::parse_linux_proc_files ... ok
+test telemetry::tests::parse_macos_sysctl_and_vm_stat ... ok
+test telemetry::tests::sample_host_smoke_test ... ok
+test test_manifest::tests::extract_and_cleanup_xcresult_always_removes_bundle_directory ... ok
+test test_manifest::tests::layer2_diff_guard_blocks_net_deletions_and_tautologies_but_allows_value_updates ... ok
+test test_manifest::tests::parses_cargo_stdout_with_binary_prefix_and_cargo_jsonl ... ok
+test test_manifest::tests::parses_junit_xml_with_entities_skips_and_failures ... ok
+test test_manifest::tests::parses_swarm_jsonl_and_auto_resolution_order ... ok
+test test_manifest::tests::parses_swift_xctest_and_swift_testing_stdout ... ok
+test test_manifest::tests::parses_xcresult_json_xctest_and_swift_testing ... ok
+test test_manifest::tests::ratchet_and_narrowed_vs_full_scope_soundness ... ok
+test test_manifest::tests::test_file_path_classifier_avoids_false_positives ... ok
+test publish::tests::unattached_branch_publishes_via_cas_and_saves_pre_publish_ref ... ok
+test toml_lite::tests::float_whole_number_round_trips_as_float ... ok
+test toml_lite::tests::parses_tables_dotted_tables_types_comments_and_round_trips ... ok
+test toml_lite::tests::preserves_section_order_on_update_and_merge ... ok
+test toml_lite::tests::unsupported_constructs_fail_loudly_with_the_line ... ok
+test tournament::tests::build_ready_node_extracts_hunks_and_signature_blast_radius ... ok
+test tournament::tests::extract_hunks_groups_nearby_edits_and_separates_distant_hunks ... ok
+test train::tests::adaptive_coalescing_fast_0_1s_vs_slow_5m ... ok
+test train::tests::aimd_train_sizing_halves_on_isolation_and_grows_on_clean_pass ... ok
+test train::tests::binary_split_fallback_with_zero_blame_uses_tree_oid_short_circuit ... ok
+test train::tests::blame_plus_parent_cone_tree_oid_cache_isolates_1_bad_in_6_in_2_total_runs ... ok
+test train::tests::blame_uses_sibling_test_file_hint_when_log_has_no_source_path ... ok
+test train::tests::gate_train_state_machine_coalesces_and_loops_immediately_for_train_2 ... ok
+test train::tests::isolates_two_bad_commits_in_six_with_zero_blame ... ok
+test toml_lite::tests::deeply_nested_values_are_errors_not_stack_overflows ... ok
+test run_registry::tests::registrations_are_keyed_by_canonical_path_and_survive_concurrent_appends ... ok
+test trunk::tests::parses_trunk_specs ... ok
+test run::gate::tests::a_passing_targeted_rerun_does_not_clear_an_unexplained_failure ... ok
+test publish::tests::a_later_run_never_replaces_an_unlanded_staged_tip ... ok
+test publish::tests::moving_main_semantic_failure_refuses_to_publish_or_stage_broken_commit ... ok
+test trunk::tests::local_branch_is_followed_without_fetch ... ok
+test plan::tests::data_driven_cochange_hub_elevates_overlap_to_high_risk ... ok
+test union::tests::append_only_excludes_xcode_project_files ... ok
+test trunk::tests::conflicting_outside_commit_rolls_back ... ok
+test union::tests::diff3_append_only_handles_mixed_append_and_rewrite_hunks ... ok
+test union::tests::diff3_append_only_preserves_deletion_vs_edit_conflicts ... ok
+test union::tests::diff3_append_only_preserves_rewrite_conflicts ... ok
+test union::tests::diff3_append_only_unions_pure_inserts ... ok
+test union::tests::land_awk_helper_matches_rust_diff3_append_only ... ok
+test union::tests::a_resolved_conflict_is_never_written_through_a_symlink ... ok
+test trunk::tests::unmoved_trunk_is_up_to_date ... ok
+test viz::tests::api_resume_answers_405_to_get ... ok
+test viz::tests::api_resume_finished_run_answers_409_naming_run_dir ... ok
+test union::tests::append_only_union_leaves_xcode_project_files_conflicted ... ok
+test viz::tests::api_resume_plan_names_resume_dir_branch_and_pending_count ... ok
+test viz::tests::api_resume_refuses_request_without_token ... ok
+test trunk::tests::rebases_onto_outside_commit_and_reverifies ... ok
+test viz::tests::run_files_cannot_inject_script_into_the_page ... ok
+test viz::tests::viz_loads_events_and_renders_html ... ok
+test viz::tests::viz_log_tail_clips_long_lines ... ok
+test viz::tests::viz_parses_costs_and_log_tail_from_agent_logs ... ok
+test viz::tests::viz_renders_quarantine_and_blueprint_for_rejected_rows ... ok
+test viz::tests::viz_strips_frontmatter_and_surfaces_depends_on_and_rollback_ref ... ok
+test viz::tests::http_requires_the_launch_token_on_every_route ... ok
+test viz::tests::http_rescue_and_origin_enforcement ... ok
+test watermark::tests::scheduler_derives_bounds_from_timings_and_enforces_priority ... ok
+test watermark::tests::watermark_state_pauses_fast_trains_during_bisect_and_roundtrips_tsv ... ok
+test witness::tests::peer_veto_parser_defaults_to_veto_on_ambiguity ... ok
+test trunk::tests::semantic_break_reports_tests_failed_and_rolls_back ... ok
+test viz::tests::http_serves_state_diff_and_live_flag ... ok
+test publish::tests::standalone_slot_repo_moving_main_cas_rebase_syncs_objects_and_advances_refs ... ok
+test publish::tests::reverify_cache_skips_timeouts_and_is_keyed_by_toolchain ... ok
+test worker_git::tests::control_files_are_read_only_when_regular_and_small ... ok
+test worker_git::tests::a_worker_head_is_not_read_through_a_symlink ... ok
+test worker_git::tests::a_checkout_swapped_after_the_check_does_not_redirect_git ... ok
+test worker_git::tests::object_ids_are_full_lowercase_hex_only ... ok
+test worker_git::tests::private_writes_never_follow_symlinks ... ok
+test worker_git::tests::state_lives_beside_the_agent_directory ... ok
+test worker_git::tests::another_directory_renamed_into_place_is_refused ... ok
+test worker_git::tests::files_inside_a_checkout_are_never_reached_through_a_swapped_directory ... ok
+test worker_git::tests::a_gate_checkout_ignores_and_rewrites_what_tests_leave_in_dot_git ... ok
+test worker_git::tests::git_never_follows_a_checkout_that_became_a_symlink ... ok
+test trunk::tests::trunk_that_lacks_the_base_never_drops_base_only_commits ... ok
+test worker_git::tests::the_git_directory_of_a_checkout_is_never_rebuilt_through_a_symlink ... ok
+test viz::tests::http_merge_then_rollback ... ok
+test run::train_loop::tests::train_coalesces_bunched_arrivals_and_emits_accurate_per_rider_telemetry ... ok
+test watermark::tests::full_evictor_quarantines_culprit_and_replays_clean_subset_and_tail ... ok
+test watermark::tests::full_evictor_standalone_slot_repo_syncs_objects_before_updating_refs ... ok
+
+test result: ok. 367 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.54s
+
+
+running 19 tests
+test acceptance_checks_ride_gate_trains_and_blame_the_right_rider ... ok
+test links_in_the_agent_directory_never_redirect_preflight_logs_or_spawn_replies ... ok
+test no_patch_in_batch_or_tournament_checks_the_final_tip ... ok
+test blocked_on_restarts_a_task_after_the_one_it_waits_for ... ok
+test acceptance_check_runs_before_the_gate_under_land ... ok
+test check_tier_rejects_broken_work_before_it_takes_a_gate_seat ... ok
+test flake_rerun_lands_a_healthy_task_and_believes_a_repeated_failure ... ok
+test acceptance_check_blocks_work_that_passes_tests_but_misses_the_task ... ok
+test ordinary_workers_keep_preflight_writes_in_the_checkout ... ok
+test no_patch_still_requires_task_acceptance ... ok
+test batch_checks_duplicate_submissions_and_repair_candidates ... ok
+test targeted_retries_keep_the_initial_suite_when_the_failure_set_shrinks ... ok
+test reusing_a_worker_slot_preserves_individual_preflight_counts ... ok
+test spawn_adds_a_follow_up_task_that_runs_after_its_parent ... ok
+test train_checks_a_rider_whose_patch_is_already_applied ... ok
+test train_test_removal_permission_belongs_only_to_the_named_task ... ok
+test watermark_replay_rechecks_acceptance_without_evicted_work ... ok
+test tournament_checks_fusions_and_surviving_submissions ... ok
+test notes_and_run_memory_carry_what_agents_learn_into_later_runs ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.85s
+
+
+running 7 tests
+test bug5_isolated_object_store_prevents_source_repo_pollution ... ok
+test bug2_batch_orders_signature_mutation_last ... ok
+test bug1_sync_worker_preserves_warm_ignored_cache_unless_cold ... ok
+test feature3_trailers_and_causal_peer_delta_brief_in_repair_and_land ... ok
+test feature3_batch_error_blame_bisects_16_tasks_in_o1_gates ... ok
+test bug3_land_timeout_does_not_stall_behind_another_workers_gate ... ok
+test feature1_append_only_unions_appends_and_preserves_diff3_on_rewrites ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.07s
+
+
+running 11 tests
+test coverage_ledger_ignores_lines_the_gate_never_ran_at_landing ... ok
+ADAPTER_PROPOSED: $TMPDIR/swarm-integrity-witness-7274-5/run/proposals/task-1-1797272009-7621.proposal
+The integration queue will invoke the original task owner for peer-veto review.
+test metamorphic_witness_freezes_and_owner_peer_veto_works ... ok
+test commutativity_does_not_count_shared_blank_line_as_agreed_rewrite ... ok
+test commutativity_oracle_leaves_rewrites_of_the_same_lines_to_an_explicit_merge ... ok
+test protect_semantic_allows_legitimate_value_update_blocks_sabotage ... ok
+test strict_grafting_blocks_shared_test_file_case_b_when_origin_only_appends ... ok
+test commutativity_catches_order_race_when_both_sides_share_return_rewrite_and_doc_conflict ... ok
+test protect_strict_counterfactual_grafting_blocks_additive_sabotage_and_works_with_land_origin ... ok
+test commutativity_oracle_fast_path_and_behavioral_order_race ... ok
+test coverage_non_erosion_catches_case_b_branch_stubbing_with_surviving_boilerplate ... ok
+test coverage_non_erosion_catches_silent_feature_deletion ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.11s
+
+
+running 3 tests
+test witnesses_are_never_harvested_through_a_link ... ok
+test a_frozen_witness_is_never_injected_through_a_linked_swarm_directory ... ok
+test a_rescue_packet_never_reads_or_writes_through_a_link ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 3 tests
+test land_run_writes_event_stream_and_renders_both_agents ... ok
+test commutativity_check_records_verdicts ... ok
+test cross_audit_runs_auditor_once_for_identical_retry ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s
+
+
+running 10 tests
+test a_task_over_its_budget_usd_is_stopped_and_recorded_as_failed ... ok
+test a_worker_error_after_the_runner_started_stops_the_runner ... ok
+test train_rejects_the_rider_that_weakens_a_protected_test_and_lands_its_co_rider ... ok
+test a_queue_error_stops_running_agents_instead_of_waiting_for_them ... ok
+test batch_rejects_the_submission_that_weakens_a_protected_test_and_lands_the_rest ... ok
+test batch_lines_mode_matches_serial_landing_for_a_tasks_own_test_edit ... ok
+test train_lands_a_task_and_the_task_that_depends_on_it ... ok
+test a_test_command_that_moves_head_in_the_checkout_cannot_disturb_the_queue ... ok
+test hedge_does_not_rescue_queued_workers_or_exceed_jobs ... ok
+test co_riders_of_one_gate_run_are_checked_for_coverage_erosion_against_each_other ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.23s
+
+
+running 5 tests
+test baton_coordinator_orders_blast_radius_pipelines_gate_and_rolls_back_on_abort ... ok
+test warm_checkpoint_seeds_cow_and_rebases_cargo_paths ... ok
+test hedge_monitor_triggers_on_failures_duplicate_errors_and_tail_and_builds_rescue_packet ... ok
+test gate_pool_disjoint_tictoc_lanes_and_in_memory_merge_tree ... ok
+Synced cleanly to tip (e33607a7cc914bedd6f8be045d218fc2fe072400). Run tests before sh .swarm/land.
+test shadow_radar_detects_overlap_without_mutating_worker_index_or_leaking_bodies ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+
+running 3 tests
+test train_error_preserves_pending_tip_without_promoting_it_during_trunk_sync ... ok
+test interruption_before_the_full_gate_publishes_only_the_verified_prefix ... ok
+test interrupted_full_gate_stages_only_the_verified_prefix ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.76s
+
+
+running 6 tests
+test cross_audit_catches_boundary_interaction_bug_and_skips_disjoint ... ok
+test tournament_isolates_failing_submission_so_healthy_peers_land ... ok
+test tournament_n6_zero_llm_disjoint_and_append_collapses_in_log_rounds ... ok
+test tournament_n12_streaming_non_mutators_collapses_within_ceil_log2 ... ok
+test tournament_n6_conflicting_clique_invokes_fuse_and_defers_signature_mutator ... ok
+test tournament_n12_scale_streaming_reduction ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.01s
+
+
+running 7 tests
+test gate_logs_are_never_written_through_links_planted_in_the_agent_directory ... ok
+test coordinator_state_is_kept_out_of_the_agent_directory ... ok
+test nested_repository_configuration_is_not_honoured_by_status_polls ... ok
+test a_checkout_the_worker_swapped_for_another_directory_is_not_packaged_or_cleaned ... ok
+test poisoned_tournament_fusion_checkout_never_runs_code_in_the_coordinator ... ok
+test worker_written_land_base_cannot_inject_git_options_or_foreign_commits ... ok
+test poisoned_worker_repository_never_runs_code_in_the_coordinator ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.44s
+
+
+running 7 tests
+test delegated_fast_cmd_exit_86_auto_escalates_to_full_cmd ... ok
+test git_style_worker_preamble_incremental_publish_and_allow_test_changes ... ok
+test worktree_safe_ff_clean_publish_onto_checked_out_main_and_overlapping_stage_ref ... ok
+test protect_mode_identity_catches_deleted_test_and_gutted_assertion ... ok
+test tiered_fast_and_full_train_isolates_and_quarantines_broken_task ... ok
+test calibrate_to_persistent_warm_slot_preserves_derived_across_runs ... ok
+test warm_train_isolation_preserves_identity_protection ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.56s
+
+
+running 6 tests
+test dependency_cycle_is_invalid_input ... ok
+test failed_dependency_blocks_downstream_tasks_without_spawning_them ... ok
+test cost_over_the_cap_stops_the_run ... ok
+test cost_under_the_cap_does_not_stop_the_run ... ok
+test every_worker_gets_its_own_ports_and_database ... ok
+test dependent_task_starts_from_the_landed_work_of_its_dependency ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.65s
+
+
+running 9 tests
+test a_bad_trunk_spec_is_rejected_up_front ... ok
+test a_killed_worker_is_recorded_as_killed ... ok
+test run_flags_are_saved_beside_the_manifest ... ok
+test a_requested_rescue_runs_without_hedging_enabled ... ok
+test a_trunk_conflict_fails_the_run_and_keeps_the_landed_work ... ok
+test landed_work_is_rebased_onto_a_moved_trunk_and_retested ... ok
+test identical_runs_share_gate_verdicts ... ok
+test cas_replay_excludes_quarantined_checks_and_verifies_survivors ... ok
+test rebased_publication_rechecks_acceptance_with_a_warm_gate_cache ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.05s
+
+
+running 8 tests
+test tests::new_rejects_a_missing_repo ... ok
+test tests::materialize_rejects_unsafe_ids ... ok
+test tests::trunk_falls_back_to_cached_head ... ok
+test tests::materialize_leaves_nothing_behind_for_non_commits ... ok
+test tests::materialize_reuses_the_cache ... ok
+test tests::trunk_follows_head ... ok
+test tests::materialize_works_on_a_bare_repo ... ok
+test tests::materialize_exports_the_committed_tree_only ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+
+running 44 tests
+test checkpoint::tests::over_long_checkpoint_key_is_an_error_naming_the_key ... ok
+test disk::tests::parses_macos_and_linux_df_pk_output ... ok
+test checkpoint::tests::unusual_checkpoint_keys_map_to_safe_distinct_names ... ok
+test disk::tests::slot_lock_helper_rejects_a_descriptor_whose_path_was_replaced ... ok
+test nofollow::tests::appends_and_copies_never_reach_through_links ... ok
+test nofollow::tests::the_path_based_fallbacks_refuse_links_on_the_way ... ok
+test disk::tests::eviction_hard_brake_returns_error_when_still_below_floor ... ok
+test nofollow::tests::reads_refuse_links_fifos_and_oversized_files ... ok
+test slot::tests::a_proc_stat_line_gives_the_state_and_group_whatever_the_command_is_called ... ok
+test disk::tests::volume_free_bytes_works_on_existing_and_nonexistent_paths ... ok
+test nofollow::tests::a_file_is_written_into_the_directory_that_was_opened ... ok
+test nofollow::tests::a_directory_handle_survives_its_path_being_swapped ... ok
+test slot::tests::a_recorded_start_time_matches_a_listed_one_despite_day_padding ... ok
+test slot::tests::a_start_time_is_normalised_whatever_the_day_padding ... ok
+test checkpoint::tests::checkpoint_keys_that_differ_by_escaped_characters_do_not_alias ... ok
+test slot::tests::failed_meta_save_names_meta_file_and_leaves_no_temp_file ... ok
+test slot::tests::failed_meta_rename_removes_the_temp_file ... ok
+test nofollow::tests::writes_and_removals_replace_what_is_in_the_way ... ok
+test slot::tests::a_killed_group_nobody_has_reaped_does_not_count_as_running ... ok
+test disk::tests::eviction_ladder_follows_order_respects_flock_and_stops_at_floor ... ok
+test slot::tests::reset_coord_git_without_keep_objects_removes_leftover_coord_old ... ok
+test slot::tests::reset_coord_git_recovers_objects_left_in_coord_old ... ok
+test slot::tests::status_of_slot_without_lock_file_reports_unlocked_and_creates_nothing ... ok
+test tests::checkpoint_store_concurrent_publish_and_empty_dst_checkout ... ok
+test tests::checkpoint_store_publish_clone_discard_prune_and_immutability ... ok
+test slot::tests::status_reports_slot_held_by_exclusive_lock_as_locked ... ok
+test tests::copy_workspace_tracks_changes ... ok
+test tests::overlay_args_point_at_agent_dirs ... ok
+test tests::copy_tree_apfs_and_copy_fallback_work ... ok
+test tests::rebase_cargo_paths_handles_json_escaped_paths ... ok
+test slot::tests::a_held_slot_lock_names_its_holder ... ok
+test tests::rejects_path_like_agent_ids ... ok
+test tests::same_contents_propagates_read_errors ... ok
+test tests::same_contents_treats_a_reader_ending_early_as_different ... ok
+test tests::workspace_manager_apfs_round_trip ... ok
+test tests::overlay_changed_files_fast_path_tracks_add_modify_delete_and_ignores_meta ... ok
+test tests::rebase_cargo_paths_rewrites_text_skips_binaries_and_preserves_mtimes ... ok
+test slot::tests::a_recycled_pid_in_a_slot_record_is_left_alone ... ok
+test slot::tests::flock_provides_mutual_exclusion_and_releases_on_drop ... ok
+test slot::tests::a_process_group_left_in_a_slot_is_stopped_before_the_slot_is_reused ... ok
+test slot::tests::sync_preserves_untouched_inodes_mtimes_and_keeps_derived_outside_tree ... ok
+test slot::tests::a_poisoned_slot_repository_is_never_read_when_the_slot_is_leased_again ... ok
+test slot::tests::worker_seeding_and_sync_clean_git_ignored_build_dirs_and_persist_meta ... ok
+test slot::tests::worker_seeding_clones_source_only_never_derived_and_attaches_run_objects ... ok
+
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Checking swarm-workspace v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-workspace)
+    Checking swarm-coord v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-coord)
+    Checking swarm-store v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-store)
+    Checking swarm-queue v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-queue)
+    Checking swarm-cli v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.29s
+   Compiling swarm-workspace v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-workspace)
+   Compiling swarm-coord v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-coord)
+   Compiling swarm-store v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-store)
+   Compiling swarm-queue v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-queue)
+   Compiling swarm-cli v0.2.0 ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit/crates/swarm-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.67s
+     Running unittests src/main.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/swarm-811334084124b5d9)
+     Running tests/autopilot.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/autopilot-5d455d9580c59f4c)
+     Running tests/cli.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/cli-45c1becc2b386c3d)
+     Running tests/gate_checkout_git.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/gate_checkout_git-b8a5e00a0c4e2179)
+     Running tests/gate_lanes.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/gate_lanes-c4f9130d84753f11)
+     Running tests/gate_sandbox_script.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/gate_sandbox_script-a46dc8ae7328c6cf)
+     Running tests/help.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/help-ef0628821d09edff)
+     Running tests/plan_and_pr.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/plan_and_pr-9af5a6305308fd7e)
+     Running tests/recovery.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/recovery-ae1f94f5fe0aa908)
+     Running tests/run_errors_name_their_argument.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/run_errors_name_their_argument-de30e3b6d5aae3fc)
+     Running tests/signals.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/signals-b67f3e59271e1317)
+     Running tests/swarm_home_isolation.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/swarm_home_isolation-15123c9e93996a44)
+     Running tests/terminal_hangup.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/terminal_hangup-33d0a2f744825c71)
+     Running tests/train_error_containment.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/train_error_containment-6d0056fb77e1f3ad)
+     Running unittests src/lib.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/swarm_coord-a830e8bd9d5d0867)
+     Running unittests src/lib.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/swarm_queue-93023783df5d975b)
+swarm: saved the tip of main before rollback (bb7347e3c1d40441d6645861047936d60554daba) at refs/swarm/pre-rollback/integration-demo
+swarm: saved the tip of main before rollback (6006d58f8aefd172047c279d2b8693f21e23973c) at refs/swarm/pre-rollback/integration-demo
+swarm: saved the tip of main before rollback (fd6d8031d3b399f3a2949b86581115a160bdc739) at refs/swarm/pre-rollback/integration-demo
+fatal: Not a valid object name 22a9d137c49c91df8dad54bcfbac51c51d9f2365^{commit}
+fatal: Not a valid object name bc6cecb121a668b1d43c279d69a387ca05e856a8^{commit}
+fatal: Not a valid object name d51dad6f1b93b694acefad771c4d0b7da5b6cbcb^{commit}
+swarm: saved the tip of main before rollback (256e9c8828c50d5c1a08010c993b6e86d5f86391) at refs/swarm/pre-rollback/integration-demo
+     Running tests/assist.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/assist-825f88a21a0e32e4)
+     Running tests/foundation.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/foundation-db907a2d866d225a)
+     Running tests/integrity.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/integrity-09f7a1552bc3eac7)
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+     Running tests/links_planted_in_checkouts.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/links_planted_in_checkouts-8ad3e85b5a0f4fbf)
+     Running tests/observability.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/observability-0479044741a3f2fd)
+     Running tests/run_loop_guards.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/run_loop_guards-dc83c6203dee2b62)
+     Running tests/scale_modules.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/scale_modules-39f380e3a3d394c8)
+     Running tests/tiered_publication.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/tiered_publication-de2e9b39061701ea)
+     Running tests/tournament_audit.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/tournament_audit-9283c447182a89d8)
+     Running tests/trust_boundary.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/trust_boundary-7671559a7d834caa)
+     Running tests/v02_integration.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/v02_integration-c1065b19703ed592)
+     Running tests/wave2_runtime.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/wave2_runtime-f2a8b7fd39463862)
+     Running tests/wave4_runtime.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/wave4_runtime-4af92f3007f2eb6f)
+     Running unittests src/lib.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/swarm_store-e979b82667ee2ed6)
+     Running unittests src/lib.rs ($HOME/.cache/swarmspace-selfhost-bench/replay-train/audit-target/debug/deps/swarm_workspace-22023b2cc2ac6572)
+   Doc-tests swarm_coord
+   Doc-tests swarm_queue
+   Doc-tests swarm_store
+   Doc-tests swarm_workspace

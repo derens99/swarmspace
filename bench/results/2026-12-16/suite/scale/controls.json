@@ -1,0 +1,309 @@
+{
+  "B01": {
+    "paths": [
+      "boltons/iterutils.py"
+    ],
+    "source_sha256": "73d243aacf78888793b10961ce9d6e66141a667ba82151fa76f6f23aae1e66b0",
+    "tests_sha256": "bc45326a2d3aca63124944684e8f44f77a989ef07a42d2437b9ebbc460467e74"
+  },
+  "B02": {
+    "paths": [
+      "boltons/strutils.py"
+    ],
+    "source_sha256": "bfb906e622f4e966c12df29f8cc1622e62042d5be957a2b2dc8609b065eff3ae",
+    "tests_sha256": "8aa3f9e28dde1416e8bc6c0c11b838b14eb7ff38857ba9a7e87cdd41d620be18"
+  },
+  "B03": {
+    "paths": [
+      "boltons/tbutils.py"
+    ],
+    "source_sha256": "4af652b9afd711b26e05b241365b6966f4cad05646f2a2cbd247b3b104e78f0b",
+    "tests_sha256": "8b7c6fbfa3aa0df899db09056b48977708ab2230284a966b52d812a91f3fabf4"
+  },
+  "B04": {
+    "paths": [
+      "boltons/statsutils.py"
+    ],
+    "source_sha256": "7cc555d0aa0422269fa9af68353405f93b9eb48ab35ace2ee30df31e4435970b",
+    "tests_sha256": "a89f179fd74a7280ea4a2aa588cf3479ba226f5786173f60852cb624e263e52e"
+  },
+  "B05": {
+    "paths": [
+      "boltons/timeutils.py"
+    ],
+    "source_sha256": "449a0a130a52da8022e92a42f8d747efcbe05368d26cb452d4035b184bd395d7",
+    "tests_sha256": "428f46666ca42e090ecde619599fd5e26298735025f2037075954eb05d19fb55"
+  },
+  "B06": {
+    "paths": [
+      "boltons/tableutils.py"
+    ],
+    "source_sha256": "48a9204635601ce30a1263a12ebb05599694c3def8239f3be1c18de4b2d77fb0",
+    "tests_sha256": "2abbfb1d413f8d6fde9933c5e8ff17f27decf74165e3e12e505b3a5532b0b800"
+  },
+  "B07": {
+    "paths": [
+      "boltons/iterutils.py"
+    ],
+    "source_sha256": "52cc23d1abc87d34aee3d07055f6ef836e4369478216460331d0ec5668761616",
+    "tests_sha256": "a440cf075ba71ef1d0acf446c8736b2de841e958769168382c1cdb9942a1a7e8"
+  },
+  "B08": {
+    "paths": [
+      "boltons/mathutils.py"
+    ],
+    "source_sha256": "620702cd5a820a2544634708b69e4b9f63bca98fb876519fef88484a61580dcf",
+    "tests_sha256": "d898eddd3952dacc4fd90a099dae6bc6605fabdca1c1f2af482150408e55b807"
+  },
+  "B09": {
+    "paths": [
+      "boltons/setutils.py"
+    ],
+    "source_sha256": "79a49ac0ea145751bf0829bfe8063f64e7d735f8db05d06270f8f673941a4dcf",
+    "tests_sha256": "bca7eb222f80e337c8cbbfc0cea51f2670e829c83c888bfacea46fed1ef54902"
+  },
+  "B10": {
+    "paths": [
+      "boltons/listutils.py"
+    ],
+    "source_sha256": "c66d23dc5ef5436eaed9cb4b8f1ea6091460de479f44b1ed94ebac79ac660fe5",
+    "tests_sha256": "43a0c073caec5962ea92201110a26c4ccdfd576f9b0d394f1337565d3f00d6c6"
+  },
+  "B11": {
+    "paths": [
+      "boltons/urlutils.py"
+    ],
+    "source_sha256": "4b6a76789feec5e04b26b42d82f8d22dcf3be3caae161e43e5b8961129ae49bf",
+    "tests_sha256": "5f9f6a65e12b7fee3b7091e2aa9bb9ffe9154189a00098172d6834c75727d759"
+  },
+  "B12": {
+    "paths": [
+      "boltons/dictutils.py",
+      "boltons/urlutils.py"
+    ],
+    "source_sha256": "ae71243f528dba066fb0e4e744fe901c19118040d37597cf83aeef7f285c5815",
+    "tests_sha256": "588de6e2c8f232442d0c1e8f8bcc5763997ed9a91452d197233c8309f6f24d22"
+  },
+  "B13": {
+    "paths": [
+      "boltons/namedutils.py"
+    ],
+    "source_sha256": "b7ab839556142ff3c571914cf9e7a37f7792263a8e4ff8a3803ce5a5b3362a7f",
+    "tests_sha256": "3e13a3526dfeee2c6f69b681adbf72f1819ab0b1632dad817eff6a2bf9349f15"
+  },
+  "B14": {
+    "paths": [
+      "boltons/iterutils.py"
+    ],
+    "source_sha256": "a744b7c790baf7a31fae6c60942c4c22fcf2b37934d48a6ac1f10e3f753082b5",
+    "tests_sha256": "f3639aa0f1b93dbc52fdbad29e9f18c5294441126b29de40f925fa1e70fd4fc1"
+  },
+  "B15": {
+    "paths": [
+      "boltons/mathutils.py"
+    ],
+    "source_sha256": "2450cd194d78ba8a8c91fc65cffce433bb2ee312ab54ee92132911ff540963b8",
+    "tests_sha256": "5b190638259fe46136f370641a6df8557bcd93c8b268ee9198efa417909d6ee9"
+  },
+  "B16": {
+    "paths": [
+      "boltons/setutils.py"
+    ],
+    "source_sha256": "81a856b2d6899ac1e9f70c70c08653426a8a422caee79da5e6c598c47338a68e",
+    "tests_sha256": "7c5764b34654a8fc328f44db97e2aa4fd15f015b8f5cb925fe6820499c2b67dc"
+  },
+  "B17": {
+    "paths": [
+      "boltons/statsutils.py"
+    ],
+    "source_sha256": "971b9134ccbdee0127080b25287cea6caee189d4c07382459888e4704e0dec55",
+    "tests_sha256": "0545d6ba6ae0cbec4695db81ecb9a9a69204631ae46ec5fae43ea65a364e23e1"
+  },
+  "B18": {
+    "paths": [
+      "boltons/ioutils.py"
+    ],
+    "source_sha256": "d47611344669cd3fa6e818cd130d10cac0171c3259f794f66b47475b7c73bb75",
+    "tests_sha256": "9c9b109f88c2aadc2e6714c345c148f1aa3b97c442868e7900fad5cf9957947b"
+  },
+  "B19": {
+    "paths": [
+      "boltons/excutils.py"
+    ],
+    "source_sha256": "82ec29534a2fa2d25f9831985b561d7ba426f69d671ed4991ca47963a03edc32",
+    "tests_sha256": "ffa05a147869adbf5c7af81bcd7575e74a2b25a4c82a37fad1f8963418f81707"
+  },
+  "B20": {
+    "paths": [
+      "boltons/fileutils.py"
+    ],
+    "source_sha256": "4cb42c478881312be328ed0f4048671130e4dcca521ab4142f01e63f7671d143",
+    "tests_sha256": "fa6bff2adbee1e100bd1297b112be575e673f3dac6491ca31332b5820fda1131"
+  },
+  "L": {
+    "B01": [
+      1,
+      0
+    ],
+    "private-B01": [
+      1,
+      0
+    ],
+    "B02": [
+      1,
+      0
+    ],
+    "private-B02": [
+      1,
+      0
+    ],
+    "B03": [
+      1,
+      0
+    ],
+    "private-B03": [
+      1,
+      0
+    ],
+    "B04": [
+      1,
+      0
+    ],
+    "private-B04": [
+      1,
+      0
+    ],
+    "B05": [
+      1,
+      0
+    ],
+    "private-B05": [
+      1,
+      0
+    ],
+    "B06": [
+      1,
+      0
+    ],
+    "private-B06": [
+      1,
+      0
+    ],
+    "B07": [
+      1,
+      0
+    ],
+    "private-B07": [
+      1,
+      0
+    ],
+    "B08": [
+      1,
+      0
+    ],
+    "private-B08": [
+      1,
+      0
+    ],
+    "B09": [
+      1,
+      0
+    ],
+    "private-B09": [
+      1,
+      0
+    ],
+    "B10": [
+      1,
+      0
+    ],
+    "private-B10": [
+      1,
+      0
+    ],
+    "B14": [
+      1,
+      0
+    ],
+    "private-B14": [
+      1,
+      0
+    ],
+    "B15": [
+      1,
+      0
+    ],
+    "private-B15": [
+      1,
+      0
+    ],
+    "B11": [
+      1,
+      0
+    ],
+    "private-B11": [
+      1,
+      0
+    ],
+    "B12": [
+      1,
+      0
+    ],
+    "private-B12": [
+      1,
+      0
+    ],
+    "B13": [
+      1,
+      0
+    ],
+    "private-B13": [
+      1,
+      0
+    ],
+    "B16": [
+      1,
+      0
+    ],
+    "private-B16": [
+      1,
+      0
+    ],
+    "B17": [
+      1,
+      0
+    ],
+    "private-B17": [
+      1,
+      0
+    ],
+    "B18": [
+      1,
+      0
+    ],
+    "private-B18": [
+      1,
+      0
+    ],
+    "B19": [
+      1,
+      0
+    ],
+    "private-B19": [
+      1,
+      0
+    ],
+    "B20": [
+      1,
+      0
+    ],
+    "private-B20": [
+      1,
+      0
+    ],
+    "gate": [
+      0,
+      0
+    ]
+  }
+}

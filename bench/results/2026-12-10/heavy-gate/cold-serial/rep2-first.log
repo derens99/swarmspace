@@ -1,0 +1,11 @@
+# base	caea1c201ca651873a5bee7c762a676fe568b816	test_s=7.598	status=true
+agent-7	accepted	0.374	1.360	0.000	0.235	8.033	b7ce5fac531ff258ba29ad4252cd71a57519f302	-	0.000
+agent-8	accepted	0.364	3.297	6.558	0.126	7.267	fc322b21aea70eb8ad3d146b2a8fe42cad036941	-	0.000
+agent-5	accepted	0.367	3.338	14.183	0.123	7.236	8a42840cbfa7eeb567522c6fcf864e6783b6410a	-	0.000
+agent-4	accepted	0.379	3.402	21.585	0.124	7.353	6a30e2fcbb43211f896c138c10cf472954c719f8	-	0.000
+agent-1	accepted	0.335	3.424	29.293	0.123	7.137	577377b126656121ec9bfab447cd7806d57312cd	-	0.000
+agent-3	accepted	0.383	3.428	36.775	0.120	7.187	59eff43a4c398819b9e943301f01124093346cb8	-	0.000
+agent-6	accepted	0.356	3.561	44.315	0.123	7.129	8beb1667984a86c4f1ee69e1fd6660e875d806dc	-	0.000
+agent-2	accepted	0.381	3.504	51.800	0.115	7.221	a8dcc0cada384f6e0d5cad42d11cf6c5ce404ba3	-	0.000
+# published	refs/heads/heavy/session-1796929446194055000/cold-serial-rep2-first	a8dcc0cada384f6e0d5cad42d11cf6c5ce404ba3	landed=8	submitted=8	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=9	wall_s=71.310	agent_s_total=25.314	queue_s_max=51.800	landed_per_hour=403.9
+Run details in /private/tmp/swarm-heavy-bench/session-1796929446194055000/cold-serial-rep2-first

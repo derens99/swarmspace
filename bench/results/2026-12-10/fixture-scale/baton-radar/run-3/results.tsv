@@ -1,0 +1,15 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	d93d8e6f5575259612eb87ffd1ab9fbf1bd68f55	test_s=0.100	status=true
+agent-2	accepted	1.337	11.131	0.000	0.204	0.136	25117dd766ccdcdcc1f665ed6ad914a7b82addf3	land	0.000
+agent-7	accepted	1.465	13.424	0.000	0.269	0.082	2db430cf2fd80933672a62559da2c4747e66ee0a	land	0.000
+agent-5	accepted	1.471	19.495	0.000	0.216	0.085	5dcb22c555fb235cea94e06d5503f766f805527e	land	0.000
+agent-1	accepted	1.467	23.464	0.000	0.203	0.143	22ece0aba6065b0cee43f699e5d413a0ac177a19	land	0.000
+agent-4	accepted	1.512	27.295	0.000	0.219	0.142	5fc121acf5f9725762717829e6b148b8dd336fd9	land	0.000
+agent-3	accepted	1.335	30.296	0.000	0.222	0.138	c5b0e16713ad00505d950822af8f6231585dab5f	land	0.000
+agent-8	accepted	1.421	32.934	0.000	0.231	0.144	4982e959b017452d340deec40777ff30ca6c9623	land	0.000
+agent-6	accepted	1.294	42.106	0.000	0.209	0.140	701c428cb45403fc16165cb2edf40ec8015ead9b	land	0.000
+agent-11	accepted	1.437	51.078	0.000	0.209	0.144	30da3fdbeba5c55ce1bd6cb3c6383e9126bd1b90	land	0.000
+agent-10	accepted	1.466	74.585	0.000	0.226	0.143	2b24382e5a272934594ba506dac5aa932ee15f48	land	0.000
+agent-12	accepted	1.344	108.986	0.000	0.279	0.130	2f1ee77fa0d269a2d408cd15a475d40ae9bafb98	land	0.000
+agent-9	accepted	1.475	146.128	0.000	0.205	0.139	087422acc54b4e1418514c9492d368fe2985f676	land	0.000
+# published	refs/heads/repeat/baton-radar-3	087422acc54b4e1418514c9492d368fe2985f676	landed=12	submitted=12	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=12	land_calls=47	gates=13	wall_s=151.781	agent_s_total=580.921	queue_s_max=0.000	landed_per_hour=284.6

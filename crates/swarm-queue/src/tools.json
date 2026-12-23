@@ -1,0 +1,479 @@
+{
+  "tools": [
+    {
+      "name":"app_set_worker",
+      "description":"Save an approved worker name for the next local Autopilot run.",
+      "inputSchema":{"type":"object","properties":{"run_dir":{"type":"string"},"worker":{"type":"string"},"version":{"type":"string"}},"required":["run_dir","worker","version"]},
+      "_meta":{"ui":{"visibility":["app"]}}
+    },
+    {
+      "name": "swarm_open_blocks",
+      "title": "Swarm Blocks",
+      "description": "Open the live Swarm Blocks construction visualizer showing each coding agent's workbench, interlocking branch blocks, file-overlap blueprint, and guard verdicts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_dir": { "type": "string", "description": "Optional path to a swarm run directory (defaults to the latest run)." }
+        }
+      },
+      "_meta": {
+        "ui": { "resourceUri": "ui://swarmspace/blocks.html" },
+        "com.google.antigravity/ui": {
+          "entrypoints": [
+            { "type": "aux_pane", "title": "Swarm Blocks" },
+            { "type": "global", "title": "Swarm Blocks" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "swarm_start",
+      "title": "Start Swarm Run",
+      "description": "Launch a parallel coding-agent swarm on a Git repository in the background and open Swarm Blocks to track progress. Honors swarm.toml calibration automatically when test_cmd/profile/test_timeout are omitted. Every argument is checked against this schema first: a wrong type, an unknown argument or an empty runner is an error and nothing starts. Arguments swarm run would refuse are refused here, and a run that exits at once is reported as an error with its log. A run can still stop a little later, for example when test_cmd fails on the starting commit (the baseline): swarm_status and swarm_list_runs then give the reason, and swarm_start must be called again.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repo", "tasks"],
+        "properties": {
+          "repo": { "type": "string", "description": "Absolute path to the Git repository." },
+          "tasks": {
+            "type": "array",
+            "description": "List of task objects {name, prompt, depends_on?, allow_test_changes?, model?, effort?, runner?, accept?, budget_usd?} or existing task .md file paths. Task names must be unique and non-empty; unknown keys are refused.",
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["name", "prompt"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "prompt": { "type": "string" },
+                    "depends_on": { "type": "array", "items": { "type": "string" }, "description": "Names of tasks that must land first." },
+                    "allow_test_changes": { "type": "array", "items": { "type": "string" }, "description": "Test file paths/globs or test IDs intentionally modified or removed by this task." },
+                    "model": { "type": "string" },
+                    "effort": { "type": "string", "enum": ["low", "medium", "high", "xhigh", "max"] },
+                    "runner": { "type": "array", "items": { "type": "string" }, "description": "Runner command line for this task: a non-empty array of strings." },
+                    "accept": { "type": "string", "description": "One shell line. The coordinator runs it in the integration checkout after the test gate, and the task lands only if it exits 0. It is started through gate_wrapper when one is set, the same as test_cmd." },
+                    "budget_usd": { "type": "number", "description": "Optional cost budget for this task in USD: a finite, non-negative number." }
+                  }
+                }
+              ]
+            }
+          },
+          "max_cost_usd": { "type": "number", "description": "Optional cost budget for the whole run in USD." },
+          "affected_tests": { "type": "boolean", "description": "Gate each candidate on only the tests affected by its changes." },
+          "gate_cache": { "type": "boolean", "description": "Reuse cached gate results for identical candidate trees." },
+          "gate_cache_dir": { "type": "string", "description": "Directory holding the gate result cache." },
+          "sync_trunk": { "type": "string", "description": "Trunk sync spec, forwarded to swarm run --sync-trunk." },
+          "fast_test": { "type": "string", "description": "Fast-tier test command for tiered gate trains." },
+          "publish_policy": { "type": "string", "enum": ["ff-clean", "stage-ref", "detach-blocked"], "description": "Worktree-safe moving-branch publish policy." },
+          "protect": { "type": "string", "description": "Paths to guard against erosion by a landing (a Git pathspec such as tests), forwarded to swarm run --protect. The safe, strict and proof profiles guard tests without it." },
+          "protect_mode": { "type": "string", "enum": ["lines", "semantic", "strict", "identity"], "description": "How strictly protect is enforced. lines, semantic and strict need protect or profile safe, strict or proof; without one the call is refused." },
+          "gate_wrapper": { "type": "string", "description": "Command every gate, check and acceptance command is started through (for example an OS sandbox), forwarded to swarm run --gate-wrapper." },
+          "union_mode": { "type": "string", "enum": ["off", "all", "append-only", "structural"], "description": "Conflict auto-union mode, forwarded to swarm run --union=<mode>." },
+          "ssi_mode": { "type": "string", "enum": ["off", "escalate", "strict"], "description": "Symbol-level SSI concurrency guard mode, forwarded to swarm run --ssi=<mode>." },
+          "mutation_gate": { "type": "string", "enum": ["off", "report", "enforce"], "description": "Diff-targeted mutation audit mode, forwarded to swarm run --mutation-gate <mode>." },
+          "mutation_budget": { "type": "integer", "minimum": 1, "description": "Maximum mutants evaluated per mutation audit, forwarded to swarm run --mutation-budget." },
+          "mutation_min_kill": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Minimum mutation kill rate percentage 0..=100, forwarded to swarm run --mutation-min-kill." },
+          "mutation_timeout_s": { "type": "integer", "minimum": 1, "description": "Per-mutant test timeout in seconds, forwarded to swarm run --mutation-timeout." },
+          "interaction_guard": { "type": "string", "enum": ["off", "report", "enforce"], "description": "Built-in multi-agent interaction guard, forwarded to swarm run --interaction-guard=<mode>." },
+          "sandbox": { "type": "string", "enum": ["auto", "on", "off"], "description": "Native sandbox mode for gates and workers (default auto), forwarded to swarm run --sandbox=<mode>." },
+          "sidecars": { "type": "array", "items": { "type": "string" }, "description": "Ephemeral per-worker/gate service sidecars (<name>:<kind>[:<template_or_sql>]), forwarded via --sidecar." },
+          "eager_workers": { "type": "boolean", "description": "Start workers while the baseline gate is still running, forwarded to swarm run --eager-workers." },
+          "reuse_landed_baseline": { "type": "boolean", "description": "Enable gate caching and reuse passing baseline checks, forwarded to swarm run --reuse-landed-baseline." },
+          "restore_failed_edits": { "type": "boolean", "description": "Save failed candidate commits and restore their edits on resume, forwarded to swarm run --restore-failed-edits." },
+          "max_builds": { "type": "integer", "description": "Maximum concurrent heavy builds through the build broker." },
+          "max_train_size": { "type": "integer", "description": "Maximum riders per group-commit gate train." },
+          "disk_floor_gb": { "type": "number", "description": "Minimum free disk floor in GiB enforced by slots and governor." },
+          "train": { "type": "boolean", "description": "Enable continuous group-commit gate trains." },
+          "exclusive_gate": { "type": "boolean", "description": "Enforce exclusive single-slot gate scheduling." },
+          "use_slots": { "type": "boolean", "description": "Enable or disable persistent fixed-path warm slots." },
+          "use_broker": { "type": "boolean", "description": "Enable or disable the priority build broker." },
+          "use_governor": { "type": "boolean", "description": "Enable or disable the background feedback resource governor." },
+          "no_slots": { "type": "boolean", "description": "Older spelling of use_slots: false." },
+          "no_broker": { "type": "boolean", "description": "Older spelling of use_broker: false." },
+          "no_governor": { "type": "boolean", "description": "Older spelling of use_governor: false." },
+          "run_dir": { "type": "string", "description": "Directory to create for this run; it must not exist yet. Default: a new directory under <data-dir>/runs (data directory defaults to $SWARM_HOME/mcp)." },
+          "test_cmd": { "type": "string", "description": "Shell command that verifies each landed candidate." },
+          "profile": { "type": "string", "enum": ["fast", "safe", "strict", "proof"], "description": "Preset integration & guard profile (default: fast)." },
+          "branch": { "type": "string", "description": "Optional integration branch name." },
+          "model": { "type": "string", "description": "Model override for default Claude runner (e.g. sonnet, haiku)." },
+          "runner": { "type": "array", "items": { "type": "string" }, "description": "Optional explicit runner command line: a non-empty array of strings. Leave it out to use the default runner; an empty array or any other type is refused, never replaced by the default." },
+          "auto_merge": { "type": "boolean", "description": "Automatically merge into main when all tasks pass." },
+          "final_check": { "type": "string", "description": "Independent behavioral check required for auto-merge. A resume can reuse a saved check." },
+          "post_merge": { "type": "string", "description": "Optional hook command run after auto-merge succeeds. Needs auto_merge true or git config swarm.autoMergeMain true; without a merge the call is refused." },
+          "prune_workspaces": { "type": "boolean", "description": "Remove heavy worker clones/caches after publishing while keeping logs and blocks.html." },
+          "jobs": { "type": "integer", "description": "Max concurrent workers." },
+          "timeout": { "type": "integer", "description": "Per-worker timeout in seconds. Default: 360 without swarm.toml; with swarm.toml, four times [gate] timeout_s and at least 1800. A worker is always bounded." },
+          "test_timeout": { "type": "integer", "description": "Per-gate test timeout in seconds (default: 240 without swarm.toml, else [gate] timeout_s)." }
+        }
+      },
+      "_meta": {
+        "ui": { "resourceUri": "ui://swarmspace/blocks.html" }
+      }
+    },
+    {
+      "name": "swarm_plan",
+      "title": "Plan Swarm Run",
+      "description": "Statically analyze tasks against a repository before launching: dependency waves, likely file conflicts, and recommended swarm run flags. Runs no agents.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo", "tasks"],
+        "properties": {
+          "repo": { "type": "string", "description": "Absolute path to the Git repository." },
+          "tasks": {
+            "type": "array",
+            "description": "List of task objects {name, prompt, depends_on?, allow_test_changes?, model?, effort?, runner?, accept?, budget_usd?} or existing task .md file paths. Task names must be unique and non-empty; unknown keys are refused.",
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["name", "prompt"],
+                  "properties": {
+                    "name": { "type": "string" },
+                    "prompt": { "type": "string" },
+                    "depends_on": { "type": "array", "items": { "type": "string" } },
+                    "allow_test_changes": { "type": "array", "items": { "type": "string" } },
+                    "model": { "type": "string" },
+                    "effort": { "type": "string", "enum": ["low", "medium", "high", "xhigh", "max"] },
+                    "runner": { "type": "array", "items": { "type": "string" } },
+                    "accept": { "type": "string", "description": "One shell line. The coordinator runs it in the integration checkout after the test gate, and the task lands only if it exits 0. It is started through gate_wrapper when one is set, the same as test_cmd." },
+                    "budget_usd": { "type": "number", "description": "Optional cost budget for this task in USD: a finite, non-negative number." }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["model", "app"] }
+      }
+    },
+    {
+      "name": "swarm_goal",
+      "title": "Slice Goal Into Tasks",
+      "description": "Ask a planner agent to slice a high-level goal into dependency-ordered task files for swarm_start, and analyze them. Does not launch the swarm; pass the returned task file paths as tasks to swarm_start. Planner output contract (for a custom runner): the planner receives the prompt on stdin and prints to stdout either task blocks, each starting with a line `=== TASK: <slug> ===` followed by optional frontmatter (`---`, `name:`, `depends_on: [<slug>, ...]`, `model:`, `---`) and the task text, or JSON `{\"tasks\": [{\"name\", \"prompt\", \"depends_on\"?, \"model\"?}]}` (a bare array also works; code fences are allowed). Slugs are unique and use a-z, 0-9, `-` and `_`. `accept` and `runner` from a planner are not kept.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo", "goal"],
+        "properties": {
+          "repo": { "type": "string", "description": "Absolute path to the Git repository." },
+          "goal": { "type": "string", "description": "What the swarm should accomplish." },
+          "max_tasks": { "type": "integer", "minimum": 1, "description": "Most tasks to produce (default: 6). Set to 1 to write the goal directly without a planner call." },
+          "out_dir": { "type": "string", "description": "Directory for the task files (defaults to a new directory in the MCP data dir)." },
+          "runner": { "type": "array", "items": { "type": "string" }, "description": "Optional planner command line: a non-empty array of strings. It reads the planning prompt on stdin and prints tasks on stdout in the format given in this tool's description." },
+          "model": { "type": "string", "description": "Model override for the default Claude runner." },
+          "auto_route": { "type": "boolean", "description": "Use zero-token static structural routing when the goal names multiple tracked files, skipping the planner call." },
+          "contract_first": { "type": "boolean", "description": "Prepend a Wave-0 contract stub task before parallel Wave-1 tasks." }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["model", "app"] }
+      }
+    },
+    {
+      "name": "swarm_verify",
+      "title": "Verify Diff or Compare Candidates",
+      "description": "Verify a commit range (or tracked run_dir) with baseline tests and diff-targeted mutation auditing, or compare two candidate revisions across probe inputs with the differential disagreement oracle.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo"],
+        "properties": {
+          "repo": { "type": "string", "description": "Absolute path to the Git repository." },
+          "range": { "type": "string", "description": "Commit range as \"base..head\" (default: \"HEAD~1..HEAD\" unless run_dir is given)." },
+          "run_dir": { "type": "string", "description": "Tracked run directory to verify (reads its base, verified tip and saved test command)." },
+          "test_cmd": { "type": "string", "description": "Test command to run (default: run_dir manifest test or [gate] full_cmd in swarm.toml)." },
+          "mutation_budget": { "type": "integer", "minimum": 1, "description": "Maximum mutants evaluated (default: 8)." },
+          "min_kill_pct": { "type": "integer", "minimum": 0, "maximum": 100, "description": "Minimum mutation kill rate percentage 0..=100 required to pass (default: 80)." },
+          "mutation_timeout_s": { "type": "integer", "minimum": 1, "description": "Per-mutant test timeout in seconds (default: [protect] mutation_timeout_s, [gate] fast_timeout_s/timeout_s, or 30)." },
+          "compare": { "type": "array", "items": { "type": "string" }, "description": "Exactly two candidate revision strings [ref_a, ref_b] to compare with probe_cmd instead of mutation auditing." },
+          "probe_cmd": { "type": "string", "description": "Probe command run against each candidate in compare mode (receives input in SWARM_PROBE_INPUT and on stdin)." },
+          "probe_inputs": { "type": "array", "items": { "type": "string" }, "description": "Input strings fed to probe_cmd in compare mode." }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["model", "app"] }
+      }
+    },
+    {
+      "name": "swarm_pr",
+      "title": "Package Swarm Pull Request",
+      "description": "Build a Markdown review report for a finished swarm run and optionally open it as a GitHub pull request with the gh CLI. For a run that is still running the report says so and is incomplete, and open is refused.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["run_dir"],
+        "properties": {
+          "run_dir": { "type": "string", "description": "Run directory of the swarm run." },
+          "open": { "type": "boolean", "description": "Open the pull request on GitHub (default: false)." },
+          "base": { "type": "string", "description": "Base branch for the pull request." },
+          "title": { "type": "string", "description": "Pull request title override." },
+          "draft": { "type": "boolean", "description": "Open as a draft." },
+          "push": { "type": "boolean", "description": "Push the integration branch to origin before opening." }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["model", "app"] }
+      }
+    },
+    {
+      "name": "app_block_diff",
+      "title": "Block Diff (App Only)",
+      "description": "App-only endpoint returning the diff of one landed or submitted block.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo", "commit"],
+        "properties": {
+          "repo": { "type": "string" },
+          "commit": { "type": "string", "description": "Hexadecimal commit id." },
+          "run_dir": { "type": "string" }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["app"] }
+      }
+    },
+    {
+      "name": "app_kill_worker",
+      "title": "Kill Worker (App Only)",
+      "description": "App-only endpoint for the Swarm Blocks UI to stop one running worker.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["run_dir", "agent"],
+        "properties": {
+          "run_dir": { "type": "string" },
+          "agent": { "type": "string" }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["app"] }
+      }
+    },
+    {
+      "name": "app_rescue_worker",
+      "title": "Rescue Worker (App Only)",
+      "description": "App-only endpoint for the Swarm Blocks UI to request a clean-slate rescue of one worker.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["run_dir", "agent"],
+        "properties": {
+          "run_dir": { "type": "string" },
+          "agent": { "type": "string" },
+          "hint": { "type": "string", "description": "Optional steering hint for the new attempt." }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["app"] }
+      }
+    },
+    {
+      "name": "swarm_status",
+      "title": "Swarm Run Status",
+      "description": "Check progress and goal_verdict for a tracked run directory or local goal ID. Collaboration status includes task blockers, decisions, contract versions and journal event metadata. The text says whether the run is running, finished completely, finished PARTIAL (with how many tasks did not land and that swarm_resume retries them), or never started because the baseline failed (with the reason from the run log). For a goal session read handoff.next_action before continuing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_dir": { "type": "string", "description": "Run directory path (defaults to latest run)." }
+        }
+      },
+      "_meta": {
+        "ui": { "resourceUri": "ui://swarmspace/blocks.html" }
+      }
+    },
+    {
+      "name": "swarm_list_runs",
+      "title": "List Swarm Runs",
+      "description": "List recent active and completed swarm runs.",
+      "inputSchema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "swarm_resume",
+      "title": "Resume Swarm Run",
+      "description": "Retry the failed or interrupted tasks of an earlier swarm run in the background. A run that never started (its baseline failed) has nothing to resume: call swarm_start again.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["run_dir"],
+        "properties": {
+          "run_dir": { "type": "string", "description": "Tracked run directory or local goal ID. Goal sessions keep the original checks, branch and limits." },
+          "auto_merge": { "type": "boolean", "description": "Automatically merge into main when all tasks pass." },
+          "final_check": { "type": "string", "description": "Independent behavioral check required for auto-merge. A resume can reuse a saved check." },
+          "post_merge": { "type": "string", "description": "Optional hook command run after auto-merge succeeds. Needs auto_merge true or git config swarm.autoMergeMain true; without a merge the call is refused." },
+          "prune_workspaces": { "type": "boolean", "description": "Remove heavy worker clones/caches after publishing." }
+        }
+      },
+      "_meta": {
+        "ui": { "resourceUri": "ui://swarmspace/blocks.html" }
+      }
+    },
+    {
+      "name": "swarm_merge",
+      "title": "Merge Swarm Branch",
+      "description": "Verify and atomically merge a swarm integration branch into the repository's current branch, saving a rollback ref. The integration branch is removed after the merge. With run_dir, a run whose tasks did not all land is still merged, and the reply warns how many are missing. If post_merge fails the merge has already happened: the error says so and names the rollback ref.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo", "branch"],
+        "properties": {
+          "repo": { "type": "string", "description": "Absolute path to the Git repository; the branch checked out there is merged into." },
+          "branch": { "type": "string", "description": "Integration branch to merge. It must exist and must not be the checked-out branch." },
+          "base": { "type": "string", "description": "Optional commit the run started from." },
+          "run_dir": { "type": "string", "description": "Optional run directory of the run that published the branch." },
+          "final_check": { "type": "string", "description": "Optional shell command that must pass on the merged commit before the merge." },
+          "post_merge": { "type": "string", "description": "Optional shell command run after the merge. If it fails the merge stays." },
+          "prune_workspaces": { "type": "boolean", "description": "Remove heavy worker clones/caches after the merge." }
+        }
+      }
+    },
+    {
+      "name": "swarm_init",
+      "title": "Initialize Repository",
+      "description": "Zero-token repository onboarding: detect ecosystem, default test/check commands, installed agent runners, optional enhancer CLIs, and starter commands; optionally run calibration.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo"],
+        "properties": {
+          "repo": { "type": "string", "description": "Absolute path to the Git repository." },
+          "calibrate": { "type": "boolean", "description": "Also run swarm_calibrate with the auto-detected test command." },
+          "local": { "type": "boolean", "description": "With calibrate: write machine-local .swarm/local.toml instead of swarm.toml." }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["model", "app"] }
+      }
+    },
+    {
+      "name": "swarm_calibrate",
+      "title": "Calibrate Repository",
+      "description": "Measure cold/warm/fast gates, RAM, disk, and lock exclusivity for a repository and write calibrated swarm.toml (or .swarm/local.toml).",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo", "full_cmd"],
+        "properties": {
+          "repo": { "type": "string", "description": "Absolute path to the Git repository." },
+          "full_cmd": { "type": "string", "description": "Full verification gate command." },
+          "fast_cmd": { "type": "string", "description": "Optional fast-tier gate command." },
+          "local": { "type": "boolean", "description": "Write machine-local .swarm/local.toml instead of swarm.toml." },
+          "budget_s": { "type": "integer", "description": "Calibration time budget in seconds (default: 600)." },
+          "skip_concurrency": { "type": "boolean", "description": "Skip concurrent-gate exclusivity probe." },
+          "disk_floor_gb": { "type": "number", "description": "Free disk space to keep in reserve in GiB during calibration; written as [slots] disk_floor_gb (default: the configured value, else 8)." }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["model", "app"] }
+      }
+    },
+    {
+      "name": "swarm_slots",
+      "title": "Manage Warm Slots",
+      "description": "Inspect, prune, or reset persistent fixed-path warm slots and derived build caches for a repository.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo"],
+        "properties": {
+          "repo": { "type": "string", "description": "Absolute path to the Git repository." },
+          "action": { "type": "string", "enum": ["status", "prune", "reset"], "description": "Slot operation (default: status)." },
+          "max_gb": { "type": "number", "description": "Optional target disk cap in GiB for prune." }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["model", "app"] }
+      }
+    },
+    {
+      "name": "swarm_land_staged",
+      "title": "Land Staged Publish Ref",
+      "description": "Fast-forward a staged tip onto the target branch when a moving-main publish was staged due to dirty worktree or stage-ref policy. Lands refs/swarm/staged/<branch>, or the only per-run tip; when several tips wait, pass ref to choose one. The reply lists tips that still wait.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo"],
+        "properties": {
+          "repo": { "type": "string", "description": "Absolute path to the Git repository." },
+          "target": { "type": "string", "description": "Target branch name (defaults to checked-out HEAD branch)." },
+          "ref": { "type": "string", "description": "Staged ref to land, as listed in this tool's replies (for example refs/swarm/staged-runs/<run>/<branch>). Needed only when several staged tips wait for the branch." }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["model", "app"] }
+      }
+    },
+    {
+      "name": "swarm_broker_status",
+      "title": "Build Broker Status",
+      "description": "Inspect the machine-wide Unix-domain-socket build broker leases, queued builds, and active resource governor policy.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "socket_path": { "type": "string", "description": "Optional custom broker socket path." }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["model", "app"] }
+      }
+    },
+    {
+      "name": "swarm_rollback",
+      "title": "Rollback Auto-Merge",
+      "description": "Restore a repository back to a saved refs/swarm/pre-merge/... checkpoint. The tip it leaves is saved under refs/swarm/pre-rollback/. Commits made on the branch after the merge stop the rollback unless discard_later_commits is true.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo", "rollback_ref"],
+        "properties": {
+          "repo": { "type": "string" },
+          "rollback_ref": { "type": "string" },
+          "discard_later_commits": { "type": "boolean", "description": "Also drop commits made on the branch after the merge. Without it, such commits stop the rollback and the error lists them." }
+        }
+      }
+    },
+    {
+      "name": "app_poll_run",
+      "title": "Poll Run State (App Only)",
+      "description": "Internal app-only polling endpoint for live Swarm Blocks UI updates, including collaboration status and ordered journal event metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "run_dir": { "type": "string" }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["app"] }
+      }
+    },
+    {
+      "name": "app_merge_run",
+      "title": "Merge Run (App Only)",
+      "description": "App-only endpoint for the Swarm Blocks UI to trigger a verified merge.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo", "branch"],
+        "properties": {
+          "repo": { "type": "string" },
+          "branch": { "type": "string" },
+          "base": { "type": "string" },
+          "run_dir": { "type": "string" },
+          "final_check": { "type": "string" },
+          "post_merge": { "type": "string" },
+          "prune_workspaces": { "type": "boolean" }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["app"] }
+      }
+    },
+    {
+      "name": "app_rollback_run",
+      "title": "Rollback Merge (App Only)",
+      "description": "App-only endpoint for the Swarm Blocks UI to restore a pre-merge checkpoint.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["repo", "rollback_ref"],
+        "properties": {
+          "repo": { "type": "string" },
+          "rollback_ref": { "type": "string" }
+        }
+      },
+      "_meta": {
+        "ui": { "visibility": ["app"] }
+      }
+    }
+  ]
+}

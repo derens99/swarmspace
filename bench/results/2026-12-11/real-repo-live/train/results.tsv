@@ -1,0 +1,8 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	1d525271754ed7aea7f2347ed16ddbcedb1097a3	test_s=2.481	status=true
+agent-2	accepted	0.104	72.775	6.351	0.316	5.575	f0951898418855aa077a887ad46590451b5808c8	train	0.000
+agent-1	accepted	0.104	88.639	6.106	0.473	5.068	4d1b1f8482ae8b467722b2c96ad810651836e37c	train	0.000
+agent-4	accepted	0.104	91.497	9.914	0.409	5.687	44aee2b33182589b9fc3e32b7fb7e66d696f4c2a	train	0.000
+agent-5	accepted	0.105	128.984	4.710	0.454	3.739	5550b68646b74c6d8ee2920e11074561e8e63569	train	0.000
+agent-3	accepted	0.104	149.248	2.875	0.249	2.464	0da4309b441254c475ae5ee3d7e334a75c5e315a	train	0.000
+# published	refs/heads/pilot-train	0da4309b441254c475ae5ee3d7e334a75c5e315a	landed=5	submitted=5	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=6	wall_s=155.108	agent_s_total=531.143	queue_s_max=9.914	landed_per_hour=116.0

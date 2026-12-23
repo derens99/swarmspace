@@ -1,0 +1,107 @@
+[
+  [
+    "more-itertools/more-itertools",
+    "c629214760c78c0a2235e896d335cccfb3a64466",
+    "numeric_range equality and hashing should work for ranges larger than sys.maxsize without raising OverflowError."
+  ],
+  [
+    "more-itertools/more-itertools",
+    "fbd55137fe47b44f55190c3714c75f1b21bf834d",
+    "chunked_even should reject negative chunk sizes with ValueError before consuming input and produce no chunks for size zero."
+  ],
+  [
+    "more-itertools/more-itertools",
+    "af341af7fd98bd77246930eed7260ee64f83201e",
+    "replace on an empty iterable with window_size greater than one should produce no output and never call the predicate with padding."
+  ],
+  [
+    "more-itertools/more-itertools",
+    "e6ce1b0f65a57c459fc5004ad84158447b65b0ac",
+    "peekable slicing with a negative step and omitted stop should match list slicing without consuming the entire source for a bounded starting index."
+  ],
+  [
+    "more-itertools/more-itertools",
+    "71e070b35d8c136484e91189719c2a4eccd36fc3",
+    "all_unique should honor a callable key even when that callable is falsey."
+  ],
+  [
+    "more-itertools/more-itertools",
+    "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+    "bucket should honor a falsey callable validator instead of treating it as absent."
+  ],
+  [
+    "more-itertools/more-itertools",
+    "def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+    "one and only should raise the supplied exception even when its instance is falsey."
+  ],
+  [
+    "more-itertools/more-itertools",
+    "d032cab7798c7a072ecbb8ade4dfa50030c75cb5",
+    "constrained_batches should reject nonpositive max_count values instead of yielding oversized batches."
+  ],
+  [
+    "more-itertools/more-itertools",
+    "6b1907de293a655fb77881bf81948f95fd15bd7c",
+    "seekable peek and boolean conversion must not drop source items when maxlen is zero."
+  ],
+  [
+    "msiemens/tinydb",
+    "8acf76cc753a0a2d9d7e607de0a921f905800453",
+    "Query.fragment with a nonempty fragment should return false for nonmapping values rather than raising TypeError."
+  ],
+  [
+    "msiemens/tinydb",
+    "74ab5f770e819570f5071f6642a7610054868536",
+    "After insert_multiple fails midway, the next automatic document ID should reflect actual stored documents instead of skipped IDs."
+  ],
+  [
+    "msiemens/tinydb",
+    "00641c7f981fe63d19a05a07726c0a09eaa9e417",
+    "Query objects should support copy.copy, copy.deepcopy and pickle without recursion or Empty query errors."
+  ],
+  [
+    "msiemens/tinydb",
+    "96239f3b122c940e163a6576cb1a4957b6c2a88b",
+    "Query.one_of supplied a generator should give repeatable results across documents and repeated searches after cache invalidation."
+  ],
+  [
+    "msiemens/tinydb",
+    "a2b81f6553a2b17d952ff295d84e7779aa3d6547",
+    "Table update and remove should accept string document IDs consistently with get."
+  ],
+  [
+    "msiemens/tinydb",
+    "811910ccf6eeb84a76bf5fdd8ce36800737edf22",
+    "Query.fragment on two different document paths must not share cached search results."
+  ],
+  [
+    "msiemens/tinydb",
+    "6d7c4fc3e04d398b1282876514660a33a7897b41",
+    "Query.any and Query.all should treat strings and bytes as scalar values rather than lists of characters."
+  ],
+  [
+    "msiemens/tinydb",
+    "e83efcdf7df0a57db52c650f4bdf4fd9ae084f87",
+    "Regex queries using different flags must not share cached Table.search results."
+  ],
+  [
+    "msiemens/tinydb",
+    "19066e03139e904c24410e23901e4b069d715a2e",
+    "LRUCache must distinguish a stored None from a missing key, including subscription and get with a default."
+  ],
+  [
+    "theskumar/python-dotenv",
+    "f5485a61eefa5e686d6d5bdc7aa9ad6b104b1e92",
+    "An empty unquoted dotenv value followed by whitespace and an inline comment should parse as an empty string. A hash without preceding whitespace remains literal."
+  ],
+  [
+    "theskumar/python-dotenv",
+    "bca6644d9aedbe287b792b756b3ae3d650cd0d3a",
+    "Parsing dotenv text with a UTF-8 BOM should preserve the intended first variable name."
+  ],
+  [
+    "tailhook/humantime",
+    "ed7cc7dcd2566facfce2a1a6af8087993d1887c3",
+    "parse_duration must return an overflow error instead of panicking when adding nanoseconds carries beyond the maximum seconds."
+  ]
+]

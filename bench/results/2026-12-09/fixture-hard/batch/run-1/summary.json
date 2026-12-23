@@ -1,0 +1,1 @@
+{"branch": "repeat/batch-1", "tip": "3dafb77dc0cf4fb84acce6d5f0a56cbcebd77944", "landed": 6, "submitted": 6, "conflicts": 4, "rejected": 0, "unioned": 4, "repaired": 4, "wall_s": 149.498, "self_landed": 0, "land_calls": 0, "gates": 20, "agent_s_total": 99.268, "queue_s_max": 8.222, "interrupted": false}

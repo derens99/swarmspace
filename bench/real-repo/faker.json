@@ -1,0 +1,235 @@
+{
+  "name": "faker",
+  "tag": "v38.0.0",
+  "base": "0c462e20a9dff0c1b68e8503098f1f08eae8a1c0",
+  "source_path": "faker",
+  "patch_context": 1,
+  "gate_paths": [
+    "tests/test_proxy.py",
+    "tests/test_generator.py",
+    "tests/test_unique.py",
+    "tests/providers/test_currency.py"
+  ],
+  "full_oracle": false,
+  "tasks": [
+    {
+      "id": "01-faker",
+      "title": "Add `person`, `phone_number`, `date_time` for `fr_DZ` locale (#2270)",
+      "revision": "6c513eebe658f1c0f844c85e2c4c4a656d171233",
+      "cases": [
+        "tests/providers/test_date_time.py::TestFrDz::test_day",
+        "tests/providers/test_date_time.py::TestFrDz::test_month",
+        "tests/providers/test_person.py::TestFrDZ::test_general_first_name",
+        "tests/providers/test_person.py::TestFrDZ::test_female_first_name",
+        "tests/providers/test_person.py::TestFrDZ::test_male_first_name",
+        "tests/providers/test_person.py::TestFrDZ::test_general_last_name",
+        "tests/providers/test_person.py::TestFrDZ::test_female_last_name",
+        "tests/providers/test_person.py::TestFrDZ::test_male_last_name",
+        "tests/providers/test_phone_number.py::TestFrDz::test_phone_number"
+      ]
+    },
+    {
+      "id": "02-faker",
+      "title": "Add `person` provider for `ar_DZ` locale (#2271)",
+      "revision": "050de370cc2118b3df2900848bebfffae3e8766b",
+      "cases": [
+        "tests/providers/test_person.py::TestArDZ::test_general_first_name",
+        "tests/providers/test_person.py::TestArDZ::test_female_first_name",
+        "tests/providers/test_person.py::TestArDZ::test_male_first_name",
+        "tests/providers/test_person.py::TestArDZ::test_general_last_name",
+        "tests/providers/test_person.py::TestArDZ::test_female_last_name",
+        "tests/providers/test_person.py::TestArDZ::test_male_last_name"
+      ]
+    },
+    {
+      "id": "03-faker",
+      "title": "feat: localized UniqueProxy (#2279)",
+      "revision": "3cc7f7750ff83071d128ca84f04be6dc6d28d38e",
+      "cases": [
+        "tests/test_unique.py::TestUniquenessClass::test_unique_locale_access"
+      ]
+    },
+    {
+      "id": "04-faker",
+      "title": "feat: add french company RCS number (#2264)",
+      "revision": "63fc7f6237fc3f25821013f6470c4d45fada45f1",
+      "cases": [
+        "tests/providers/test_company.py::TestFrFr::test_rcs_number"
+      ]
+    },
+    {
+      "id": "05-faker",
+      "title": "Fix/capitalise `en_GB` address street suffixes (#2291)",
+      "revision": "9c4badb68a6cc18f8cdcc81bffb81dbcf8145d6b",
+      "cases": [
+        "tests/providers/test_address.py::TestEnGb::test_street_suffix_capitalised"
+      ]
+    },
+    {
+      "id": "06-faker",
+      "title": "Fix grouping for `-i` CLI parameter (#2309)",
+      "revision": "c48adb7a58ab26ceea27cda51ecb764febaa7a7c",
+      "cases": [
+        "tests/test_cli_arg_parsing.py::TestCLIArgParsing::test_cli_include_argument_parsing",
+        "tests/test_cli_arg_parsing.py::TestCLIArgParsing::test_cli_multiple_includes"
+      ]
+    },
+    {
+      "id": "07-faker",
+      "title": "fix: pyfloat TypeError when combining positive=True with max_value (#2302)",
+      "revision": "4d2906df950d07feaa3c29838fccdec1f77b9609",
+      "cases": [
+        "tests/providers/test_python.py::TestPyfloat::test_pyfloat_positive_with_small_max_value"
+      ]
+    },
+    {
+      "id": "08-faker",
+      "title": "Pass tzinfo through when resolving relative date_time_between_dates bounds (#2470)",
+      "revision": "9660e39f5853c90ef3643f1d3a61a641e9bb23be",
+      "cases": [
+        "tests/providers/test_date_time.py::TestDateTime::test_date_time_between_dates_with_tzinfo_and_relative_bounds"
+      ]
+    },
+    {
+      "id": "09-faker",
+      "title": "Improve Polish address grammar: categorize street types and prefixes (#2316)",
+      "revision": "ef98ae831db119848d64e3b881b1fb7ef9b8aa76",
+      "cases": [
+        "tests/providers/test_address.py::TestPlPl::test_street_prefix_masculine",
+        "tests/providers/test_address.py::TestPlPl::test_street_prefix_feminine",
+        "tests/providers/test_address.py::TestPlPl::test_street_prefix_masculine_short",
+        "tests/providers/test_address.py::TestPlPl::test_street_prefix_feminine_short",
+        "tests/providers/test_address.py::TestPlPl::test_street_name_adjective_feminine",
+        "tests/providers/test_address.py::TestPlPl::test_street_name_universal",
+        "tests/providers/test_address.py::TestPlPl::test_street_prefix",
+        "tests/providers/test_address.py::TestPlPl::test_street_prefix_short",
+        "tests/providers/test_address.py::TestPlPl::test_street_name",
+        "tests/providers/test_address.py::TestPlPl::test_city",
+        "tests/providers/test_address.py::TestPlPl::test_administrative_unit"
+      ]
+    },
+    {
+      "id": "10-faker",
+      "title": "Avoid mutating the default provider sequence",
+      "revision": "a801a34f548861b68fd97b893bd58225a676381a",
+      "cases": [
+        "tests/test_factory.py::FactoryTestCase::test_includes_does_not_mutate_default_providers"
+      ]
+    },
+    {
+      "id": "11-faker",
+      "title": "Fix `pt_PT` `postalcode` format in address provider (#2326)",
+      "revision": "85aed1d9c68f1be102553c23faa4bb75dc0fc68e",
+      "cases": [
+        "tests/providers/test_address.py::TestPtPt::test_formatted_postcode"
+      ]
+    },
+    {
+      "id": "12-faker",
+      "title": "Fix: mixed-gender names in `es_MX` locale (#2324)",
+      "revision": "db8b86b852ba85043fbe2c9c271c72e904b43580",
+      "cases": [
+        "tests/providers/test_person.py::TestEsMX::test_first_names",
+        "tests/providers/test_person.py::TestEsMX::test_last_names",
+        "tests/providers/test_person.py::TestEsMX::test_prefixes"
+      ]
+    },
+    {
+      "id": "13-faker",
+      "title": "fix: rebind deepcopy proxies to copied Faker instances (#2340)",
+      "revision": "01cb8d0f90fac0799f90e1295e8d4ab67c4fc070",
+      "cases": [
+        "tests/test_proxy.py::TestFakerProxyClass::test_copy",
+        "tests/test_proxy.py::TestFakerProxyClass::test_copy_rebinds_single_locale_proxies",
+        "tests/test_proxy.py::TestFakerProxyClass::test_copy_rebinds_multiple_locale_proxies",
+        "tests/test_proxy.py::TestFakerProxyClass::test_copy_unique_uses_copied_proxy_state"
+      ]
+    },
+    {
+      "id": "14-faker",
+      "title": "Add address providers for `ar_DZ` and `fr_DZ` locales (#2341)",
+      "revision": "a5d09c06ef54394a81c517a301216cb27ab7e20b",
+      "cases": [
+        "tests/providers/test_address.py::TestArDz::test_city",
+        "tests/providers/test_address.py::TestArDz::test_administrative_unit",
+        "tests/providers/test_address.py::TestArDz::test_wilaya",
+        "tests/providers/test_address.py::TestArDz::test_postcode",
+        "tests/providers/test_address.py::TestArDz::test_street_prefix",
+        "tests/providers/test_address.py::TestArDz::test_address",
+        "tests/providers/test_address.py::TestFrDz::test_city",
+        "tests/providers/test_address.py::TestFrDz::test_administrative_unit",
+        "tests/providers/test_address.py::TestFrDz::test_wilaya",
+        "tests/providers/test_address.py::TestFrDz::test_postcode",
+        "tests/providers/test_address.py::TestFrDz::test_street_prefix",
+        "tests/providers/test_address.py::TestFrDz::test_address"
+      ]
+    },
+    {
+      "id": "15-faker",
+      "title": "add date_time provider for ar_DZ locale (#2348)",
+      "revision": "0c2aef9f142b1729394fb85ef905c64dd8f97c29",
+      "cases": [
+        "tests/providers/test_date_time.py::TestAr::test_ar_dz"
+      ]
+    },
+    {
+      "id": "16-faker",
+      "title": "Add currency providers for ar_DZ and fr_DZ locales (#2349)",
+      "revision": "f595fb2cc3b31eb349c455ea535b25275f48f1dd",
+      "cases": [
+        "tests/providers/test_currency.py::TestArDz::test_pricetag",
+        "tests/providers/test_currency.py::TestFrDz::test_pricetag"
+      ]
+    },
+    {
+      "id": "17-faker",
+      "title": "Add company providers for ar_DZ and fr_DZ locales  (#2351)",
+      "revision": "740812bd39dc4bf3d82dc7a8a61d1d7a4bad10dc",
+      "cases": [
+        "tests/providers/test_company.py::TestArDz::test_company",
+        "tests/providers/test_company.py::TestArDz::test_company_suffix",
+        "tests/providers/test_company.py::TestArDz::test_catch_phrase",
+        "tests/providers/test_company.py::TestFrDz::test_company",
+        "tests/providers/test_company.py::TestFrDz::test_company_suffix",
+        "tests/providers/test_company.py::TestFrDz::test_catch_phrase"
+      ]
+    },
+    {
+      "id": "18-faker",
+      "title": "Add job providers for ar_DZ and fr_DZ locales  (#2352)",
+      "revision": "ca29a01601437b5b8976eb782efa2ff0126b31d7",
+      "cases": [
+        "tests/providers/test_job.py::TestArDz::test_job",
+        "tests/providers/test_job.py::TestArDz::test_job_male",
+        "tests/providers/test_job.py::TestArDz::test_job_female",
+        "tests/providers/test_job.py::TestFrDz::test_job",
+        "tests/providers/test_job.py::TestFrDz::test_job_male",
+        "tests/providers/test_job.py::TestFrDz::test_job_female"
+      ]
+    },
+    {
+      "id": "19-faker",
+      "title": "Add `am_ET` `phone_number` provider for Ethiopia (#2353)",
+      "revision": "0c339633949b44f5ab3c34d1b2046acddfae7e39",
+      "cases": [
+        "tests/providers/test_phone_number.py::TestAmEt::test_phone_number"
+      ]
+    },
+    {
+      "id": "20-faker",
+      "title": "Add `si_LK` (Sinhala, Sri Lanka) person provider (#2430)",
+      "revision": "4ca9116ec2f9c86bc311aadd0110d3f976bb49a8",
+      "cases": [
+        "tests/providers/test_person.py::TestSiLK::test_gender_first_names",
+        "tests/providers/test_person.py::TestSiLK::test_last_names",
+        "tests/providers/test_person.py::TestSiLK::test_full_name"
+      ]
+    }
+  ],
+  "pytest_args": [
+    "-p",
+    "faker.contrib.pytest.plugin",
+    "-o",
+    "addopts="
+  ]
+}

@@ -1,0 +1,7 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	ffc47437adebc0d3439b9bdfcfc37e56d8c06b9a	test_s=0.131	status=true
+agent-1	accepted	0.257	12.885	0.000	0.205	0.102	91c8fa5e8d26496616afbef297fbef83fb7ce00a	-	0.000
+agent-3	accepted	0.265	14.659	0.237	0.774	0.293	bcf0ac97df713e6a8ee735ee372500d4e8441106	union+repair	18.549
+agent-2	accepted	0.258	15.149	23.352	0.593	0.241	1a1dcf8faad18ca5bcb59cfa3118ab4e143e5b8a	union+repair	15.734
+agent-4	accepted	0.265	23.892	35.266	0.748	0.247	b58f155a468737410bce69cd0c9633347a619d5d	union+repair	22.520
+# published	refs/heads/repeat/protect-semantic-2	b58f155a468737410bce69cd0c9633347a619d5d	landed=4	submitted=4	conflicts=3	conflict_rate=0.7500	rejected=0	unioned=3	repaired=3	self_landed=0	land_calls=0	gates=8	wall_s=87.509	agent_s_total=66.585	queue_s_max=35.266	landed_per_hour=164.6

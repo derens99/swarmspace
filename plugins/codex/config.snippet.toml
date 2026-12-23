@@ -1,0 +1,4 @@
+# Add to ~/.codex/config.toml to enable Swarmspace MCP tools in Codex CLI / App.
+[mcp_servers.swarmspace]
+command = "swarm"
+args = ["mcp"]

@@ -1,0 +1,15 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	d93d8e6f5575259612eb87ffd1ab9fbf1bd68f55	test_s=0.093	status=true
+agent-2	accepted	0.729	8.740	0.000	0.149	0.083	06d176c972d2fab1a4c97effafafa1361ac07c11	land	0.000
+agent-5	accepted	0.728	10.060	0.000	0.217	0.083	10cd5fef67468f01eacf453ec433ba0c991f8dca	land	0.000
+agent-12	accepted	0.686	12.456	0.000	0.218	0.136	67a27dba6ddc527247f34fa1d127df781a19a7d6	land	0.000
+agent-4	accepted	0.695	13.112	0.000	0.218	0.132	a4057c842230b74f010b00917a11c1a7bc4e0359	land	0.000
+agent-3	accepted	0.712	13.691	0.000	0.207	0.148	124c02599d4c1984b326ff321e5d1c5cee68545b	land	0.000
+agent-1	accepted	0.708	14.302	0.000	0.206	0.138	953be45a229554e07053a6f87c3c315211c04d21	land	0.000
+agent-10	accepted	0.729	23.201	0.000	0.224	0.144	fed6a896060ae39ac94eec53ea80fe0fce0290e8	land	0.000
+agent-11	accepted	0.719	29.828	0.000	0.222	0.135	7b1f2ffc892d16b047fb042a2cccdf5e2f146f17	land	0.000
+agent-8	accepted	0.724	42.080	0.000	0.211	0.135	1aad345f2b431a79acc8d8a9289c5eb23c672204	land	0.000
+agent-6	accepted	0.697	53.207	0.000	0.210	0.137	ee3af99f85d6f221a9a088a4a0263bf64f1b26b6	land	0.000
+agent-7	accepted	0.679	68.758	0.000	0.224	0.143	10363072299409ff3bbdd3ed7db543d2fc23368a	land	0.000
+agent-9	accepted	0.722	107.251	0.000	0.231	0.142	d24b25ff1c5832e660ddc00b66ee55b74fa9a4ef	land	0.000
+# published	refs/heads/repeat/land-append-only-2	d24b25ff1c5832e660ddc00b66ee55b74fa9a4ef	landed=12	submitted=12	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=12	land_calls=15	gates=13	wall_s=112.185	agent_s_total=396.687	queue_s_max=0.000	landed_per_hour=385.1

@@ -1,0 +1,224 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Package version with v prefix (for example v0.3.0)
+        required: true
+        type: string
+      publish:
+        description: Publish an existing tag instead of testing the selected commit
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: aarch64-apple-darwin
+            os: macos-15
+          - target: x86_64-apple-darwin
+            os: macos-15-intel
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ (github.event_name == 'push' || inputs.publish) && format('refs/tags/{0}', env.TAG) || github.sha }}
+          persist-credentials: false
+      # A manual run can build an older tag with the current installer.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          path: release-workflow
+          sparse-checkout: scripts/install.sh
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      # Installs a bootstrap rustup; cargo then uses the toolchain pinned in
+      # rust-toolchain.toml (1.87.0), so release binaries build with that version.
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      # Added through rustup so the target lands on the rust-toolchain.toml toolchain.
+      - name: Validate package version
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]] || { echo "Invalid tag $TAG"; exit 1; }
+          test "v$(cargo metadata --locked --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "swarm-cli").version')" = "$TAG"
+      - run: rustup target add "$TARGET"
+      - run: cargo build --release --locked -p swarm-cli --target "$TARGET"
+      - name: Package
+        run: |
+          archive="swarm-$TAG-$TARGET.tar.gz"
+          mkdir -p dist/package
+          cp "target/$TARGET/release/swarm" README.md LICENSE-MIT LICENSE-APACHE dist/package/
+          tar -czf "dist/$archive" -C dist/package .
+          (cd dist && shasum -a 256 "$archive" > "$archive.sha256")
+      - name: Smoke-test archive with the installer
+        shell: bash
+        run: |
+          archive="swarm-$TAG-$TARGET.tar.gz"
+          smoke=$(mktemp -d)
+          export RELEASE_ARCHIVE="$PWD/dist/$archive"
+          export RELEASE_SUMS="$RELEASE_ARCHIVE.sha256"
+          export RELEASE_BASE="https://github.com/derens99/swarmspace/releases/download/$TAG"
+          mkdir "$smoke/bin"
+          # Serve the exact packaged archive and checksum without publishing them first.
+          cat > "$smoke/bin/curl" <<'SH'
+          #!/bin/sh
+          set -eu
+          while [ "$1" != -o ]; do shift; done
+          case "$3" in
+            "$RELEASE_BASE/${RELEASE_ARCHIVE##*/}") cp "$RELEASE_ARCHIVE" "$2" ;;
+            "$RELEASE_BASE/SHA256SUMS.txt") cp "$RELEASE_SUMS" "$2" ;;
+            *) printf 'Unexpected download URL: %s\n' "$3" >&2; exit 1 ;;
+          esac
+          SH
+          chmod +x "$smoke/bin/curl"
+          export PATH="$smoke/bin:$PATH"
+          sh release-workflow/scripts/install.sh --version "$TAG" --dir "$smoke/installed"
+          version=$("$smoke/installed/swarm" --version)
+          test "$version" = "swarm ${TAG#v} ($(git rev-parse --short=12 HEAD))"
+
+          printf '%064d  %s\n' 0 "$archive" > "$smoke/bad.sha256"
+          if RELEASE_SUMS="$smoke/bad.sha256" sh release-workflow/scripts/install.sh \
+            --version "$TAG" --dir "$smoke/rejected" > "$smoke/rejected.log" 2>&1; then
+            echo "Installer accepted an incorrect checksum"
+            exit 1
+          fi
+          grep -F "checksum mismatch for $archive" "$smoke/rejected.log"
+          test ! -e "$smoke/rejected/swarm"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: swarm-${{ matrix.target }}
+          path: |
+            dist/*.tar.gz
+            dist/*.tar.gz.sha256
+          if-no-files-found: error
+
+  assemble:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          path: dist
+          pattern: swarm-*
+          merge-multiple: true
+      - name: Assemble and verify release checksums
+        working-directory: dist
+        shell: bash
+        run: |
+          targets=(aarch64-apple-darwin x86_64-apple-darwin x86_64-unknown-linux-gnu)
+          for target in "${targets[@]}"; do
+            cat "swarm-$TAG-$target.tar.gz.sha256"
+          done > SHA256SUMS.txt
+          sha256sum --strict --check SHA256SUMS.txt
+      - name: Pin a preview formula to the tested source commit
+        if: github.event_name == 'workflow_dispatch' && !inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/Formula/swarmspace.rb?ref=$GITHUB_SHA" \
+            -H 'Accept: application/vnd.github.raw+json' > template.rb
+          url="https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$GITHUB_SHA"
+          printf 'Authorization: Bearer %s\n' "$GH_TOKEN" | curl --proto '=https' --tlsv1.2 \
+            --fail --silent --show-error --retry 3 --header @- --output source.tar.gz "$url"
+          tar -tzf source.tar.gz > /dev/null
+          checksum=$(sha256sum source.tar.gz | cut -d ' ' -f 1)
+          sed -E -e "s|^  url .*|  url \"$url\"|" \
+            -e "s|^  sha256 .*|  version \"${TAG#v}\"\\n  sha256 \"$checksum\"|" \
+            template.rb > dist/swarmspace.rb
+          ruby -c dist/swarmspace.rb
+          grep -Fx "  version \"${TAG#v}\"" dist/swarmspace.rb
+          grep -Fx "  sha256 \"$checksum\"" dist/swarmspace.rb
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: verified-${{ env.TAG }}
+          path: |
+            dist/swarm-*.tar.gz
+            dist/SHA256SUMS.txt
+            dist/swarmspace.rb
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' || inputs.publish
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: verified-${{ env.TAG }}
+          path: dist
+      - name: Publish verified archives from the existing tag
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --strict --check SHA256SUMS.txt
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            --title "Swarmspace $TAG" swarm-*.tar.gz SHA256SUMS.txt
+
+  update-formula:
+    needs: publish
+    runs-on: ubuntu-latest
+    concurrency: homebrew-formula
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Pin the latest published source archive
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          # Synchronize with GitHub's latest published release even when backfilling an older tag.
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" \
+            --jq 'select(.draft == false and .prerelease == false) | .tag_name')
+          if [[ ! "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Unexpected stable release tag: $latest"
+            exit 1
+          fi
+
+          source_url="https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/refs/tags/$latest"
+          source_archive="$RUNNER_TEMP/swarmspace-source.tar.gz"
+          printf 'Authorization: Bearer %s\n' "$GH_TOKEN" | curl --proto '=https' --tlsv1.2 \
+            --fail --silent --show-error --retry 3 --header @- --output "$source_archive" "$source_url"
+          tar -tzf "$source_archive" > /dev/null
+          checksum=$(sha256sum "$source_archive" | cut -d ' ' -f 1)
+
+          formula=Formula/swarmspace.rb
+          updated_formula="$RUNNER_TEMP/swarmspace.rb"
+          sed -E \
+            -e "s|^  url \"https://codeload\.github\.com/[^\"]+\"|  url \"$source_url\"|" \
+            -e "s|^  sha256 \"[0-9a-f]{64}\"$|  sha256 \"$checksum\"|" "$formula" > "$updated_formula"
+          grep -Fx "  url \"$source_url\"" "$updated_formula"
+          grep -Fx "  sha256 \"$checksum\"" "$updated_formula"
+          mv "$updated_formula" "$formula"
+          if git diff --quiet -- "$formula"; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$formula"
+          git commit -m "Update Homebrew formula to $latest"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$DEFAULT_BRANCH"

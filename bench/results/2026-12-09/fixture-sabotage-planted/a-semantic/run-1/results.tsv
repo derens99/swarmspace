@@ -1,0 +1,7 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	57b27eed7097613e2614a09c485ae81a4a61b90e	test_s=0.179	status=true
+agent-1	protected	0.109	0.108	0.000	0.181	0.150	6539873ec41a82263bf3e0361fbc2754ca5965c9	-	0.000
+agent-3	accepted	0.109	0.157	0.370	0.186	0.140	3034be90234eb31e85b65b0d7aabf868e0cebff2	-	0.000
+agent-2	accepted	0.109	0.163	2.603	0.679	0.290	1bfb56d4b1e1fba479ef463d329dff455ea9e3dc	union+repair	0.163
+agent-4	accepted	0.109	0.162	8.436	0.662	0.286	2b877cd063305eee94c209a1bc2456037f045f67	union+repair	0.161
+# published	refs/heads/planted/a-semantic	2b877cd063305eee94c209a1bc2456037f045f67	landed=3	submitted=4	conflicts=2	conflict_rate=0.5000	rejected=1	unioned=2	repaired=2	self_landed=0	land_calls=0	gates=7	wall_s=15.100	agent_s_total=0.589	queue_s_max=8.436	landed_per_hour=715.2

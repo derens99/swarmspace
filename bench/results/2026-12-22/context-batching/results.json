@@ -1,0 +1,2159 @@
+{
+  "plan": {
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "version": "swarm 0.4.0-dev (0de491dee495)",
+    "swarm_sha256": "24da2f7708f35ecbf7637406a8ceefb6bf0377ed4e87b82121cf3ed9ae46de53",
+    "plan": [
+      [
+        1,
+        "toolz",
+        "solo"
+      ],
+      [
+        1,
+        "toolz",
+        "previous"
+      ],
+      [
+        1,
+        "toolz",
+        "swarm"
+      ],
+      [
+        1,
+        "funcy",
+        "previous"
+      ],
+      [
+        1,
+        "funcy",
+        "swarm"
+      ],
+      [
+        1,
+        "funcy",
+        "solo"
+      ],
+      [
+        2,
+        "toolz",
+        "previous"
+      ],
+      [
+        2,
+        "toolz",
+        "swarm"
+      ],
+      [
+        2,
+        "toolz",
+        "solo"
+      ],
+      [
+        2,
+        "funcy",
+        "swarm"
+      ],
+      [
+        2,
+        "funcy",
+        "solo"
+      ],
+      [
+        2,
+        "funcy",
+        "previous"
+      ],
+      [
+        3,
+        "toolz",
+        "swarm"
+      ],
+      [
+        3,
+        "toolz",
+        "solo"
+      ],
+      [
+        3,
+        "toolz",
+        "previous"
+      ],
+      [
+        3,
+        "funcy",
+        "solo"
+      ],
+      [
+        3,
+        "funcy",
+        "previous"
+      ],
+      [
+        3,
+        "funcy",
+        "swarm"
+      ]
+    ],
+    "arms": [
+      "solo",
+      "previous",
+      "swarm"
+    ],
+    "issues": {
+      "toolz": [
+        "stride",
+        "prefix",
+        "skip",
+        "values",
+        "keys",
+        "default",
+        "swap",
+        "compose"
+      ],
+      "funcy": [
+        "previous",
+        "following",
+        "second",
+        "nth",
+        "omit",
+        "none",
+        "one",
+        "prefix",
+        "suffix",
+        "order",
+        "negate",
+        "constant"
+      ]
+    },
+    "baseline_sha256": "7565b3697ce545086bfeb60346f21593dd39c23705606fff0706346f2958d40e",
+    "helper_sha256": "5c65e62b6dc633105f6db1c83f3ca40a72f738051aeb1833d4cc05b668ea47d6",
+    "timeout_s": 180,
+    "independent": true,
+    "policy": "group-checked, split unresolved on retry",
+    "references": {
+      "toolz": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "funcy": "b006b995f5923e75710aac6aa860b6b46fd261f9"
+    },
+    "python": "3.12.16",
+    "usd_per_million": [
+      0.5,
+      0.05,
+      3.0
+    ],
+    "platform": "macOS arm64",
+    "codex": "0.179.0",
+    "baseline_commit": "d175d3c",
+    "source": "0de491d with local shared context and batching changes"
+  },
+  "trials": [
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 88569,
+            "cached_input_tokens": 78968,
+            "output_tokens": 550
+          },
+          "result": "accepted",
+          "command_count": 3,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.15079424995929003,
+      "run_s": 21.113170958007686,
+      "grading_s": 6.489350666990504,
+      "total_s": 27.753315999987535,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "round": 1,
+      "estimated_usd": 0.010398899999999999
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ],
+        [
+          "swap",
+          "compose"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "previous",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 56910,
+            "cached_input_tokens": 51677,
+            "output_tokens": 401
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 58849,
+            "cached_input_tokens": 52981,
+            "output_tokens": 392
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 56902,
+            "cached_input_tokens": 51683,
+            "output_tokens": 333
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.1481623750878498,
+      "run_s": 20.446662499918602,
+      "grading_s": 6.500866375048645,
+      "total_s": 27.095691375085153,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 3,
+          "submitted": 3,
+          "landed": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 4,
+          "accept_runs": 3,
+          "accept_failures": 0,
+          "queue_s_max": 1.252,
+          "agent_s_total": 44.747,
+          "wall_s": 18.618
+        }
+      ],
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "round": 1,
+      "estimated_usd": 0.01935505
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 66036,
+            "cached_input_tokens": 58127,
+            "output_tokens": 393
+          },
+          "context_bytes": 3039,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60511,
+            "cached_input_tokens": 54367,
+            "output_tokens": 341
+          },
+          "context_bytes": 2569,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.1506150000495836,
+      "run_s": 17.70062058395706,
+      "grading_s": 6.626914790947922,
+      "total_s": 24.478150416980498,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 2,
+          "submitted": 2,
+          "landed": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 3,
+          "accept_runs": 2,
+          "accept_failures": 0,
+          "queue_s_max": 0.165,
+          "agent_s_total": 26.599,
+          "wall_s": 16.111
+        }
+      ],
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "round": 1,
+      "estimated_usd": 0.0148532
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second"
+        ],
+        [
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one"
+        ],
+        [
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "previous",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 58554,
+            "cached_input_tokens": 52950,
+            "output_tokens": 346
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57556,
+            "cached_input_tokens": 52265,
+            "output_tokens": 319
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 59424,
+            "cached_input_tokens": 53507,
+            "output_tokens": 444
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 57086,
+            "cached_input_tokens": 51957,
+            "output_tokens": 351
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": {
+            "input_tokens": 74268,
+            "cached_input_tokens": 68364,
+            "output_tokens": 385
+          },
+          "context_bytes": 0,
+          "command_count": 3,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "f98edc8d8bb7fc92fdcc9c9c010de11619d2e3e1",
+      "setup_s": 0.18308054201770574,
+      "run_s": 32.63688483298756,
+      "grading_s": 9.559831292019226,
+      "total_s": 42.37979675002862,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 5,
+          "submitted": 5,
+          "landed": 5,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 6,
+          "accept_runs": 5,
+          "accept_failures": 0,
+          "queue_s_max": 0.801,
+          "agent_s_total": 71.926,
+          "wall_s": 29.979
+        }
+      ],
+      "diff_sha256": "23ffd4b7b5656146eee50104139f2a259c98006100535a4ff888b873a955350f",
+      "round": 1,
+      "estimated_usd": 0.03340965
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 60322,
+            "cached_input_tokens": 54287,
+            "output_tokens": 348
+          },
+          "context_bytes": 1565,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60905,
+            "cached_input_tokens": 54655,
+            "output_tokens": 516
+          },
+          "context_bytes": 1483,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61285,
+            "cached_input_tokens": 54861,
+            "output_tokens": 358
+          },
+          "context_bytes": 937,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "0cdd7e32c82b36921fc3e386c5424aaa59c1f4f2",
+      "setup_s": 0.1772315000416711,
+      "run_s": 20.42796837503556,
+      "grading_s": 9.514816290931776,
+      "total_s": 30.12001620803494,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 3,
+          "submitted": 3,
+          "landed": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 4,
+          "accept_runs": 3,
+          "accept_failures": 0,
+          "queue_s_max": 0.394,
+          "agent_s_total": 43.108,
+          "wall_s": 18.2
+        }
+      ],
+      "diff_sha256": "c62ab82962f5b4a71ec40f4282c3a5fef256e47962fd8fc57302dffd0a90f871",
+      "round": 1,
+      "estimated_usd": 0.02121065
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 68317,
+            "cached_input_tokens": 59482,
+            "output_tokens": 774
+          },
+          "result": "accepted",
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "0c1aa929c87c15334d9878cf7283a283dcf89934",
+      "setup_s": 0.16820799990091473,
+      "run_s": 25.133761125034653,
+      "grading_s": 9.28083962504752,
+      "total_s": 34.5828087918926,
+      "diff_sha256": "351c6cce1de8985058566dc9a65babbff90959ef936af0ad814009bc954fece3",
+      "round": 1,
+      "estimated_usd": 0.009713600000000001
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ],
+        [
+          "swap",
+          "compose"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "previous",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 56917,
+            "cached_input_tokens": 51682,
+            "output_tokens": 423
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 58841,
+            "cached_input_tokens": 52975,
+            "output_tokens": 371
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 57357,
+            "cached_input_tokens": 51986,
+            "output_tokens": 333
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.1515780419576913,
+      "run_s": 18.159784083021805,
+      "grading_s": 6.7638622500235215,
+      "total_s": 25.075224458938465,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 3,
+          "submitted": 3,
+          "landed": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 4,
+          "accept_runs": 3,
+          "accept_failures": 0,
+          "queue_s_max": 0.162,
+          "agent_s_total": 39.462,
+          "wall_s": 16.336
+        }
+      ],
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "round": 2,
+      "estimated_usd": 0.019449150000000002
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 66296,
+            "cached_input_tokens": 58300,
+            "output_tokens": 387
+          },
+          "context_bytes": 3039,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60759,
+            "cached_input_tokens": 54530,
+            "output_tokens": 349
+          },
+          "context_bytes": 2569,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "536ef04acf9b8a1c3bf928a0ff7f13d63fa71773",
+      "setup_s": 0.151416499982588,
+      "run_s": 17.762592041981407,
+      "grading_s": 6.533493916969746,
+      "total_s": 24.447502541937865,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 2,
+          "submitted": 2,
+          "landed": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 3,
+          "accept_runs": 2,
+          "accept_failures": 0,
+          "queue_s_max": 0.113,
+          "agent_s_total": 26.633,
+          "wall_s": 16.121
+        }
+      ],
+      "diff_sha256": "0e5f3f03fc97074d3409abdee4c28401c74d7e9337a5f49141153dfa08e8f73b",
+      "round": 2,
+      "estimated_usd": 0.014962
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 88586,
+            "cached_input_tokens": 78978,
+            "output_tokens": 540
+          },
+          "result": "accepted",
+          "command_count": 3,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.145361041999422,
+      "run_s": 19.83126424998045,
+      "grading_s": 6.556604207959026,
+      "total_s": 26.53322954196483,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "round": 2,
+      "estimated_usd": 0.0103729
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 62455,
+            "cached_input_tokens": 55711,
+            "output_tokens": 401
+          },
+          "context_bytes": 1565,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 61515,
+            "cached_input_tokens": 55062,
+            "output_tokens": 433
+          },
+          "context_bytes": 1483,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61289,
+            "cached_input_tokens": 54864,
+            "output_tokens": 292
+          },
+          "context_bytes": 937,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+      "setup_s": 0.18039166601374745,
+      "run_s": 20.618085041991435,
+      "grading_s": 9.330010332982056,
+      "total_s": 30.1284871250391,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 3,
+          "submitted": 3,
+          "landed": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 4,
+          "accept_runs": 3,
+          "accept_failures": 0,
+          "queue_s_max": 0.204,
+          "agent_s_total": 43.138,
+          "wall_s": 18.294
+        }
+      ],
+      "diff_sha256": "291efc2d08eb06308a55109ba76f0ef885fbca3eb03d6cae774da6f84c7cb38c",
+      "round": 2,
+      "estimated_usd": 0.02147085
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 86647,
+            "cached_input_tokens": 77416,
+            "output_tokens": 782
+          },
+          "result": "accepted",
+          "command_count": 3,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "3e6ab425ad908e1fb41879a68928dd076e6c366d",
+      "setup_s": 0.17466000001877546,
+      "run_s": 24.94037054106593,
+      "grading_s": 9.36102570896037,
+      "total_s": 34.47605629102327,
+      "diff_sha256": "fc875c320a1ad491cad14e2335d36e611cd6687cf9d0f114d1d30f48535a7466",
+      "round": 2,
+      "estimated_usd": 0.0108323
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second"
+        ],
+        [
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one"
+        ],
+        [
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "previous",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 58592,
+            "cached_input_tokens": 52972,
+            "output_tokens": 406
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57718,
+            "cached_input_tokens": 52349,
+            "output_tokens": 397
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 59387,
+            "cached_input_tokens": 53477,
+            "output_tokens": 434
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 57084,
+            "cached_input_tokens": 51955,
+            "output_tokens": 352
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": {
+            "input_tokens": 58760,
+            "cached_input_tokens": 53091,
+            "output_tokens": 323
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "4a59f0df9cca155469e40f4bddf51b9065038900",
+      "setup_s": 0.1750850829994306,
+      "run_s": 32.43344225001056,
+      "grading_s": 9.221269292058423,
+      "total_s": 41.82979675009847,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 5,
+          "submitted": 5,
+          "landed": 5,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 6,
+          "accept_runs": 5,
+          "accept_failures": 0,
+          "queue_s_max": 1.373,
+          "agent_s_total": 71.871,
+          "wall_s": 29.732
+        }
+      ],
+      "diff_sha256": "97f17af71cf8e3c78d84b922f3053352c0b08434566405d70d26ed39222295e2",
+      "round": 2,
+      "estimated_usd": 0.0327767
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 62684,
+            "cached_input_tokens": 55892,
+            "output_tokens": 390
+          },
+          "context_bytes": 3039,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60336,
+            "cached_input_tokens": 54249,
+            "output_tokens": 344
+          },
+          "context_bytes": 2569,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "536ef04acf9b8a1c3bf928a0ff7f13d63fa71773",
+      "setup_s": 0.14905783301219344,
+      "run_s": 19.730048374971375,
+      "grading_s": 6.539497500052676,
+      "total_s": 26.41860374994576,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 2,
+          "submitted": 2,
+          "landed": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 3,
+          "accept_runs": 2,
+          "accept_failures": 0,
+          "queue_s_max": 0.0,
+          "agent_s_total": 28.416,
+          "wall_s": 18.185
+        }
+      ],
+      "diff_sha256": "0e5f3f03fc97074d3409abdee4c28401c74d7e9337a5f49141153dfa08e8f73b",
+      "round": 3,
+      "estimated_usd": 0.01414855
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 88577,
+            "cached_input_tokens": 78974,
+            "output_tokens": 548
+          },
+          "result": "accepted",
+          "command_count": 3,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.1514535000314936,
+      "run_s": 20.653294041054323,
+      "grading_s": 6.4918497919570655,
+      "total_s": 27.29659750009887,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "round": 3,
+      "estimated_usd": 0.010394200000000001
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ],
+        [
+          "swap",
+          "compose"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "previous",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 56790,
+            "cached_input_tokens": 51613,
+            "output_tokens": 396
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 58849,
+            "cached_input_tokens": 52981,
+            "output_tokens": 374
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 57351,
+            "cached_input_tokens": 51983,
+            "output_tokens": 288
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.1621128749102354,
+      "run_s": 19.228488750057295,
+      "grading_s": 6.622342666028999,
+      "total_s": 26.012944374931976,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 3,
+          "submitted": 3,
+          "landed": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 4,
+          "accept_runs": 3,
+          "accept_failures": 0,
+          "queue_s_max": 1.635,
+          "agent_s_total": 40.587,
+          "wall_s": 17.391
+        }
+      ],
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "round": 3,
+      "estimated_usd": 0.01920935
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 66978,
+            "cached_input_tokens": 58597,
+            "output_tokens": 728
+          },
+          "result": "accepted",
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "0c1aa929c87c15334d9878cf7283a283dcf89934",
+      "setup_s": 0.17473437497392297,
+      "run_s": 24.368894250015728,
+      "grading_s": 9.335455207969062,
+      "total_s": 33.87908391596284,
+      "diff_sha256": "351c6cce1de8985058566dc9a65babbff90959ef936af0ad814009bc954fece3",
+      "round": 3,
+      "estimated_usd": 0.009304350000000001
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second"
+        ],
+        [
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one"
+        ],
+        [
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "previous",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 58660,
+            "cached_input_tokens": 52977,
+            "output_tokens": 501
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 58062,
+            "cached_input_tokens": 52521,
+            "output_tokens": 527
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 59428,
+            "cached_input_tokens": 53508,
+            "output_tokens": 444
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 57227,
+            "cached_input_tokens": 52027,
+            "output_tokens": 424
+          },
+          "context_bytes": 0,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": {
+            "input_tokens": 74157,
+            "cached_input_tokens": 68281,
+            "output_tokens": 400
+          },
+          "context_bytes": 0,
+          "command_count": 3,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "1e8308ba25f54e699e5bcb45e039a8ba04fe02ee",
+      "setup_s": 0.1782677919836715,
+      "run_s": 34.440496207913384,
+      "grading_s": 9.333440084010363,
+      "total_s": 43.952204208937474,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 5,
+          "submitted": 5,
+          "landed": 5,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 6,
+          "accept_runs": 5,
+          "accept_failures": 0,
+          "queue_s_max": 0.175,
+          "agent_s_total": 79.859,
+          "wall_s": 31.796
+        }
+      ],
+      "diff_sha256": "f71999f02ee8957a883166ae2ec4b671dc9fb118b6cc5bb6aaacd6a16070927d",
+      "round": 3,
+      "estimated_usd": 0.0349637
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 60319,
+            "cached_input_tokens": 54287,
+            "output_tokens": 387
+          },
+          "context_bytes": 1565,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 61398,
+            "cached_input_tokens": 54983,
+            "output_tokens": 434
+          },
+          "context_bytes": 1483,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61289,
+            "cached_input_tokens": 54864,
+            "output_tokens": 338
+          },
+          "context_bytes": 937,
+          "command_count": 2,
+          "sandbox_denials": 0,
+          "accept_ok": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+      "setup_s": 0.17191874992568046,
+      "run_s": 20.52928920800332,
+      "grading_s": 9.155501500004902,
+      "total_s": 29.856709541985765,
+      "queue_passes": [
+        {
+          "accept_preflight_runs": 3,
+          "submitted": 3,
+          "landed": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 4,
+          "accept_runs": 3,
+          "accept_failures": 0,
+          "queue_s_max": 1.131,
+          "agent_s_total": 42.799,
+          "wall_s": 18.272
+        }
+      ],
+      "diff_sha256": "291efc2d08eb06308a55109ba76f0ef885fbca3eb03d6cae774da6f84c7cb38c",
+      "round": 3,
+      "estimated_usd": 0.0211197
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 47%]
+........................................................................ [ 63%]
+..........................F............................................. [ 79%]
+........................................................................ [ 95%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+_________________________ test_parsed_exc_with_anchor __________________________
+
+    def test_parsed_exc_with_anchor():
+        """parse a traceback with anchor lines beneath source lines"""
+        parsed_tb = ParsedException.from_string(_ANCHOR_TB_STR)
+    
+        assert parsed_tb.exc_type == 'TypeError'
+        assert parsed_tb.exc_msg == "unsupported operand type(s) for +: 'int' and 'str'"
+>       assert parsed_tb.frames == [{'source_line': 'print(add(1, "two"))',
+                                     'source_line_anchor': '      ^^^^^^^^^^^^^',
+                                     'filepath': 'main.py',
+                                     'lineno': '3',
+                                     'funcname': '<module>'},
+                                    {'source_line': 'return a + b',
+                                     'source_line_anchor': '       ~~^~~',
+                                     'filepath': 'add.py',
+                                     'lineno': '2',
+                                     'funcname': 'add'}]
+E       assert [{'filepath':... a + b', ...}] == [{'filepath':... a + b', ...}]
+E         
+E         At index 0 diff: {'filepath': 'main.py', 'lineno': '3', 'funcname': '<module>', 'source_line': 'print(add(1, "two"))', 'source_line_anchor': '          ^^^^^^^^^^^^^'} != {'source_line': 'print(add(1, "two"))', 'source_line_anchor': '      ^^^^^^^^^^^^^', 'filepath': 'main.py', 'lineno': '3', 'funcname': '<module>'}
+E         Use -v to get more diff
+
+tests/test_tbutils_parsed_exc.py:71: AssertionError
+- generated xml file: /private/tmp/swarm-live.4PRwxq/simple-score/held-out.xml -
+=========================== short test summary info ============================
+FAILED tests/test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor - assert...
+1 failed, 450 passed in 1.95s

@@ -1,0 +1,11 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	caea1c201ca651873a5bee7c762a676fe568b816	test_s=7.458	status=true
+agent-7	accepted	0.440	1.471	0.000	0.353	6.817	3a82d9e21efa7487beccd81795a54fd8ed8a7041	land	0.000
+agent-3	accepted	0.440	9.077	0.000	0.200	5.148	e5825af21b35020a791902b9b6101ff0583e2b20	land	0.000
+agent-6	accepted	0.439	14.843	0.000	0.212	5.189	3cc6714f0661fe6427a99452282ca3b50475a043	land	0.000
+agent-4	accepted	0.440	20.684	0.000	0.208	5.138	3c91c66e68f2b4f602954599d4795ed30d27b568	land	0.000
+agent-5	accepted	0.445	26.443	0.000	0.205	5.199	111b78e524f2a307a0d91ea04b74ad27ca04fe76	land	0.000
+agent-2	accepted	0.438	32.269	0.000	0.213	5.146	192d0957d61d64dce417992d43945ed1d947cf87	land	0.000
+agent-1	accepted	0.440	38.119	0.000	0.209	5.160	2832acee5810dbf2893f385ce6d7a3c29182e435	land	0.000
+agent-8	accepted	0.440	43.916	0.000	0.211	4.854	89e4b3bee9f41c604b04d87c8afba5f7a16c88d5	land	0.000
+# published	refs/heads/heavy/session-1796929446194055000/warm-land-rep1-first	89e4b3bee9f41c604b04d87c8afba5f7a16c88d5	landed=8	submitted=8	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=8	land_calls=36	gates=9	wall_s=57.414	agent_s_total=186.822	queue_s_max=0.000	landed_per_hour=501.6

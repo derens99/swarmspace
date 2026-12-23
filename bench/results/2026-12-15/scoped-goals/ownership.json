@@ -1,0 +1,55 @@
+[
+  {
+    "mode": "original",
+    "exit_code": 1,
+    "outcomes": [
+      "accepted",
+      "conflict"
+    ],
+    "changed": [
+      "crates/swarm-queue/src/run_results.rs"
+    ],
+    "checks": {
+      "gate": true,
+      "example": false,
+      "hidden": false,
+      "public": false
+    }
+  },
+  {
+    "mode": "scoped",
+    "exit_code": 0,
+    "outcomes": [
+      "accepted",
+      "accepted"
+    ],
+    "changed": [
+      "crates/swarm-queue/src/dag.rs",
+      "crates/swarm-queue/src/run_results.rs"
+    ],
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true,
+      "public": true
+    }
+  },
+  {
+    "mode": "queue",
+    "exit_code": 0,
+    "outcomes": [
+      "accepted",
+      "accepted"
+    ],
+    "changed": [
+      "crates/swarm-queue/src/dag.rs",
+      "crates/swarm-queue/src/run_results.rs"
+    ],
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true,
+      "public": true
+    }
+  }
+]

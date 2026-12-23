@@ -1,0 +1,907 @@
+{
+  "plan": {
+    "model": "reference",
+    "effort": "medium",
+    "version": "swarm 0.4.0-dev (1e65a51f8a44)",
+    "swarm_sha256": "76063b7bd5ef1f19b48a188b567d18e41d40d0de94d0af194c28c471f3b3f729",
+    "plan": [
+      [
+        1,
+        "click",
+        "solo"
+      ],
+      [
+        1,
+        "click",
+        "script"
+      ],
+      [
+        1,
+        "click",
+        "swarm"
+      ],
+      [
+        1,
+        "marshmallow",
+        "script"
+      ],
+      [
+        1,
+        "marshmallow",
+        "swarm"
+      ],
+      [
+        1,
+        "marshmallow",
+        "solo"
+      ],
+      [
+        1,
+        "packaging",
+        "swarm"
+      ],
+      [
+        1,
+        "packaging",
+        "solo"
+      ],
+      [
+        1,
+        "packaging",
+        "script"
+      ],
+      [
+        1,
+        "platformdirs",
+        "solo"
+      ],
+      [
+        1,
+        "platformdirs",
+        "script"
+      ],
+      [
+        1,
+        "platformdirs",
+        "swarm"
+      ],
+      [
+        1,
+        "sqlparse",
+        "script"
+      ],
+      [
+        1,
+        "sqlparse",
+        "swarm"
+      ],
+      [
+        1,
+        "sqlparse",
+        "solo"
+      ]
+    ],
+    "helper_sha256": "dfbc11d7a1ab892de8ab02d301ac0b54d1f67795c48c0336ce8dd15b543764c8",
+    "timeout_s": 180,
+    "references": {
+      "click": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+      "marshmallow": "7240ff4b476c59f89475dabd92b5ba6d7ed74f10",
+      "packaging": "1869612f6ee7c1a6c04be78ac66e9341390687a7",
+      "platformdirs": "e14feb17b19750987a9a90f3ed84c34e05c4f80a",
+      "sqlparse": "a3a63b53873f3a3058a6955db694049cfcc187bf"
+    },
+    "python": "3.12.16"
+  },
+  "trials": [
+    {
+      "project": "click",
+      "arm": "solo",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-echo",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+      "setup_s": 0.23255045898258686,
+      "run_s": 6.958266083034687,
+      "grading_s": 3.0937404580181465,
+      "total_s": 10.284557041944936
+    },
+    {
+      "project": "click",
+      "arm": "script",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "1-sentinel",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-metavar",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-deprecated",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-echo",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+      "setup_s": 0.23581683402881026,
+      "run_s": 11.082425375003368,
+      "grading_s": 2.978031291044317,
+      "total_s": 14.296273624990135
+    },
+    {
+      "project": "click",
+      "arm": "swarm",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "replay",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-4",
+          "usage": null
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+      "setup_s": 0.23370670794975013,
+      "run_s": 19.706445417017676,
+      "grading_s": 3.0549259160179645,
+      "total_s": 22.99507808301132
+    },
+    {
+      "project": "marshmallow",
+      "arm": "script",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-nullable",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "1-labels",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-enum",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-nullable",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-required",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "7240ff4b476c59f89475dabd92b5ba6d7ed74f10",
+      "setup_s": 0.1827521250816062,
+      "run_s": 7.994889457942918,
+      "grading_s": 2.3313981250394136,
+      "total_s": 10.509039791068062
+    },
+    {
+      "project": "marshmallow",
+      "arm": "swarm",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "replay",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-2",
+          "usage": null
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "7240ff4b476c59f89475dabd92b5ba6d7ed74f10",
+      "setup_s": 0.19238325010519475,
+      "run_s": 18.272883499972522,
+      "grading_s": 2.735906166024506,
+      "total_s": 21.20117300003767
+    },
+    {
+      "project": "marshmallow",
+      "arm": "solo",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-nullable",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "2-nullable",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "7240ff4b476c59f89475dabd92b5ba6d7ed74f10",
+      "setup_s": 0.19325241702608764,
+      "run_s": 5.2309435829520226,
+      "grading_s": 2.8018277080263942,
+      "total_s": 8.226023750030436
+    },
+    {
+      "project": "packaging",
+      "arm": "swarm",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "replay",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": null
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "1869612f6ee7c1a6c04be78ac66e9341390687a7",
+      "setup_s": 0.2757610420230776,
+      "run_s": 11.294761499972083,
+      "grading_s": 2.286790542071685,
+      "total_s": 13.857313125045039
+    },
+    {
+      "project": "packaging",
+      "arm": "solo",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-build",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-build",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "1869612f6ee7c1a6c04be78ac66e9341390687a7",
+      "setup_s": 0.24696729192510247,
+      "run_s": 4.39562237507198,
+      "grading_s": 2.1363854579394683,
+      "total_s": 6.778975208988413
+    },
+    {
+      "project": "packaging",
+      "arm": "script",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-build",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "1-license",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-separator",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-lock",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-build",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "1869612f6ee7c1a6c04be78ac66e9341390687a7",
+      "setup_s": 0.24007370800245553,
+      "run_s": 6.448877917020582,
+      "grading_s": 2.3140959580196068,
+      "total_s": 9.003047666978091
+    },
+    {
+      "project": "platformdirs",
+      "arm": "solo",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-drive",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-drive",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "e14feb17b19750987a9a90f3ed84c34e05c4f80a",
+      "setup_s": 0.17187362490221858,
+      "run_s": 5.000748334103264,
+      "grading_s": 2.3260968329850584,
+      "total_s": 7.498718958930112
+    },
+    {
+      "project": "platformdirs",
+      "arm": "script",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-drive",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "1-carriage",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-bare",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-linebreak",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-drive",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "e14feb17b19750987a9a90f3ed84c34e05c4f80a",
+      "setup_s": 0.1535402920562774,
+      "run_s": 8.04531895800028,
+      "grading_s": 2.567561791976914,
+      "total_s": 10.766421084059402
+    },
+    {
+      "project": "platformdirs",
+      "arm": "swarm",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "replay",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": null
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "e14feb17b19750987a9a90f3ed84c34e05c4f80a",
+      "setup_s": 0.1619642919395119,
+      "run_s": 11.575054500019178,
+      "grading_s": 2.3046772080706432,
+      "total_s": 14.04169608396478
+    },
+    {
+      "project": "sqlparse",
+      "arm": "script",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-trigger",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "1-extension",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-spaces",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-ordering",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-trigger",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "a3a63b53873f3a3058a6955db694049cfcc187bf",
+      "setup_s": 0.282573250005953,
+      "run_s": 6.957904958981089,
+      "grading_s": 2.3783421660773456,
+      "total_s": 9.618820416973904
+    },
+    {
+      "project": "sqlparse",
+      "arm": "swarm",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "replay",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": null
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "a3a63b53873f3a3058a6955db694049cfcc187bf",
+      "setup_s": 0.16219979210291058,
+      "run_s": 10.261986249941401,
+      "grading_s": 3.1328859999775887,
+      "total_s": 13.557072084047832
+    },
+    {
+      "project": "sqlparse",
+      "arm": "solo",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-trigger",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-trigger",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "a3a63b53873f3a3058a6955db694049cfcc187bf",
+      "setup_s": 0.18140662496443838,
+      "run_s": 5.657421375042759,
+      "grading_s": 2.1845050409901887,
+      "total_s": 8.023333083023317
+    }
+  ]
+}

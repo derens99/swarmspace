@@ -1,0 +1,110 @@
+{
+  "gate_s": 2.0,
+  "reps": 3,
+  "results": {
+    "check-land": {
+      "off": {
+        "wall_s": 26.284150999999838,
+        "gates": 10,
+        "landed": 6,
+        "tasks": 6,
+        "check_land_rejections": 0,
+        "wall_min": 26.028520040999865,
+        "wall_max": 26.35042058399995
+      },
+      "on": {
+        "wall_s": 18.993425624998054,
+        "gates": 7,
+        "landed": 6,
+        "tasks": 6,
+        "check_land_rejections": 3,
+        "wall_min": 18.97768158398685,
+        "wall_max": 19.18908458398073
+      }
+    },
+    "check-train": {
+      "off": {
+        "wall_s": 35.93787979197805,
+        "gates": 13,
+        "landed": 6,
+        "tasks": 6,
+        "check_land_rejections": 0,
+        "wall_min": 34.62404870800674,
+        "wall_max": 43.0295307910128
+      },
+      "on": {
+        "wall_s": 7.33908133400837,
+        "gates": 2,
+        "landed": 6,
+        "tasks": 6,
+        "check_land_rejections": 3,
+        "wall_min": 7.326355541998055,
+        "wall_max": 7.441755292005837
+      }
+    },
+    "flake": {
+      "off": {
+        "wall_s": 16.434582500020042,
+        "gates": 7,
+        "landed": 4,
+        "tasks": 6,
+        "flakes_caught": 0,
+        "flake_reruns": 0,
+        "wall_min": 16.390604084008373,
+        "wall_max": 16.607078125001863
+      },
+      "on": {
+        "wall_s": 20.729741833987646,
+        "gates": 9,
+        "landed": 6,
+        "tasks": 6,
+        "flakes_caught": 2,
+        "flake_reruns": 2,
+        "wall_min": 20.712580166000407,
+        "wall_max": 20.966707042010967
+      }
+    },
+    "flake-real-failures": {
+      "off": {
+        "wall_s": 16.542478957999265,
+        "gates": 7,
+        "landed": 4,
+        "tasks": 6,
+        "flake_reruns": 0,
+        "wall_min": 16.451870291988598,
+        "wall_max": 16.568190209014574
+      },
+      "on": {
+        "wall_s": 18.577447416988434,
+        "gates": 8,
+        "landed": 4,
+        "tasks": 6,
+        "flake_reruns": 1,
+        "wall_min": 18.473958957998548,
+        "wall_max": 18.902893833001144
+      }
+    },
+    "accept": {
+      "off": {
+        "wall_s": 16.67899158401997,
+        "gates": 7,
+        "landed": 6,
+        "tasks": 6,
+        "wrong_work_landed": 2,
+        "accept_failures": 0,
+        "wall_min": 16.580536458990537,
+        "wall_max": 16.72589570801938
+      },
+      "on": {
+        "wall_s": 16.824020667001605,
+        "gates": 7,
+        "landed": 4,
+        "tasks": 6,
+        "wrong_work_landed": 0,
+        "accept_failures": 2,
+        "wall_min": 16.8107877500006,
+        "wall_max": 17.005754957994213
+      }
+    }
+  }
+}

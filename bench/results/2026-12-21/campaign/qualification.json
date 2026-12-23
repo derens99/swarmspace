@@ -1,0 +1,212 @@
+{
+  "click": {
+    "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+    "reference": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+    "before": {
+      "controls": true,
+      "public": {
+        "echo": false,
+        "deprecated": false,
+        "metavar": false,
+        "sentinel": false
+      },
+      "hidden": {
+        "echo": false,
+        "deprecated": false,
+        "metavar": false,
+        "sentinel": false
+      }
+    },
+    "after": {
+      "controls": true,
+      "public": {
+        "echo": true,
+        "deprecated": true,
+        "metavar": true,
+        "sentinel": true
+      },
+      "hidden": {
+        "echo": true,
+        "deprecated": true,
+        "metavar": true,
+        "sentinel": true
+      }
+    },
+    "fingerprint": "9fe006a6d190d78785779c33652b5f8a3b857011d4274d7302305c04f93ece45"
+  },
+  "marshmallow": {
+    "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+    "reference": "7240ff4b476c59f89475dabd92b5ba6d7ed74f10",
+    "before": {
+      "controls": true,
+      "public": {
+        "nullable": false,
+        "required": false,
+        "labels": false,
+        "enum": false
+      },
+      "hidden": {
+        "nullable": false,
+        "required": false,
+        "labels": false,
+        "enum": false
+      }
+    },
+    "after": {
+      "controls": true,
+      "public": {
+        "nullable": true,
+        "required": true,
+        "labels": true,
+        "enum": true
+      },
+      "hidden": {
+        "nullable": true,
+        "required": true,
+        "labels": true,
+        "enum": true
+      }
+    },
+    "fingerprint": "eced7f7eeb4dfa62e0f99984b404332fc18b054edcde09d9ffc843b8ca61a313"
+  },
+  "packaging": {
+    "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+    "reference": "1869612f6ee7c1a6c04be78ac66e9341390687a7",
+    "before": {
+      "controls": true,
+      "public": {
+        "build": false,
+        "license": false,
+        "separator": false,
+        "lock": false
+      },
+      "hidden": {
+        "build": false,
+        "license": false,
+        "separator": false,
+        "lock": false
+      }
+    },
+    "after": {
+      "controls": true,
+      "public": {
+        "build": true,
+        "license": true,
+        "separator": true,
+        "lock": true
+      },
+      "hidden": {
+        "build": true,
+        "license": true,
+        "separator": true,
+        "lock": true
+      }
+    },
+    "fingerprint": "e1d0e86fd5b64a1bc7706fd94a4db5b8e685bc608245beabebc9a165b26855cb"
+  },
+  "platformdirs": {
+    "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+    "reference": "e14feb17b19750987a9a90f3ed84c34e05c4f80a",
+    "before": {
+      "controls": true,
+      "public": {
+        "drive": false,
+        "bare": false,
+        "carriage": false,
+        "linebreak": false
+      },
+      "hidden": {
+        "drive": false,
+        "bare": false,
+        "carriage": false,
+        "linebreak": false
+      }
+    },
+    "after": {
+      "controls": true,
+      "public": {
+        "drive": true,
+        "bare": true,
+        "carriage": true,
+        "linebreak": true
+      },
+      "hidden": {
+        "drive": true,
+        "bare": true,
+        "carriage": true,
+        "linebreak": true
+      }
+    },
+    "fingerprint": "edba9270a35a4065827cef52459a8c876b47f847f344fa08541c197c51cdf3fa"
+  },
+  "sqlparse": {
+    "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+    "reference": "a3a63b53873f3a3058a6955db694049cfcc187bf",
+    "before": {
+      "controls": true,
+      "public": {
+        "trigger": false,
+        "spaces": false,
+        "ordering": false,
+        "extension": false
+      },
+      "hidden": {
+        "trigger": false,
+        "spaces": false,
+        "ordering": false,
+        "extension": false
+      }
+    },
+    "after": {
+      "controls": true,
+      "public": {
+        "trigger": true,
+        "spaces": true,
+        "ordering": true,
+        "extension": true
+      },
+      "hidden": {
+        "trigger": true,
+        "spaces": true,
+        "ordering": true,
+        "extension": true
+      }
+    },
+    "fingerprint": "c23907e882516385e6c0fc0833203dbd4df6649475c7008332cf85bc3f4d6e97"
+  },
+  "click-original": {
+    "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+    "reference": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+    "before": {
+      "controls": true,
+      "public": {
+        "echo": false,
+        "deprecated": false,
+        "metavar": false,
+        "sentinel": false
+      },
+      "hidden": {
+        "echo": false,
+        "deprecated": false,
+        "metavar": false,
+        "sentinel": false
+      }
+    },
+    "after": {
+      "controls": true,
+      "public": {
+        "echo": true,
+        "deprecated": true,
+        "metavar": true,
+        "sentinel": true
+      },
+      "hidden": {
+        "echo": true,
+        "deprecated": true,
+        "metavar": true,
+        "sentinel": true
+      }
+    },
+    "fingerprint": "06b2d84df30a38b39040cc4013854503132dc563e2226989c86d2aa7c32f53f3"
+  }
+}

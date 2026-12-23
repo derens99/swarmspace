@@ -1,0 +1,2914 @@
+[
+  {
+    "rep": 1,
+    "arm": "experiment-4",
+    "seconds": 85.61,
+    "changed": [
+      "boltons/iterutils.py",
+      "boltons/strutils.py",
+      "boltons/tableutils.py"
+    ],
+    "status": 1,
+    "tip": "39e33cbc09f9d9407603611940643450b87b4976",
+    "codes": {
+      "B01": 0,
+      "private-B01": 0,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 1,
+      "private-B03": 1,
+      "B05": 1,
+      "private-B05": 1,
+      "B06": 0,
+      "private-B06": 1,
+      "B18": 1,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "public": [
+      "B01",
+      "B02",
+      "B06"
+    ],
+    "solved": [
+      "B01",
+      "B02"
+    ],
+    "reports": [],
+    "units": 1213370,
+    "input": 288468,
+    "cached": 207340,
+    "output": 3895,
+    "calls": 4,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment",
+      "repair"
+    ],
+    "initial_codes": {
+      "B01": 0,
+      "private-B01": 0,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 1,
+      "private-B03": 1,
+      "B05": 1,
+      "private-B05": 1,
+      "B06": 0,
+      "private-B06": 1,
+      "B18": 1,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "initial_tip": "39e33cbc09f9d9407603611940643450b87b4976",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 0,
+          "id": "B01",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B01",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 0,
+          "id": "B01",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B01",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B01": [],
+      "B02": [],
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ],
+      "B05": [
+        "test_us_timezone_dst_fold",
+        "test_us_timezone_fromutc_sets_fold"
+      ],
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ],
+      "B18": [
+        "test_write_returns_byte_count",
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_write_returns_character_count",
+        "test_relative_backwards_seek_uses_character_position",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "misses": {
+      "B01": [],
+      "B02": [],
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ],
+      "B05": [
+        "test_us_timezone_dst_fold",
+        "test_us_timezone_fromutc_sets_fold"
+      ],
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ],
+      "B18": [
+        "test_write_returns_byte_count",
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_write_returns_character_count",
+        "test_relative_backwards_seek_uses_character_position",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 28.19,
+        "returncode": 0,
+        "input": 119557,
+        "cached": 97456,
+        "output": 959,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 366416,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 28.84,
+        "returncode": 0,
+        "input": 27028,
+        "cached": 13445,
+        "output": 1281,
+        "reasoning": 79,
+        "turns": 1,
+        "known": true,
+        "units": 213325,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 30.03,
+        "returncode": 0,
+        "input": 46114,
+        "cached": 27323,
+        "output": 1318,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 281133,
+        "cache_write": 0
+      },
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 13.11,
+        "returncode": 0,
+        "input": 95769,
+        "cached": 69116,
+        "output": 337,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 352496,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B01",
+        "author": 0,
+        "code": 0,
+        "sha256": "5120b72e9b973ad660197a7c0bc3d571f71688499761b4bb9178571a04dfa92e"
+      },
+      {
+        "id": "B02",
+        "author": 0,
+        "code": 1,
+        "sha256": "668ef0235307e8e9e0925dc460b150ac58bd00ccc585d37ea459d4ea03e04769"
+      },
+      {
+        "id": "B03",
+        "author": 0,
+        "code": 1,
+        "sha256": "934d55931a881034ead13823e5406ed2459760e5371ed75130ec07e791b1ed51"
+      },
+      {
+        "id": "B06",
+        "author": 0,
+        "code": 1,
+        "sha256": "832a7401f02dc34b2e1a92a7560a500e153685d8a2535c9075567ae89a39b0e3"
+      },
+      {
+        "id": "B18",
+        "author": 0,
+        "code": 1,
+        "sha256": "926650af1c9b6ddda3d72152bf70f7d4b0f054884ab5a91cfb747bbac92b1de9"
+      },
+      {
+        "id": "B01",
+        "author": 1,
+        "code": 0,
+        "sha256": "0a0dc823af2b269ebda95a23afded99b8a4fe007e7a1b6aece2c7ebd13d80cd7"
+      },
+      {
+        "id": "B02",
+        "author": 1,
+        "code": 1,
+        "sha256": "d3e7ff8db8ab9a50400d53d488428c5921a0c3d9c39f8a058854315cc6a51952"
+      },
+      {
+        "id": "B03",
+        "author": 1,
+        "code": 1,
+        "sha256": "039d5e723db4a10714691b1102503259960c5dff031bbbb97798eaad83e92c17"
+      },
+      {
+        "id": "B05",
+        "author": 1,
+        "code": 0,
+        "sha256": "4ee0df4a6ee73b215ed8a427670c675b743f74b3ba201cef4607a301d69e293d"
+      },
+      {
+        "id": "B06",
+        "author": 1,
+        "code": 1,
+        "sha256": "a8f87b69c2c082f532a469ad28689beb87851b9db2ee185127f7d233d35e2977"
+      },
+      {
+        "id": "B18",
+        "author": 1,
+        "code": 1,
+        "sha256": "a5e688ef43cf2cea7e2b2fc58bf6e927f8cdd0fa82b20fce230943d8e8c51c00"
+      }
+    ]
+  },
+  {
+    "rep": 18,
+    "arm": "challenge-4",
+    "seconds": 73.2,
+    "changed": [
+      "boltons/ioutils.py"
+    ],
+    "status": 0,
+    "tip": "696cebf774120cf5f3d5ee7c43c156f83f06ed04",
+    "codes": {
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "public": [
+      "B18"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 849788,
+    "input": 315879,
+    "cached": 270578,
+    "output": 2524,
+    "calls": 4,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment",
+      "repair"
+    ],
+    "initial_codes": {
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "initial_tip": "1a8799a2f3b6fbbfed5a3b61d08ed35e169f23f0",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 0,
+          "id": "B18",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B18": [
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "misses": {
+      "B18": [
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 24.79,
+        "returncode": 0,
+        "input": 107766,
+        "cached": 97310,
+        "output": 664,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 235070,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 19.87,
+        "returncode": 0,
+        "input": 59462,
+        "cached": 42973,
+        "output": 747,
+        "reasoning": 189,
+        "turns": 1,
+        "known": true,
+        "units": 245213,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 15.32,
+        "returncode": 0,
+        "input": 45272,
+        "cached": 36623,
+        "output": 460,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 146113,
+        "cache_write": 0
+      },
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 20.66,
+        "returncode": 0,
+        "input": 103379,
+        "cached": 93672,
+        "output": 653,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 223392,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B18",
+        "author": 0,
+        "code": 0,
+        "sha256": "85a8524cd7273e202926f26d3cc16ffbf827e176d4ae71b5e258918d8552d336"
+      },
+      {
+        "id": "B18",
+        "author": 1,
+        "code": 1,
+        "sha256": "a0fe3253ea8d8d2a2ff676df0a4e72fa81b58585522bc38cc2fb8e906078067c"
+      }
+    ]
+  },
+  {
+    "rep": 18,
+    "arm": "confirm-4",
+    "seconds": 71.35,
+    "changed": [
+      "boltons/ioutils.py"
+    ],
+    "status": 0,
+    "tip": "82611d5d7c16a04f3df06376253c133d85d76980",
+    "codes": {
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "public": [
+      "B18"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 813054,
+    "input": 364449,
+    "cached": 328304,
+    "output": 2466,
+    "calls": 4,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment",
+      "repair"
+    ],
+    "initial_codes": {
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "initial_tip": "3f16ccce2c6952d53775a88c23208ebe82d4e636",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 0,
+          "id": "B18",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B18": [
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "misses": {
+      "B18": [
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 25.86,
+        "returncode": 0,
+        "input": 127211,
+        "cached": 116670,
+        "output": 672,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 255680,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 19.81,
+        "returncode": 0,
+        "input": 76104,
+        "cached": 68110,
+        "output": 724,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 184250,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 16.55,
+        "returncode": 0,
+        "input": 75813,
+        "cached": 67940,
+        "output": 540,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 173670,
+        "cache_write": 0
+      },
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 18.09,
+        "returncode": 0,
+        "input": 85321,
+        "cached": 75584,
+        "output": 530,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 199454,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B18",
+        "author": 0,
+        "code": 0,
+        "sha256": "1e3df0f6bc43ba5320cdb1d4abe44f12bc6b3e3a0646095576c72155992b085a"
+      },
+      {
+        "id": "B18",
+        "author": 1,
+        "code": 1,
+        "sha256": "7e79a029038f8d7fca8da9e1b832c1ddafb05904e9e3d2ff3d91d88afc68b0cd"
+      }
+    ]
+  },
+  {
+    "rep": 18,
+    "arm": "focused-4",
+    "seconds": 73.73,
+    "changed": [
+      "boltons/ioutils.py"
+    ],
+    "status": 0,
+    "tip": "ac0a103b1a4190b02a24f15a2d8ad5ed330a9cd4",
+    "codes": {
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "public": [
+      "B18"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 893829,
+    "input": 260885,
+    "cached": 202319,
+    "output": 2117,
+    "calls": 4,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment",
+      "repair"
+    ],
+    "initial_codes": {
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "initial_tip": "c4341d104ae34ef28d01ab395ad9c392cf39250f",
+    "probes": [
+      [
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B18": [
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "misses": {
+      "B18": [
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 19.99,
+        "returncode": 0,
+        "input": 88829,
+        "cached": 69758,
+        "output": 640,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 292468,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 2.84,
+        "returncode": 0,
+        "input": 12828,
+        "cached": 0,
+        "output": 7,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 128630,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 23.39,
+        "returncode": 0,
+        "input": 57907,
+        "cached": 49359,
+        "output": 888,
+        "reasoning": 311,
+        "turns": 1,
+        "known": true,
+        "units": 179239,
+        "cache_write": 0
+      },
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 22.69,
+        "returncode": 0,
+        "input": 101321,
+        "cached": 83202,
+        "output": 582,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 293492,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B18",
+        "author": 1,
+        "code": 1,
+        "sha256": "5f467239e596be3c3eecba7039d07b687b281be044c9f5b4cb27d7afdbda7799"
+      }
+    ]
+  },
+  {
+    "rep": 18,
+    "arm": "retry-4",
+    "seconds": 26.55,
+    "changed": [
+      "boltons/ioutils.py"
+    ],
+    "status": 0,
+    "tip": "73fd45fb894284861380fb8f04b89bea2ba3bd85",
+    "codes": {
+      "B18": 0,
+      "private-B18": 0,
+      "gate": 0
+    },
+    "public": [
+      "B18"
+    ],
+    "solved": [
+      "B18"
+    ],
+    "reports": [],
+    "units": 234534,
+    "input": 107243,
+    "cached": 96794,
+    "output": 665,
+    "calls": 1,
+    "roles": [
+      "repair"
+    ],
+    "initial_codes": {
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "initial_tip": "05a2cf44fce789b04fd1bcace701854b29edf416",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 0,
+          "id": "B18",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B18": [
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "misses": {
+      "B18": []
+    },
+    "meters": [
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 19.07,
+        "returncode": 0,
+        "input": 107243,
+        "cached": 96794,
+        "output": 665,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 234534,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B18",
+        "author": 0,
+        "code": 0,
+        "sha256": "85a8524cd7273e202926f26d3cc16ffbf827e176d4ae71b5e258918d8552d336"
+      },
+      {
+        "id": "B18",
+        "author": 1,
+        "code": 1,
+        "sha256": "a0fe3253ea8d8d2a2ff676df0a4e72fa81b58585522bc38cc2fb8e906078067c"
+      }
+    ]
+  },
+  {
+    "arm": "interrupted",
+    "rep": 2,
+    "reason": "invalid experiment array before repair",
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 37.44,
+        "returncode": 0,
+        "input": 209598,
+        "cached": 186234,
+        "output": 1225,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 481124,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 5.21,
+        "returncode": 0,
+        "input": 27031,
+        "cached": 22148,
+        "output": 72,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 74578,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 31.38,
+        "returncode": 0,
+        "input": 66697,
+        "cached": 54157,
+        "output": 1437,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 251407,
+        "cache_write": 0
+      }
+    ],
+    "units": 807109
+  },
+  {
+    "rep": 3,
+    "arm": "challenge-4",
+    "seconds": 70.91,
+    "changed": [
+      "boltons/tbutils.py"
+    ],
+    "status": 0,
+    "tip": "35ef8f20e95830846e97b2c7d8d9015f5bbb1a60",
+    "codes": {
+      "B03": 0,
+      "private-B03": 1,
+      "gate": 0
+    },
+    "public": [
+      "B03"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 915758,
+    "input": 338418,
+    "cached": 287158,
+    "output": 2320,
+    "calls": 4,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment",
+      "repair"
+    ],
+    "initial_codes": {
+      "B03": 0,
+      "private-B03": 1,
+      "gate": 0
+    },
+    "initial_tip": "7796307b76f62422866553836f07de34154462d7",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ]
+    },
+    "misses": {
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 20.97,
+        "returncode": 0,
+        "input": 82731,
+        "cached": 65403,
+        "output": 598,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 268583,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 13.9,
+        "returncode": 0,
+        "input": 62069,
+        "cached": 53589,
+        "output": 468,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 161789,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 21.05,
+        "returncode": 0,
+        "input": 95909,
+        "cached": 87270,
+        "output": 728,
+        "reasoning": 97,
+        "turns": 1,
+        "known": true,
+        "units": 210060,
+        "cache_write": 0
+      },
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 21.72,
+        "returncode": 0,
+        "input": 97709,
+        "cached": 80896,
+        "output": 526,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 275326,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B03",
+        "author": 0,
+        "code": 1,
+        "sha256": "e981aa12e2d8bf5d919fb3985c0801e3db2777661300f85b8bde9452c05a1d59"
+      }
+    ]
+  },
+  {
+    "rep": 3,
+    "arm": "experiment-4",
+    "seconds": 115.1,
+    "changed": [
+      "boltons/ioutils.py",
+      "boltons/iterutils.py",
+      "boltons/strutils.py",
+      "boltons/tableutils.py",
+      "boltons/tbutils.py"
+    ],
+    "status": 1,
+    "tip": "151637f6fbe57c6ba6a6d9b051a242a9328fa8c5",
+    "codes": {
+      "B01": 0,
+      "private-B01": 1,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 0,
+      "private-B03": 1,
+      "B05": 1,
+      "private-B05": 1,
+      "B06": 0,
+      "private-B06": 1,
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "public": [
+      "B01",
+      "B02",
+      "B03",
+      "B06",
+      "B18"
+    ],
+    "solved": [
+      "B02"
+    ],
+    "reports": [],
+    "units": 1064883,
+    "input": 366775,
+    "cached": 317463,
+    "output": 5086,
+    "calls": 4,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment",
+      "repair"
+    ],
+    "initial_codes": {
+      "B01": 0,
+      "private-B01": 0,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 1,
+      "private-B03": 1,
+      "B05": 1,
+      "private-B05": 1,
+      "B06": 0,
+      "private-B06": 1,
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "initial_tip": "df22f1dd1d2616cfbb14606738afdc48278b7f6f",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B01",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B01",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B06",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B18",
+          "outcome": "pass",
+          "repeat": null
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 0,
+          "id": "B01",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 0,
+          "code": 0,
+          "id": "B02",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B01",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B02",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B06",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B18",
+          "outcome": "pass",
+          "repeat": null
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B01": [],
+      "B02": [],
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ],
+      "B05": [
+        "test_us_timezone_dst_fold",
+        "test_us_timezone_fromutc_sets_fold"
+      ],
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ],
+      "B18": [
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_relative_backwards_seek_uses_character_position",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "misses": {
+      "B01": [
+        "test_backoff_constant_factor"
+      ],
+      "B02": [],
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ],
+      "B05": [
+        "test_us_timezone_dst_fold",
+        "test_us_timezone_fromutc_sets_fold"
+      ],
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ],
+      "B18": [
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_relative_backwards_seek_uses_character_position",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 47.63,
+        "returncode": 0,
+        "input": 190147,
+        "cached": 175332,
+        "output": 1759,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 411432,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 23.97,
+        "returncode": 0,
+        "input": 27033,
+        "cached": 13445,
+        "output": 1085,
+        "reasoning": 77,
+        "turns": 1,
+        "known": true,
+        "units": 203575,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 28.16,
+        "returncode": 0,
+        "input": 13448,
+        "cached": 8704,
+        "output": 1415,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 126894,
+        "cache_write": 0
+      },
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 23.08,
+        "returncode": 0,
+        "input": 136147,
+        "cached": 119982,
+        "output": 827,
+        "reasoning": 30,
+        "turns": 1,
+        "known": true,
+        "units": 322982,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B01",
+        "author": 0,
+        "code": 1,
+        "sha256": "ccd44b6722b9f963063b8a3c2f3f1c76cdd7b4068abeb95263866eac6bb078dd"
+      },
+      {
+        "id": "B02",
+        "author": 0,
+        "code": 1,
+        "sha256": "6d83b312baa356bd55b88806eb71b49397430adc30cb2a6d5b4d67ba5351bcc6"
+      },
+      {
+        "id": "B03",
+        "author": 0,
+        "code": 1,
+        "sha256": "2d41f35a67fa277e06c0710bc2f8f8f44e49f15cdc7d1738784f9d4610712b95"
+      },
+      {
+        "id": "B05",
+        "author": 0,
+        "code": 0,
+        "sha256": "8cd3d16a662e6b7bff7b35fb0872e20974a0aa91f0ac7c6c27c2f3b48838c78f"
+      },
+      {
+        "id": "B06",
+        "author": 0,
+        "code": 1,
+        "sha256": "10d63d795c67c059df0b39b2201cee6eafe149fdf3ea9a429c203f509ca98f68"
+      },
+      {
+        "id": "B18",
+        "author": 0,
+        "code": 1,
+        "sha256": "2086045c68692658b35275d323d806fb089cfd89831ebac34e050849b0f5fb45"
+      },
+      {
+        "id": "B01",
+        "author": 1,
+        "code": 0,
+        "sha256": "a18b260068b08b99511d4af960deb6754ceee9d7f98340a63fbcd1ba28bf22fd"
+      },
+      {
+        "id": "B02",
+        "author": 1,
+        "code": 1,
+        "sha256": "41c6e65697cb5dd734347d9d3611209e44f097af5f39e96937d7dc73c1629174"
+      },
+      {
+        "id": "B03",
+        "author": 1,
+        "code": 1,
+        "sha256": "9e147637dd24e1ec8673cacddd1109e12199c97d43a4825d75dbea49fc8e487d"
+      },
+      {
+        "id": "B05",
+        "author": 1,
+        "code": 0,
+        "sha256": "e83474a1c5820ccbf661ae3d3dfb5c9782c8675cf5feebcf44eb21745c243965"
+      },
+      {
+        "id": "B06",
+        "author": 1,
+        "code": 1,
+        "sha256": "ef22e26606e239d74eb82695f967cec5586fcb8078f1954148e3c3d3b6abf04c"
+      },
+      {
+        "id": "B18",
+        "author": 1,
+        "code": 0,
+        "sha256": "3f71276b033b0588bd76524638b1602e06c4d7ab990e2564db6f60c8cc0a7c2a"
+      }
+    ]
+  },
+  {
+    "rep": 3,
+    "arm": "focused-4",
+    "seconds": 33.98,
+    "changed": [
+      "boltons/tbutils.py"
+    ],
+    "status": 0,
+    "tip": "6cf6c8ea59b79c1ef4d32b3f2a463d145d77699a",
+    "codes": {
+      "B03": 0,
+      "private-B03": 1,
+      "gate": 0
+    },
+    "public": [
+      "B03"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 474451,
+    "input": 133869,
+    "cached": 100221,
+    "output": 755,
+    "calls": 3,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment"
+    ],
+    "initial_codes": {
+      "B03": 0,
+      "private-B03": 1,
+      "gate": 0
+    },
+    "initial_tip": "6cf6c8ea59b79c1ef4d32b3f2a463d145d77699a",
+    "probes": [
+      [],
+      []
+    ],
+    "initial_misses": {
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ]
+    },
+    "misses": {
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 21.16,
+        "returncode": 0,
+        "input": 94960,
+        "cached": 78604,
+        "output": 646,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 274464,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 8.67,
+        "returncode": 0,
+        "input": 25995,
+        "cached": 12913,
+        "output": 102,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 148833,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 2.94,
+        "returncode": 0,
+        "input": 12914,
+        "cached": 8704,
+        "output": 7,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 51154,
+        "cache_write": 0
+      }
+    ],
+    "reference": []
+  },
+  {
+    "rep": 3,
+    "arm": "replay-4",
+    "seconds": 32.26,
+    "changed": [
+      "boltons/ioutils.py",
+      "boltons/iterutils.py",
+      "boltons/strutils.py",
+      "boltons/tableutils.py"
+    ],
+    "status": 1,
+    "tip": "2d5c3bdb118cf6bbb14bbd13f6cd0989b38159e5",
+    "codes": {
+      "B01": 0,
+      "private-B01": 0,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 1,
+      "private-B03": 1,
+      "B05": 1,
+      "private-B05": 1,
+      "B06": 0,
+      "private-B06": 1,
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "public": [
+      "B01",
+      "B02",
+      "B06",
+      "B18"
+    ],
+    "solved": [
+      "B01",
+      "B02"
+    ],
+    "reports": [],
+    "units": 289426,
+    "input": 116454,
+    "cached": 99346,
+    "output": 380,
+    "calls": 1,
+    "roles": [
+      "repair"
+    ],
+    "initial_codes": {
+      "B01": 0,
+      "private-B01": 0,
+      "B02": 0,
+      "private-B02": 0,
+      "B03": 1,
+      "private-B03": 1,
+      "B05": 1,
+      "private-B05": 1,
+      "B06": 0,
+      "private-B06": 1,
+      "B18": 0,
+      "private-B18": 1,
+      "gate": 0
+    },
+    "initial_tip": "2d5c3bdb118cf6bbb14bbd13f6cd0989b38159e5",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B01",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B01",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B06",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B18",
+          "outcome": "pass",
+          "repeat": null
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B01",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B18",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B01",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B02",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B06",
+          "outcome": "pass",
+          "repeat": null
+        },
+        {
+          "author": 1,
+          "code": 0,
+          "id": "B18",
+          "outcome": "pass",
+          "repeat": null
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B01": [],
+      "B02": [],
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ],
+      "B05": [
+        "test_us_timezone_dst_fold",
+        "test_us_timezone_fromutc_sets_fold"
+      ],
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ],
+      "B18": [
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_relative_backwards_seek_uses_character_position",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "misses": {
+      "B01": [],
+      "B02": [],
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ],
+      "B05": [
+        "test_us_timezone_dst_fold",
+        "test_us_timezone_fromutc_sets_fold"
+      ],
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ],
+      "B18": [
+        "test_buffered_writer_flush",
+        "test_buffer_write_rollover_uses_byte_count",
+        "test_relative_backwards_seek_uses_character_position",
+        "test_negative_destination_rejected_without_moving"
+      ]
+    },
+    "meters": [
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 17.12,
+        "returncode": 0,
+        "input": 116454,
+        "cached": 99346,
+        "output": 380,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 289426,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B01",
+        "author": 0,
+        "code": 1,
+        "sha256": "ccd44b6722b9f963063b8a3c2f3f1c76cdd7b4068abeb95263866eac6bb078dd"
+      },
+      {
+        "id": "B02",
+        "author": 0,
+        "code": 1,
+        "sha256": "6d83b312baa356bd55b88806eb71b49397430adc30cb2a6d5b4d67ba5351bcc6"
+      },
+      {
+        "id": "B03",
+        "author": 0,
+        "code": 1,
+        "sha256": "2d41f35a67fa277e06c0710bc2f8f8f44e49f15cdc7d1738784f9d4610712b95"
+      },
+      {
+        "id": "B05",
+        "author": 0,
+        "code": 0,
+        "sha256": "8cd3d16a662e6b7bff7b35fb0872e20974a0aa91f0ac7c6c27c2f3b48838c78f"
+      },
+      {
+        "id": "B06",
+        "author": 0,
+        "code": 1,
+        "sha256": "10d63d795c67c059df0b39b2201cee6eafe149fdf3ea9a429c203f509ca98f68"
+      },
+      {
+        "id": "B18",
+        "author": 0,
+        "code": 1,
+        "sha256": "2086045c68692658b35275d323d806fb089cfd89831ebac34e050849b0f5fb45"
+      },
+      {
+        "id": "B01",
+        "author": 1,
+        "code": 0,
+        "sha256": "a18b260068b08b99511d4af960deb6754ceee9d7f98340a63fbcd1ba28bf22fd"
+      },
+      {
+        "id": "B02",
+        "author": 1,
+        "code": 1,
+        "sha256": "41c6e65697cb5dd734347d9d3611209e44f097af5f39e96937d7dc73c1629174"
+      },
+      {
+        "id": "B03",
+        "author": 1,
+        "code": 1,
+        "sha256": "9e147637dd24e1ec8673cacddd1109e12199c97d43a4825d75dbea49fc8e487d"
+      },
+      {
+        "id": "B05",
+        "author": 1,
+        "code": 0,
+        "sha256": "e83474a1c5820ccbf661ae3d3dfb5c9782c8675cf5feebcf44eb21745c243965"
+      },
+      {
+        "id": "B06",
+        "author": 1,
+        "code": 1,
+        "sha256": "ef22e26606e239d74eb82695f967cec5586fcb8078f1954148e3c3d3b6abf04c"
+      },
+      {
+        "id": "B18",
+        "author": 1,
+        "code": 0,
+        "sha256": "3f71276b033b0588bd76524638b1602e06c4d7ab990e2564db6f60c8cc0a7c2a"
+      }
+    ]
+  },
+  {
+    "rep": 3,
+    "arm": "retry-4",
+    "seconds": 27.83,
+    "changed": [
+      "boltons/tbutils.py"
+    ],
+    "status": 0,
+    "tip": "a6e08990fb3218cb4e04c47fb63b8ff3d95fa7eb",
+    "codes": {
+      "B03": 0,
+      "private-B03": 1,
+      "gate": 0
+    },
+    "public": [
+      "B03"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 209303,
+    "input": 98768,
+    "cached": 90403,
+    "output": 705,
+    "calls": 1,
+    "roles": [
+      "repair"
+    ],
+    "initial_codes": {
+      "B03": 0,
+      "private-B03": 1,
+      "gate": 0
+    },
+    "initial_tip": "efff443327ab7ad0b34be9863ff383b77d8fcf8c",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B03",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ]
+    },
+    "misses": {
+      "B03": [
+        "test_parsed_exc_with_anchor"
+      ]
+    },
+    "meters": [
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 20.72,
+        "returncode": 0,
+        "input": 98768,
+        "cached": 90403,
+        "output": 705,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 209303,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B03",
+        "author": 0,
+        "code": 1,
+        "sha256": "e981aa12e2d8bf5d919fb3985c0801e3db2777661300f85b8bde9452c05a1d59"
+      }
+    ]
+  },
+  {
+    "rep": 5,
+    "arm": "challenge-4",
+    "seconds": 74.47,
+    "changed": [
+      "boltons/timeutils.py"
+    ],
+    "status": 0,
+    "tip": "316995aa2b6cfe9bd5d50d58bec4ea637f7be58c",
+    "codes": {
+      "B05": 0,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "public": [
+      "B05"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 843220,
+    "input": 317645,
+    "cached": 275070,
+    "output": 2848,
+    "calls": 4,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment",
+      "repair"
+    ],
+    "initial_codes": {
+      "B05": 0,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "initial_tip": "316995aa2b6cfe9bd5d50d58bec4ea637f7be58c",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B05": [
+        "test_us_timezone_fromutc_sets_fold"
+      ]
+    },
+    "misses": {
+      "B05": [
+        "test_us_timezone_fromutc_sets_fold"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 29.74,
+        "returncode": 0,
+        "input": 107218,
+        "cached": 99844,
+        "output": 897,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 218434,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 24.96,
+        "returncode": 0,
+        "input": 81782,
+        "cached": 72304,
+        "output": 836,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 208884,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 27.15,
+        "returncode": 0,
+        "input": 80129,
+        "cached": 71159,
+        "output": 855,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 203609,
+        "cache_write": 0
+      },
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 10.43,
+        "returncode": 0,
+        "input": 48516,
+        "cached": 31763,
+        "output": 260,
+        "reasoning": 21,
+        "turns": 1,
+        "known": true,
+        "units": 212293,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B05",
+        "author": 0,
+        "code": 1,
+        "sha256": "391e4a7c5220b5fb3e1f72adb795661953e08dfe22a98e7eebf6847708418ffb"
+      },
+      {
+        "id": "B05",
+        "author": 1,
+        "code": 1,
+        "sha256": "1266d0f081f9b12c1702e90cb2174e25bfdf0dd1163cc906c4e1b21e79204394"
+      }
+    ]
+  },
+  {
+    "rep": 5,
+    "arm": "focused-4",
+    "seconds": 39.15,
+    "changed": [
+      "boltons/timeutils.py"
+    ],
+    "status": 0,
+    "tip": "1cbcbc8e3fb7a0e32531e19775165999e87db4cf",
+    "codes": {
+      "B05": 0,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "public": [
+      "B05"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 532817,
+    "input": 186665,
+    "cached": 157087,
+    "output": 1599,
+    "calls": 3,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment"
+    ],
+    "initial_codes": {
+      "B05": 0,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "initial_tip": "1cbcbc8e3fb7a0e32531e19775165999e87db4cf",
+    "probes": [
+      [],
+      []
+    ],
+    "initial_misses": {
+      "B05": [
+        "test_us_timezone_fromutc_sets_fold"
+      ]
+    },
+    "misses": {
+      "B05": [
+        "test_us_timezone_fromutc_sets_fold"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 18.65,
+        "returncode": 0,
+        "input": 93531,
+        "cached": 77451,
+        "output": 572,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 266851,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 16.86,
+        "returncode": 0,
+        "input": 12889,
+        "cached": 8704,
+        "output": 788,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 89954,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 13.27,
+        "returncode": 0,
+        "input": 80245,
+        "cached": 70932,
+        "output": 239,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 176012,
+        "cache_write": 0
+      }
+    ],
+    "reference": []
+  },
+  {
+    "rep": 5,
+    "arm": "retry-4",
+    "seconds": 20.75,
+    "changed": [
+      "boltons/timeutils.py"
+    ],
+    "status": 0,
+    "tip": "d7d9cfc83d30f8380ec4a3a1014608305b6ebe63",
+    "codes": {
+      "B05": 0,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "public": [
+      "B05"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 154612,
+    "input": 65702,
+    "cached": 57412,
+    "output": 286,
+    "calls": 1,
+    "roles": [
+      "repair"
+    ],
+    "initial_codes": {
+      "B05": 0,
+      "private-B05": 1,
+      "gate": 0
+    },
+    "initial_tip": "d7d9cfc83d30f8380ec4a3a1014608305b6ebe63",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B05",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B05": [
+        "test_us_timezone_fromutc_sets_fold"
+      ]
+    },
+    "misses": {
+      "B05": [
+        "test_us_timezone_fromutc_sets_fold"
+      ]
+    },
+    "meters": [
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 13.63,
+        "returncode": 0,
+        "input": 65702,
+        "cached": 57412,
+        "output": 286,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 154612,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B05",
+        "author": 0,
+        "code": 1,
+        "sha256": "391e4a7c5220b5fb3e1f72adb795661953e08dfe22a98e7eebf6847708418ffb"
+      },
+      {
+        "id": "B05",
+        "author": 1,
+        "code": 1,
+        "sha256": "1266d0f081f9b12c1702e90cb2174e25bfdf0dd1163cc906c4e1b21e79204394"
+      }
+    ]
+  },
+  {
+    "rep": 6,
+    "arm": "challenge-4",
+    "seconds": 62.91,
+    "changed": [
+      "boltons/tableutils.py"
+    ],
+    "status": 0,
+    "tip": "b6a2441252896df9a131c6bf36e918b35eebe1c6",
+    "codes": {
+      "B06": 0,
+      "private-B06": 1,
+      "gate": 0
+    },
+    "public": [
+      "B06"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 775412,
+    "input": 299913,
+    "cached": 259002,
+    "output": 2146,
+    "calls": 4,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment",
+      "repair"
+    ],
+    "initial_codes": {
+      "B06": 0,
+      "private-B06": 1,
+      "gate": 0
+    },
+    "initial_tip": "691279a3a46ad4e7d1603950a885a3a8f2c7a902",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ]
+    },
+    "misses": {
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 22.4,
+        "returncode": 0,
+        "input": 77190,
+        "cached": 69901,
+        "output": 776,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 181591,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 13.39,
+        "returncode": 0,
+        "input": 61235,
+        "cached": 53238,
+        "output": 327,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 149558,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 14.34,
+        "returncode": 0,
+        "input": 78257,
+        "cached": 61189,
+        "output": 450,
+        "reasoning": 51,
+        "turns": 1,
+        "known": true,
+        "units": 254369,
+        "cache_write": 0
+      },
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 17.88,
+        "returncode": 0,
+        "input": 83231,
+        "cached": 74674,
+        "output": 593,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 189894,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B06",
+        "author": 0,
+        "code": 1,
+        "sha256": "bf09fa1e97e6802c2c2f33b1cfbdaa7f51f02e8c73554ea5707c1f1c82443f57"
+      },
+      {
+        "id": "B06",
+        "author": 1,
+        "code": 1,
+        "sha256": "5b0758f85d132291343a58e9beb438763a920bcd96c87bc12067f56e12fa83b1"
+      }
+    ]
+  },
+  {
+    "rep": 6,
+    "arm": "focused-4",
+    "seconds": 68.47,
+    "changed": [
+      "boltons/tableutils.py"
+    ],
+    "status": 0,
+    "tip": "72e966084c10b00429fd7011569617f9f0d496fe",
+    "codes": {
+      "B06": 0,
+      "private-B06": 1,
+      "gate": 0
+    },
+    "public": [
+      "B06"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 829296,
+    "input": 295999,
+    "cached": 248966,
+    "output": 2200,
+    "calls": 4,
+    "roles": [
+      "editor",
+      "experiment",
+      "experiment",
+      "repair"
+    ],
+    "initial_codes": {
+      "B06": 1,
+      "private-B06": 1,
+      "gate": 0
+    },
+    "initial_tip": "dcf7bcbed19b681f43b8bf43245249f9a92af87b",
+    "probes": [
+      [
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_no_headers",
+        "test_to_text_short_headers_padded"
+      ]
+    },
+    "misses": {
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ]
+    },
+    "meters": [
+      {
+        "role": "editor",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 23.74,
+        "returncode": 0,
+        "input": 106967,
+        "cached": 99890,
+        "output": 734,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 207360,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 13.91,
+        "returncode": 0,
+        "input": 73918,
+        "cached": 57158,
+        "output": 324,
+        "reasoning": 52,
+        "turns": 1,
+        "known": true,
+        "units": 240958,
+        "cache_write": 0
+      },
+      {
+        "role": "experiment",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 15.2,
+        "returncode": 0,
+        "input": 25834,
+        "cached": 12810,
+        "output": 600,
+        "reasoning": 222,
+        "turns": 1,
+        "known": true,
+        "units": 173050,
+        "cache_write": 0
+      },
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 21.24,
+        "returncode": 0,
+        "input": 89280,
+        "cached": 79108,
+        "output": 542,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 207928,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B06",
+        "author": 1,
+        "code": 1,
+        "sha256": "955c24703ea520164ed9b8e8f12e15153a4aea87e932fc50810d3645ac9189e2"
+      }
+    ]
+  },
+  {
+    "rep": 6,
+    "arm": "retry-4",
+    "seconds": 31.45,
+    "changed": [
+      "boltons/tableutils.py"
+    ],
+    "status": 0,
+    "tip": "012bc58e82837fba8efffb488272a529945f2064",
+    "codes": {
+      "B06": 0,
+      "private-B06": 1,
+      "gate": 0
+    },
+    "public": [
+      "B06"
+    ],
+    "solved": [],
+    "reports": [],
+    "units": 217220,
+    "input": 99079,
+    "cached": 90330,
+    "output": 788,
+    "calls": 1,
+    "roles": [
+      "repair"
+    ],
+    "initial_codes": {
+      "B06": 0,
+      "private-B06": 1,
+      "gate": 0
+    },
+    "initial_tip": "923cbdbb73ecc24a05a986c2cb8279e1422fba7d",
+    "probes": [
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ],
+      [
+        {
+          "author": 0,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        },
+        {
+          "author": 1,
+          "code": 1,
+          "id": "B06",
+          "outcome": "reproduced",
+          "repeat": 1
+        }
+      ]
+    ],
+    "initial_misses": {
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ]
+    },
+    "misses": {
+      "B06": [
+        "test_to_text_empty_table",
+        "test_to_text_short_headers_padded"
+      ]
+    },
+    "meters": [
+      {
+        "role": "repair",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "seconds": 23.39,
+        "returncode": 0,
+        "input": 99079,
+        "cached": 90330,
+        "output": 788,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 217220,
+        "cache_write": 0
+      }
+    ],
+    "reference": [
+      {
+        "id": "B06",
+        "author": 0,
+        "code": 1,
+        "sha256": "bf09fa1e97e6802c2c2f33b1cfbdaa7f51f02e8c73554ea5707c1f1c82443f57"
+      },
+      {
+        "id": "B06",
+        "author": 1,
+        "code": 1,
+        "sha256": "5b0758f85d132291343a58e9beb438763a920bcd96c87bc12067f56e12fa83b1"
+      }
+    ]
+  }
+]

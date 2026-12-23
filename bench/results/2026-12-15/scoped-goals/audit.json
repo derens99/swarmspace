@@ -1,0 +1,332 @@
+[
+  {
+    "pair": "S3",
+    "arm": "scoped",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "73d95db9860227cd832fe9720946840d0644729d96ab8854f1ffd13ce9a3fec8",
+    "calls": [
+      {
+        "input": 18052,
+        "cached": 0,
+        "output": 561,
+        "reasoning": 232,
+        "turns": 1,
+        "known": true,
+        "units": 208570,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 113733,
+        "cached": 92794,
+        "output": 1176,
+        "reasoning": 261,
+        "turns": 1,
+        "known": true,
+        "units": 360984,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S3",
+    "arm": "legacy",
+    "base_tests": 361,
+    "passing": 366,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "57d037c0bd86c1cafe583aa59087ec424d8309c4933bd565b6416b389e1264f8",
+    "calls": [
+      {
+        "input": 17978,
+        "cached": 0,
+        "output": 827,
+        "reasoning": 403,
+        "turns": 1,
+        "known": true,
+        "units": 221130,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 66244,
+        "cached": 48237,
+        "output": 811,
+        "reasoning": 107,
+        "turns": 1,
+        "known": true,
+        "units": 268857,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 65966,
+        "cached": 48272,
+        "output": 758,
+        "reasoning": 116,
+        "turns": 1,
+        "known": true,
+        "units": 263112,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 136544,
+        "cached": 113978,
+        "output": 1676,
+        "reasoning": 273,
+        "turns": 1,
+        "known": true,
+        "units": 423438,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S2",
+    "arm": "scoped",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "b238d43ab39edacd7e2026b45beec217d990c718a4066d62aee3329666ae9107",
+    "calls": [
+      {
+        "input": 95047,
+        "cached": 82171,
+        "output": 2243,
+        "reasoning": 991,
+        "turns": 1,
+        "known": true,
+        "units": 323081,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S2",
+    "arm": "legacy",
+    "base_tests": 361,
+    "passing": 363,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "604b95a8d419fdeeffcc094367cb2833a996e99309fb675024585ff5b3b7e5f5",
+    "calls": [
+      {
+        "input": 18000,
+        "cached": 0,
+        "output": 949,
+        "reasoning": 362,
+        "turns": 1,
+        "known": true,
+        "units": 227450,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 244648,
+        "cached": 228794,
+        "output": 3588,
+        "reasoning": 754,
+        "turns": 1,
+        "known": true,
+        "units": 566734,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 106151,
+        "cached": 86397,
+        "output": 1111,
+        "reasoning": 351,
+        "turns": 1,
+        "known": true,
+        "units": 339487,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P3",
+    "arm": "legacy",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "7d1355435d6ef10b862bb935502236b7bf1045aa3331cfa3bab7c0462ed35910",
+    "calls": [
+      {
+        "input": 19498,
+        "cached": 0,
+        "output": 672,
+        "reasoning": 188,
+        "turns": 1,
+        "known": true,
+        "units": 228580,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 51209,
+        "cached": 41310,
+        "output": 1523,
+        "reasoning": 986,
+        "turns": 1,
+        "known": true,
+        "units": 216450,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 68926,
+        "cached": 50638,
+        "output": 1613,
+        "reasoning": 949,
+        "turns": 1,
+        "known": true,
+        "units": 314168,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 48133,
+        "cached": 40417,
+        "output": 496,
+        "reasoning": 115,
+        "turns": 1,
+        "known": true,
+        "units": 142377,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P3",
+    "arm": "scoped",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "247fc963a4bc239dde6ad78dd0396a11906091a2438a5bf23de0da020baad27b",
+    "calls": [
+      {
+        "input": 19588,
+        "cached": 8576,
+        "output": 873,
+        "reasoning": 421,
+        "turns": 1,
+        "known": true,
+        "units": 162346,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 67900,
+        "cached": 58640,
+        "output": 1341,
+        "reasoning": 674,
+        "turns": 1,
+        "known": true,
+        "units": 218290,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 64066,
+        "cached": 56271,
+        "output": 481,
+        "reasoning": 43,
+        "turns": 1,
+        "known": true,
+        "units": 158271,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 108667,
+        "cached": 89075,
+        "output": 1954,
+        "reasoning": 914,
+        "turns": 1,
+        "known": true,
+        "units": 382695,
+        "role": "repair",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P4",
+    "arm": "legacy",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "a4c0e9101185ff7730bb4d375ef6b01a5300457eb8df6c21466e0fa7d640672a",
+    "calls": [
+      {
+        "input": 19451,
+        "cached": 8576,
+        "output": 909,
+        "reasoning": 404,
+        "turns": 1,
+        "known": true,
+        "units": 162776,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 67231,
+        "cached": 57871,
+        "output": 1024,
+        "reasoning": 256,
+        "turns": 1,
+        "known": true,
+        "units": 202671,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 32169,
+        "cached": 15626,
+        "output": 317,
+        "reasoning": 168,
+        "turns": 1,
+        "known": true,
+        "units": 196906,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P4",
+    "arm": "scoped",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "ac07dcfd78d2094657907c330f56eaa6c19854880a79fa28cb3cf523779aeb59",
+    "calls": [
+      {
+        "input": 67165,
+        "cached": 49303,
+        "output": 1007,
+        "reasoning": 229,
+        "turns": 1,
+        "known": true,
+        "units": 278273,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  }
+]

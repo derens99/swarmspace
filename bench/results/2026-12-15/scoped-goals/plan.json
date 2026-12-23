@@ -1,0 +1,57 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "limit_s": 360,
+  "limit_units": 2500000,
+  "bases": {
+    "Swarmspace": "2cd1622d625f2efc9de539eca0122fbae3a5ece1",
+    "Swift/Xcode app": "ccf9e020aa5bd944446cb2059ac68743771d8cb6"
+  },
+  "order": [
+    [
+      "S3",
+      "scoped"
+    ],
+    [
+      "S3",
+      "legacy"
+    ],
+    [
+      "P3",
+      "legacy"
+    ],
+    [
+      "P3",
+      "scoped"
+    ],
+    [
+      "S2",
+      "scoped"
+    ],
+    [
+      "S2",
+      "legacy"
+    ],
+    [
+      "P4",
+      "legacy"
+    ],
+    [
+      "P4",
+      "scoped"
+    ]
+  ],
+  "hashes": {
+    "legacy": "78431b41ce398956765f22ea636a1ce8e529ff382ec087bfd18191399d30200e",
+    "scoped": "666dd34eb968d95077d94261c3ca2fefe3986634376a123a11ad9ad60b775706",
+    "compare.py": "e5787cc7aac46fd5d3a20e1cb010fc2299426ea7c0f432bd9220768798195e2a",
+    "worker.py": "1a95108436db113515642dead89e9fd5d12b997de369c61634181934dc6c39d9",
+    "run.py": "67ef2aee9ee2af3ab8ed085ef2c434997bed19380fabcbeaec8f5f3eadb7f962",
+    "meter.py": "1777197e23425a805d91c22de9e3eba6baf51c4d368123d2108f40d442d59b04",
+    "test_report.py": "918c3425a9e6c15ddcee8137bbb20ade3b305033be633c1850d11df82ebfc238",
+    "cases.py": "95d8a0750f646bb3e35abeb808424d365adbf3e6d977698f2d9f2c7f2eda6f4e",
+    "test_meter.py": "acce581f3abb16f69bf7afcb6b163aea4cd787a931511be6bc34780424545d71",
+    "probes.py": "2822f93649a5851aaee4a19d97e607f70c19f5013fc76a6c9dbb4510f88eb8f6",
+    "report.py": "245a5c150977c4d2f2b7478efe6260fb097ff0017b7c018099387f5504815db0"
+  }
+}

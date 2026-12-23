@@ -1,0 +1,3 @@
+planning	task planning, dependencies, metadata and plan reports
+interface	CLI command discovery, help, option semantics and public interface consistency
+review	local review decisions, status reporting, history and Autopilot previews

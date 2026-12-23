@@ -1,0 +1,19 @@
+Act as an independent black-box test designer. Do not inspect files or invoke any tools.
+Return only a valid JSON array as your final answer. The controller saves it in cases.json.
+Generate 10 to 15 small input/output examples that distinguish a correct implementation from plausible mistakes.
+Use only statements explicitly defined by the specification. Include interactions. Avoid ambiguous assumptions.
+Each entry must be an object with exactly the keys "value" (a single-line string that follows the colon
+in either inline list) and "items" (the expected array of parsed strings). No code, markdown or commentary.
+
+Specification
+Let task authors use commas and comment-looking text inside dependency names and test IDs.
+In parse_task_frontmatter, parse both depends_on and allow_test_changes inline lists (with or without brackets)
+by splitting only on commas outside single and double quotes. Strip matching outer quotes, keep quoted spaces,
+commas, # and Unicode. Inside quotes decode backslash followed by the matching quote or another backslash,
+preserving other backslashes. An apostrophe in an unquoted word is literal. A # after whitespace outside quotes
+starts a comment, but foo#bar is literal. Ignore empty items. Drop the whole malformed inline value on an unterminated
+quoted item. Keep block lists, name, accept and runner semantics intact.
+Public example
+let (m,_) = parse_task_frontmatter("---\ndepends_on: ['a,b', plain] # note\nallow_test_changes: \"one, #two\", api#x\n---\nwork");
+assert_eq!(m.depends_on, ["a,b","plain"]);
+assert_eq!(m.allow_test_changes, ["one, #two","api#x"]);

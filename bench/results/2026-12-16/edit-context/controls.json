@@ -1,0 +1,77 @@
+{
+  "B01": {
+    "test_hash": "bc45326a2d3aca63124944684e8f44f77a989ef07a42d2437b9ebbc460467e74",
+    "source_hash": "73d243aacf78888793b10961ce9d6e66141a667ba82151fa76f6f23aae1e66b0",
+    "task": "# Boltons task B01 \u2014 Constant backoff without an explicit count\n\nUpdate `boltons/iterutils.py` so `backoff_iter` and its list-returning wrapper handle `factor=1.0` consistently. An explicit count still produces that many copies of the start value. With an inferred count, yield one value when start equals stop and raise ValueError when a constant factor cannot reach the greater stop. Preserve behavior for growing factors.",
+    "baseline": [
+      0,
+      1,
+      1
+    ],
+    "reference": [
+      0,
+      0,
+      0
+    ]
+  },
+  "B02": {
+    "test_hash": "8aa3f9e28dde1416e8bc6c0c11b838b14eb7ff38857ba9a7e87cdd41d620be18",
+    "source_hash": "bfb906e622f4e966c12df29f8cc1622e62042d5be957a2b2dc8609b065eff3ae",
+    "task": "# Boltons task B02 \u2014 Pluralize regular words ending in x\n\nUpdate `boltons/strutils.py` so `pluralize` adds `es` to regular words ending in x, including box, fox, and tax. Keep the irregular forms resolved by the existing irregular-word rules and preserve the existing count-sensitive behavior.",
+    "baseline": [
+      0,
+      1,
+      1
+    ],
+    "reference": [
+      0,
+      0,
+      0
+    ]
+  },
+  "B03": {
+    "test_hash": "8b7c6fbfa3aa0df899db09056b48977708ab2230284a966b52d812a91f3fabf4",
+    "source_hash": "4af652b9afd711b26e05b241365b6966f4cad05646f2a2cbd247b3b104e78f0b",
+    "task": "# Boltons task B03 \u2014 Round-trip traceback anchors\n\nUpdate `ParsedException` in `boltons/tbutils.py` to preserve Python traceback anchor lines containing carets and tildes beneath source lines. Store an anchor, when present, in the parsed frame's `source_line_anchor` field with its alignment relative to the normalized traceback. Render it in `to_string()` and preserve coverage for frames without source or anchors. Keep anchors aligned when the complete pasted traceback is indented.",
+    "baseline": [
+      0,
+      1,
+      1
+    ],
+    "reference": [
+      0,
+      0,
+      0
+    ]
+  },
+  "B04": {
+    "test_hash": "a89f179fd74a7280ea4a2aa588cf3479ba226f5786173f60852cb624e263e52e",
+    "source_hash": "7cc555d0aa0422269fa9af68353405f93b9eb48ab35ace2ee30df31e4435970b",
+    "task": "# Boltons task B04 \u2014 Complete Pearson type classification\n\nUpdate `Stats.pearson_type` in `boltons/statsutils.py` to classify samples whose Pearson criterion kappa falls in the remaining positive cases. Classify values between zero and one as Type IV, values equal to one to the configured precision as Type V, and values greater than one as Type VI. Preserve the existing Normal, Gamma, and negative-kappa branches.",
+    "baseline": [
+      0,
+      1,
+      1
+    ],
+    "reference": [
+      0,
+      0,
+      0
+    ]
+  },
+  "B05": {
+    "test_hash": "428f46666ca42e090ecde619599fd5e26298735025f2037075954eb05d19fb55",
+    "source_hash": "449a0a130a52da8022e92a42f8d747efcbe05368d26cb452d4035b184bd395d7",
+    "task": "# Boltons task B05 \u2014 Honor US timezone folds\n\nUpdate the US timezone implementation in `boltons/timeutils.py` so ambiguous fall-back wall times honor `datetime.fold` in DST, offset, and name calculations. Converting UTC instants during the repeated hour via `astimezone` must set the fold appropriately. Preserve standard behavior away from transitions and handle the spring-forward gap using the standard fold convention.",
+    "baseline": [
+      0,
+      1,
+      1
+    ],
+    "reference": [
+      0,
+      0,
+      0
+    ]
+  }
+}

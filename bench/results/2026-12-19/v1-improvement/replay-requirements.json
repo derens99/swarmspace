@@ -1,0 +1,8 @@
+{
+  "iteration-cap": "With --until-empty, --max-iterations 1 should still stop after one task.",
+  "baseline-error": "Autopilot should stop for review on a broken goal baseline, even in skip mode.",
+  "policy-selection": "Reject conflicting --policy and --autopilot selectors on next and feedback with usage errors naming both.",
+  "help-arity": "Unexpected trailing arguments to help should give a usage error naming the extra argument.",
+  "project-baseline": "Autopilot should stop for review on a failing project baseline without quarantining unattempted work in skip mode.",
+  "report-policy": "The improvement JSON report should include the policy_hash from the campaign's check evidence."
+}

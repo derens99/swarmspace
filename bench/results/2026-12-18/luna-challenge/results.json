@@ -1,0 +1,2382 @@
+{
+  "protocol": {
+    "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+    "order": [
+      [
+        3,
+        "ordinary"
+      ],
+      [
+        3,
+        "challenge"
+      ],
+      [
+        5,
+        "challenge"
+      ],
+      [
+        5,
+        "ordinary"
+      ],
+      [
+        18,
+        "ordinary"
+      ],
+      [
+        18,
+        "challenge"
+      ]
+    ],
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "limits": [
+      360,
+      4000000
+    ],
+    "binary": "73e40c4f912133a40453c69f35e3e3c0569fa591cd6b4516e143213c380a53da",
+    "adapter": "7e06927f23389dbbc2e94e35fd677caa4ea4ce976c7e7f5af66e7e01969e691f",
+    "domains": {
+      "3": [
+        [
+          12,
+          18,
+          3,
+          2,
+          1
+        ],
+        "left margin, anchor offset, marker (caret/mixed/double/absent), outer frame (none/no source/source), bytes flag. Check anchor storage and normalized rendering."
+      ],
+      "5": [
+        [
+          3,
+          3,
+          23,
+          59,
+          1,
+          1
+        ],
+        "US zone east to west, date (March gap/November repeat/January/July), hour, minute, fold, UTC conversion flag. Compare local and converted times with zoneinfo."
+      ],
+      "18": [
+        [
+          2,
+          12,
+          3,
+          1,
+          16
+        ],
+        "mode (binary/buffered binary/text), repeat count, symbol (ASCII/accent/emoji/mixed), tiny rollover threshold flag, text seek distance back. Check counts, position and contents."
+      ]
+    }
+  },
+  "controls": {
+    "B03-base": {
+      "existing": [
+        89,
+        0
+      ],
+      "public": false,
+      "withheld": [
+        1,
+        1
+      ],
+      "generated": [
+        54,
+        1890
+      ]
+    },
+    "B03-reference": {
+      "existing": [
+        89,
+        0
+      ],
+      "public": true,
+      "withheld": [
+        2,
+        0
+      ],
+      "generated": [
+        216,
+        1728
+      ]
+    },
+    "B05-base": {
+      "existing": [
+        89,
+        0
+      ],
+      "public": false,
+      "withheld": [
+        0,
+        2
+      ],
+      "generated": [
+        1890,
+        30
+      ]
+    },
+    "B05-reference": {
+      "existing": [
+        89,
+        0
+      ],
+      "public": true,
+      "withheld": [
+        2,
+        0
+      ],
+      "generated": [
+        1920,
+        0
+      ]
+    },
+    "B18-base": {
+      "existing": [
+        89,
+        0
+      ],
+      "public": false,
+      "withheld": [
+        0,
+        6
+      ],
+      "generated": [
+        72,
+        1872
+      ]
+    },
+    "B18-reference": {
+      "existing": [
+        89,
+        0
+      ],
+      "public": true,
+      "withheld": [
+        6,
+        0
+      ],
+      "generated": [
+        1944,
+        0
+      ]
+    }
+  },
+  "rows": [
+    {
+      "issue": 3,
+      "arm": "ordinary",
+      "seconds": 109.35,
+      "usage": {
+        "input": 346994,
+        "cached": 320310,
+        "output": 3334,
+        "reasoning": 426,
+        "turns": 4,
+        "known": true,
+        "units": 753850,
+        "calls": 4,
+        "roles": [
+          "review1",
+          "review2",
+          "review3",
+          "solo"
+        ],
+        "usage": [
+          {
+            "role": "review1",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 11.78,
+            "returncode": 0,
+            "input": 40481,
+            "cached": 34750,
+            "output": 228,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 103460,
+            "cache_write": 0
+          },
+          {
+            "role": "review2",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 25.48,
+            "returncode": 0,
+            "input": 100305,
+            "cached": 93578,
+            "output": 775,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 199598,
+            "cache_write": 0
+          },
+          {
+            "role": "review3",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 19.33,
+            "returncode": 0,
+            "input": 55718,
+            "cached": 49353,
+            "output": 625,
+            "reasoning": 215,
+            "turns": 1,
+            "known": true,
+            "units": 144253,
+            "cache_write": 0
+          },
+          {
+            "role": "solo",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 48.56,
+            "returncode": 0,
+            "input": 150490,
+            "cached": 142629,
+            "output": 1706,
+            "reasoning": 211,
+            "turns": 1,
+            "known": true,
+            "units": 306539,
+            "cache_write": 0
+          }
+        ]
+      },
+      "summary": {
+        "accepted": true,
+        "author_valid": null,
+        "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+        "candidates": [
+          {
+            "failed": 0,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 0,
+            "properties": [],
+            "role": "solo",
+            "sha256": "d3e788e8bb2e378d56ce4873e8bec11acd658dd1185a21212419e7f496a65882",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 0,
+            "properties": [],
+            "role": "review1",
+            "sha256": "d3e788e8bb2e378d56ce4873e8bec11acd658dd1185a21212419e7f496a65882",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 0,
+            "properties": [],
+            "role": "review2",
+            "sha256": "9449fa06c7467b8bd5c16a2e934eed4670d839d69128589c25be11480d736e24",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 0,
+            "properties": [],
+            "role": "review3",
+            "sha256": "9449fa06c7467b8bd5c16a2e934eed4670d839d69128589c25be11480d736e24",
+            "unverified": 0
+          }
+        ],
+        "cases": 0,
+        "disagreements": 0,
+        "domain_verified": false,
+        "exhaustive": false,
+        "path": "boltons/tbutils.py",
+        "recalled": 0,
+        "resolved": 0,
+        "selected": "review3",
+        "synthesis_regressions": []
+      },
+      "budget": true,
+      "grades": {
+        "solo": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            1,
+            1
+          ],
+          "generated": [
+            72,
+            1872
+          ]
+        },
+        "review1": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            1,
+            1
+          ],
+          "generated": [
+            72,
+            1872
+          ]
+        },
+        "review2": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            0,
+            2
+          ],
+          "generated": [
+            72,
+            1872
+          ]
+        },
+        "review3": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            0,
+            2
+          ],
+          "generated": [
+            72,
+            1872
+          ]
+        }
+      }
+    },
+    {
+      "issue": 3,
+      "arm": "challenge",
+      "seconds": 78.093,
+      "usage": {
+        "input": 308343,
+        "cached": 271317,
+        "output": 3510,
+        "reasoning": 0,
+        "turns": 4,
+        "known": true,
+        "units": 817077,
+        "calls": 4,
+        "roles": [
+          "A",
+          "B",
+          "properties",
+          "synthesis"
+        ],
+        "usage": [
+          {
+            "role": "A",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 28.16,
+            "returncode": 0,
+            "input": 84644,
+            "cached": 78079,
+            "output": 899,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 188679,
+            "cache_write": 0
+          },
+          {
+            "role": "B",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 29.39,
+            "returncode": 0,
+            "input": 85478,
+            "cached": 78751,
+            "output": 1070,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 199521,
+            "cache_write": 0
+          },
+          {
+            "role": "properties",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 3.75,
+            "returncode": 0,
+            "input": 13016,
+            "cached": 8704,
+            "output": 5,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 52074,
+            "cache_write": 0
+          },
+          {
+            "role": "synthesis",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 44.38,
+            "returncode": 0,
+            "input": 125205,
+            "cached": 105783,
+            "output": 1536,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 376803,
+            "cache_write": 0
+          }
+        ]
+      },
+      "summary": {
+        "accepted": false,
+        "author_valid": false,
+        "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+        "candidates": [
+          {
+            "failed": 1872,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 72,
+            "properties": [
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 0",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 1728
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 1",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 1296
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 2",
+                "supported_pairs": 1458,
+                "unsupported_pairs": 0,
+                "violations": 1440
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 3",
+                "supported_pairs": 1296,
+                "unsupported_pairs": 0,
+                "violations": 1248
+              },
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 4",
+                "supported_pairs": 972,
+                "unsupported_pairs": 0,
+                "violations": 0
+              }
+            ],
+            "role": "A",
+            "sha256": "f98b04deecf743970ba2a7f6f1ad3e306175bbd3e9b83e157fdbd034480b58a1",
+            "unverified": 0
+          },
+          {
+            "failed": 1872,
+            "gate": false,
+            "gate_detail": "........................................................................ [ 80%]\n..........FFF....                                                        [100%]\n=================================== FAILURES ===================================\n____________________________ test_parsed_exc_basic _____________________________\n\n    def test_parsed_exc_basic():\n        _tb_str = \"\"\"\\\n    Traceback (most recent call last):\n      File \"example.py\", line 2, in <module>\n        plarp\n    NameError: name 'plarp' is not defined\"\"\"\n    \n        parsed_tb = ParsedException.from_string(_tb_str)\n        print(parsed_tb)\n        assert parsed_tb.exc_type == 'NameError'\n        assert parsed_tb.exc_msg == \"name 'plarp' is not defined\"\n>       assert parsed_tb.frames == [{'source_line': 'plarp',\n                                     'filepath': 'example.py',\n                                     'lineno': '2',\n                                     'funcname': '<module>'}]\nE       AssertionError: assert [{'filepath':...'plarp', ...}] == [{'filepath':...ne': 'plarp'}]\nE         \nE         At index 0 diff: {'filepath': 'example.py', 'lineno': '2', 'funcname': '<module>', 'source_line': 'plarp', 'source_line_anchor': ''} != {'source_line': 'plarp', 'filepath': 'example.py', 'lineno': '2', 'funcname': '<module>'}\nE         Use -v to get more diff\n\n<original>/tests/test_tbutils_parsed_exc.py:15: AssertionError\n----------------------------- Captured stdout call -----------------------------\nParsedException('NameError', \"name 'plarp' is not defined\", frames=[{'filepath': 'ex",
+            "passed": 72,
+            "properties": [
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 0",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 1728
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 1",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 1296
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 2",
+                "supported_pairs": 1458,
+                "unsupported_pairs": 0,
+                "violations": 1440
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 3",
+                "supported_pairs": 1296,
+                "unsupported_pairs": 0,
+                "violations": 1248
+              },
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 4",
+                "supported_pairs": 972,
+                "unsupported_pairs": 0,
+                "violations": 0
+              }
+            ],
+            "role": "B",
+            "sha256": "1121fb8c80622df8a27970b516a6c1d0c66cc321a33106de7d513f6107d80666",
+            "unverified": 0
+          },
+          {
+            "failed": 1728,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 216,
+            "properties": [
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 0",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 1728
+              },
+              {
+                "example": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 1",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 1152
+              },
+              {
+                "example": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 2",
+                "supported_pairs": 1458,
+                "unsupported_pairs": 0,
+                "violations": 1296
+              },
+              {
+                "example": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 3",
+                "supported_pairs": 1296,
+                "unsupported_pairs": 0,
+                "violations": 1152
+              },
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 4",
+                "supported_pairs": 972,
+                "unsupported_pairs": 0,
+                "violations": 0
+              }
+            ],
+            "role": "synthesis",
+            "sha256": "22cd8b8f7de9dd2eee6bd3e63971db942f781e29a1a258d1abcaa9326336b37c",
+            "unverified": 0
+          }
+        ],
+        "cases": 1944,
+        "disagreements": 0,
+        "domain_verified": false,
+        "exhaustive": false,
+        "path": "boltons/tbutils.py",
+        "recalled": 0,
+        "resolved": 0,
+        "selected": "synthesis",
+        "synthesis_regressions": []
+      },
+      "budget": true,
+      "grades": {
+        "A": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            1,
+            1
+          ],
+          "generated": [
+            72,
+            1872
+          ]
+        },
+        "B": {
+          "existing": [
+            86,
+            3
+          ],
+          "public": true,
+          "withheld": [
+            1,
+            1
+          ],
+          "generated": [
+            72,
+            1872
+          ]
+        },
+        "synthesis": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            2,
+            0
+          ],
+          "generated": [
+            216,
+            1728
+          ]
+        }
+      },
+      "plan": null,
+      "witnesses": {
+        "FFP": {
+          "count": 144,
+          "example": {
+            "case": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "disagreement": false,
+            "expected": "ok",
+            "observations": [
+              "anchor='^' want=' ^' rendered='Traceback (most recent call last):\\n  File \"example.py\", line 4, in inner\\n    abcdefghijklmnopqrstuvwxyz\\n    ^\\nValueError: example'",
+              "anchor='^' want=' ^' rendered='Traceback (most recent call last):\\n  File \"example.py\", line 4, in inner\\n    abcdefghijklmnopqrstuvwxyz\\n    ^\\nValueError: example'",
+              "ok"
+            ]
+          }
+        },
+        "FFF": {
+          "count": 1728,
+          "example": {
+            "case": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "disagreement": false,
+            "expected": "ok",
+            "observations": [
+              "anchor='^' want='^' rendered='Traceback (most recent call last):\\n  File \"example.py\", line 4, in inner\\n    abcdefghijklmnopqrstuvwxyz\\n    ^\\n ValueError: example'",
+              "anchor='^' want='^' rendered='Traceback (most recent call last):\\n  File \"example.py\", line 4, in inner\\n    abcdefghijklmnopqrstuvwxyz\\n    ^\\n ValueError: example'",
+              "anchor='^' want='^' rendered='Traceback (most recent call last):\\n  File \"example.py\", line 4, in inner\\n    abcdefghijklmnopqrstuvwxyz\\n    ^\\n ValueError: example'"
+            ]
+          }
+        }
+      },
+      "evidence_sha256": "3247f5ea47784a6e5b93ae2ec3a8dc2ced5f154754876c70584894d3b76f84db"
+    },
+    {
+      "issue": 5,
+      "arm": "challenge",
+      "seconds": 85.654,
+      "usage": {
+        "input": 338141,
+        "cached": 294912,
+        "output": 4423,
+        "reasoning": 190,
+        "turns": 4,
+        "known": true,
+        "units": 948352,
+        "calls": 4,
+        "roles": [
+          "A",
+          "B",
+          "properties",
+          "synthesis"
+        ],
+        "usage": [
+          {
+            "role": "A",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 30.38,
+            "returncode": 0,
+            "input": 95097,
+            "cached": 86289,
+            "output": 1116,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 230169,
+            "cache_write": 0
+          },
+          {
+            "role": "B",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 55.77,
+            "returncode": 0,
+            "input": 138862,
+            "cached": 119101,
+            "output": 2027,
+            "reasoning": 190,
+            "turns": 1,
+            "known": true,
+            "units": 418061,
+            "cache_write": 0
+          },
+          {
+            "role": "properties",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 10.37,
+            "returncode": 0,
+            "input": 12994,
+            "cached": 8704,
+            "output": 410,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 72104,
+            "cache_write": 0
+          },
+          {
+            "role": "synthesis",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 25.37,
+            "returncode": 0,
+            "input": 91188,
+            "cached": 80818,
+            "output": 870,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 228018,
+            "cache_write": 0
+          }
+        ]
+      },
+      "summary": {
+        "accepted": false,
+        "author_valid": false,
+        "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+        "candidates": [
+          {
+            "failed": 530,
+            "gate": false,
+            "gate_detail": "........................................................................ [ 80%]\n.................                                                        [100%]\n89 passed, 1 deselected in 0.08s\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError\n",
+            "passed": 1390,
+            "properties": [
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 0",
+                "supported_pairs": 1440,
+                "unsupported_pairs": 0,
+                "violations": 420
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 1",
+                "supported_pairs": 1440,
+                "unsupported_pairs": 0,
+                "violations": 640
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 2",
+                "supported_pairs": 1600,
+                "unsupported_pairs": 0,
+                "violations": 650
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 3",
+                "supported_pairs": 1536,
+                "unsupported_pairs": 0,
+                "violations": 424
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 4",
+                "supported_pairs": 960,
+                "unsupported_pairs": 0,
+                "violations": 40
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 5",
+                "supported_pairs": 960,
+                "unsupported_pairs": 0,
+                "violations": 530
+              }
+            ],
+            "role": "A",
+            "sha256": "ed50bfedcdf34ea736e32a3a48e3e6e7b826572dfdda0e332d8c92de7826b27f",
+            "unverified": 0
+          },
+          {
+            "failed": 50,
+            "gate": false,
+            "gate_detail": "........................................................................ [ 80%]\n.................                                                        [100%]\n89 passed, 1 deselected in 0.10s\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError\n",
+            "passed": 1870,
+            "properties": [
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 0",
+                "supported_pairs": 1440,
+                "unsupported_pairs": 0,
+                "violations": 60
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 1",
+                "supported_pairs": 1440,
+                "unsupported_pairs": 0,
+                "violations": 50
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 2",
+                "supported_pairs": 1600,
+                "unsupported_pairs": 0,
+                "violations": 130
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 3",
+                "supported_pairs": 1536,
+                "unsupported_pairs": 0,
+                "violations": 40
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 4",
+                "supported_pairs": 960,
+                "unsupported_pairs": 0,
+                "violations": 40
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 5",
+                "supported_pairs": 960,
+                "unsupported_pairs": 0,
+                "violations": 50
+              }
+            ],
+            "role": "B",
+            "sha256": "088dfcdaa68156fdba3e6165122b4d3569e9333e9f21a3601e5f8a03048a8d64",
+            "unverified": 0
+          },
+          {
+            "failed": 50,
+            "gate": false,
+            "gate_detail": "........................................................................ [ 80%]\n.................                                                        [100%]\n89 passed, 1 deselected in 0.08s\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError\n",
+            "passed": 1870,
+            "properties": [
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 0",
+                "supported_pairs": 1440,
+                "unsupported_pairs": 0,
+                "violations": 60
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 1",
+                "supported_pairs": 1440,
+                "unsupported_pairs": 0,
+                "violations": 50
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 2",
+                "supported_pairs": 1600,
+                "unsupported_pairs": 0,
+                "violations": 130
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    1,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 3",
+                "supported_pairs": 1536,
+                "unsupported_pairs": 0,
+                "violations": 40
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 4",
+                "supported_pairs": 960,
+                "unsupported_pairs": 0,
+                "violations": 40
+              },
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 5",
+                "supported_pairs": 960,
+                "unsupported_pairs": 0,
+                "violations": 50
+              }
+            ],
+            "role": "synthesis",
+            "sha256": "577547b3a7961c170d48f22d0392a1e5e0463dd676ba1ce6e410156111a1e0a2",
+            "unverified": 0
+          }
+        ],
+        "cases": 1920,
+        "disagreements": 490,
+        "domain_verified": false,
+        "exhaustive": false,
+        "path": "boltons/timeutils.py",
+        "recalled": 0,
+        "resolved": 480,
+        "selected": "B",
+        "synthesis_regressions": []
+      },
+      "budget": true,
+      "grades": {
+        "A": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": false,
+          "withheld": [
+            0,
+            2
+          ],
+          "generated": [
+            1390,
+            530
+          ]
+        },
+        "B": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": false,
+          "withheld": [
+            0,
+            2
+          ],
+          "generated": [
+            1870,
+            50
+          ]
+        },
+        "synthesis": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": false,
+          "withheld": [
+            0,
+            2
+          ],
+          "generated": [
+            1870,
+            50
+          ]
+        }
+      },
+      "plan": null,
+      "witnesses": {
+        "FPP": {
+          "count": 480,
+          "example": {
+            "case": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "disagreement": true,
+            "expected": "ok",
+            "observations": [
+              "('2024-03-09 20:00:00-05:00', 0, '0:00:00', 'EST') want=('2024-03-09 19:00:00-05:00', 0, '0:00:00', 'EST')",
+              "ok",
+              "ok"
+            ]
+          }
+        },
+        "FFF": {
+          "count": 50,
+          "example": {
+            "case": [
+              0,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "disagreement": false,
+            "expected": "ok",
+            "observations": [
+              "('2024-11-03 00:00:00-05:00', 1, '0:00:00', 'EST') want=('2024-11-03 00:00:00-04:00', 1, '1:00:00', 'EDT')",
+              "('2024-11-03 00:00:00-05:00', 1, '0:00:00', 'EST') want=('2024-11-03 00:00:00-04:00', 1, '1:00:00', 'EDT')",
+              "('2024-11-03 00:00:00-05:00', 1, '0:00:00', 'EST') want=('2024-11-03 00:00:00-04:00', 1, '1:00:00', 'EDT')"
+            ]
+          }
+        }
+      },
+      "evidence_sha256": "8defa0d7258ec8143f9244759ff416bf1834f8ae76a3fead7bc4caf1e6084b63"
+    },
+    {
+      "issue": 5,
+      "arm": "ordinary",
+      "seconds": 110.861,
+      "usage": {
+        "input": 278381,
+        "cached": 245190,
+        "output": 3325,
+        "reasoning": 0,
+        "turns": 4,
+        "known": true,
+        "units": 743350,
+        "calls": 4,
+        "roles": [
+          "review1",
+          "review2",
+          "review3",
+          "solo"
+        ],
+        "usage": [
+          {
+            "role": "review1",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 11.68,
+            "returncode": 0,
+            "input": 47766,
+            "cached": 38496,
+            "output": 263,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 144346,
+            "cache_write": 0
+          },
+          {
+            "role": "review2",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 23.07,
+            "returncode": 0,
+            "input": 57213,
+            "cached": 50424,
+            "output": 524,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 144514,
+            "cache_write": 0
+          },
+          {
+            "role": "review3",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 39.1,
+            "returncode": 0,
+            "input": 101100,
+            "cached": 90962,
+            "output": 1535,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 269092,
+            "cache_write": 0
+          },
+          {
+            "role": "solo",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 33.21,
+            "returncode": 0,
+            "input": 72302,
+            "cached": 65308,
+            "output": 1003,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 185398,
+            "cache_write": 0
+          }
+        ]
+      },
+      "summary": {
+        "accepted": false,
+        "author_valid": null,
+        "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+        "candidates": [
+          {
+            "failed": 0,
+            "gate": false,
+            "gate_detail": "........................................................................ [ 80%]\n.................                                                        [100%]\n89 passed, 1 deselected in 0.07s\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError\n",
+            "passed": 0,
+            "properties": [],
+            "role": "solo",
+            "sha256": "f5705dd7de24bc773b989eec428658de42cd2a9304e825fdc2c5ea1942c243ee",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": false,
+            "gate_detail": "........................................................................ [ 80%]\n.................                                                        [100%]\n89 passed, 1 deselected in 0.08s\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError\n",
+            "passed": 0,
+            "properties": [],
+            "role": "review1",
+            "sha256": "f5705dd7de24bc773b989eec428658de42cd2a9304e825fdc2c5ea1942c243ee",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": false,
+            "gate_detail": "........................................................................ [ 80%]\n.................                                                        [100%]\n89 passed, 1 deselected in 0.07s\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError\n",
+            "passed": 0,
+            "properties": [],
+            "role": "review2",
+            "sha256": "f5705dd7de24bc773b989eec428658de42cd2a9304e825fdc2c5ea1942c243ee",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": false,
+            "gate_detail": "........................................................................ [ 80%]\n.................                                                        [100%]\n89 passed, 1 deselected in 0.07s\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nAssertionError\n",
+            "passed": 0,
+            "properties": [],
+            "role": "review3",
+            "sha256": "06bd687bf2ace733efe1931ad603671f6d82a1391ed09c779d816dbadc2c3ae3",
+            "unverified": 0
+          }
+        ],
+        "cases": 0,
+        "disagreements": 0,
+        "domain_verified": false,
+        "exhaustive": false,
+        "path": "boltons/timeutils.py",
+        "recalled": 0,
+        "resolved": 0,
+        "selected": "review3",
+        "synthesis_regressions": []
+      },
+      "budget": true,
+      "grades": {
+        "solo": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": false,
+          "withheld": [
+            0,
+            2
+          ],
+          "generated": [
+            1860,
+            60
+          ]
+        },
+        "review1": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": false,
+          "withheld": [
+            0,
+            2
+          ],
+          "generated": [
+            1860,
+            60
+          ]
+        },
+        "review2": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": false,
+          "withheld": [
+            0,
+            2
+          ],
+          "generated": [
+            1860,
+            60
+          ]
+        },
+        "review3": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": false,
+          "withheld": [
+            0,
+            2
+          ],
+          "generated": [
+            1870,
+            50
+          ]
+        }
+      }
+    },
+    {
+      "issue": 18,
+      "arm": "ordinary",
+      "seconds": 113.314,
+      "usage": {
+        "input": 424412,
+        "cached": 389952,
+        "output": 3530,
+        "reasoning": 192,
+        "turns": 4,
+        "known": true,
+        "units": 911052,
+        "calls": 4,
+        "roles": [
+          "review1",
+          "review2",
+          "review3",
+          "solo"
+        ],
+        "usage": [
+          {
+            "role": "review1",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 21.46,
+            "returncode": 0,
+            "input": 96557,
+            "cached": 87296,
+            "output": 670,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 213406,
+            "cache_write": 0
+          },
+          {
+            "role": "review2",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 36.45,
+            "returncode": 0,
+            "input": 146703,
+            "cached": 137369,
+            "output": 1147,
+            "reasoning": 87,
+            "turns": 1,
+            "known": true,
+            "units": 288059,
+            "cache_write": 0
+          },
+          {
+            "role": "review3",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 21.21,
+            "returncode": 0,
+            "input": 74418,
+            "cached": 66624,
+            "output": 633,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 176214,
+            "cache_write": 0
+          },
+          {
+            "role": "solo",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 30.22,
+            "returncode": 0,
+            "input": 106734,
+            "cached": 98663,
+            "output": 1080,
+            "reasoning": 105,
+            "turns": 1,
+            "known": true,
+            "units": 233373,
+            "cache_write": 0
+          }
+        ]
+      },
+      "summary": {
+        "accepted": true,
+        "author_valid": null,
+        "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+        "candidates": [
+          {
+            "failed": 0,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 0,
+            "properties": [],
+            "role": "solo",
+            "sha256": "12e7cea75a86e82ffe1dda2fd346c75dc7674a7db249ef0f5f094fab11454dfa",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": false,
+            "gate_detail": "...........................................................FF........... [ 80%]\n.................                                                        [100%]\n=================================== FAILURES ===================================\n______________ TestSpooledStringIO.test_seek_codepoints_SEEK_CUR _______________\n\nself = <tests.test_ioutils.TestSpooledStringIO testMethod=test_seek_codepoints_SEEK_CUR>\n\n    def test_seek_codepoints_SEEK_CUR(self):\n        \"\"\"Make sure seek() moves to codepoints relative to current_position\"\"\"\n        test_str = \"\\u2014\\u2014\\u2014\"\n        self.spooled_flo.write(test_str)\n        self.spooled_flo.seek(1)\n>       self.assertEqual(self.spooled_flo.tell(), 1)\nE       AssertionError: 3 != 1\n\n<original>/tests/test_ioutils.py:410: AssertionError\n______________ TestSpooledStringIO.test_seek_codepoints_SEEK_END _______________\n\nself = <tests.test_ioutils.TestSpooledStringIO testMethod=test_seek_codepoints_SEEK_END>\n\n    def test_seek_codepoints_SEEK_END(self):\n        \"\"\"Make sure  seek() moves to codepoints relative to file end\"\"\"\n        self.spooled_flo.write(self.test_str)\n        ret = self.spooled_flo.seek(0, os.SEEK_END)\n>       self.assertEqual(ret, len(self.test_str))\nE       AssertionError: 42 != 40\n\n<original>/tests/test_ioutils.py:381: AssertionError\n=========================== short test summary info ============================\nFAILED ../../../../../luna-width.IY0E57Fg/original/tests/test_ioutils.py::TestSpooledStringIO::test_seek_codepoints_SEEK_CUR\nFAILED ../../../.",
+            "passed": 0,
+            "properties": [],
+            "role": "review1",
+            "sha256": "914e6eb5f56f4800b4734986bca940870b3da1ed81be5fdc4836e6fb20869511",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 0,
+            "properties": [],
+            "role": "review2",
+            "sha256": "b62851373e41501c1326b2294af0bd64e90330996c74eef04a396ada6afa7b45",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 0,
+            "properties": [],
+            "role": "review3",
+            "sha256": "40b8223f60270bd9569bbf37bdbc9240d6ee4a0d98e8fb0909127a113f3828ab",
+            "unverified": 0
+          }
+        ],
+        "cases": 0,
+        "disagreements": 0,
+        "domain_verified": false,
+        "exhaustive": false,
+        "path": "boltons/ioutils.py",
+        "recalled": 0,
+        "resolved": 0,
+        "selected": "review3",
+        "synthesis_regressions": []
+      },
+      "budget": true,
+      "grades": {
+        "solo": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            3,
+            3
+          ],
+          "generated": [
+            1368,
+            576
+          ]
+        },
+        "review1": {
+          "existing": [
+            87,
+            2
+          ],
+          "public": true,
+          "withheld": [
+            2,
+            4
+          ],
+          "generated": [
+            1132,
+            812
+          ]
+        },
+        "review2": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            4,
+            2
+          ],
+          "generated": [
+            1368,
+            576
+          ]
+        },
+        "review3": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            4,
+            2
+          ],
+          "generated": [
+            1368,
+            576
+          ]
+        }
+      }
+    },
+    {
+      "issue": 18,
+      "arm": "challenge",
+      "seconds": 59.871,
+      "usage": {
+        "input": 281257,
+        "cached": 242140,
+        "output": 2374,
+        "reasoning": 0,
+        "turns": 4,
+        "known": true,
+        "units": 752010,
+        "calls": 4,
+        "roles": [
+          "A",
+          "B",
+          "properties",
+          "synthesis"
+        ],
+        "usage": [
+          {
+            "role": "A",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 27.24,
+            "returncode": 0,
+            "input": 119784,
+            "cached": 112223,
+            "output": 628,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 219233,
+            "cache_write": 0
+          },
+          {
+            "role": "B",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 18.1,
+            "returncode": 0,
+            "input": 60963,
+            "cached": 43946,
+            "output": 514,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 239816,
+            "cache_write": 0
+          },
+          {
+            "role": "properties",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 8.37,
+            "returncode": 0,
+            "input": 12929,
+            "cached": 8704,
+            "output": 307,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 66304,
+            "cache_write": 0
+          },
+          {
+            "role": "synthesis",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 27.58,
+            "returncode": 0,
+            "input": 87581,
+            "cached": 77267,
+            "output": 925,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 226657,
+            "cache_write": 0
+          }
+        ]
+      },
+      "summary": {
+        "accepted": true,
+        "author_valid": false,
+        "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+        "candidates": [
+          {
+            "failed": 850,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 1094,
+            "properties": [
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 0",
+                "supported_pairs": 1296,
+                "unsupported_pairs": 0,
+                "violations": 850
+              },
+              {
+                "example": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 1",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 850
+              },
+              {
+                "example": [
+                  [
+                    2,
+                    1,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1,
+                    0,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 2",
+                "supported_pairs": 1458,
+                "unsupported_pairs": 0,
+                "violations": 214
+              },
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 3",
+                "supported_pairs": 972,
+                "unsupported_pairs": 0,
+                "violations": 0
+              },
+              {
+                "example": [
+                  [
+                    2,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1,
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 4",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 274
+              }
+            ],
+            "role": "A",
+            "sha256": "cc21b7f65a2bb3d85b0ce9c2dbc106c8c1a630d08ce252347e089359f7918165",
+            "unverified": 0
+          },
+          {
+            "failed": 1224,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 720,
+            "properties": [
+              {
+                "example": [
+                  [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 0",
+                "supported_pairs": 1296,
+                "unsupported_pairs": 0,
+                "violations": 1224
+              },
+              {
+                "example": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 1",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 1152
+              },
+              {
+                "example": [
+                  [
+                    2,
+                    1,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1,
+                    1,
+                    0,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 2",
+                "supported_pairs": 1458,
+                "unsupported_pairs": 0,
+                "violations": 264
+              },
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 3",
+                "supported_pairs": 972,
+                "unsupported_pairs": 0,
+                "violations": 0
+              },
+              {
+                "example": [
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "property": "Normalized output invariant under coordinate 4",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 576
+              }
+            ],
+            "role": "B",
+            "sha256": "194f429f7eba954ab87e020ed41c3e8e739d4f21ec55f8c60bd4f5dc4a493465",
+            "unverified": 0
+          },
+          {
+            "failed": 0,
+            "gate": true,
+            "gate_detail": "",
+            "passed": 1944,
+            "properties": [
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 0",
+                "supported_pairs": 1296,
+                "unsupported_pairs": 0,
+                "violations": 0
+              },
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 1",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 0
+              },
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 2",
+                "supported_pairs": 1458,
+                "unsupported_pairs": 0,
+                "violations": 0
+              },
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 3",
+                "supported_pairs": 972,
+                "unsupported_pairs": 0,
+                "violations": 0
+              },
+              {
+                "example": null,
+                "property": "Normalized output invariant under coordinate 4",
+                "supported_pairs": 1728,
+                "unsupported_pairs": 0,
+                "violations": 0
+              }
+            ],
+            "role": "synthesis",
+            "sha256": "219e339f1193a6ab0a30d0a1930fa676fb21f1d28839100ea4736ee040a30f92",
+            "unverified": 0
+          }
+        ],
+        "cases": 1944,
+        "disagreements": 648,
+        "domain_verified": false,
+        "exhaustive": false,
+        "path": "boltons/ioutils.py",
+        "recalled": 0,
+        "resolved": 648,
+        "selected": "synthesis",
+        "synthesis_regressions": []
+      },
+      "budget": true,
+      "grades": {
+        "A": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            2,
+            4
+          ],
+          "generated": [
+            1094,
+            850
+          ]
+        },
+        "B": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            2,
+            4
+          ],
+          "generated": [
+            720,
+            1224
+          ]
+        },
+        "synthesis": {
+          "existing": [
+            89,
+            0
+          ],
+          "public": true,
+          "withheld": [
+            5,
+            1
+          ],
+          "generated": [
+            1944,
+            0
+          ]
+        }
+      },
+      "plan": null,
+      "witnesses": {
+        "FFP": {
+          "count": 850,
+          "example": {
+            "case": [
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "disagreement": false,
+            "expected": "ok",
+            "observations": [
+              "TypeError: bytes expected, got memoryview",
+              "TypeError: bytes expected, got memoryview",
+              "ok"
+            ]
+          }
+        },
+        "PFP": {
+          "count": 374,
+          "example": {
+            "case": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "disagreement": true,
+            "expected": "ok",
+            "observations": [
+              "ok",
+              "(None, 'moved', 0, '') want=(0, 'moved', 0, '')",
+              "ok"
+            ]
+          }
+        }
+      },
+      "evidence_sha256": "b8c1b3d2d615326ac5484bb9cfbe547b05033e204190db651e81e19e1f60fdb1"
+    }
+  ]
+}

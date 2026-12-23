@@ -1,0 +1,22 @@
+---
+name: calibrate-disk-floor-option
+accept: cargo run -q --locked -p swarm-cli -- calibrate --help | grep -q -- '--disk-floor-gb' && cargo test --locked -p swarm-cli --test cli disk_floor 2>&1 | grep -q 'test result: ok. [1-9]'
+---
+On a machine with less than 8 GiB of free disk, `swarm calibrate` cannot run at all, and two of this project's own tests fail for that reason alone. Seen in a self-hosted run when free space fell to 7.0 GiB:
+
+```
+---- calibrate_runs_its_probes_through_the_gate_wrapper stdout ----
+stderr: "[calibrate] Stage 0/3 done: ecosystem=generic cores=10 ram=16384MiB free_disk=7.0GiB cow=true\n[calibrate] Stage 1/3: cold gate (`test -f base.txt`)...\nswarm: disk space below hard floor after eviction: 7.00 GiB free < 8.00 GiB floor (freed 0.00 MiB); run `swarm slots prune --all` to reclaim space\n"
+---- gate_wrapper_from_swarm_toml_applies_and_no_wrapper_changes_nothing stdout ----
+stderr: "swarm: disk space below hard floor after eviction: 6.99 GiB free < 8.00 GiB floor (freed 0.00 MiB); run `swarm slots prune --all` to reclaim space\n"
+```
+
+Both tests are in crates/swarm-cli/tests/cli.rs. The floor is the default `disk_floor_gb` of 8.0 (crates/swarm-queue/src/config.rs, `DEFAULT_DISK_FLOOR_GB`; the error is raised in crates/swarm-workspace/src/disk.rs). `swarm run` has `--disk-floor-gb <gb>` and reads `[slots] disk_floor_gb` from `swarm.toml`; `swarm calibrate` has neither.
+
+1. Give `swarm calibrate` a `--disk-floor-gb <gb>` option (crates/swarm-cli/src/main.rs for parsing, usage and help; crates/swarm-queue/src/calibrate.rs and `derive_from_calibration` in config.rs for the behaviour). The value is a non-negative number; anything else is a usage error (exit 2) that names the flag and the value. Calibration uses it as the floor for its own disk checks, and writes it as `[slots] disk_floor_gb` in the file it produces. Without the flag, calibration uses the `[slots] disk_floor_gb` already in the repository's `swarm.toml` or `.swarm/local.toml` when there is one, and the default otherwise, and keeps that value in the file it writes. Mirror the option in the MCP `swarm_calibrate` tool as `disk_floor_gb` (crates/swarm-queue/src/mcp.rs) if that is a small change; otherwise leave MCP alone and say so in your final message.
+2. Make the tests in crates/swarm-cli/tests/cli.rs independent of how much disk the machine has free. Every test there that starts `swarm run` in a repository that has a `swarm.toml`, or starts `swarm calibrate`, must set a floor of 0 (`--disk-floor-gb 0`, or `[slots]\ndisk_floor_gb = 0\n` in the `swarm.toml` the test writes, whichever keeps what the test is checking intact). At least the two tests named above need it; search the file for other callers of `calibrate` and other tests that write a `swarm.toml`. Look through the other test files in crates/swarm-cli/tests and crates/swarm-queue/tests for the same pattern and fix the ones you find; list in your final message any you were unsure about.
+3. Add tests to crates/swarm-cli/tests/cli.rs with names that contain `disk_floor`: `swarm calibrate ... --disk-floor-gb 0` succeeds and the written `swarm.toml` has `disk_floor_gb = 0`; `--disk-floor-gb 1000000` fails with an error that mentions the floor and leaves no `swarm.toml` behind; `--disk-floor-gb nope` exits 2 and names the flag and the value. A test that starts the `swarm` binary must set SWARM_HOME to a temporary directory, as the neighbouring tests do.
+
+Documentation: add the option to the `swarm calibrate` row of the command table in README.md, to the `USAGE` text, and to plugins/claude-code/skills/swarmspace/SKILL.md where `swarm calibrate` is described, then run `sh scripts/sync-plugin-skills.sh`. If you add the MCP argument, add it to the `swarm_calibrate` row of the MCP table in README.md and to plugins/*/README.md where that tool's arguments are listed.
+
+Follow the conventions in the repository instructions file (zero external crates, errors name what was wrong). Do not run the whole test suite yourself: the merge queue runs it. Run only the tests you touch (`cargo test --locked -p swarm-cli --test cli disk_floor`, `cargo test --locked -p swarm-cli --test cli wrapper`, and the unit tests of any module you change), then `cargo fmt --all` and `cargo clippy --all-targets --locked -- -D warnings`, then `sh .swarm/accept`. Add one line under "Unreleased / Added" and one under "Unreleased / Fixed" in CHANGELOG.md. Keep the change small and focused on this task.

@@ -1,0 +1,221 @@
+{
+  "seconds": 57.6,
+  "checks": {
+    "B01": true,
+    "private-B01": true,
+    "B02": true,
+    "private-B02": true,
+    "B03": true,
+    "private-B03": true,
+    "B04": true,
+    "private-B04": true,
+    "B05": true,
+    "private-B05": true,
+    "B06": true,
+    "private-B06": true,
+    "B07": true,
+    "private-B07": true,
+    "B08": true,
+    "private-B08": true,
+    "B09": true,
+    "private-B09": true,
+    "B10": true,
+    "private-B10": true,
+    "B11": true,
+    "private-B11": true,
+    "B12": true,
+    "private-B12": true,
+    "B13": true,
+    "private-B13": true,
+    "B14": true,
+    "private-B14": true,
+    "B15": true,
+    "private-B15": true,
+    "B16": true,
+    "private-B16": true,
+    "B17": true,
+    "private-B17": true,
+    "B18": true,
+    "private-B18": true,
+    "B19": true,
+    "private-B19": true,
+    "B20": true,
+    "private-B20": true,
+    "gate": true
+  },
+  "report": {
+    "accepted": true,
+    "author_valid": true,
+    "base": "81c2f46648f65310e0f52efc76046ac37164e3ef",
+    "candidates": [
+      {
+        "failed": 1,
+        "gate": true,
+        "gate_detail": "",
+        "passed": 7,
+        "properties": [
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 0",
+            "supported_pairs": 0,
+            "unsupported_pairs": 7,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Line count and separator presence remain constant for any positive count of missing header cells after a",
+            "supported_pairs": 0,
+            "unsupported_pairs": 6,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Leading header cell a keeps the same rendered text regardless of how many missing header cells follow",
+            "supported_pairs": 0,
+            "unsupported_pairs": 6,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Every missing header cell is formatted identically via to_text(None) across all positive missing-header counts",
+            "supported_pairs": 0,
+            "unsupported_pairs": 6,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Header, separator, and data lines maintain equal column counts for zero columns and any missing header count",
+            "supported_pairs": 0,
+            "unsupported_pairs": 7,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Omitting the header row omits the separator line for zero columns and any number of missing header cells",
+            "supported_pairs": 0,
+            "unsupported_pairs": 7,
+            "violations": 0
+          }
+        ],
+        "role": "A",
+        "sha256": "1c75c3f149fea06c8f805811b928a89835dc4033e19dc7846f15b6cda51fefa7",
+        "unverified": 0
+      },
+      {
+        "failed": 8,
+        "gate": false,
+        "gate_detail": "IndexError: list index out of range",
+        "passed": 0,
+        "properties": [
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 0",
+            "supported_pairs": 0,
+            "unsupported_pairs": 7,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Line count and separator presence remain constant for any positive count of missing header cells after a",
+            "supported_pairs": 0,
+            "unsupported_pairs": 6,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Leading header cell a keeps the same rendered text regardless of how many missing header cells follow",
+            "supported_pairs": 0,
+            "unsupported_pairs": 6,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Every missing header cell is formatted identically via to_text(None) across all positive missing-header counts",
+            "supported_pairs": 0,
+            "unsupported_pairs": 6,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Header, separator, and data lines maintain equal column counts for zero columns and any missing header count",
+            "supported_pairs": 0,
+            "unsupported_pairs": 7,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Omitting the header row omits the separator line for zero columns and any number of missing header cells",
+            "supported_pairs": 0,
+            "unsupported_pairs": 7,
+            "violations": 0
+          }
+        ],
+        "role": "B",
+        "sha256": "b3f7caaf5e384a9e9cafee67f414eeaa725c212cd8b129f67e6ba6ebf16ebc39",
+        "unverified": 0
+      },
+      {
+        "failed": 0,
+        "gate": true,
+        "gate_detail": "",
+        "passed": 8,
+        "properties": [
+          {
+            "example": null,
+            "property": "Normalized output invariant under coordinate 0",
+            "supported_pairs": 0,
+            "unsupported_pairs": 7,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Line count and separator presence remain constant for any positive count of missing header cells after a",
+            "supported_pairs": 0,
+            "unsupported_pairs": 6,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Leading header cell a keeps the same rendered text regardless of how many missing header cells follow",
+            "supported_pairs": 0,
+            "unsupported_pairs": 6,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Every missing header cell is formatted identically via to_text(None) across all positive missing-header counts",
+            "supported_pairs": 0,
+            "unsupported_pairs": 6,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Header, separator, and data lines maintain equal column counts for zero columns and any missing header count",
+            "supported_pairs": 0,
+            "unsupported_pairs": 7,
+            "violations": 0
+          },
+          {
+            "example": null,
+            "property": "Omitting the header row omits the separator line for zero columns and any number of missing header cells",
+            "supported_pairs": 0,
+            "unsupported_pairs": 7,
+            "violations": 0
+          }
+        ],
+        "role": "synthesis",
+        "sha256": "a787bcca49c160aa36903d13d2b04280a732aaa8dab4746a5e7562801bdd989d",
+        "unverified": 0
+      }
+    ],
+    "cases": 8,
+    "disagreements": 7,
+    "domain_verified": true,
+    "exhaustive": true,
+    "path": "boltons/tableutils.py",
+    "recalled": 0,
+    "resolved": 7,
+    "selected": "synthesis",
+    "synthesis_regressions": []
+  }
+}

@@ -1,0 +1,9 @@
+# base	9f3476eaeea557f48b2a33731d9214fd8ea9493c	test_s=0.115	status=true
+agent-2	accepted	0.074	0.057	0.000	0.106	0.184	b97c6e5b85d005e2e729048f680fcebf3d476426	-	0.000
+agent-1	tests_failed	0.074	1.544	0.000	0.106	0.187	31004e0d831c9f788e5d9016c763f612aa48aded	-	0.000
+# published	refs/heads/planted	b97c6e5b85d005e2e729048f680fcebf3d476426	landed=1	submitted=2	conflicts=0	conflict_rate=0.0000	rejected=1	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=3	wall_s=2.480	verified_tip=b97c6e5b85d005e2e729048f680fcebf3d476426	fast_tip=b97c6e5b85d005e2e729048f680fcebf3d476426	reason=created new branch	agent_s_total=1.602	queue_s_max=0.000	landed_per_hour=1451.8
+Run details in $WORK/before-fix-changed-default-breaker-first/run
+
+--- stderr ---
+swarm: export: acceptance check failed: `test "$(sh export.sh a b)" = 'a,b'` (see agent-1/test.log)
+swarm: skipping --auto-merge because not all tasks landed; inspect branch planted or run `swarm resume run`

@@ -1,0 +1,31 @@
+{
+  "workers": "replay",
+  "arm": "train",
+  "code": 1,
+  "requested": 9,
+  "landed": 8,
+  "verified": 8,
+  "verified_by_task": {
+    "test-linux-platform-option": true,
+    "broker-tests-ignore-ambient-lease": true,
+    "viz-http-resume-route": true,
+    "plan-flags-tasks-without-accept": true,
+    "gate-sandbox-wrapper-script": true,
+    "self-hosting-guide": true,
+    "self-host-disk-preflight": true,
+    "calibrate-disk-floor-option": true,
+    "process-table-without-ps-on-macos": false
+  },
+  "audit_gate": true,
+  "gates": 8,
+  "conflicts": 0,
+  "rejected": 1,
+  "unioned": 0,
+  "repaired": 0,
+  "wall_s": 1412.0,
+  "audit_s": 186.5,
+  "agent_s_total": 1589.908,
+  "queue_s_max": 338.351,
+  "cost_usd": 0.0,
+  "tip": "9ed150b1cebdf3b60f5363e43aed92b69361e3fa"
+}

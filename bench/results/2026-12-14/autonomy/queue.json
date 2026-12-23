@@ -1,0 +1,83 @@
+{
+  "S1": {
+    "run": [
+      "tests_failed",
+      "tests_failed"
+    ],
+    "run-resume": [
+      "accepted",
+      "accepted"
+    ]
+  },
+  "P1": {
+    "run": [
+      "accepted",
+      "conflict"
+    ],
+    "run-resume": [
+      "no_changes"
+    ]
+  },
+  "P2": {
+    "run": [
+      "accepted",
+      "accepted"
+    ]
+  },
+  "S2": {
+    "run": [
+      "no_changes",
+      "tests_failed"
+    ],
+    "run-resume": [
+      "tests_failed"
+    ]
+  },
+  "S3": {
+    "run": [
+      "interrupted",
+      "interrupted"
+    ],
+    "run-resume": [
+      "accepted",
+      "conflict"
+    ]
+  },
+  "P3": {
+    "run": [
+      "interrupted",
+      "interrupted"
+    ],
+    "run-resume": [
+      "tests_failed",
+      "accepted"
+    ]
+  },
+  "P4": {
+    "run": [
+      "accepted",
+      "conflict"
+    ],
+    "run-resume": [
+      "no_changes"
+    ]
+  },
+  "S4": {
+    "run": [
+      "accepted",
+      "conflict"
+    ],
+    "run-resume": [
+      "no_changes"
+    ],
+    "repair": [
+      "accepted"
+    ]
+  },
+  "S5": {
+    "run": [
+      "no_changes"
+    ]
+  },
+  "P5": {}
+}

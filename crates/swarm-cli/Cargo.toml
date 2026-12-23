@@ -1,0 +1,47 @@
+[package]
+name = "swarm-cli"
+autotests = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "swarm"
+path = "src/main.rs"
+
+[dependencies]
+swarm-queue = { path = "../swarm-queue" }
+swarm-workspace = { path = "../swarm-workspace" }
+
+[build-dependencies]
+swarm-workspace = { path = "../swarm-workspace" }
+
+# Add ordinary tests to a group via #[path]. Keep process-sensitive tests separate.
+[[test]]
+name = "cli_commands"
+path = "tests/cli_commands.rs"
+
+[[test]]
+name = "cli_workflows"
+path = "tests/cli_workflows.rs"
+
+# Signals, deadlines, and scenarios that depend on worker ordering.
+[[test]]
+name = "cli"
+path = "tests/cli.rs"
+
+[[test]]
+name = "signals"
+path = "tests/signals.rs"
+
+[[test]]
+name = "terminal_hangup"
+path = "tests/terminal_hangup.rs"
+
+[[test]]
+name = "cli_automation"
+path = "tests/cli_automation.rs"
+
+[dev-dependencies]
+swarm-exec = { path = "../swarm-exec" }

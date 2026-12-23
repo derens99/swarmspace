@@ -1,0 +1,37 @@
+#!/bin/sh
+# Finds the swarm binary and runs it as an MCP server.
+set -eu
+
+run_if_executable() {
+  bin=$1
+  shift
+  if [ -f "$bin" ] && [ -x "$bin" ]; then
+    exec "$bin" mcp "$@"
+  fi
+}
+
+# 1. Explicit override
+if [ -n "${SWARM_BIN:-}" ]; then
+  run_if_executable "$SWARM_BIN" "$@"
+fi
+
+# 2. PATH
+if command -v swarm >/dev/null 2>&1; then
+  exec swarm mcp "$@"
+fi
+
+# 3. Default locations for scripts/install.sh and cargo install
+if [ -n "${HOME:-}" ]; then
+  run_if_executable "$HOME/.local/bin/swarm" "$@"
+  run_if_executable "$HOME/.cargo/bin/swarm" "$@"
+fi
+
+# 4. Builds in a local repo checkout
+root="$(dirname -- "$0")/../../.."
+run_if_executable "$root/target/release/swarm" "$@"
+run_if_executable "$root/target/debug/swarm" "$@"
+
+# 5. Nothing found (stderr, because stdout carries the MCP protocol)
+echo "swarm binary not found. Install it with scripts/install.sh, or build it with" >&2
+echo "'cargo build --release -p swarm-cli'. You can also set SWARM_BIN to its path." >&2
+exit 1

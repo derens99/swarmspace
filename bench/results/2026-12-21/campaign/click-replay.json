@@ -1,0 +1,194 @@
+{
+  "plan": {
+    "model": "reference",
+    "effort": "medium",
+    "version": "swarm 0.4.0-dev (1e65a51f8a44)",
+    "swarm_sha256": "76063b7bd5ef1f19b48a188b567d18e41d40d0de94d0af194c28c471f3b3f729",
+    "plan": [
+      [
+        1,
+        "click",
+        "solo"
+      ],
+      [
+        1,
+        "click",
+        "script"
+      ],
+      [
+        1,
+        "click",
+        "swarm"
+      ]
+    ],
+    "helper_sha256": "dfbc11d7a1ab892de8ab02d301ac0b54d1f67795c48c0336ce8dd15b543764c8",
+    "timeout_s": 180,
+    "references": {
+      "click": "8256e6eb03bc3d142bdb437234cbb4754194f5a7"
+    },
+    "python": "3.12.16"
+  },
+  "trials": [
+    {
+      "project": "click",
+      "arm": "solo",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-echo",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+      "setup_s": 0.2738007080042735,
+      "run_s": 8.80363133305218,
+      "grading_s": 3.6067044999217615,
+      "total_s": 12.684136583004147
+    },
+    {
+      "project": "click",
+      "arm": "script",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "1-sentinel",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-metavar",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-deprecated",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-echo",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+      "setup_s": 0.2740403750212863,
+      "run_s": 13.632324125035666,
+      "grading_s": 3.665841666981578,
+      "total_s": 17.572206292068586
+    },
+    {
+      "project": "click",
+      "arm": "swarm",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "replay",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": null
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+      "setup_s": 0.28316545800771564,
+      "run_s": 17.090009542065673,
+      "grading_s": 3.4506582079920918,
+      "total_s": 20.82383325009141
+    }
+  ]
+}

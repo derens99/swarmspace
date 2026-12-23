@@ -1,0 +1,65 @@
+diff --git a/crates/swarm-queue/src/dag.rs b/crates/swarm-queue/src/dag.rs
+index 562855b..8bd3ad9 100644
+--- a/crates/swarm-queue/src/dag.rs
++++ b/crates/swarm-queue/src/dag.rs
+@@ -377,6 +377,41 @@ impl TaskDag {
+         waves
+     }
+
++    /// Group incomplete tasks into the earliest waves after completed tasks
++    /// and their incident dependencies are removed.
++    pub fn remaining_waves(&self, completed: &[bool]) -> Vec<Vec<usize>> {
++        let mut waiting = vec![0; self.len()];
++        for idx in 0..self.len() {
++            if completed.get(idx).copied().unwrap_or(false) {
++                continue;
++            }
++            waiting[idx] = self.dependencies[idx]
++                .iter()
++                .filter(|&&dep| !completed.get(dep).copied().unwrap_or(false))
++                .count();
++        }
++        let mut wave: Vec<usize> = (0..self.len())
++            .filter(|&i| !completed.get(i).copied().unwrap_or(false) && waiting[i] == 0)
++            .collect();
++        let mut waves = Vec::new();
++        while !wave.is_empty() {
++            let mut next = Vec::new();
++            for &idx in &wave {
++                for &dependent in &self.dependents[idx] {
++                    if !completed.get(dependent).copied().unwrap_or(false) {
++                        waiting[dependent] -= 1;
++                        if waiting[dependent] == 0 {
++                            next.push(dependent);
++                        }
++                    }
++                }
++            }
++            next.sort_unstable();
++            waves.push(std::mem::replace(&mut wave, next));
++        }
++        waves
++    }
++
+     /// A cycle as a path that starts and ends on the same task, each task
+     /// depending on the one after it.
+     fn find_cycle(&self) -> Option<Vec<usize>> {
+diff --git a/crates/swarm-queue/src/run_results.rs b/crates/swarm-queue/src/run_results.rs
+index 681f2f9..0e8636d 100644
+--- a/crates/swarm-queue/src/run_results.rs
++++ b/crates/swarm-queue/src/run_results.rs
+@@ -37,6 +37,14 @@ pub struct RunDisposition {
+ }
+
+ impl RunDisposition {
++    /// Return completed task slots in agent order, from `agent-1` through
++    /// `agent-count`.
++    pub fn completed_slots(&self, count: usize) -> Vec<bool> {
++        (1..=count)
++            .map(|slot| self.task_completed(&format!("agent-{slot}")))
++            .collect()
++    }
++
+     fn row(&mut self, agent: &str) -> &mut ResultRow {
+         self.rows.entry(agent.to_owned()).or_insert_with(|| {
+             self.row_order.push(agent.to_owned());

@@ -1,0 +1,66 @@
+schema_version = 1
+
+[repo]
+id = "swarmspace-4e36e0ea"
+ecosystem = "cargo"
+toolchain_fingerprint = "rustc 1.87.0 (17067e9ac 2025-05-09)"
+
+[gate]
+full_cmd = "cargo fmt --all --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked --all"
+timeout_s = 472
+fast_timeout_s = 180
+always_full = ["Cargo.toml", "Cargo.lock"]
+check_cmd = "cargo fmt --all --check && cargo check --locked --all-targets -q"
+flake_retries = 2
+
+[calibration]
+calibrated_at_unix = 1797222457
+base_sha = "7b4b6e5ffbeefe33cb50bdd25d60ae3e229a7da5"
+host_fingerprint = "aarch64-macos-10c-16gb"
+stale_after_days = 14
+stale_after_commits = 200
+cold_s = 191.15
+warm_s = 157.17
+noop_s = 157.48
+warm_cv = 0.0
+peak_rss_mb = 2693
+checkout_mb = 6
+build_artifacts_mb = 1293
+cow_supported = true
+exclusive = false
+exclusivity_reason = "set_by_hand_cargo_builds_run_side_by_side"
+
+[profile]
+pinned = true
+landing_mode = "train"
+publish_policy = "ff-clean"
+max_concurrent_agents = 6
+max_concurrent_builds = 4
+gate_lanes = 1
+train_max_batch = 4
+preserve_tmpdir = true
+
+[slots]
+root = "~/.swarm/slots/swarmspace-4e36e0ea"
+worker_slots = 6
+build_slots = 1
+disk_floor_gb = 3.0
+max_total_disk_gb = 8.0
+
+[broker]
+self_check = "allow"
+max_self_check_queue = 8
+heavy_commands = ["cargo", "rustc"]
+
+[protect]
+mode = "identity"
+assertion_balance = true
+
+[cache]
+shared_root = "~/.swarm/cache/swarmspace-4e36e0ea"
+xcode_compilation_cache = false
+sccache = false
+
+[cache.env]
+CARGO_TARGET_DIR = "{slot_dir}/derived"
+SWARM_DERIVED_DATA = "{slot_dir}/derived"

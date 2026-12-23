@@ -1,0 +1,639 @@
+{
+  "plan": {
+    "rounds": [
+      [
+        103,
+        203,
+        [
+          "adaptive",
+          "off",
+          "solo"
+        ]
+      ],
+      [
+        203,
+        303,
+        [
+          "off",
+          "solo",
+          "adaptive"
+        ]
+      ],
+      [
+        203,
+        103,
+        [
+          "solo",
+          "adaptive",
+          "off"
+        ]
+      ]
+    ],
+    "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+    "model": "gpt-6-luna",
+    "binary": "5822bb40a7d7c77a38492bfcae25c8f3d51230900d3fee98bd1cfd52f8ad3b95",
+    "patches": {
+      "103": "ece8a3a0e33eb02bf6382006e95337d6d2b6659a217814812ebee52e31cfe6ee",
+      "203": "1741d5032af27166101478facc65448509e88fbbe34d6a47d7f8acdbefb1ad52",
+      "303": "24daa485b0ec99a5e9fa426247a879ad5732e373c43383e9264519fc29a94408"
+    }
+  },
+  "controls": {
+    "base": {
+      "public": false,
+      "regressions": 0,
+      "misses": [
+        "test_parsed_exc_with_anchor"
+      ],
+      "sha256": "ad9e3b3002301252d519b54ea36842c2f53b0475af8b992b27aafe5648e224d7"
+    },
+    "reference": {
+      "public": true,
+      "regressions": 0,
+      "misses": [],
+      "sha256": "7cd7fb1b7ce1873c37ee3053bb59d8166b671cf667013bd27e2fdbc52ab03e29"
+    }
+  },
+  "trials": [
+    {
+      "rep": 1,
+      "arm": "adaptive",
+      "status": 0,
+      "tip": "34acdafc1ce5099b52184db42f64f4a345072ad3",
+      "scope": true,
+      "seconds": 61.891,
+      "landed": 2,
+      "gates": 3,
+      "events": {
+        "question": 1,
+        "reply": 1
+      },
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "parser",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 26.67,
+          "returncode": 0,
+          "input": 128397,
+          "cached": 111467,
+          "output": 700,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 315767,
+          "cache_write": 0
+        },
+        {
+          "role": "renderer",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 29.89,
+          "returncode": 0,
+          "input": 160642,
+          "cached": 143802,
+          "output": 875,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 355952,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 60.776,
+      "helper_errors": {
+        "accept_denied": 1
+      },
+      "published": true,
+      "stages": [
+        {
+          "commit": "3990b61bbc883d3ccc60c94e0b8d863bc05be728",
+          "public": false,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "52dce2c374f38d324ae0d93e5d6cb1c6183b50f75c89634b2b7253928861a3aa"
+        },
+        {
+          "commit": "34acdafc1ce5099b52184db42f64f4a345072ad3",
+          "public": true,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "4827682c937ddecb2794431c908958a0078dc020e5e222bb9402fa828220808a"
+        }
+      ],
+      "grading_s": 2.154
+    },
+    {
+      "rep": 1,
+      "arm": "off",
+      "status": null,
+      "tip": "f1980a41ea7cf98093d23e7b0f9d0b518f4f13ee",
+      "scope": true,
+      "seconds": null,
+      "landed": 1,
+      "gates": 2,
+      "events": {},
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "parser",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 26.84,
+          "returncode": 0,
+          "input": 128556,
+          "cached": 111691,
+          "output": 808,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 320741,
+          "cache_write": 0
+        },
+        {
+          "role": "renderer",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 10.07,
+          "returncode": 0,
+          "input": 45769,
+          "cached": 29402,
+          "output": 252,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 205672,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 40.159,
+      "helper_errors": {
+        "accept_denied": 1
+      },
+      "published": true,
+      "stages": [
+        {
+          "commit": "f1980a41ea7cf98093d23e7b0f9d0b518f4f13ee",
+          "public": true,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "1fbf4db38caac14d37127df6050da65bcbe2580b2b61a632ee9ce86b5d82f34c"
+        }
+      ],
+      "grading_s": 1.081
+    },
+    {
+      "rep": 1,
+      "arm": "solo",
+      "status": 0,
+      "tip": "47398e31751ff845ba679f802d2ce231bf262a0d",
+      "scope": true,
+      "seconds": 29.423,
+      "landed": 1,
+      "gates": 2,
+      "events": {},
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "solo",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 26.5,
+          "returncode": 0,
+          "input": 114814,
+          "cached": 97759,
+          "output": 865,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 311559,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 28.876,
+      "helper_errors": {
+        "accept_denied": 1
+      },
+      "published": true,
+      "stages": [
+        {
+          "commit": "47398e31751ff845ba679f802d2ce231bf262a0d",
+          "public": true,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "40a6a5f21f3ec965e5d4a4489829ca94388bd6c79ac529407b8f7a3a766408ae"
+        }
+      ],
+      "grading_s": 1.121
+    },
+    {
+      "rep": 2,
+      "arm": "off",
+      "status": 0,
+      "tip": "df6bad0de15b8069571e69bc94088986b4967e02",
+      "scope": true,
+      "seconds": 60.723,
+      "landed": 2,
+      "gates": 3,
+      "events": {},
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "parser",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 22.0,
+          "returncode": 0,
+          "input": 83427,
+          "cached": 65759,
+          "output": 788,
+          "reasoning": 103,
+          "turns": 1,
+          "known": true,
+          "units": 281839,
+          "cache_write": 0
+        },
+        {
+          "role": "renderer",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 33.98,
+          "returncode": 0,
+          "input": 127346,
+          "cached": 110293,
+          "output": 1120,
+          "reasoning": 145,
+          "turns": 1,
+          "known": true,
+          "units": 336823,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 60.129,
+      "helper_errors": {
+        "accept_denied": 1
+      },
+      "published": true,
+      "stages": [
+        {
+          "commit": "b8d0dd3bb1e28f2908ffe80eaf14cb6b2d85ac4e",
+          "public": false,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor",
+            "test_parsed_exc_with_anchor_indented"
+          ],
+          "sha256": "792b35fe4b4e11104ef366a6afeda353251d3ae2521d4e543404ec9c2e1e898b"
+        },
+        {
+          "commit": "df6bad0de15b8069571e69bc94088986b4967e02",
+          "public": true,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "bf996576c59607a8a71720bbc787b732e5c770d4e1faeee743641e9145f69bbf"
+        }
+      ],
+      "grading_s": 2.141
+    },
+    {
+      "rep": 2,
+      "arm": "solo",
+      "status": 0,
+      "tip": "ab06012175e23c401d0bae03069eb559657620a6",
+      "scope": true,
+      "seconds": 26.354,
+      "landed": 1,
+      "gates": 2,
+      "events": {},
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "solo",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 23.58,
+          "returncode": 0,
+          "input": 82508,
+          "cached": 74058,
+          "output": 766,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 196858,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 26.019,
+      "helper_errors": {
+        "accept_denied": 1
+      },
+      "published": true,
+      "stages": [
+        {
+          "commit": "ab06012175e23c401d0bae03069eb559657620a6",
+          "public": true,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "b8842a13b8a61243b7351bcc4b520f0f43f5182d427895413f876eeaedb4ebb3"
+        }
+      ],
+      "grading_s": 1.124
+    },
+    {
+      "rep": 2,
+      "arm": "adaptive",
+      "status": 0,
+      "tip": "3b2de086fe4344185f99b339808a763ecd961234",
+      "scope": true,
+      "seconds": 47.97,
+      "landed": 2,
+      "gates": 3,
+      "events": {
+        "question": 1
+      },
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 1,
+      "meters": [
+        {
+          "role": "parser",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 19.04,
+          "returncode": 0,
+          "input": 96687,
+          "cached": 79939,
+          "output": 613,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 278069,
+          "cache_write": 0
+        },
+        {
+          "role": "renderer",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 23.99,
+          "returncode": 0,
+          "input": 115813,
+          "cached": 98537,
+          "output": 702,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 306397,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 47.331,
+      "helper_errors": {
+        "invalid_reply_id": 2,
+        "accept_denied": 1
+      },
+      "published": true,
+      "stages": [
+        {
+          "commit": "bd0ce5af980b522ae98cc659c26431a8ab92801c",
+          "public": false,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor",
+            "test_parsed_exc_with_anchor_indented"
+          ],
+          "sha256": "d46b51af61145860590a5d94193d551dd84e265001b3f4e7af540ce90e952ef0"
+        },
+        {
+          "commit": "3b2de086fe4344185f99b339808a763ecd961234",
+          "public": true,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor_indented"
+          ],
+          "sha256": "9e86a7fdd00fd9d8f9629fb66f051feb7e471d309da4c5a6956531df501dd88d"
+        }
+      ],
+      "grading_s": 2.174
+    },
+    {
+      "rep": 3,
+      "arm": "solo",
+      "status": 0,
+      "tip": "b75c154977583cdea4d7d48e3c1021b350c14c75",
+      "scope": true,
+      "seconds": 30.438,
+      "landed": 1,
+      "gates": 2,
+      "events": {},
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "solo",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 27.58,
+          "returncode": 0,
+          "input": 131717,
+          "cached": 123311,
+          "output": 721,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 243421,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 29.973,
+      "helper_errors": {
+        "accept_denied": 1
+      },
+      "published": true,
+      "stages": [
+        {
+          "commit": "b75c154977583cdea4d7d48e3c1021b350c14c75",
+          "public": true,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "e58a74f689390d97e19e29f237cabc786ef82db04e8e01deb43cd0fef90bcc64"
+        }
+      ],
+      "grading_s": 1.115
+    },
+    {
+      "rep": 3,
+      "arm": "adaptive",
+      "status": 0,
+      "tip": "af795808618408f0473285cda2e5a366cdde4a2a",
+      "scope": true,
+      "seconds": 53.715,
+      "landed": 2,
+      "gates": 3,
+      "events": {
+        "question": 1
+      },
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 1,
+      "meters": [
+        {
+          "role": "parser",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 19.01,
+          "returncode": 0,
+          "input": 95845,
+          "cached": 87725,
+          "output": 601,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 198975,
+          "cache_write": 0
+        },
+        {
+          "role": "renderer",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 30.16,
+          "returncode": 0,
+          "input": 115535,
+          "cached": 98300,
+          "output": 670,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 304150,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 53.149,
+      "helper_errors": {
+        "invalid_reply_id": 2,
+        "accept_denied": 1
+      },
+      "published": true,
+      "stages": [
+        {
+          "commit": "e211d31c78a05c3fd6a7ffe03ee951063e75bfe7",
+          "public": false,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor",
+            "test_parsed_exc_with_anchor_indented"
+          ],
+          "sha256": "37ac3ebc2058c39511f7dc45deba8a6c06faaf8b6cac2d9920380e682f24c371"
+        },
+        {
+          "commit": "af795808618408f0473285cda2e5a366cdde4a2a",
+          "public": true,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor_indented"
+          ],
+          "sha256": "81814f7e515ca3eeb22a11a25393038bd52fd5b94be5cb05406a264615e5ef72"
+        }
+      ],
+      "grading_s": 2.158
+    },
+    {
+      "rep": 3,
+      "arm": "off",
+      "status": 0,
+      "tip": "d678497f716b4f8e540544ef825202dab9f6fed3",
+      "scope": true,
+      "seconds": 44.782,
+      "landed": 2,
+      "gates": 3,
+      "events": {},
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "parser",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 17.39,
+          "returncode": 0,
+          "input": 78743,
+          "cached": 62369,
+          "output": 595,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 255859,
+          "cache_write": 0
+        },
+        {
+          "role": "renderer",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 22.84,
+          "returncode": 0,
+          "input": 92439,
+          "cached": 84712,
+          "output": 617,
+          "reasoning": 59,
+          "turns": 1,
+          "known": true,
+          "units": 192832,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 44.312,
+      "helper_errors": {
+        "accept_denied": 1
+      },
+      "published": true,
+      "stages": [
+        {
+          "commit": "682c07f3b83146ab6507628052a4d2c03ae9c00e",
+          "public": false,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor",
+            "test_parsed_exc_with_anchor_indented"
+          ],
+          "sha256": "f1837d209e5597532f1f5f9d5d6cfa52a5f64bd06fef1e214d95e93aa9fbdb79"
+        },
+        {
+          "commit": "d678497f716b4f8e540544ef825202dab9f6fed3",
+          "public": true,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor_indented"
+          ],
+          "sha256": "ac76ba5a7bf119b3db7e1131e8f091209a66519ea7bf96a6ff7a774a2809a7c4"
+        }
+      ],
+      "grading_s": 2.201
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "config": {
+    "reps": 2,
+    "modules": 12,
+    "test_ms": 500,
+    "tasks": 8,
+    "test_command": "cargo test --offline --workspace",
+    "session": "/private/tmp/swarm-heavy-bench/session-1796929446194055000",
+    "gate_cache_supported": true
+  },
+  "arms": [
+    {
+      "arm": "cold-serial",
+      "status": "ok",
+      "runs": 2,
+      "wall_s": 71.66,
+      "repeat_wall_s": null,
+      "median_gate_s": 7.212,
+      "gate_runs": 18,
+      "narrowed_gates": 0,
+      "cache_hits": null,
+      "full_suite_pass": "2/2",
+      "speedup_vs_cold_serial": 1.0
+    },
+    {
+      "arm": "warm-land",
+      "status": "ok",
+      "runs": 2,
+      "wall_s": 57.555,
+      "repeat_wall_s": null,
+      "median_gate_s": 5.13,
+      "gate_runs": 18,
+      "narrowed_gates": 0,
+      "cache_hits": null,
+      "full_suite_pass": "2/2",
+      "speedup_vs_cold_serial": 1.25
+    },
+    {
+      "arm": "warm-lanes-affected",
+      "status": "ok",
+      "runs": 2,
+      "wall_s": 24.834,
+      "repeat_wall_s": null,
+      "median_gate_s": 3.534,
+      "gate_runs": 18,
+      "narrowed_gates": 14,
+      "cache_hits": null,
+      "full_suite_pass": "2/2",
+      "speedup_vs_cold_serial": 2.89
+    },
+    {
+      "arm": "warm-lanes-affected-cache",
+      "status": "ok",
+      "runs": 4,
+      "wall_s": 25.084,
+      "repeat_wall_s": 13.636,
+      "median_gate_s": 3.952,
+      "gate_runs": 32,
+      "narrowed_gates": 28,
+      "cache_hits": null,
+      "full_suite_pass": "4/4",
+      "speedup_vs_cold_serial": 2.86
+    }
+  ]
+}

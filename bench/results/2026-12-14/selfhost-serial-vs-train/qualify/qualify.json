@@ -1,0 +1,25 @@
+{
+  "gate": true,
+  "accept": {
+    "test-linux-platform-option": true,
+    "broker-tests-ignore-ambient-lease": true,
+    "viz-http-resume-route": true,
+    "plan-flags-tasks-without-accept": true,
+    "gate-sandbox-wrapper-script": true,
+    "self-hosting-guide": true,
+    "self-host-disk-preflight": true,
+    "calibrate-disk-floor-option": true,
+    "process-table-without-ps-on-macos": true
+  },
+  "apply": {
+    "test-linux-platform-option": "clean",
+    "broker-tests-ignore-ambient-lease": "clean",
+    "viz-http-resume-route": "3way",
+    "plan-flags-tasks-without-accept": "union",
+    "gate-sandbox-wrapper-script": "union",
+    "self-hosting-guide": "clean",
+    "self-host-disk-preflight": "clean",
+    "calibrate-disk-floor-option": "union",
+    "process-table-without-ps-on-macos": "union"
+  }
+}

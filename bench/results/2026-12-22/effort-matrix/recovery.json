@@ -1,0 +1,148 @@
+{
+  "groups": [
+    [
+      "stride",
+      "prefix",
+      "skip",
+      "swap",
+      "compose"
+    ],
+    [
+      "values",
+      "keys",
+      "default"
+    ]
+  ],
+  "project": "toolz",
+  "arm": "swarm",
+  "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+  "mode": "live",
+  "calls": [
+    {
+      "attempt": 1,
+      "worker": "agent-1",
+      "usage": {
+        "input_tokens": 81975,
+        "cached_input_tokens": 64458,
+        "output_tokens": 816
+      },
+      "model": "gpt-6-luna",
+      "effort": "high"
+    },
+    {
+      "attempt": 1,
+      "worker": "agent-2",
+      "usage": {
+        "input_tokens": 59434,
+        "cached_input_tokens": 52746,
+        "output_tokens": 466
+      },
+      "model": "gpt-6-luna",
+      "effort": "high"
+    },
+    {
+      "attempt": 2,
+      "worker": "agent-1",
+      "usage": {
+        "input_tokens": 58255,
+        "cached_input_tokens": 43263,
+        "output_tokens": 347
+      },
+      "model": "gpt-6.1-terra",
+      "effort": "high"
+    },
+    {
+      "attempt": 2,
+      "worker": "agent-2",
+      "usage": {
+        "input_tokens": 56561,
+        "cached_input_tokens": 42163,
+        "output_tokens": 334
+      },
+      "model": "gpt-6.1-terra",
+      "effort": "high"
+    },
+    {
+      "attempt": 2,
+      "worker": "agent-3",
+      "usage": {
+        "input_tokens": 57503,
+        "cached_input_tokens": 42827,
+        "output_tokens": 394
+      },
+      "model": "gpt-6.1-terra",
+      "effort": "high"
+    }
+  ],
+  "score": {
+    "controls": true,
+    "public": {
+      "stride": true,
+      "prefix": true,
+      "skip": true,
+      "values": true,
+      "keys": true,
+      "default": true,
+      "swap": true,
+      "compose": true
+    },
+    "hidden": {
+      "stride": true,
+      "prefix": true,
+      "skip": true,
+      "values": true,
+      "keys": true,
+      "default": true,
+      "swap": true,
+      "compose": true
+    },
+    "independent": {
+      "stride": true,
+      "prefix": true,
+      "skip": true,
+      "values": true,
+      "keys": true,
+      "default": true,
+      "swap": true,
+      "compose": true
+    }
+  },
+  "scope": true,
+  "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+  "setup_s": 0.14289995795115829,
+  "run_s": 54.80979033408221,
+  "grading_s": 16.1918200829532,
+  "total_s": 71.14451045799069,
+  "policy": "hybrid",
+  "round": 1,
+  "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+  "queues": [
+    {
+      "landed": 1,
+      "submitted": 1,
+      "conflicts": 0,
+      "rejected": 1,
+      "accept_runs": 1,
+      "gates": 2,
+      "wall_s": 29.385,
+      "landed_agent_s": {
+        "agent-1": 26.04
+      }
+    },
+    {
+      "landed": 3,
+      "submitted": 3,
+      "conflicts": 0,
+      "rejected": 0,
+      "accept_runs": 3,
+      "gates": 4,
+      "wall_s": 21.451,
+      "landed_agent_s": {
+        "agent-2": 14.476,
+        "agent-1": 14.963,
+        "agent-3": 19.497
+      }
+    }
+  ],
+  "injection": "After Luna high returned success for the Toolz values, keys and default group, the runner exited with status 73."
+}

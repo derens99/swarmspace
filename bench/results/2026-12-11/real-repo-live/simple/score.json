@@ -1,0 +1,30 @@
+{
+  "repo": "boltons",
+  "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+  "tip": "bb8b1220a72d9cabb29555e190d34c7b8917407b",
+  "visible_gate_passed": true,
+  "published_full_suite_passed": true,
+  "held_out_full_suite_passed": false,
+  "qualified": true,
+  "held_out": {
+    "01-backoff": true,
+    "02-pluralize": true,
+    "03-traceback": false,
+    "04-pearson": true,
+    "05-timezone": true
+  },
+  "negative_control": {
+    "01-backoff": false,
+    "02-pluralize": false,
+    "03-traceback": false,
+    "04-pearson": false,
+    "05-timezone": false
+  },
+  "positive_control": {
+    "01-backoff": true,
+    "02-pluralize": true,
+    "03-traceback": true,
+    "04-pearson": true,
+    "05-timezone": true
+  }
+}

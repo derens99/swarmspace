@@ -1,0 +1,83 @@
+[
+  {
+    "trial": "1-funcy-previous",
+    "tree": "f98edc8d8bb7fc92fdcc9c9c010de11619d2e3e1",
+    "upstream": true,
+    "extra": {
+      "second": true,
+      "nth": true
+    }
+  },
+  {
+    "trial": "1-funcy-swarm",
+    "tree": "0cdd7e32c82b36921fc3e386c5424aaa59c1f4f2",
+    "upstream": true,
+    "extra": {
+      "second": true,
+      "nth": true
+    }
+  },
+  {
+    "trial": "1-funcy-solo",
+    "tree": "0c1aa929c87c15334d9878cf7283a283dcf89934",
+    "upstream": true,
+    "extra": {
+      "second": false,
+      "nth": true
+    }
+  },
+  {
+    "trial": "2-funcy-swarm",
+    "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+    "upstream": true,
+    "extra": {
+      "second": false,
+      "nth": true
+    }
+  },
+  {
+    "trial": "2-funcy-solo",
+    "tree": "3e6ab425ad908e1fb41879a68928dd076e6c366d",
+    "upstream": true,
+    "extra": {
+      "second": false,
+      "nth": true
+    }
+  },
+  {
+    "trial": "2-funcy-previous",
+    "tree": "4a59f0df9cca155469e40f4bddf51b9065038900",
+    "upstream": true,
+    "extra": {
+      "second": true,
+      "nth": true
+    }
+  },
+  {
+    "trial": "3-funcy-solo",
+    "tree": "0c1aa929c87c15334d9878cf7283a283dcf89934",
+    "upstream": true,
+    "extra": {
+      "second": false,
+      "nth": true
+    }
+  },
+  {
+    "trial": "3-funcy-previous",
+    "tree": "1e8308ba25f54e699e5bcb45e039a8ba04fe02ee",
+    "upstream": true,
+    "extra": {
+      "second": true,
+      "nth": false
+    }
+  },
+  {
+    "trial": "3-funcy-swarm",
+    "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+    "upstream": true,
+    "extra": {
+      "second": false,
+      "nth": true
+    }
+  }
+]

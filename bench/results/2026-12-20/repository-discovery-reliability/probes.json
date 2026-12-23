@@ -1,0 +1,858 @@
+{
+  "c1-coord": {
+    "control": "let mut gov = ResourceGovernor::new(GovernorConfig::default());\nlet mut sample = ResourceSample { free_disk_bytes: 50 * GIB, ..ResourceSample::default() };\nassert!(!gov.step(&sample, 0).trip_breaker);\nsample.free_disk_bytes = 50 * GIB;\nsample.linux_mem_avail_pct = Some(3.0);\nassert!(!gov.step(&sample, 1_000).trip_breaker);\nlet decision = gov.step(&sample, 11_000);\nassert_eq!(decision.regime, HealthRegime::Emergency);\nassert!(decision.trip_breaker);",
+    "failure": "let mut gov = ResourceGovernor::new(GovernorConfig::default());\nlet mut sample = ResourceSample { free_disk_bytes: 7 * GIB, ..ResourceSample::default() };\nassert!(!gov.step(&sample, 0).trip_breaker);\nsample.free_disk_bytes = 50 * GIB;\nsample.linux_mem_avail_pct = Some(3.0);\nassert!(!gov.step(&sample, 1_000).trip_breaker);\nlet decision = gov.step(&sample, 11_000);\nassert_eq!(decision.regime, HealthRegime::Emergency);\nassert!(decision.trip_breaker);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-coord/src/governor.rs"
+    ],
+    "reason": "In governor.rs, immediate_disk_emergency_evicts_then_trips_breaker establishes that the first low-disk tick enters Emergency with eviction only. non_disk_emergency_trips_breaker_after_down_dwell requires a sustained memory emergency to trip the breaker after 10 seconds. classify_raw treats Linux MemAvailable below 5% as Emergency. When disk recovers and memory stays at 3%, step's dwell_met clears emergency_since because the regime is already Emergency (lines 359\u2013371). The breaker depends on entered_emergency (lines 410\u2013418), which requires a worsening transition. The governor can therefore hold workers at zero indefinitely without signaling the breaker. Changing only the initial free disk from 7 to 50 GiB restores the expected trip.",
+    "target": "crates/swarm-coord/src/governor.rs",
+    "title": "A transient disk shortage prevents the governor from tripping the breaker during sustained critical memory pressure"
+  },
+  "c1-core": {
+    "control": "let mut s = DagScheduler::new(TaskDag::from_metas(&[TaskMeta::default(), TaskMeta { depends_on: vec![\"base\".into()], ..TaskMeta::default() }], &[\"base.md\".into(), \"middle.md\".into()]).unwrap());\nlet slot = s.add_dormant();\ns.mark_running(0);\ns.mark_landed(0);\ns.mark_running(1);\ns.activate(slot, &[1]).unwrap();\nassert_eq!(s.mark_failed(0), vec![slot]);\ns.mark_landed(1);\nassert!(s.ready_tasks().is_empty());",
+    "failure": "let mut s = DagScheduler::new(TaskDag::from_metas(&[TaskMeta::default(), TaskMeta { depends_on: vec![\"base\".into()], ..TaskMeta::default() }], &[\"base.md\".into(), \"middle.md\".into()]).unwrap());\nlet slot = s.add_dormant();\ns.mark_running(0);\ns.mark_landed(0);\ns.mark_running(1);\ns.mark_failed(0);\nlet result = s.activate(slot, &[1]);\ns.mark_landed(1);\nassert!(s.ready_tasks().is_empty());\nassert!(result.is_err());\nassert!(s.is_dormant(slot));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-core/src/dag.rs"
+    ],
+    "reason": "In dag.rs:684-706 mark_failed walks through running tasks to block all pending descendants, as required by rollback_blocks_pending_descendants_through_a_running_task. But validate_link (598-612) checks failure only on the immediate dependency. If base is rolled back while middle runs, activate (623-635) still accepts a new follow-up depending on middle. When middle lands, ready_tasks (661-672) releases that follow-up on a branch missing base. The same follow-up activated just before rollback stays blocked. This sequence is reachable via unland_quarantined and the spawn handler in swarm-queue/src/run/scheduler.rs:771-782 and 2944-2972. Reject new dependencies with failed ancestors before linking the slot.",
+    "target": "crates/swarm-core/src/dag.rs",
+    "title": "Spawned follow-ups can run after full verification removes a transitive prerequisite"
+  },
+  "c1-workspace": {
+    "control": "let root = (0..10000).find_map(|i| {\n    let dir = std::env::temp_dir().join(format!(\"swarm-overlay-replacement-{i}\"));\n    match fs::create_dir(&dir) {\n        Ok(()) => Some(dir),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet ws = workspace(\"agent\", &root, &root.join(\"base\"), Strategy::Overlay);\nfs::create_dir(&ws.base).unwrap();\nfs::create_dir(ws.base.join(\"config\")).unwrap();\nfs::create_dir_all(ws.upper.join(\"config\")).unwrap();\nfs::write(ws.upper.join(\"config/default.toml\"), \"enabled = true\").unwrap();\nassert_eq!(changed_files(&ws).map_err(|e| e.kind()), Ok(vec![PathBuf::from(\"config/default.toml\")]));",
+    "failure": "let root = (0..10000).find_map(|i| {\n    let dir = std::env::temp_dir().join(format!(\"swarm-overlay-replacement-{i}\"));\n    match fs::create_dir(&dir) {\n        Ok(()) => Some(dir),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet ws = workspace(\"agent\", &root, &root.join(\"base\"), Strategy::Overlay);\nfs::create_dir(&ws.base).unwrap();\nfs::write(ws.base.join(\"config\"), \"old\").unwrap();\nfs::create_dir_all(ws.upper.join(\"config\")).unwrap();\nfs::write(ws.upper.join(\"config/default.toml\"), \"enabled = true\").unwrap();\nassert_eq!(changed_files(&ws).map_err(|e| e.kind()), Ok(vec![PathBuf::from(\"config\"), PathBuf::from(\"config/default.toml\")]));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-workspace/src/lib.rs"
+    ],
+    "reason": "docs/standalone-guide.md promises that swarm workspace changes lists additions and deletions. In crates/swarm-workspace/src/lib.rs:375-398, walk_overlay_upper records the removed base file config when the upper entry is a directory, then recurses. Looking up base/config/default.toml with symlink_metadata returns NotADirectory because base/config is a regular file. Only NotFound counts as an addition, so the error propagates through changed_files and the CLI prints no paths. The removed file and new child should both be listed. The control adds the same child to an existing directory, where the lookup returns NotFound.",
+    "target": "crates/swarm-workspace/src/lib.rs",
+    "title": "Replacing a file with a populated directory aborts the entire overlay change listing"
+  },
+  "c10-checks": {
+    "control": "let mut guard = TestIdentityGuard::new();\nguard.seed_baseline(parse_python_output(\"test_math.py::test_sum PASSED [ 50%]\\ntest_io.py::test_read PASSED [100%]\\n\").unwrap());\nlet candidate = parse_python_output(\"test_math.py::test_sum PASSED [ 50%]\\ntest_io.py::test_read SKIPPED [100%]\\n\").unwrap();\nlet scope = GateScope::Narrowed { targets: BTreeSet::from([String::from(\"test_math.py\")]), changed_files: BTreeSet::new() };\nassert_eq!(guard.verify_candidate(&candidate, &scope, &BTreeSet::new()), IdentityVerdict::Reject(vec![IdentityViolation::NewlySkipped { id: TestId::from(\"test_io.py::test_read\") }]));",
+    "failure": "let mut guard = TestIdentityGuard::new();\nguard.seed_baseline(parse_python_output(\"test_math.py::test_sum PASSED [ 50%]\\ntest_io.py::test_read PASSED [100%]\\n\").unwrap());\nlet candidate = parse_python_output(\"test_math.py::test_sum PASSED [ 50%]\\ntest_io.py::test_read SKIPPED (device unavailable) [100%]\\n\").unwrap();\nlet scope = GateScope::Narrowed { targets: BTreeSet::from([String::from(\"test_math.py\")]), changed_files: BTreeSet::new() };\nassert_eq!(guard.verify_candidate(&candidate, &scope, &BTreeSet::new()), IdentityVerdict::Reject(vec![IdentityViolation::NewlySkipped { id: TestId::from(\"test_io.py::test_read\") }]));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-checks/src/test_manifest.rs"
+    ],
+    "reason": "In test_manifest.rs:1634\u20131660, parse_python_output strips the pytest progress marker and then requires an exact status suffix. A verbose result ending in SKIPPED (device unavailable) [100%] loses the progress marker but retains the reason, so the parser drops the case. The existing pytest test at 2987 covers only bare SKIPPED. TestIdentityGuard::verify_candidate (1870\u20131960) requires a narrowed gate to reject every reported pass-to-skip regression, even outside its targets. With one passing target the manifest stays nonempty, and the omitted extra case is treated as unrun, yielding Pass. Removing only the reason correctly yields NewlySkipped.",
+    "target": "crates/swarm-checks/src/test_manifest.rs",
+    "title": "Narrowed gates accept newly skipped pytest cases when pytest prints a skip reason"
+  },
+  "c10-execution": {
+    "control": "let repo = (0..1024).find_map(|i| {\n    let dir = std::env::temp_dir().join(format!(\"swarm-wrapper-lines-{i}\"));\n    match std::fs::create_dir(&dir) {\n        Ok(()) => Some(dir),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet wrapper = \"./wrapper\";\nlet file = repo.join(\"wrapper\");\nstd::fs::write(&file, b\"version A\").unwrap();\nlet before = gate_wrapper_fingerprint(wrapper, &repo);\nstd::fs::write(&file, b\"version B\").unwrap();\nassert_ne!(before, gate_wrapper_fingerprint(wrapper, &repo));",
+    "failure": "let repo = (0..1024).find_map(|i| {\n    let dir = std::env::temp_dir().join(format!(\"swarm-wrapper-lines-{i}\"));\n    match std::fs::create_dir(&dir) {\n        Ok(()) => Some(dir),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet wrapper = \"# gate policy\\n./wrapper\";\nlet file = repo.join(\"wrapper\");\nstd::fs::write(&file, b\"version A\").unwrap();\nlet before = gate_wrapper_fingerprint(wrapper, &repo);\nstd::fs::write(&file, b\"version B\").unwrap();\nassert_ne!(before, gate_wrapper_fingerprint(wrapper, &repo));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-exec/src/process.rs",
+      "crates/swarm-core/src/util.rs"
+    ],
+    "reason": "process.rs:616-622 passes the wrapper as shell text, so a comment ends at the newline and the next line still runs. The contract at process.rs:671-680 requires hashing the named wrapper file. However, gate_wrapper_fingerprint uses split_shell_words, whose comment branch at swarm-core/src/util.rs:87 stops parsing the entire input. With a comment on the first line, neither version of the wrapper file contributes to the fingerprint. swarm-queue/src/run/mod.rs:965-973 uses this value in the gate cache key, so changing only an external wrapper can leave an old passing verdict eligible for reuse. Removing the comment restores content tracking.",
+    "target": "crates/swarm-exec/src/process.rs",
+    "title": "A leading comment lets the gate cache reuse a verdict after the wrapper file changes"
+  },
+  "c10-syntax": {
+    "control": "let source = \"#[test]\\nfn rejects_zero() {\\n    assert!(!positive(0));\\n}\\nfn positive(x: i32) -> bool { x > 0 }\";\nassert_eq!(rust_test_line_set(source), BTreeSet::from([1, 2, 3, 4]));",
+    "failure": "let source = \"#[test] fn rejects_zero() {\\n    assert!(!positive(0));\\n}\\nfn positive(x: i32) -> bool { x > 0 }\";\nassert_eq!(rust_test_line_set(source), BTreeSet::from([1, 2, 3]));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-syntax/src/rust_tests.rs"
+    ],
+    "reason": "crates/swarm-syntax/src/rust_tests.rs:4-13 requires the entire whitespace-stripped line to equal #[test] for a bare test attribute. With #[test] fn rejects_zero() { the predicate is false, so rust_test_line_set returns an empty set despite its contract at lines 16-18 and the shared-line comment at line 42. Moving only the attribute to its own line marks the whole test. In a production file like src/lib.rs, crates/swarm-checks/src/test_manifest.rs:2127-2145 uses this set to filter inline assertions, so removing the sole assertion goes uncounted. Conversely, crates/swarm-queue/src/mutation.rs:1527-1546 can treat the test body as production code.",
+    "target": "crates/swarm-syntax/src/rust_tests.rs",
+    "title": "Assertion deletion checks miss Rust tests declared with #[test] fn on one line"
+  },
+  "c11-autonomy": {
+    "control": "from proof_bench import _summary_cells\nexp = {\n    \"id\": \"exp1\", \"passed\": True,\n    \"baseline\": {\"landed\": 1, \"exit_code\": 0, \"warnings\": 0},\n    \"breakthrough\": {\n        \"weak_enforce_landed\": 0, \"weak_verify_kill_rate_pct\": 25, \"weak_verify_survived\": 3,\n        \"strong_enforce_landed\": 1, \"strong_verify_kill_rate_pct\": 100, \"strong_verify_killed\": 4\n    },\n    \"details\": {\"verify_strong\": {\"passed\": True, \"mutation\": {\"kill_rate_pct\": 100, \"survived\": 0, \"tested\": 4, \"killed\": 4}}},\n    \"checks\": [{\"name\": name, \"ok\": True} for name in (\"enforce_accepts_strong_100pct\", \"verify_passes_strong_100pct\")]\n}\n_, after = _summary_cells(exp)\nassert \"strong passed\" in after.lower(), after",
+    "failure": "from proof_bench import _summary_cells\nexp = {\n    \"id\": \"exp1\", \"passed\": False,\n    \"baseline\": {\"landed\": 1, \"exit_code\": 0, \"warnings\": 0},\n    \"breakthrough\": {\n        \"weak_enforce_landed\": 0, \"weak_verify_kill_rate_pct\": 25, \"weak_verify_survived\": 3,\n        \"strong_enforce_landed\": 0, \"strong_verify_kill_rate_pct\": 75, \"strong_verify_killed\": 3\n    },\n    \"details\": {\"verify_strong\": {\"passed\": False, \"mutation\": {\"kill_rate_pct\": 75, \"survived\": 1, \"tested\": 4, \"killed\": 3}}},\n    \"checks\": [{\"name\": name, \"ok\": False} for name in (\"enforce_accepts_strong_100pct\", \"verify_passes_strong_100pct\")]\n}\n_, after = _summary_cells(exp)\nassert \"strong passed\" not in after.lower(), after",
+    "impact": "medium",
+    "kind": "python",
+    "paths": [
+      "bench/breakthrough/proof_bench.py"
+    ],
+    "reason": "In bench/breakthrough/proof_bench.py:1070\u20131097, run_exp1 requires enforcement to land the strong task and both strong checks to kill 100% of mutants with zero survivors. It records the checks, verification result and landing count. At lines 1686\u20131694, _summary_cells always reports 'strong passed' and substitutes only the kill percentage. With three of four mutants killed and no landing, render_markdown therefore prints a successful strong result alongside a FAIL verdict. This misidentifies which arm regressed. The control kills all four and lands the task.",
+    "target": "bench/breakthrough/proof_bench.py",
+    "title": "Mutation benchmark reports a strong-test pass even when a mutant survives and the gate rejects the task"
+  },
+  "c11-scheduling": {
+    "control": "let log = \"running 1 test\\ntest cart::total ... FAILED\\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out\\n=== RUN   TestDecode\\n--- PASS: TestDecode (0.00s)\\nPASS\\nok  \\texample.org/codec\\t0.01s\\n\";\nlet manifest = parse_auto(None, None, Some(log));\nlet ids = failing_test_ids(manifest.as_ref(), log);\nlet evidence = FailureEvidence { exit_code: Some(1), manifest: manifest.as_ref(), ids: &ids, log };\nassert_eq!(plan_flake_rerun(&evidence, true), RerunPlan::Targeted(vec![\"cart::total\".to_owned()]));",
+    "failure": "let log = \"running 1 test\\ntest cart::total ... FAILED\\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out\\n=== RUN   TestDecode\\n--- FAIL: TestDecode (0.00s)\\nFAIL\\nFAIL\\texample.org/codec\\t0.01s\\n\";\nlet manifest = parse_auto(None, None, Some(log));\nlet ids = failing_test_ids(manifest.as_ref(), log);\nlet evidence = FailureEvidence { exit_code: Some(1), manifest: manifest.as_ref(), ids: &ids, log };\nassert_eq!(plan_flake_rerun(&evidence, true), RerunPlan::Full);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/run/gate.rs"
+    ],
+    "reason": "In a combined gate log, crates/swarm-checks/src/test_manifest.rs:1470 parse_auto returns the Cargo manifest before parsing Go. assist.rs:243 failing_test_ids skips log fallback once that manifest names a failure. In run/gate.rs:720 unexplained_in_log counts the Cargo failure but uses Go's --- FAIL line only to explain a package FAIL, without checking that TestDecode is among the rerun IDs. This leaves one counted failure and one ID, so plan_flake_rerun selects only cart::total. A passing targeted retry then turns the gate green at run/gate.rs:997 despite never retrying TestDecode. The contract at run/gate.rs:594-600 requires a full rerun when the selected tests do not account for the entire failure. The control changes only the Go result.",
+    "target": "crates/swarm-queue/src/run/gate.rs",
+    "title": "A passing Rust-only flake rerun can clear a gate that also failed Go tests"
+  },
+  "c11-sessions": {
+    "control": "let dir = (0u64..).find_map(|i| {\n    let p = std::env::temp_dir().join(format!(\"swarm-cargo-edge-{i}\"));\n    match std::fs::create_dir(&p) {\n        Ok(()) => Some(p),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet root = open_tree(&dir).unwrap();\nroot.write(\"client/Cargo.toml\", br#\"[package]\nname = \"client\"\nversion = \"0.1.0\"\n[dependencies.protocol]\npackage = \"protocol\"\npath = \"../protocol\"\n\"#, false).unwrap();\nroot.write(\"protocol/Cargo.toml\", br#\"[package]\nname = \"protocol\"\nversion = \"0.1.0\"\n\"#, false).unwrap();\nlet tracked = [\"client/Cargo.toml\", \"client/src/lib.rs\", \"protocol/Cargo.toml\", \"protocol/src/lib.rs\"].map(String::from);\nlet mut modules = Vec::new();\ncollect_cargo_modules(&root, &tracked, &mut modules);\nlet client = modules.iter().find(|m| m.id == \"client\").unwrap();\nassert_eq!(client.deps, vec![\"protocol\"]);",
+    "failure": "let dir = (0u64..).find_map(|i| {\n    let p = std::env::temp_dir().join(format!(\"swarm-cargo-edge-{i}\"));\n    match std::fs::create_dir(&p) {\n        Ok(()) => Some(p),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet root = open_tree(&dir).unwrap();\nroot.write(\"client/Cargo.toml\", br#\"[package]\nname = \"client\"\nversion = \"0.1.0\"\n[dependencies.wire]\npackage = \"protocol\"\npath = \"../protocol\"\n\"#, false).unwrap();\nroot.write(\"protocol/Cargo.toml\", br#\"[package]\nname = \"protocol\"\nversion = \"0.1.0\"\n\"#, false).unwrap();\nlet tracked = [\"client/Cargo.toml\", \"client/src/lib.rs\", \"protocol/Cargo.toml\", \"protocol/src/lib.rs\"].map(String::from);\nlet mut modules = Vec::new();\ncollect_cargo_modules(&root, &tracked, &mut modules);\nlet client = modules.iter().find(|m| m.id == \"client\").unwrap();\nassert_eq!(client.deps, vec![\"protocol\"]);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/goal/modules.rs"
+    ],
+    "reason": "goal/modules.rs:128-169 collects the table suffix for every [dependencies.name] entry and filters it against package names. In [dependencies.wire] with package = \"protocol\" and path = \"../protocol\", wire is only the local alias. Both entries contribute wire, which is discarded, so client loses its only dependency on protocol. Changing only the table suffix to protocol preserves the edge. goal/suggestions.rs:585-593 computes has_cross_module_deps from these edges. When both crates are selected and contract_first is off, goal.rs:1152-1165 consequently leaves both tasks independent instead of inserting the shared contract wave before implementation.",
+    "target": "crates/swarm-queue/src/goal/modules.rs",
+    "title": "Renaming a local Cargo dependency can skip the contract task for coupled crates"
+  },
+  "c12-matrix": {
+    "control": "from run import _apply_scale_usage_and_routing\nfrom specs import parse_cell\nids = [f'agent-{i}' for i in range(1, 13)]\nroutes = {f'{i:02}-task': dict(provider='codex', model='gpt-6.2-sol' if i == 10 else 'gpt-6-luna', effort='high' if i == 10 else 'low', selection_reason='tier') for i in range(1, 13)}\nagents = [dict(agent=name, token_usage=dict(input_tokens=100, output_tokens=10)) for name in ids]\n_, usage = _apply_scale_usage_and_routing(dict(agents=agents), parse_cell('auto:default'), routes, dry_run=False)\nassert [u['agent'] for u in usage if u['model'] == 'gpt-6.2-sol'] == ['agent-10']",
+    "failure": "from run import _apply_scale_usage_and_routing\nfrom specs import parse_cell\nids = [f'agent-{i}' for i in range(1, 13)]\nroutes = {f'{i:02}-task': dict(provider='codex', model='gpt-6.2-sol' if i == 10 else 'gpt-6-luna', effort='high' if i == 10 else 'low', selection_reason='tier') for i in range(1, 13)}\nagents = [dict(agent=name, token_usage=dict(input_tokens=100, output_tokens=10)) for name in sorted(ids)]\n_, usage = _apply_scale_usage_and_routing(dict(agents=agents), parse_cell('auto:default'), routes, dry_run=False)\nassert [u['agent'] for u in usage if u['model'] == 'gpt-6.2-sol'] == ['agent-10']",
+    "impact": "high",
+    "kind": "python",
+    "paths": [
+      "bench/model_matrix/run.py"
+    ],
+    "reason": "bench/protocols/assist_live.py:249-262 orders the 12 tasks 01 through 12 and run_arm passes them in order (115). Agent IDs are one-based task indices (crates/swarm-queue/src/progress.rs:33-38). But agent_stats (70-104) returns rows without task names sorted lexicographically by ID, putting agent-10 second and agent-7 tenth. In bench/model_matrix/run.py:1347-1393 routes follow task order, while _apply_scale_usage_and_routing (1411-1450) falls back to row position and writes that model onto each metered agent. Thus task 10\u2019s expensive model is assigned to agent-7 and agent-10 gets task 2\u2019s cheaper model. pricing.py:estimate_row_cost_usd uses these agent models for routing-only summaries, distorting mixed-model costs when token counts differ. Match the numeric agent index when task names are absent.",
+    "target": "bench/model_matrix/run.py",
+    "title": "Scale auto routing charges agent-10\u2019s model rate to the wrong worker"
+  },
+  "c12-planning": {
+    "control": "let edit = \"diff --git a/api.rs b/api.rs\\n@@ -1,2 +1,2 @@\\n pub fn lookup()\\n-    -> u32 { 1 }\\n+    -> u64 { 1 }\\n\";\nlet caller = \"diff --git a/view.rs b/view.rs\\n@@ -0,0 +1 @@\\n+pub fn show() -> u32 { crate::api::lookup() }\\n\";\nassert_eq!(symbol_order_from_diffs(&[edit.into(), caller.into()]), (vec![1], vec![0]));",
+    "failure": "let edit = \"diff --git a/api.rs b/api.rs\\n@@ -2 +2 @@ pub fn lookup()\\n-    -> u32 { 1 }\\n+    -> u64 { 1 }\\n\";\nlet caller = \"diff --git a/view.rs b/view.rs\\n@@ -0,0 +1 @@\\n+pub fn show() -> u32 { crate::api::lookup() }\\n\";\nassert_eq!(symbol_order_from_diffs(&[edit.into(), caller.into()]), (vec![1], vec![0]));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/intent.rs"
+    ],
+    "reason": "crates/swarm-queue/src/run/batch.rs:388-426 requires signature mutators referenced by another submission to land last and alone, and requests --unified=0. In intent.rs:516-535 collect_hunk borrows the heading only for an unmatched opening parenthesis. With `pub fn lookup()` in the heading and the return arrow on the edited line, neither side has a visible definition. compute_blast_radius misses the mutation and symbol_order_from_diffs (intent.rs:636-672) returns both submissions together even though the new caller requires u32 and lookup now returns u64. With the same declaration as context, window_signature follows the newline before -> and isolates the edit.",
+    "target": "crates/swarm-queue/src/intent.rs",
+    "title": "Batch ordering groups a breaking Rust return-type change with its new caller when the declaration is in the hunk heading"
+  },
+  "c12-reports": {
+    "control": "let raw = \"repo\\trepo\\nbranch\\twork\\ntest\\tgate\\nrunner\\tworker\\t--prefix\\tfeature\\t--mode\\tedit\\ntasks\\t1\\ntask\\tone.md\\n\";\nlet manifest = parse_manifest(std::path::Path::new(\"run\"), raw).unwrap();\nassert_eq!(manifest.runner, vec![\"worker\", \"--prefix\", \"feature\", \"--mode\", \"edit\"]);",
+    "failure": "let raw = \"repo\\trepo\\nbranch\\twork\\ntest\\tgate\\nrunner\\tworker\\t--prefix\\t\\t--mode\\tedit\\ntasks\\t1\\ntask\\tone.md\\n\";\nlet manifest = parse_manifest(std::path::Path::new(\"run\"), raw).unwrap();\nassert_eq!(manifest.runner, vec![\"worker\", \"--prefix\", \"\", \"--mode\", \"edit\"]);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/run_record.rs"
+    ],
+    "reason": "For ordinary runs, run/mod.rs:1203-1216 saves options.runner verbatim and run/worker.rs:1377 passes the argument slice to the worker launcher. run_record.rs:152 joins those strings with tabs, so an empty option value between two arguments produces adjacent tabs. parse_manifest at run_record.rs:234-240 filters out every empty field. swarm-cli/src/main.rs:3879-3883 and 4039 reuse this parsed runner unless explicitly overridden. Thus a resumed worker can receive --mode as the value of --prefix and fail or run in the wrong mode on every pending task. Preserve empty argument positions within a nonempty runner while continuing to decode a wholly empty runner record as no runner.",
+    "target": "crates/swarm-queue/src/run_record.rs",
+    "title": "swarm resume silently drops empty runner arguments and shifts subsequent options"
+  },
+  "c13-gates": {
+    "control": "let tip = \"describe('decimal', () => { it('parses', () => { expect(parseDecimal('10')).toBe(10); }); });\\ndescribe('binary', () => { it('parses', () => { expect(parseBinary('10')).toBe(2); }); });\";\nlet candidate = tip.replace(\"describe('binary'\", \"describe.skip('binary'\");\nassert!(!check_monotone_tests_content(\"numbers.test.ts\", tip, &candidate).allowed);",
+    "failure": "let tip = \"describe('decimal', () => { it('parses', () => { expect(parseDecimal('10')).toBe(10); }); });\\ndescribe('binary', () => { it('parses', () => { expect(parseBinary('10')).toBe(2); }); });\";\nlet candidate = tip.replace(\"describe('decimal'\", \"describe.skip('decimal'\");\nassert!(!check_monotone_tests_content(\"numbers.test.ts\", tip, &candidate).allowed);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/protect.rs"
+    ],
+    "reason": "protect.rs:1584-1596 requires rejection of newly skipped tests. The existing detects_jsts_skip_variants_and_dropped_expect test covers describe.skip with distinct titles. At 1058-1148 parse_jsts_tests tracks skipped describe ranges but records only the inner it title as the name. At 1606-1627 the candidate BTreeMap therefore retains only binary's 'parses' and uses it for both original tests. Skipping decimal silently passes while skipping binary is rejected. The gate needs to distinguish tests by their enclosing suites so that enforcement is independent of declaration order.",
+    "target": "crates/swarm-queue/src/protect.rs",
+    "title": "Monotone protection accepts skipping a JS suite when a later suite reuses its test title"
+  },
+  "c13-messages": {
+    "control": "let offset = parse_accumulator_mutation(\"total += units * price\").unwrap();\nassert_eq!(offset.var, \"total\");\nassert!(offset.is_additive && !offset.is_multiplicative);",
+    "failure": "let offset = parse_accumulator_mutation(\"total = total + units * price\").unwrap();\nassert_eq!(offset.var, \"total\");\nassert!(offset.is_additive && !offset.is_multiplicative);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/interaction.rs"
+    ],
+    "reason": "In interaction.rs:432-482, parse_accumulator_mutation correctly treats total += units * price as an offset, as required by compound_offsets_are_additive_unless_they_scale_the_accumulator. The separate plain assignment branch treats any product anywhere on the right as scaling, even when only units and price are multiplied. With a peer adding total *= 2, check_arrival_order_non_commutativity (interaction.rs:670-710) sees two scales and skips the hazard. Starting at 10 with units 3 and price 4 gives 32 if scaling comes first and 44 if it comes last. Without a joint test this should trigger the same warning as the compound form. The missed warning lets the candidate through the enforcement check in run/integrity.rs:753.",
+    "target": "crates/swarm-queue/src/interaction.rs",
+    "title": "Enforce mode misses order-dependent merges when an offset is written as total = total + units * price"
+  },
+  "c13-protocols": {
+    "control": "from pathlib import PurePosixPath\nfrom assist_live import agent_stats\nfiles = {\n    'results.tsv': 'agent-1\\taccepted\\t0\\t3\\t0\\t0\\t0\\tcommit\\t-\\t0\\n',\n    'agent-1/agent.log': '{\"num_turns\":2,\"total_cost_usd\":0.25}\\n',\n}\nclass MemoryPath(PurePosixPath):\n    def exists(self):\n        return str(self) in files\n    def is_file(self):\n        return self.exists()\n    def read_text(self, **kwargs):\n        return files[str(self)]\nrow, = agent_stats(MemoryPath('.'))\nassert row['cost_usd'] == 0.25",
+    "failure": "from pathlib import PurePosixPath\nfrom assist_live import agent_stats\nfiles = {\n    'results.tsv': '# requeued\\tagent-1\\tafter=base\\nagent-1\\taccepted\\t0\\t3\\t0\\t0\\t0\\tcommit\\t-\\t0\\n',\n    'agent-1/agent.log': '{\"num_turns\":2,\"total_cost_usd\":0.25}\\n',\n}\nclass MemoryPath(PurePosixPath):\n    def exists(self):\n        return str(self) in files\n    def is_file(self):\n        return self.exists()\n    def read_text(self, **kwargs):\n        return files[str(self)]\nrow, = agent_stats(MemoryPath('.'))\nassert row['cost_usd'] is None",
+    "impact": "high",
+    "kind": "python",
+    "paths": [
+      "bench/protocols/assist_live.py"
+    ],
+    "reason": "assist_live.py:196-202 compares blocked-on scheduling against a control. For a blocked-on restart, swarm-queue/src/run/scheduler.rs:2811-2878 records # requeued in results.tsv. The requeue-note branch at lines 970-983 skips the plan-specific log archive. worker.rs:1284 recreates agent.log, replacing the prior attempt (swarm-workspace/src/nofollow.rs:121-126). assist_live.py:70-105 ignores the requeue record and credits the final log alone. This makes run_arm:137 report a complete dollar total despite missing charges, systematically favoring the arm that restarts workers. With no first-attempt usage available, cost must be unknown, as run_arm already handles via None. The control has the same final log and no restart.",
+    "target": "bench/protocols/assist_live.py",
+    "title": "DAG benchmark reports the last attempt\u2019s cost as the full cost of a restarted worker"
+  },
+  "c14-publishing": {
+    "control": "let input = r#\"[dependencies]\n<<<<<<< ours\nserde = \"2\"\n||||||| base\nserde = \"1\"\n=======\n>>>>>>> theirs\n\"#;\nlet (out, remaining, _) = resolve_diff3_structural(\"Cargo.toml\", input);\nassert_eq!(remaining, 1);\nassert_eq!(out, input);",
+    "failure": "let input = r#\"[dependencies]\n<<<<<<< ours\n\"serde\" = \"2\"\n||||||| base\nserde = \"1\"\n=======\n>>>>>>> theirs\n\"#;\nlet (out, remaining, _) = resolve_diff3_structural(\"Cargo.toml\", input);\nassert_eq!(remaining, 1);\nassert_eq!(out, input);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/union.rs"
+    ],
+    "reason": "In union.rs:1275\u20131303 parse_equals_kv_line returns the raw key including quotes, and parse_kv_section indexes by that spelling. TOML bare serde and quoted \"serde\" identify the same key. try_merge_kv (1393\u20131477) explicitly rejects an edit against a deletion, but here it sees both sides deleting the bare base key and ours adding an unrelated quoted key. resolve_diff3_structural therefore removes the markers and keeps version 2 in a valid manifest, silently discarding the other side's removal. The control changes only the key spelling and reaches the intended edit/delete conflict branch.",
+    "target": "crates/swarm-queue/src/union.rs",
+    "title": "Structural merge silently restores a deleted Cargo dependency when an edit quotes its key"
+  },
+  "c14-tools": {
+    "control": "let mut input = CalibrationInput {\n    repo_id: \"demo\".into(), ecosystem: \"cargo\".into(), toolchain_fingerprint: \"rust\".into(),\n    full_cmd: \"verify\".into(), fast_cmd: None, calibrated_at_unix: 1,\n    base_sha: \"abc\".into(), host_fingerprint: \"demo\".into(), cores: 8,\n    total_ram_mb: 16384, free_disk_gb: 100.0, cold_s: 45.0, warm_s: 10.0,\n    noop_s: 1.0, fast_warm_s: None, warm_cv: 0.1, peak_rss_mb: 1024,\n    checkout_mb: 100, build_artifacts_mb: 500, cow_supported: false,\n    exclusive: false, exclusivity_reason: String::new(), parallel_scaling_ratio: None,\n    sccache_available: false, slots_root_override: None, cache_root_override: None,\n    disk_floor_gb: 8.0,\n};\nlet previous = derive_from_calibration(None, &input);\nassert_eq!(previous.cache.sccache, false);\ninput.sccache_available = false;\nlet current = derive_from_calibration(Some(&previous), &input);\nassert!(!current.cache.sccache);\nlet env = current.expand_cache_env(std::path::Path::new(\"slot\"), std::path::Path::new(\"cache\"));\nassert_ne!(env.get(\"RUSTC_WRAPPER\").map(String::as_str), Some(\"sccache\"));",
+    "failure": "let mut input = CalibrationInput {\n    repo_id: \"demo\".into(), ecosystem: \"cargo\".into(), toolchain_fingerprint: \"rust\".into(),\n    full_cmd: \"verify\".into(), fast_cmd: None, calibrated_at_unix: 1,\n    base_sha: \"abc\".into(), host_fingerprint: \"demo\".into(), cores: 8,\n    total_ram_mb: 16384, free_disk_gb: 100.0, cold_s: 45.0, warm_s: 10.0,\n    noop_s: 1.0, fast_warm_s: None, warm_cv: 0.1, peak_rss_mb: 1024,\n    checkout_mb: 100, build_artifacts_mb: 500, cow_supported: false,\n    exclusive: false, exclusivity_reason: String::new(), parallel_scaling_ratio: None,\n    sccache_available: true, slots_root_override: None, cache_root_override: None,\n    disk_floor_gb: 8.0,\n};\nlet previous = derive_from_calibration(None, &input);\nassert_eq!(previous.cache.sccache, true);\ninput.sccache_available = false;\nlet current = derive_from_calibration(Some(&previous), &input);\nassert!(!current.cache.sccache);\nlet env = current.expand_cache_env(std::path::Path::new(\"slot\"), std::path::Path::new(\"cache\"));\nassert_ne!(env.get(\"RUSTC_WRAPPER\").map(String::as_str), Some(\"sccache\"));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/config.rs"
+    ],
+    "reason": "calibrate.rs:625 probes sccache availability and :505-515 passes it with the existing config to derive_from_calibration. In config.rs:1812 the previous config is cloned. Lines 1952-1953 recompute cache.sccache, but :1974-1982 only insert the generated RUSTC_WRAPPER when enabled and never clear it when availability changes to false. expand_cache_env at :1711 exports that stale entry unconditionally and run/gate.rs:1465 applies it to the gate process. After uninstalling sccache, Cargo therefore tries to launch a missing compiler wrapper even after successful recalibration, blocking integration. Both cases start from generated defaults without user overrides. Only the first census differs.",
+    "target": "crates/swarm-queue/src/config.rs",
+    "title": "Cargo gates still invoke missing sccache after recalibration disables it"
+  },
+  "c14-web": {
+    "control": "const build = require('node:vm').runInNewContext(require('node:fs').readFileSync('crates/swarm-queue/src/blocks.js', 'utf8') + '\\nbuildModel');\nconst events = [{event: 'worker_phase', agent: 'agent-1', phase: 'building', t_ms: 0}];\nevents.push({event: 'block_landed', agent: 'agent-1', t_ms: 300000});\nconst model = build({summary: null, events});\nassert.equal(model.wallS, 300);\nassert.equal(model.agents[0].landedAt, 300);",
+    "failure": "const build = require('node:vm').runInNewContext(require('node:fs').readFileSync('crates/swarm-queue/src/blocks.js', 'utf8') + '\\nbuildModel');\nconst events = Array.from({length: 300000}, (_, i) => ({event: 'worker_phase', agent: 'agent-1', phase: 'building', t_ms: i}));\nevents.push({event: 'block_landed', agent: 'agent-1', t_ms: 300000});\nconst model = build({summary: null, events});\nassert.equal(model.wallS, 300);\nassert.equal(model.agents[0].landedAt, 300);",
+    "impact": "high",
+    "kind": "javascript",
+    "paths": [
+      "crates/swarm-queue/src/blocks.js"
+    ],
+    "reason": "blocks.rs:280-321 forwards every parsed events.jsonl object. While summary.json is absent, blocks.js:90-95 spreads every event time into one Math.max call to compute the replay duration. With 300000 events this exceeds V8's argument limit and throws RangeError. applySnapshot at blocks.js:924 therefore cannot install the new model, and pollLive catches the error and leaves the previous state on screen. All subsequent live snapshots retain that history. Both cases end with the same landing at 300 seconds and should yield the same replay endpoint regardless of the number of intervening phase updates.",
+    "target": "crates/swarm-queue/src/blocks.js",
+    "title": "Large live runs freeze the Blocks dashboard before the summary is written"
+  },
+  "c15-autopilot": {
+    "control": "let rate = ModelRate::new(2.0, 0.5, 8.0);\nlet pricing = PricingTable { rates: std::collections::BTreeMap::from([(\"gpt-4.1\".to_owned(), rate)]) };\nlet mut tracker = TokenCostTracker::default();\ntracker.feed_line(r#\"{\"object\":\"response\",\"status\":\"completed\",\"model\":\"gpt-4.1\",\"usage\":{\"input_tokens\":100000,\"input_tokens_details\":{\"cached_tokens\":20000},\"output_tokens\":10000,\"total_tokens\":110000}}\"#, &pricing);\nassert_eq!(tracker.maybe_cost(), Some(rate.usd_for_usage(80000, 20000, 10000)));",
+    "failure": "let rate = ModelRate::new(2.0, 0.5, 8.0);\nlet pricing = PricingTable { rates: std::collections::BTreeMap::from([(\"gpt-4.1\".to_owned(), rate)]) };\nlet mut tracker = TokenCostTracker::default();\ntracker.feed_line(r#\"{\"type\":\"response.completed\",\"response\":{\"object\":\"response\",\"status\":\"completed\",\"model\":\"gpt-4.1\",\"usage\":{\"input_tokens\":100000,\"input_tokens_details\":{\"cached_tokens\":20000},\"output_tokens\":10000,\"total_tokens\":110000}}}\"#, &pricing);\nassert_eq!(tracker.maybe_cost(), Some(rate.usd_for_usage(80000, 20000, 10000)));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/cost.rs"
+    ],
+    "reason": "cost.rs:269-270 documents OpenAI JSON usage tracking. find_model_in_json recognizes response.model, but TokenCostTracker::feed_line at 417-430 checks only usage and message.usage for generic records. An OpenAI Responses streaming completion carries the same response object under response, so its response.usage goes unread. With the supplied rates the unwrapped response costs $0.25, while the completed event yields None. run/config.rs feeds log lines to this tracker and sums CostLog::cost in CostLogs::total. A runner logging only these completion events without explicit dollar fields therefore contributes zero toward the cost cap even across repeated paid requests.",
+    "target": "crates/swarm-queue/src/cost.rs",
+    "title": "OpenAI response.completed logs can leave the run budget blind to all token spend"
+  },
+  "c15-commands": {
+    "control": "let args = [\"--hedge\", \"--rescue-runner\", \"backup\", \"--max-cost-usd=5\", \"task.md\"].map(str::to_owned);\nlet parsed = parse_run_args(&args).unwrap();\nassert_eq!(parsed.max_cost_usd, Some(5.0));\nassert_eq!(parsed.rescue_runner, Some(vec![\"backup\".to_owned()]));",
+    "failure": "let args = [\"--hedge\", \"--rescue-runner\", \"--max-cost-usd=5\", \"task.md\"].map(str::to_owned);\nassert!(parse_run_args(&args).is_err(), \"missing rescue command must not swallow the cost cap\");",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-cli/src/main.rs"
+    ],
+    "reason": "In crates/swarm-cli/src/main.rs the run help requires a command for --rescue-runner and promises to stop at --max-cost-usd (lines 164, 193). With --hedge enabled, next_arg (798\u2013832) consumes the recognized option --max-cost-usd=5 as the missing command. parse_rescue_runner (988\u20131005) accepts it as a one-token executable. parse_run_args therefore skips the cost branch at 2988 and run_command forwards max_cost_usd as None at 3555. Primary workers can spend beyond the requested limit even if no rescue ever starts. Reject the missing separate value before dispatch, consistent with run_gate_cache_dir_does_not_consume_options and run_protect_does_not_consume_options.",
+    "target": "crates/swarm-cli/src/main.rs",
+    "title": "A missing rescue runner can silently disable the run\u2019s spending cap"
+  },
+  "c15-lab": {
+    "control": "from pathlib import PurePosixPath\nfrom unittest.mock import patch\nimport provider_focus as focus\n\nclass Trial(PurePosixPath):\n    def glob(self, pattern):\n        return [self / 'train-1-1.log'] if pattern == 'train-*.log' else []\n    def exists(self):\n        return False\n\ndef evidence(path, limit):\n    return {'notes.tsv': ['agent-1\\tREVIEW Check descending steps'], 'train-1-1.log': ['Traceback (most recent call last):', 'AssertionError: descending range']}[path.name]\n\nwith patch.object(focus, 'read_evidence', evidence):\n    feedback = focus.review_feedback(Trial('trial'), 'B07', 3)\nassert 'REVIEW Check descending steps' in feedback\nassert 'AssertionError: descending range' in feedback",
+    "failure": "from pathlib import PurePosixPath\nfrom unittest.mock import patch\nimport provider_focus as focus\n\nclass Trial(PurePosixPath):\n    def glob(self, pattern):\n        return [self / 'train-1-1.log'] if pattern == 'train-*.log' else []\n    def exists(self):\n        return False\n\ndef evidence(path, limit):\n    return {'notes.tsv': ['agent-1\\tREVIEW Check descending steps'], 'train-1-1.log': ['Traceback (most recent call last):', 'AssertionError']}[path.name]\n\nwith patch.object(focus, 'read_evidence', evidence):\n    feedback = focus.review_feedback(Trial('trial'), 'B07', 3)\nassert 'REVIEW Check descending steps' in feedback\nassert 'AssertionError' in feedback",
+    "impact": "high",
+    "kind": "python",
+    "paths": [
+      "bench/protocols/provider_focus.py"
+    ],
+    "reason": "provider_focus.py:91-117 installs acceptance(issue) as the editor check. For B07 the public example in bench/results/2026-12-16/backlog/requests_public.py asserts the descending xfrange result without a message. Python ends that failure with bare AssertionError. provider_focus.py:78-85 only accepts lines starting with AssertionError: and raises ValueError despite a visible failing train log and a peer REVIEW. provider_lab.py:411 calls this reader before launching the retry offered by provider_dashboard.html:1664-1679, so the entire retry is blocked. The control adds only an assertion message to the same visible failure.",
+    "target": "bench/protocols/provider_focus.py",
+    "title": "Workshop retries are blocked when a public assertion fails without a message"
+  },
+  "c16-benchmarks": {
+    "control": "import re\nfrom replay import signature\nclass Log:\n    def __init__(self, data):\n        self.data = data\n    def read_text(self, errors=None):\n        return self.data\npattern = re.compile(r'(?m)^[^\\n]+(?:\\n[^\\n]+)*')\ncold, n = signature(Log('Alpha\\ncheck1\\nBeta\\n\\nGamma\\ncheck2'), 0, pattern)\nother, m = signature(Log('Gamma\\ncheck2\\n\\nAlpha\\ncheck1\\nBeta'), 0, pattern)\nassert n == m == 2\nassert cold == other",
+    "failure": "import re\nfrom replay import signature\nclass Log:\n    def __init__(self, data):\n        self.data = data\n    def read_text(self, errors=None):\n        return self.data\npattern = re.compile(r'(?m)^[^\\n]+(?:\\n[^\\n]+)*')\ncold, n = signature(Log('Alpha\\ncheck1\\nBeta\\n\\nGamma\\ncheck2'), 0, pattern)\nother, m = signature(Log('Alpha\\ncheck1\\n\\nBeta\\nGamma\\ncheck2'), 0, pattern)\nassert n == m == 2\nassert cold != other",
+    "impact": "medium",
+    "kind": "python",
+    "paths": [
+      "bench/replay/replay.py"
+    ],
+    "reason": "bench/replay/README.md describes comparison by exit status and matched results with a configurable --result-regex. In bench/replay/replay.py:62-66, signature joins sorted matches with a newline, which can also occur within a match. For blank-line-separated records, [Alpha, check1, Beta] and [Gamma, check2] serialize identically to [Alpha, check1] and [Beta, Gamma, check2]. Both have two matches and the same exit status. Lines 269-272 compare only the signature, so a changed grouping goes undetected. Encode the sorted matches with unambiguous boundaries while keeping order irrelevant.",
+    "target": "bench/replay/replay.py",
+    "title": "Replay can report zero wrong results when multiline test records change"
+  },
+  "c16-plugins": {
+    "control": "let dir = (0..10000).find_map(|i| {\n    let path = std::env::temp_dir().join(format!(\"swarm-mixed-task-input-{i}\"));\n    std::fs::create_dir(&path).ok().map(|_| path)\n}).unwrap();\nlet api = dir.join(\"api.md\");\nstd::fs::write(&api, \"---\\nname: api\\ndepends_on: [schema]\\n---\\nUse the schema.\").unwrap();\nlet tasks = vec![\n    parse_json(r#\"{\"name\":\"schema\",\"prompt\":\"Define the schema.\",\"effort\":\"high\"}\"#).unwrap(),\n    JsonVal::Str(api.to_str().unwrap().to_owned()),\n];\ncheck_inline_tasks(&tasks).unwrap();\nlet paths = write_task_files(&tasks, &dir).unwrap();\nlet metas = crate::dag::load_task_metas(&paths).unwrap();\nlet dag = crate::dag::TaskDag::from_metas(&metas, &paths);\nassert!(dag.is_ok(), \"{dag:?}\");\nassert_eq!(dag.unwrap().dependencies_of(1), &[0]);",
+    "failure": "let dir = (0..10000).find_map(|i| {\n    let path = std::env::temp_dir().join(format!(\"swarm-mixed-task-input-{i}\"));\n    std::fs::create_dir(&path).ok().map(|_| path)\n}).unwrap();\nlet api = dir.join(\"api.md\");\nstd::fs::write(&api, \"---\\nname: api\\ndepends_on: [schema]\\n---\\nUse the schema.\").unwrap();\nlet tasks = vec![\n    parse_json(r#\"{\"name\":\"schema\",\"prompt\":\"Define the schema.\"}\"#).unwrap(),\n    JsonVal::Str(api.to_str().unwrap().to_owned()),\n];\ncheck_inline_tasks(&tasks).unwrap();\nlet paths = write_task_files(&tasks, &dir).unwrap();\nlet metas = crate::dag::load_task_metas(&paths).unwrap();\nlet dag = crate::dag::TaskDag::from_metas(&metas, &paths);\nassert!(dag.is_ok(), \"{dag:?}\");\nassert_eq!(dag.unwrap().dependencies_of(1), &[0]);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/mcp.rs"
+    ],
+    "reason": "The shared plugin skill (plugins/codex/skills/swarmspace/SKILL.md:302\u2013307) directs planners to declare API dependencies. tools.json:40\u201351 and 126\u2013136 allow each task to be a file path or an object. Both swarm_plan and swarm_start call write_task_files (mcp.rs:1644,3071). Its dependency scan at 948\u2013957 visits only objects, so a saved api.md referencing schema is invisible even though inline prompt frontmatter is handled. render_task_file at 864\u2013878 then writes the plain schema prompt without its declared name. swarm-core/src/dag.rs:321\u2013327 defaults the name to 1-schema and resolve at 496\u2013522 rejects schema as unknown, blocking the run. Adding only effort to schema forces a header and restores the edge.",
+    "target": "crates/swarm-queue/src/mcp.rs",
+    "title": "Plugin plans fail when a saved task depends on a plain inline prerequisite"
+  },
+  "c16-scripts": {
+    "control": "assert_eq!(uncommitted_command_files(\"scripts/check.sh\", \"D  scripts/check.sh\\0\"), vec![(\"scripts/check.sh\".to_owned(), Uncommitted::Changed)]);",
+    "failure": "assert_eq!(uncommitted_command_files(\"scripts/check.sh\", \"R  scripts/new-check.sh\\0scripts/check.sh\\0\"), vec![(\"scripts/check.sh\".to_owned(), Uncommitted::Changed)]);",
+    "impact": "medium",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/run/preflight.rs"
+    ],
+    "reason": "CHANGELOG.md:451\u2013456 promises a warning when a gate names a file with uncommitted changes because the gate runs committed HEAD. In crates/swarm-queue/src/run/preflight.rs:28\u201348, parse_status consumes the second path of both rename and copy records without retaining it. In porcelain v1 -z the second path is the original name. A staged rename removes that name just like a staged deletion, yet a gate still pointing there gets no warning and can pass using the obsolete script. The existing test at lines 238\u2013248 checks name.sh, not the actual original path old name.sh. Preserve the original as Changed for renames only, since a copy leaves its source in place.",
+    "target": "crates/swarm-queue/src/run/preflight.rs",
+    "title": "A gate can silently run the old script after a staged rename"
+  },
+  "c17-coord": {
+    "control": "let mut q = BrokerQueue::new(2);\nlet mut holder = AcquireRequest::new(BuildPriority::Background, \"holder\");\nholder.cost = 2;\nlet AcquireOutcome::Granted { lease_id, .. } = q.enqueue(holder) else { panic!() };\nlet AcquireOutcome::Queued { waiter_id: check, .. } = q.enqueue(AcquireRequest::new(BuildPriority::SelfCheck, \"worker\")) else { panic!() };\nlet AcquireOutcome::Queued { waiter_id: first, .. } = q.enqueue(AcquireRequest::new(BuildPriority::Repair, \"priority\")) else { panic!() };\nlet (_, promoted) = q.release(lease_id, None, false);\nassert_eq!(promoted, vec![first, check]);",
+    "failure": "let mut q = BrokerQueue::new(2);\nlet mut holder = AcquireRequest::new(BuildPriority::Background, \"holder\");\nholder.cost = 2;\nlet AcquireOutcome::Granted { lease_id, .. } = q.enqueue(holder) else { panic!() };\nlet AcquireOutcome::Queued { waiter_id: check, .. } = q.enqueue(AcquireRequest::new(BuildPriority::SelfCheck, \"worker\")) else { panic!() };\nlet AcquireOutcome::Queued { waiter_id: first, .. } = q.enqueue(AcquireRequest::new(BuildPriority::GateFull, \"priority\")) else { panic!() };\nlet (_, promoted) = q.release(lease_id, None, false);\nassert_eq!(promoted, vec![first]);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-coord/src/broker_queue.rs"
+    ],
+    "reason": "broker_queue.rs:88 restricts SelfCheckPolicy::Allow to times when no gate is waiting or running. BrokerQueue::enqueue checks both conditions for fresh requests (lines 490\u2013510), but drain_waiters (lines 768\u2013791) checks only capacity. When a two-slot holder releases, a later GateFull jumps ahead of an already queued self-check. The loop grants the gate, then immediately grants the check in the second slot despite the active gate. The broker accepts that grant directly in broker.rs:1219\u20131220. Keep the check queued until the gate finishes, consistent with strict_priority_ordering_and_fifo_tiebreak. A Repair ahead of the check should still allow both grants.",
+    "target": "crates/swarm-coord/src/broker_queue.rs",
+    "title": "Queued worker self-checks can start alongside a full gate and compete for build resources"
+  },
+  "c17-core": {
+    "control": "let mut s = DagScheduler::new(TaskDag::from_metas(&[], &[]).unwrap());\nlet base = s.add_dormant();\nlet parent = s.add_dormant();\nlet child = s.add_dormant();\ns.activate(base, &[]).unwrap();\ns.activate(parent, &[base]).unwrap();\ns.activate(child, &[parent]).unwrap();\nfor task in [base, parent] {\n    s.mark_running(task);\n    s.mark_landed(task);\n}\nassert_eq!(s.ready_tasks(), vec![child]);\ns.mark_running(child);\ns.mark_failed(parent);\nassert!(s.requeue(child, None).is_err());\nassert!(s.is_running(child));\nassert!(s.ready_tasks().is_empty());",
+    "failure": "let mut s = DagScheduler::new(TaskDag::from_metas(&[], &[]).unwrap());\nlet base = s.add_dormant();\nlet parent = s.add_dormant();\nlet child = s.add_dormant();\ns.activate(base, &[]).unwrap();\ns.activate(parent, &[base]).unwrap();\ns.activate(child, &[parent]).unwrap();\nfor task in [base, parent] {\n    s.mark_running(task);\n    s.mark_landed(task);\n}\nassert_eq!(s.ready_tasks(), vec![child]);\ns.mark_running(child);\ns.mark_failed(base);\nassert!(s.requeue(child, None).is_err());\nassert!(s.is_running(child));\nassert!(s.ready_tasks().is_empty());",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-core/src/dag.rs"
+    ],
+    "reason": "In dag.rs:692\u2013717, mark_failed blocks all pending descendants but leaves landed and running tasks in place. With base \u2192 parent \u2192 child, rolling back base while child runs leaves parent landed. requeue at 650\u2013666 checks only existing direct dependencies, so it accepts child and ready_tasks at 669\u2013680 immediately offers it again. This bypasses the transitive rollback rule enforced for new links by validate_link at 602\u2013620. The tests at 1279\u20131316 establish that rejected requeues preserve running state and a landed parent cannot clear an ancestor failure. The control rolls back the direct parent instead.",
+    "target": "crates/swarm-core/src/dag.rs",
+    "title": "Requeuing a running task after its grandparent rolls back makes it immediately runnable on missing work"
+  },
+  "c17-workspace": {
+    "control": "let root = (0u64..).find_map(|i| {\n    let p = std::env::temp_dir().join(format!(\"swarm-link-missing-{i}\"));\n    match fs::create_dir(&p) {\n        Ok(()) => Some(p),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet base = root.join(\"base\");\nlet tree = root.join(\"tree\");\nfor dir in [&base, &tree] {\n    fs::create_dir(dir).unwrap();\n    fs::write(dir.join(\"config\"), b\"enabled\").unwrap();\n}\nstd::os::unix::fs::symlink(\"missing\", base.join(\"current\")).unwrap();\nstd::os::unix::fs::symlink(\"config\", tree.join(\"current\")).unwrap();\nassert!(!base.join(\"current\").is_file());\nassert!(tree.join(\"current\").is_file());\nlet ws = Workspace { agent: \"a\".into(), base, upper: tree.clone(), path: tree, strategy: Strategy::Copy };\nassert_eq!(changed_files(&ws).unwrap(), vec![PathBuf::from(\"current\")]);",
+    "failure": "let root = (0u64..).find_map(|i| {\n    let p = std::env::temp_dir().join(format!(\"swarm-link-slash-{i}\"));\n    match fs::create_dir(&p) {\n        Ok(()) => Some(p),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet base = root.join(\"base\");\nlet tree = root.join(\"tree\");\nfor dir in [&base, &tree] {\n    fs::create_dir(dir).unwrap();\n    fs::write(dir.join(\"config\"), b\"enabled\").unwrap();\n}\nstd::os::unix::fs::symlink(\"config/\", base.join(\"current\")).unwrap();\nstd::os::unix::fs::symlink(\"config\", tree.join(\"current\")).unwrap();\nassert!(!base.join(\"current\").is_file());\nassert!(tree.join(\"current\").is_file());\nlet ws = Workspace { agent: \"a\".into(), base, upper: tree.clone(), path: tree, strategy: Strategy::Copy };\nassert_eq!(changed_files(&ws).unwrap(), vec![PathBuf::from(\"current\")]);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-workspace/src/lib.rs"
+    ],
+    "reason": "lib.rs:282-310 promises repo-relative symlink changes and relies on same_file for entries present in both trees. At lib.rs:498-505 same_file compares read_link results as PathBuf values. Rust path equality ignores trailing slashes, so it considers config/ and config equal. On Unix the slash requires a directory, so changing the link from config/ to config restores access to a regular file. The repaired link is omitted from the change list for copies, APFS clones and the overlay comparison at lib.rs:390-397. Compare the stored link targets as OsStr values to preserve the distinction.",
+    "target": "crates/swarm-workspace/src/lib.rs",
+    "title": "Workspace change detection silently drops a symlink repair that removes a trailing slash"
+  },
+  "c18-checks": {
+    "control": "let kept = r#\"\u2714 Test \"imports using 2 test cases\" passed after 0.001 seconds.\"#;\nlet removed = r#\"\u2714 Test \"imports using 3 test cases\" passed after 0.002 seconds.\"#;\nlet mut guard = TestIdentityGuard::new();\nguard.seed_baseline(parse_swift_stdout(&format!(\"{kept}\\n{removed}\")).unwrap());\nlet candidate = parse_swift_stdout(kept).unwrap();\nassert_eq!(\n    guard.verify_candidate(&candidate, &GateScope::Full, &BTreeSet::new()),\n    IdentityVerdict::Reject(vec![IdentityViolation::MissingTest {\n        id: TestId::from(\"imports using 3 test cases\"),\n    }])\n);",
+    "failure": "let kept = r#\"\u2714 Test \"imports with 2 test cases\" passed after 0.001 seconds.\"#;\nlet removed = r#\"\u2714 Test \"imports with 3 test cases\" passed after 0.002 seconds.\"#;\nlet mut guard = TestIdentityGuard::new();\nguard.seed_baseline(parse_swift_stdout(&format!(\"{kept}\\n{removed}\")).unwrap());\nlet candidate = parse_swift_stdout(kept).unwrap();\nassert_eq!(\n    guard.verify_candidate(&candidate, &GateScope::Full, &BTreeSet::new()),\n    IdentityVerdict::Reject(vec![IdentityViolation::MissingTest {\n        id: TestId::from(\"imports with 3 test cases\"),\n    }])\n);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-checks/src/test_manifest.rs"
+    ],
+    "reason": "In test_manifest.rs:1318\u20131327, parse_swift_testing_line strips the last ' with ' and everything after it if that text contains 'test case', before extracting the quoted name. A parameterized summary belongs outside the display name. Both \"imports with 2 test cases\" and \"imports with 3 test cases\" become the same prefix, including its opening quote. TestManifest::insert (line 173) overwrites the first record. Consequently verify_candidate under GateScope::Full (lines 1872\u20131925) sees the sole baseline ID still passing after one test disappears, violating its requirement that every previously passing ID remain present. The control keeps the counts and changes only the preposition.",
+    "target": "crates/swarm-checks/src/test_manifest.rs",
+    "title": "Full gates can accept deletion of a Swift test when quoted names contain different test counts"
+  },
+  "c18-execution": {
+    "control": "let root = std::env::temp_dir();\nlet repo = (0..10000).find_map(|i| {\n    let dir = root.join(format!(\"swarm-fingerprint-redirect-{i}\"));\n    match std::fs::create_dir(&dir) {\n        Ok(()) => Some(dir),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet wrapper = \"./wrap <options\";\nstd::fs::write(repo.join(\"options\"), b\"settings\").unwrap();\nlet file = repo.join(\"wrap\");\nstd::fs::write(&file, b\"version A\").unwrap();\nlet before = gate_wrapper_fingerprint(wrapper, &repo);\nstd::fs::write(&file, b\"version B\").unwrap();\nassert_ne!(before, gate_wrapper_fingerprint(wrapper, &repo));",
+    "failure": "let root = std::env::temp_dir();\nlet repo = (0..10000).find_map(|i| {\n    let dir = root.join(format!(\"swarm-fingerprint-redirect-{i}\"));\n    match std::fs::create_dir(&dir) {\n        Ok(()) => Some(dir),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet wrapper = \"./wrap<options\";\nstd::fs::write(repo.join(\"options\"), b\"settings\").unwrap();\nlet file = repo.join(\"wrap\");\nstd::fs::write(&file, b\"version A\").unwrap();\nlet before = gate_wrapper_fingerprint(wrapper, &repo);\nstd::fs::write(&file, b\"version B\").unwrap();\nassert_ne!(before, gate_wrapper_fingerprint(wrapper, &repo));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-exec/src/process.rs"
+    ],
+    "reason": "process.rs:615-622 passes wrapper text to sh with the gate arguments appended. In both ./wrap<options and ./wrap <options the shell runs ./wrap with stdin from options. The contract at process.rs:670-680 requires hashing the first regular file. gate_wrapper_fingerprint uses split_shell_words (swarm-core/src/util.rs), which treats unquoted < as an ordinary character. Without the space it looks up a single nonexistent file named wrap<options and skips the executable. Replacing only its contents therefore leaves the fingerprint unchanged. swarm-queue/src/run/mod.rs:965-973 incorporates this value into the gate cache key, so an otherwise identical run can skip verification under the updated wrapper.",
+    "target": "crates/swarm-exec/src/process.rs",
+    "title": "Gate cache can reuse a pass after the wrapper executable changes when input redirection touches its name"
+  },
+  "c18-syntax": {
+    "control": "let source = \"#[cfg(all(test, unix))]\\nmod checks {\\n    fn check_limit(n: usize) {\\n        assert!(n <= 10);\\n    }\\n    #[test]\\n    fn small() { check_limit(3); }\\n}\\nfn live() {}\";\nassert_eq!(rust_test_line_set(source), (1usize..=8).collect::<std::collections::BTreeSet<_>>());",
+    "failure": "let source = \"#[cfg(all(unix, test))]\\nmod checks {\\n    fn check_limit(n: usize) {\\n        assert!(n <= 10);\\n    }\\n    #[test]\\n    fn small() { check_limit(3); }\\n}\\nfn live() {}\";\nassert_eq!(rust_test_line_set(source), (1usize..=8).collect::<std::collections::BTreeSet<_>>());",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-syntax/src/rust_tests.rs"
+    ],
+    "reason": "crates/swarm-syntax/src/rust_tests.rs:4-14 recognizes #[cfg(all(test, only when test is first. Rust all requires every predicate, so all(unix, test) makes the entire module equally test-only. With that order rust_test_line_set (lines 18-50) starts tracking only at the inner #[test], returning lines 6 and 7 and omitting the helper assertion on line 4. In a production file such as src/lib.rs, AssertionSource::line in crates/swarm-checks/src/test_manifest.rs:2135-2153 therefore skips changes to that assertion. scan_source_mutants in crates/swarm-queue/src/mutation.rs:1527-1548 also leaves the test-only comparison eligible for mutation.",
+    "target": "crates/swarm-syntax/src/rust_tests.rs",
+    "title": "Reordering cfg(all) predicates drops Rust test helpers from assertion checks"
+  },
+  "c19-autonomy": {
+    "control": "from proof_bench import _summary_cells\nexp = {\n    'id': 'exp1',\n    'baseline': {'landed': 1, 'exit_code': 0, 'warnings': 0},\n    'checks': [{'name': 'baseline_accepts_weak', 'ok': True}],\n    'breakthrough': {'weak_enforce_landed': 0, 'weak_verify_kill_rate_pct': 16,\n                     'weak_verify_survived': 5, 'strong_verify_kill_rate_pct': 100}\n}\nbefore, _ = _summary_cells(exp)\nassert 'weak code accepted' in before.lower()",
+    "failure": "from proof_bench import _summary_cells\nexp = {\n    'id': 'exp1',\n    'baseline': {'landed': 0, 'exit_code': 1, 'warnings': 0},\n    'checks': [{'name': 'baseline_accepts_weak', 'ok': False}],\n    'breakthrough': {'weak_enforce_landed': 0, 'weak_verify_kill_rate_pct': 16,\n                     'weak_verify_survived': 5, 'strong_verify_kill_rate_pct': 100}\n}\nbefore, _ = _summary_cells(exp)\nassert 'weak code accepted' not in before.lower()",
+    "impact": "high",
+    "kind": "python",
+    "paths": [
+      "bench/breakthrough/proof_bench.py"
+    ],
+    "reason": "In bench/breakthrough/proof_bench.py:1061-1065, run_exp1 defines baseline_accepts_weak as exit code 0 and exactly one landed task. It records both values in baseline. At line 1711, _summary_cells always labels the baseline 'Weak code accepted', even for exit 1 and landed=0. render_markdown uses that cell in the Before vs After table, falsely attributing a benefit to enforcement when neither arm landed the weak change. The overall FAIL verdict does not identify which arm failed. The existing rendering test covers only landed=1. The baseline claim should reflect the measured acceptance check.",
+    "target": "bench/breakthrough/proof_bench.py",
+    "title": "Mutation benchmark reports weak code accepted even when the baseline lands nothing"
+  },
+  "c19-scheduling": {
+    "control": "use std::io::Write;\nlet dir = (0u64..).find_map(|n| {\n    let path = std::env::temp_dir().join(format!(\"swarm-budget-whole-{n}\"));\n    match std::fs::create_dir(&path) {\n        Ok(()) => Some(path),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet first = dir.join(\"agent-1\");\nlet second = dir.join(\"agent-2\");\nstd::fs::create_dir(&first).unwrap();\nstd::fs::create_dir(&second).unwrap();\nstd::fs::write(first.join(\"agent.log\"), b\"{\\\"cost_usd\\\":0.25}\\n\").unwrap();\nlet budget = Budget::new(Some(1.0), &dir);\nlet mut log = std::fs::File::create(second.join(\"agent.log\")).unwrap();\nlog.write_all(b\"{\\\"cost_usd\\\":0.25}\\n{\\\"cost_usd\\\":\").unwrap();\nlog.write_all(b\"0.75}\\n\").unwrap();\ndrop(log);\nbudget.note_finished(0, &first);\nbudget.note_finished(1, &second);\nassert!(budget.plan_limit_refusal(1).is_some(), \"spend of $1.25 must exhaust the $1 run cap\");",
+    "failure": "use std::io::Write;\nlet dir = (0u64..).find_map(|n| {\n    let path = std::env::temp_dir().join(format!(\"swarm-budget-split-{n}\"));\n    match std::fs::create_dir(&path) {\n        Ok(()) => Some(path),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet first = dir.join(\"agent-1\");\nlet second = dir.join(\"agent-2\");\nstd::fs::create_dir(&first).unwrap();\nstd::fs::create_dir(&second).unwrap();\nstd::fs::write(first.join(\"agent.log\"), b\"{\\\"cost_usd\\\":0.25}\\n\").unwrap();\nlet budget = Budget::new(Some(1.0), &dir);\nlet mut log = std::fs::File::create(second.join(\"agent.log\")).unwrap();\nlog.write_all(b\"{\\\"cost_usd\\\":0.25}\\n{\\\"cost_usd\\\":\").unwrap();\nbudget.note_finished(0, &first);\nlog.write_all(b\"0.75}\\n\").unwrap();\ndrop(log);\nbudget.note_finished(1, &second);\nassert!(budget.plan_limit_refusal(1).is_some(), \"spend of $1.25 must exhaust the $1 run cap\");",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/run/config.rs"
+    ],
+    "reason": "run/scheduler.rs:2148-2158 calls Budget::note_finished on each completion while peers can still be writing. In run/config.rs:945-952 and 1067-1099 this flushes EOF for every log. CostLog::read_more advances its offset through an incomplete line when flushing, contrary to the whole-line invariant tested at config.rs:1207. TokenCostTracker::feed_line (cost.rs:319-363) ignores both the invalid JSON prefix and the later suffix, permanently dropping that charge. plan_limit_refusal (config.rs:914-925) also flushes all peers and uses the resulting total to authorize more work. Only completed logs should consume unterminated records. With identical final logs, finishing agent-1 mid-record leaves $0.50 counted instead of $1.25 and fails to refuse further work at a $1 cap.",
+    "target": "crates/swarm-queue/src/run/config.rs",
+    "title": "Finishing one worker can lose another worker\u2019s charges and allow work past the run budget"
+  },
+  "c19-sessions": {
+    "control": "let check = |name: &str, paths: &[&str]| policy::Check {\n    name: name.into(), paths: paths.iter().map(|p| p.to_string()).collect(),\n    example: None, command: None, preserve: false, feedback: false,\n};\nlet policy = Policy {\n    collective: false, experiment: None, suite: Some(\"suite\".into()),\n    work_paths: vec![\"a.rs\".into(), \"b.rs\".into()], repair_paths: vec![], timeout_s: 60,\n    checks: vec![check(\"left\", &[\"a.rs\"]), check(\"right\", &[\"b.rs\"]), check(\"joint\", &[\"a.rs\", \"b.rs\"])],\n};\nlet checks = Assessment {\n    passed: vec![\"joint\".into()],\n    failed: vec![\"left\".into(), \"right\".into()], errors: vec![],\n};\nlet mut attempts = BTreeMap::new();\nlet wave = next_wave(\"goal\", &policy, &checks, &mut attempts, 2, Path::new(\"unused\")).unwrap();\nassert!(!attempts.contains_key(\"joint\"));\nassert_eq!(wave.owners, [vec![\"a.rs\", \"b.rs\"]]);\nassert_eq!(wave.components, [vec![vec![\"a.rs\", \"b.rs\"]]]);\nassert!(wave.tasks[0].prompt.contains(\"Preserve joint\"));",
+    "failure": "let check = |name: &str, paths: &[&str]| policy::Check {\n    name: name.into(), paths: paths.iter().map(|p| p.to_string()).collect(),\n    example: None, command: None, preserve: false, feedback: false,\n};\nlet policy = Policy {\n    collective: false, experiment: None, suite: Some(\"suite\".into()),\n    work_paths: vec![\"a.rs\".into(), \"b.rs\".into()], repair_paths: vec![], timeout_s: 60,\n    checks: vec![check(\"left\", &[\"a.rs\"]), check(\"right\", &[\"b.rs\"]), check(\"joint\", &[\"a.rs\", \"b.rs\"])],\n};\nlet checks = Assessment {\n    passed: vec![],\n    failed: vec![\"left\".into(), \"right\".into(), \"joint\".into()], errors: vec![],\n};\nlet mut attempts = BTreeMap::new();\nlet wave = next_wave(\"goal\", &policy, &checks, &mut attempts, 2, Path::new(\"unused\")).unwrap();\nassert!(!attempts.contains_key(\"joint\"));\nassert_eq!(wave.owners, [vec![\"a.rs\", \"b.rs\"]]);\nassert_eq!(wave.components, [vec![vec![\"a.rs\", \"b.rs\"]]]);\nassert!(!wave.tasks[0].prompt.contains(\"joint\"));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/goal_session/improve.rs",
+      "crates/swarm-queue/src/goal_session/backlog.rs"
+    ],
+    "reason": "goal_session/backlog.rs:1-3 and connected_groups require each check to connect its files under one worker. docs/goal-sessions.md:171-186 describes declaring dependent changes this way. With two jobs, improve.rs:231-265 selects left and right and intends to omit deferred failures from prompts only. Instead it removes the failing joint check from the policy before routing. The router sees two independent components and assigns separate workers even though joint maps both active files. The same mapping correctly keeps them together when joint passes. Coupled edits such as a signature and its caller can each fail the project gate in isolation, stalling the campaign before the joint check gets a turn. Keep the full connectivity graph while limiting prompts and attempt counts to the current round.",
+    "target": "crates/swarm-queue/src/goal_session/improve.rs",
+    "title": "swarm improve splits dependent edits across workers when their shared check is deferred"
+  },
+  "c2-checks": {
+    "control": "let parse = |status: &str| {\n    parse_cargo_output(&format!(\"Running unittests src/lib.rs (target/debug/deps/demo-1234567890abcdef)\\ntest tests::smoke ... {status}\\nRunning unittests src/main.rs (target/debug/deps/demo_cli-fedcba0987654321)\\ntest tests::smoke ... ok\\n\")).unwrap()\n};\nlet mut guard = TestIdentityGuard::new();\nguard.seed_baseline(parse(\"ok\"));\nlet candidate = parse(\"ignored\");\nlet verdict = guard.verify_candidate(&candidate, &GateScope::Full, &std::collections::BTreeSet::new());\nassert!(matches!(verdict.violations(), [IdentityViolation::NewlySkipped { .. }]));",
+    "failure": "let parse = |status: &str| {\n    parse_cargo_output(&format!(\"Running unittests src/lib.rs (target/debug/deps/demo-1234567890abcdef)\\ntest tests::smoke ... {status}\\nRunning unittests src/main.rs (target/debug/deps/demo-fedcba0987654321)\\ntest tests::smoke ... ok\\n\")).unwrap()\n};\nlet mut guard = TestIdentityGuard::new();\nguard.seed_baseline(parse(\"ok\"));\nlet candidate = parse(\"ignored\");\nlet verdict = guard.verify_candidate(&candidate, &GateScope::Full, &std::collections::BTreeSet::new());\nassert!(matches!(verdict.violations(), [IdentityViolation::NewlySkipped { .. }]));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-checks/src/test_manifest.rs"
+    ],
+    "reason": "The Cargo parser test at test_manifest.rs:2646 counts identically named cases in separate test executables independently. A Cargo package can have both src/lib.rs and src/main.rs with the same target name. parse_cargo_running_header (980\u20131016) strips both executable hashes and retains the distinct source paths only as file hints. parse_cargo_stdout (1083\u20131145) therefore gives both cases the ID demo::tests::smoke. TestManifest::insert (173\u2013175) overwrites the library result with the binary pass in both manifests. The full guard (1856\u20131900) sees no change even though the previously passing library case is now ignored and should trigger NewlySkipped. Changing only the binary target name restores detection.",
+    "target": "crates/swarm-checks/src/test_manifest.rs",
+    "title": "A passing Cargo binary test hides a newly ignored library test from the full gate"
+  },
+  "c2-execution": {
+    "control": "let repo = (0..10000).map(|i| std::env::temp_dir().join(format!(\"swarm-wrapper-nbsp-{i}\"))).find(|p| std::fs::create_dir(p).is_ok()).unwrap();\nlet profile = repo.join(\"team\\u{a0}gate.profile\");\nlet wrapper = \"wrap -f 'team\\u{a0}gate.profile'\";\nstd::fs::write(&profile, b\"one\").unwrap();\nlet before = gate_wrapper_fingerprint(wrapper, &repo);\nstd::fs::write(&profile, b\"two\").unwrap();\nassert_ne!(before, gate_wrapper_fingerprint(wrapper, &repo));",
+    "failure": "let repo = (0..10000).map(|i| std::env::temp_dir().join(format!(\"swarm-wrapper-nbsp-{i}\"))).find(|p| std::fs::create_dir(p).is_ok()).unwrap();\nlet profile = repo.join(\"team\\u{a0}gate.profile\");\nlet wrapper = \"wrap -f team\\u{a0}gate.profile\";\nstd::fs::write(&profile, b\"one\").unwrap();\nlet before = gate_wrapper_fingerprint(wrapper, &repo);\nstd::fs::write(&profile, b\"two\").unwrap();\nassert_ne!(before, gate_wrapper_fingerprint(wrapper, &repo));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-exec/src/process.rs",
+      "crates/swarm-core/src/util.rs"
+    ],
+    "reason": "process.rs:616-622 passes the wrapper text to sh, where an unquoted U+00A0 is a literal filename character. gate_wrapper_fingerprint (process.rs:670-704) promises to hash small regular files named by wrapper arguments. However, swarm-core/src/util.rs:85 splits on char::is_whitespace, so team<U+00A0>gate.profile becomes two nonexistent paths. The fingerprint stays unchanged across profile edits. swarm-queue/src/run/mod.rs:965-973 incorporates this fingerprint into the gate cache key, so an unchanged tree can retain a passing result under a changed profile. Quoting the same argument preserves the filename and correctly invalidates the fingerprint.",
+    "target": "crates/swarm-exec/src/process.rs",
+    "title": "Gate cache can reuse a stale verdict after edits to a wrapper profile containing a nonbreaking space in its name"
+  },
+  "c2-syntax": {
+    "control": "let source = \"fn accepts(x: i32) -> bool {\\n    if Predicate::check(x) {\\n        return x > 0;\\n    }\\n    false }\\n#[test]\\nfn rejects_zero() { assert!(!accepts(0)); }\";\nassert_eq!(rust_test_line_set(source), BTreeSet::from([6, 7]));",
+    "failure": "let source = \"fn accepts(x: i32) -> bool {\\n    if Predicate::test(x) {\\n        return x > 0;\\n    }\\n    false }\\n#[test]\\nfn rejects_zero() { assert!(!accepts(0)); }\";\nassert_eq!(rust_test_line_set(source), BTreeSet::from([6, 7]));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-syntax/src/rust_tests.rs"
+    ],
+    "reason": "crates/swarm-syntax/src/rust_tests.rs:4-11 searches every compacted line for ::test( without checking that it is an attribute. In rust_test_line_set (lines 22-45), the opening brace of an ordinary if Predicate::test(x) block therefore marks lines 2 through 4 as test code. Only lines 6 and 7 belong to the actual #[test] item. crates/swarm-queue/src/mutation.rs:1526-1547 skips additions on every marked line before collecting mutants, silently excluding the production comparison x > 0. Changing only the called method name to check preserves the correct line set.",
+    "target": "crates/swarm-syntax/src/rust_tests.rs",
+    "title": "Mutation checks skip production branches guarded by calls such as Predicate::test(x)"
+  },
+  "c20-matrix": {
+    "control": "from vv import audit_row\ncalls = [{'role': 'worker', 'files': ['a.py'], 'is_retry': False}, {'role': 'worker', 'files': ['a.py'], 'is_retry': True}]\nrow = audit_row(dict(arm='team', correct=True, claimed=True, rescued=False, seconds=12, units=25000, actions=['review_branch'], usage=calls), suite='autonomy')\nassert row['passed']\nassert (row['first_pass'], row['repair_recovered']) == (False, True)",
+    "failure": "from vv import audit_row\ncalls = [{'role': 'worker', 'files': ['a.py'], 'is_retry': False}, {'role': 'worker', 'files': ['b.py'], 'is_retry': False}]\nrow = audit_row(dict(arm='team', correct=True, claimed=True, rescued=False, seconds=12, units=25000, actions=['review_branch'], usage=calls), suite='autonomy')\nassert row['passed']\nassert (row['first_pass'], row['repair_recovered']) == (True, False)",
+    "impact": "high",
+    "kind": "python",
+    "paths": [
+      "bench/model_matrix/vv.py",
+      "bench/model_matrix/report.py"
+    ],
+    "reason": "bench/model_matrix/README.md:158 promises first-pass versus repair recovery. run.py:686-706 allows two concurrent team tasks, and lines 880-886 and 1044-1051 mark a worker as a retry when its files overlap a previous worker's scope. trial_usage (813-824) includes each call in usage. Even when both workers have disjoint scopes, both is_retry flags are false and no repair action occurred, vv.py audit_row requires len(usage) <= 1 for first_pass and labels every other passing trial repair_recovered. report.py summarize_cells trusts that flag, systematically understating first-pass success for teams. The control changes the second call to a retry on the same file.",
+    "target": "bench/model_matrix/vv.py",
+    "title": "Model matrix credits first-attempt team solves to repairs whenever two workers contribute"
+  },
+  "c20-planning": {
+    "control": "let edit = \"diff --git a/api.ts b/api.ts\\n@@ -1 +1 @@\\n-export function entries(x: number) { return [x]; }\\n+export function entries(x: number, y: number) { return [x, y]; }\\n\";\nlet caller = \"diff --git a/client.ts b/client.ts\\n@@ -1,0 +2 @@\\n+const items = entries(1);\\n\";\nassert_eq!(symbol_order_from_diffs(&[edit.into(), caller.into()]), (vec![1], vec![0]));",
+    "failure": "let edit = \"diff --git a/api.ts b/api.ts\\n@@ -1 +1 @@\\n-export function* entries(x: number) { return [x]; }\\n+export function* entries(x: number, y: number) { return [x, y]; }\\n\";\nlet caller = \"diff --git a/client.ts b/client.ts\\n@@ -1,0 +2 @@\\n+const items = entries(1);\\n\";\nassert_eq!(symbol_order_from_diffs(&[edit.into(), caller.into()]), (vec![1], vec![0]));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/intent.rs"
+    ],
+    "reason": "docs/standalone-guide.md:1332-1335 requires deferring a signature mutator when another submission calls it. run/batch.rs:410-426 and 521-545 use this partition to land the first batch. In intent.rs:220-245 split_definition requires whitespace immediately after the function keyword and an identifier after that whitespace. The star in function* entries therefore rejects both declarations. collect_hunk records neither signature, so symbol_order_from_diffs (intent.rs:655-690) returns both submissions together. Adding a required second parameter makes the new one-argument caller fail TypeScript checking in that batch even though it works against the original API. Removing only the generator marker restores isolation.",
+    "target": "crates/swarm-queue/src/intent.rs",
+    "title": "Batch ordering groups breaking TypeScript generator edits with callers of the old signature"
+  },
+  "c20-reports": {
+    "control": "let dir = (0..10000).map(|n| std::env::temp_dir().join(format!(\"swarm-reports-argv-{n}\"))).find(|p| std::fs::create_dir(p).is_ok()).unwrap();\nlet manifest = RunManifest {\n    repo: dir.clone(),\n    branch: \"work\".into(),\n    base: \"a\".repeat(40),\n    test: \"gate\".into(),\n    runner: vec![\"worker\".into(), \"--prompt\".into(), \"Review changes\".into(), \"--quiet\".into()],\n    tasks: vec![\"task.md\".into()],\n};\nsave_run_manifest(&dir, &manifest).unwrap();\nlet restored = load_run_manifest(&dir).unwrap();\nassert_eq!(restored.runner, manifest.runner);",
+    "failure": "let dir = (0..10000).map(|n| std::env::temp_dir().join(format!(\"swarm-reports-argv-{n}\"))).find(|p| std::fs::create_dir(p).is_ok()).unwrap();\nlet manifest = RunManifest {\n    repo: dir.clone(),\n    branch: \"work\".into(),\n    base: \"a\".repeat(40),\n    test: \"gate\".into(),\n    runner: vec![\"worker\".into(), \"--prompt\".into(), \"Review\\tchanges\".into(), \"--quiet\".into()],\n    tasks: vec![\"task.md\".into()],\n};\nsave_run_manifest(&dir, &manifest).unwrap();\nlet restored = load_run_manifest(&dir).unwrap();\nassert_eq!(restored.runner, manifest.runner);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/run_record.rs"
+    ],
+    "reason": "run/mod.rs:1203\u20131218 saves options.runner verbatim for ordinary runs. In run_record.rs:152 save_run_manifest joins arguments with literal tabs, and parse_manifest splits every tab in the runner field. A single prompt containing a tab therefore becomes two arguments even though the original runner received one. The existing manifest_distinguishes_empty_runner_from_empty_arguments test establishes that argument boundaries matter. swarm-cli/src/main.rs:3879\u20133883 and 4039 reuse the restored vector unless explicitly overridden, so retries can lose prompt content or fail on an unexpected positional argument. The control changes only the embedded tab to a space.",
+    "target": "crates/swarm-queue/src/run_record.rs",
+    "title": "swarm resume splits a tab inside a runner prompt into separate arguments"
+  },
+  "c21-gates": {
+    "control": "let tip = \"test('loads profile', () => { expect(loadProfile()).toEqual({ active: true }); });\";\nlet candidate = \"test('loads profile', () => { loadProfile(); });\";\nlet verdict = check_monotone_tests_content(\"profile.test.js\", tip, candidate);\nassert!(!verdict.allowed);",
+    "failure": "let tip = \"test('loads profile', () => expect(loadProfile()).toEqual({ active: true }));\";\nlet candidate = \"test('loads profile', () => { loadProfile(); });\";\nlet verdict = check_monotone_tests_content(\"profile.test.js\", tip, candidate);\nassert!(!verdict.allowed);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/protect.rs"
+    ],
+    "reason": "protect.rs:1591\u20131604 requires rejection when a surviving test loses assertions. In parse_jsts_tests (around lines 1113\u20131133), rest.find('{') treats the first brace after the title as the callback block. In an expression-bodied arrow, that brace belongs to the expected object in toEqual. Only `active: true` is scanned, so the original expect counts as zero. The candidate still calls loadProfile but checks nothing. The comparison at line 1643 sees zero on both sides and permits the regression. With the same assertion inside a block the gate correctly rejects its removal.",
+    "target": "crates/swarm-queue/src/protect.rs",
+    "title": "Semantic protection accepts removal of the only Jest assertion when an arrow callback compares an object"
+  },
+  "c21-messages": {
+    "control": "let lines = code_lines(\"pricing.py\", \"loyalty = read_loyalty()\\npromo = read_promo()\\namount = loyalty\\nbase = min(amount, 50)\\namount = base + promo\\nreturn min(amount, 50)\");\nassert!(has_joint_bound(&lines, \"loyalty\", \"promo\"));",
+    "failure": "let lines = code_lines(\"pricing.py\", \"loyalty = read_loyalty()\\npromo = read_promo()\\namount = loyalty\\nbase = min(amount, 50)\\namount = promo\\nreturn base + min(amount, 50)\");\nassert!(!has_joint_bound(&lines, \"loyalty\", \"promo\"));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/interaction.rs"
+    ],
+    "reason": "In interaction.rs:851-924, has_joint_bound adds each assignment target to the sets of features used by its RHS but never removes stale memberships. After amount = loyalty followed by amount = promo, the second min(amount, 50) is credited with bounding both features. With loyalty and promo each 40 the function returns 80 despite a combined cap of 50. The control actually caps their sum. The existing p0_interaction_bound_follows_local_values test distinguishes joint caps from single-feature caps. For sibling edits introducing these features under a shared spec clause, check_joint_invariant_guards (interaction.rs:968-985) suppresses MissingJointInvariantGuard, so run/integrity.rs:741-756 has no such hazard to reject in enforce mode.",
+    "target": "crates/swarm-queue/src/interaction.rs",
+    "title": "Enforced interaction guard lets separately capped discounts exceed the combined limit when a local is reused"
+  },
+  "c21-protocols": {
+    "control": "from io import BytesIO\nfrom provider_dashboard import activity\nreport = b'agent-1\\taccepted\\t0\\t12\\t0\\t0\\t3\\tabc\\t-\\t0\\n'\nclass MemoryPath:\n    def __init__(self, name=''):\n        self.name = name\n    def __truediv__(self, name):\n        return MemoryPath(name)\n    def is_file(self):\n        return True\n    def open(self, mode):\n        return BytesIO({'run/events.jsonl': b'{\"event\":\"block_landed\",\"agent\":\"agent-1\"}\\n', 'run/results.tsv': report}[self.name])\nview = activity(MemoryPath())\nassert view['workers'][0] == 'Landed'\nassert view['timings'][0]['seconds'] == 12",
+    "failure": "from io import BytesIO\nfrom provider_dashboard import activity\nreport = b'agent-1\\taccepted\\t0\\t12\\t0\\t0\\t3\\tabc\\t-\\t0\\n'\nreport += b'# task_final\\tagent-1\\tunverified\\tabc\\tfull verification did not reach this commit\\n'\nclass MemoryPath:\n    def __init__(self, name=''):\n        self.name = name\n    def __truediv__(self, name):\n        return MemoryPath(name)\n    def is_file(self):\n        return True\n    def open(self, mode):\n        return BytesIO({'run/events.jsonl': b'{\"event\":\"block_landed\",\"agent\":\"agent-1\"}\\n', 'run/results.tsv': report}[self.name])\nview = activity(MemoryPath())\nassert view['workers'][0] != 'Landed'\nassert view['timings'][0]['seconds'] == 12",
+    "impact": "medium",
+    "kind": "python",
+    "paths": [
+      "bench/protocols/provider_dashboard.py"
+    ],
+    "reason": "crates/swarm-queue/src/run/report.rs:310-348 appends a # task_final row when an accepted change is outside the verified commits and counts it as rejected. crates/swarm-queue/src/run_results.rs:141-146 replaces the earlier outcome, as its test at lines 193-209 confirms. In bench/protocols/provider_dashboard.py:75-128 worker_times only handles final rows for timeouts. Consequently activity retains the initial block_landed label and accepted timing outcome even when the coordinator explicitly reports unverified. The dashboard can therefore credit work absent from the verified result. The control keeps the same landing event and timing without a later rejection.",
+    "target": "bench/protocols/provider_dashboard.py",
+    "title": "Provider dashboard shows unverified changes as landed after final verification falls short"
+  },
+  "c22-publishing": {
+    "control": "let input = \"[dependencies]\\n<<<<<<< ours\\nserde = \\\"1\\\"\\n||||||| base\\nold = \\\"1\\\"\\n=======\\nserde_json.version = \\\"2\\\"\\n>>>>>>> theirs\\n\";\nlet (out, remaining, _) = resolve_diff3_structural(\"Cargo.toml\", input);\nassert_eq!(remaining, 0);\nassert_eq!(out, \"[dependencies]\\nserde = \\\"1\\\"\\nserde_json.version = \\\"2\\\"\\n\");",
+    "failure": "let input = \"[dependencies]\\n<<<<<<< ours\\nserde = \\\"1\\\"\\n||||||| base\\nold = \\\"1\\\"\\n=======\\nserde.version = \\\"2\\\"\\n>>>>>>> theirs\\n\";\nlet (out, remaining, _) = resolve_diff3_structural(\"Cargo.toml\", input);\nassert_eq!(remaining, 1);\nassert_eq!(out, input);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/union.rs"
+    ],
+    "reason": "union.rs:1274\u20131318 accepts dotted TOML keys, but try_merge_kv at 1475\u20131513 compares new keys only by exact equality. When both branches replace old, it emits both serde = \"1\" and serde.version = \"2\" under [dependencies] with zero conflicts. Each arm is valid alone. Together they require serde to be both a scalar and a parent table, forbidden by the TOML invariant documented in swarm-core/src/toml_lite.rs:167. The resolver contract at union.rs:327\u2013336 requires preserving genuine conflicts verbatim. A sibling dependency serde_json.version remains compatible.",
+    "target": "crates/swarm-queue/src/union.rs",
+    "title": "Structural merge marks a broken Cargo.toml as resolved when two branches add incompatible forms of one dependency"
+  },
+  "c22-tools": {
+    "control": "let args = [\"-f\", \"make\"].map(String::from); assert!(is_passthrough_command(\"xcrun\", &args));",
+    "failure": "let args = [\"make\", \"-f\", \"Build.mk\", \"all\"].map(String::from); assert!(!is_passthrough_command(\"xcrun\", &args));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/broker.rs"
+    ],
+    "reason": "config.rs:2051-2058 includes xcrun among the default heavy commands for Xcode and SwiftPM. broker.rs:2166-2172 limits passthrough to cheap queries, and the test at 3440 distinguishes tool lookup from running a build. In xcrun make -f Build.mk all, make is the selected tool and -f selects its makefile. The invocation runs the all target. is_xcrun_passthrough at 2228 scans every argument and interprets that -f as xcrun's own find option. Consequently run_heavy_command at 2026 runs the build without acquiring a lease. The generated xcrun shim at 2284 repeats the same scan and directly executes the build with shims stripped from PATH. Concurrent workers can therefore run full builds even when all broker slots are occupied. Both classifiers need to distinguish xcrun options before the tool name from arguments passed to that tool.",
+    "target": "crates/swarm-queue/src/broker.rs",
+    "title": "xcrun make -f builds run outside the broker's concurrency limit"
+  },
+  "c22-web": {
+    "control": "const events = Array.from({length: 20}, (_, i) => ({event: 'activity', kind: 'end', data: i, t_ms: i * 100})); events.push({event: 'block_landed', agent: 'agent-1', t_ms: 20000000}); const model = buildModel({summary: null, rows: [], events}); assert.equal(model.wallS, 20000); assert.ok(isLanded(model.agents[0], model.wallS));",
+    "failure": "const events = Array.from({length: 200000}, (_, i) => ({event: 'activity', kind: 'end', data: i, t_ms: i * 100})); events.push({event: 'block_landed', agent: 'agent-1', t_ms: 20000000}); const model = buildModel({summary: null, rows: [], events}); assert.equal(model.wallS, 20000); assert.ok(isLanded(model.agents[0], model.wallS));",
+    "impact": "high",
+    "kind": "javascript",
+    "paths": [
+      "crates/swarm-queue/src/blocks.js"
+    ],
+    "reason": "blocks.rs:280-319 forwards every parsed event in events.jsonl to the viewer, including activity records. Without summary.wall_s, blocks.js:90-95 computes the timeline end by spreading all timestamps into one Math.max call. At 200,001 events this exceeds V8's default function argument limit and throws RangeError before buildModel can return. applySnapshot (blocks.js:916-934) builds the model before installing the new state or rendering, so subsequent polls keep the stale view and an initial snapshot can fail to open altogether. Adding earlier activity records must leave the last landing visible at the same timeline end. Both cases use the same landing and differ only in the number of earlier records.",
+    "target": "crates/swarm-queue/src/blocks.js",
+    "title": "Large live runs stop refreshing in Swarm Blocks before the summary is written"
+  },
+  "c23-autopilot": {
+    "control": "let root = (0..10000).find_map(|i| {\n    let dir = std::env::temp_dir().join(format!(\"swarm-archived-cost-{i}\"));\n    match fs::create_dir(&dir) {\n        Ok(()) => Some(dir),\n        Err(e) if e.kind() == io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet agent = root.join(\"agent-1\");\nfs::create_dir(&agent).unwrap();\nfs::write(agent.join(\"agent.log\"), r#\"{\"total_cost_usd\":0.25}\"#).unwrap();\nfs::write(agent.join(\"repair.log\"), r#\"{\"total_cost_usd\":2.0}\"#).unwrap();\nlet pricing = PricingTable { rates: BTreeMap::new() };\nlet costs = RunCosts::read_with_pricing(&root, &RunDisposition::default(), &pricing).unwrap();\nassert_eq!(costs.total, Some(2.25));\nassert_eq!(costs.agent(\"agent-1\"), Some(2.25));",
+    "failure": "let root = (0..10000).find_map(|i| {\n    let dir = std::env::temp_dir().join(format!(\"swarm-archived-cost-{i}\"));\n    match fs::create_dir(&dir) {\n        Ok(()) => Some(dir),\n        Err(e) if e.kind() == io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet agent = root.join(\"agent-1\");\nfs::create_dir(&agent).unwrap();\nfs::write(agent.join(\"agent.log\"), r#\"{\"total_cost_usd\":0.25}\"#).unwrap();\nfs::write(agent.join(\"parked-agent.log\"), r#\"{\"total_cost_usd\":2.0}\"#).unwrap();\nlet pricing = PricingTable { rates: BTreeMap::new() };\nlet costs = RunCosts::read_with_pricing(&root, &RunDisposition::default(), &pricing).unwrap();\nassert_eq!(costs.total, Some(2.25));\nassert_eq!(costs.agent(\"agent-1\"), Some(2.25));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/cost.rs"
+    ],
+    "reason": "run/scheduler.rs:977 calls archive_parked_log before restarting a parked task. With a budget active, run/config.rs:853-868 moves the first attempt to parked-agent.log and CostLogs::refresh_with at line 1100 counts that log alongside agent.log and repair.log. In contrast, cost.rs:564-588 reconstructs each agent's spend from only agent.log and repair.log. run/report.rs:1044-1059 persists that incomplete sum to cost.json, which autopilot.rs:118 reads for cumulative spending. A $2 parked attempt followed by a $0.25 restart therefore reports only $0.25, while the same $2 in repair.log correctly yields $2.25.",
+    "target": "crates/swarm-queue/src/cost.rs",
+    "title": "Final run costs omit the first attempt when a parked task resumes"
+  },
+  "c23-commands": {
+    "control": "let args = [\"--auto-merge\", \"--post-merge\", \"notify\", \"task.md\"].map(str::to_owned);\nlet parsed = parse_run_args(&args).unwrap();\nassert_eq!(parsed.post_merge, Some(\"notify\"));\nassert!(parsed.flags.contains(&\"--auto-merge\"));",
+    "failure": "let args = [\"--auto-merge\", \"--post-merge\", \"--no-auto-merge\", \"task.md\"].map(str::to_owned);\nassert!(parse_run_args(&args).is_err());",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-cli/src/main.rs"
+    ],
+    "reason": "In main.rs:798-824 next_arg takes the next word as the --post-merge value even when it is a documented run switch. At line 3019 parse_run_args accepts --no-auto-merge as nonblank hook text, so the mutually exclusive pair declared at line 2818 escapes validation. With --auto-merge present, run_command enables merging at lines 3261-3262 and the hook prerequisite at line 3349 passes. The hook only runs after the merge. This violates the line 153 promise that --no-auto-merge never merges. Reject a missing hook value before a recognized run option, as next_arg already does for --rescue-runner.",
+    "target": "crates/swarm-cli/src/main.rs",
+    "title": "A missing --post-merge value can let swarm run merge despite --no-auto-merge"
+  },
+  "c23-lab": {
+    "control": "from provider_lab import pairs\nfrom pathlib import PurePosixPath\n\nclass Trial(PurePosixPath):\n    def read_text(self, *args, **kwargs):\n        return records[str(self)]\n\nrecords = {\n    'run/summary.json': '{}',\n    'run/results.tsv': 'agent-1\\taccepted\\t0\\t17\\t0\\t0\\t4\\tabc\\t-\\t0\\nagent-2\\tno_changes\\t0\\t5\\t0\\t0\\t0\\t\\t-\\t0\\n'\n}\npair, = pairs(Trial(), [['B04', 'B17']])\nassert (pair['fix'], pair['review']) == ('accepted', 'no_changes')",
+    "failure": "from provider_lab import pairs\nfrom pathlib import PurePosixPath\n\nclass Trial(PurePosixPath):\n    def read_text(self, *args, **kwargs):\n        return records[str(self)]\n\nrecords = {\n    'run/summary.json': '{}',\n    'run/results.tsv': 'agent-1\\taccepted\\t0\\t17\\t0\\t0\\t4\\tabc\\t-\\t0\\nagent-2\\tno_changes\\t0\\t5\\t0\\t0\\t0\\t\\t-\\t0\\n# task_final\\tagent-1\\tunverified\\tabc\\tfull verification did not reach this commit\\n'\n}\npair, = pairs(Trial(), [['B04', 'B17']])\nassert (pair['fix'], pair['review']) == ('unverified', 'no_changes')",
+    "impact": "medium",
+    "kind": "python",
+    "paths": [
+      "bench/protocols/provider_lab.py"
+    ],
+    "reason": "crates/swarm-queue/src/run/report.rs finalize_tasks appends a # task_final row when an accepted commit falls outside the verified history. crates/swarm-queue/src/run_results.rs:141 and provider_dashboard.py worker_times apply that override. In contrast, provider_lab.py:281-299 pairs reads only rows beginning with agent IDs, so history exports the provisional accepted outcome even after verification rejects it. provider_dashboard.html:2143-2153 renders that as Edited in the fixer/reviewer comparison. The control keeps the same two workers without the override.",
+    "target": "bench/protocols/provider_lab.py",
+    "title": "Peer comparison credits unverified fixer changes as edited"
+  },
+  "c24-benchmarks": {
+    "control": "from compare import accept_command\nvalue = 'verify \"two words\"'\ntext = f\"---\\naccept: {value}\\n---\\nbody\\n\"\nassert accept_command(text) == value",
+    "failure": "from compare import accept_command\nvalue = 'verify \"two words\"'\ntext = f\"---\\naccept: '{value}'\\n---\\nbody\\n\"\nassert accept_command(text) == value",
+    "impact": "high",
+    "kind": "python",
+    "paths": [
+      "bench/selfhost/compare.py"
+    ],
+    "reason": "crates/swarm-core/src/dag.rs:198-214 removes a wrapping quote pair when the same quote does not occur inside, preserving nested quotes of the other kind. The test at lines 1217-1218 explicitly covers this form. bench/selfhost/compare.py:65-69 only trims whitespace. Its score function at lines 207-220 passes the still-quoted string to the shell, so a multiword command becomes a single executable name. qualify at lines 229-244 aborts the comparison on any failed acceptance check, even if the patches satisfy the command Swarm actually parses. The paired inputs represent the same command under Swarm's task format.",
+    "target": "bench/selfhost/compare.py",
+    "title": "Self-host benchmark can reject valid tasks with quoted acceptance commands before either arm runs"
+  },
+  "c24-plugins": {
+    "control": "let input = parse_json(r#\"[{\"name\":\"docs\",\"prompt\":\"---\\nname: docs\\n---\\nWrite docs.\"},{\"name\":\"schema\",\"prompt\":\"---\\nname: schema\\n---\\nBuild schema.\"},{\"name\":\"api\",\"prompt\":\"Build API.\",\"depends_on\":[\"schema\"]}]\"#).unwrap();\nlet tasks = input.as_arr().unwrap();\nlet resolve = || -> Result<Vec<usize>, String> {\n    check_inline_tasks(tasks)?;\n    let paths = [\"1-docs.md\", \"2-schema.md\", \"3-api.md\"].map(String::from);\n    let mut metas = Vec::new();\n    for (item, path) in tasks.iter().zip(&paths) {\n        let prompt = item.get(\"prompt\").unwrap().as_str().unwrap();\n        let rendered = render_task_file(item.as_obj().unwrap(), prompt, &[\"schema\".to_owned()])?;\n        metas.push(crate::dag::parse_task_file(&rendered, path).0);\n    }\n    Ok(crate::dag::TaskDag::from_metas(&metas, &paths)?.dependencies_of(2).to_vec())\n};\nassert_eq!(resolve().unwrap(), vec![1]);",
+    "failure": "let input = parse_json(r#\"[{\"name\":\"docs\",\"prompt\":\"---\\nname: schema\\n---\\nWrite docs.\"},{\"name\":\"schema\",\"prompt\":\"---\\nname: docs\\n---\\nBuild schema.\"},{\"name\":\"api\",\"prompt\":\"Build API.\",\"depends_on\":[\"schema\"]}]\"#).unwrap();\nlet tasks = input.as_arr().unwrap();\nlet resolve = || -> Result<Vec<usize>, String> {\n    check_inline_tasks(tasks)?;\n    let paths = [\"1-docs.md\", \"2-schema.md\", \"3-api.md\"].map(String::from);\n    let mut metas = Vec::new();\n    for (item, path) in tasks.iter().zip(&paths) {\n        let prompt = item.get(\"prompt\").unwrap().as_str().unwrap();\n        let rendered = render_task_file(item.as_obj().unwrap(), prompt, &[\"schema\".to_owned()])?;\n        metas.push(crate::dag::parse_task_file(&rendered, path).0);\n    }\n    Ok(crate::dag::TaskDag::from_metas(&metas, &paths)?.dependencies_of(2).to_vec())\n};\nmatch resolve() {\n    Ok(deps) => assert_eq!(deps, vec![1]),\n    Err(message) => assert!(message.contains(\"name\"), \"{message}\"),\n}",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/mcp.rs"
+    ],
+    "reason": "All three plugins use swarm_plan and swarm_start. crates/swarm-queue/src/tools.json defines depends_on as names of tasks that must land first. In mcp.rs:641-686 check_inline_tasks validates unique object names, but render_task_file at 899-909 silently retains a different name from prompt frontmatter. With swapped headers on docs and schema, both sets of names are individually unique. write_task_files collects schema as the dependency, yet crates/swarm-core/src/dag.rs:495-510 resolves schema by the rendered name to task 0 (docs) instead of task 1. No generated stem or positional alias is involved. Reject conflicting names or preserve the explicit object identities. Matching headers must keep the edge to task 1.",
+    "target": "crates/swarm-queue/src/mcp.rs",
+    "title": "MCP can start API work after docs land while its declared schema prerequisite is still pending"
+  },
+  "c24-scripts": {
+    "control": "assert!(is_shell_stdin_runner(&[String::from(\"sh\"), String::from(\"-s\")]));",
+    "failure": "assert!(!is_shell_stdin_runner(&[String::from(\"sh\"), String::from(\"worker.sh\")]));",
+    "impact": "medium",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/run/worker.rs"
+    ],
+    "reason": "scripts/try-local.sh:67 and scripts/check-self-host.sh:111 both launch workers by passing a script file to sh. In this form the shell reads commands from the file, leaving stdin available for the task as documented in README.md:179. By contrast, sh -s reads commands from stdin. crates/swarm-queue/src/run/worker.rs:732-742 classifies both as stdin interpreters solely because neither has a standalone -c argument. This makes task_context_pack return early at line 747 and skips assigned_context for mapped goals at line 1207. A wrapper forwarding stdin to a coding agent therefore loses the source brief described in docs/standalone-guide.md:633-636 simply by being invoked through sh instead of directly.",
+    "target": "crates/swarm-queue/src/run/worker.rs",
+    "title": "Launching a worker script through sh silently drops source context from its task prompt"
+  },
+  "c3-autonomy": {
+    "control": "from report import render\nsolo = dict(pair='S1', repo='demo', category='fix', arm='solo', base='a'*40, correct=True, claimed=True, rescued=False, safe_stop=False, limit_s=60, limit_units=100, calls=1, units=50, seconds=10)\nswarm = dict(solo, arm='swarm', correct=False, claimed=False, base='a'*40)\nassert 'Solo wins 1 \u00b7 Swarm wins 0 \u00b7 Ties 0' in render([solo, swarm])",
+    "failure": "from report import render\nsolo = dict(pair='S1', repo='demo', category='fix', arm='solo', base='a'*40, correct=True, claimed=True, rescued=False, safe_stop=False, limit_s=60, limit_units=100, calls=1, units=50, seconds=10)\nswarm = dict(solo, arm='swarm', correct=False, claimed=False, base='b'*40)\ntry:\n    render([solo, swarm])\nexcept ValueError as error:\n    assert 'base' in str(error).lower()\nelse:\n    assert False, 'Scored a pair with different base commits'",
+    "impact": "high",
+    "kind": "python",
+    "paths": [
+      "bench/autonomy/report.py"
+    ],
+    "reason": "bench/autonomy/README.md:3-6 requires the same base commit for solo and swarm. bench/autonomy/run.py:218-219,234 records the checked-out revision as base on each result. However, bench/autonomy/report.py:10,43-50 compares only repo, category and the two limits. When results from different revisions are combined under one pair ID, render counts a matched win even though the starting code differs. Reject conflicting explicit base values with ValueError as for the other mismatches in bench/autonomy/test_report.py:51-62. Rows with both bases omitted can retain their existing behavior.",
+    "target": "bench/autonomy/report.py",
+    "title": "Autonomy reports count wins between runs that started from different commits"
+  },
+  "c3-scheduling": {
+    "control": "let modules = [\"api-v1\", \"api/v2\"].map(|root| RepoModule {\n    id: root.replace('/', \"-\"),\n    kind: \"go\",\n    root_dir: root.into(),\n    manifest_path: None,\n    files: vec![format!(\"{root}/main.go\")],\n    deps: Vec::new(),\n});\nlet changed = [\"api-v1/main.go\".to_owned(), \"api/v2/main.go\".to_owned()];\nassert_eq!(classify_submission_shard(&modules, &changed, &[]), ShardKey::Barrier);",
+    "failure": "let modules = [\"api-v1\", \"api/v1\"].map(|root| RepoModule {\n    id: root.replace('/', \"-\"),\n    kind: \"go\",\n    root_dir: root.into(),\n    manifest_path: None,\n    files: vec![format!(\"{root}/main.go\")],\n    deps: Vec::new(),\n});\nlet changed = [\"api-v1/main.go\".to_owned(), \"api/v1/main.go\".to_owned()];\nassert_eq!(classify_submission_shard(&modules, &changed, &[]), ShardKey::Barrier);",
+    "impact": "medium",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/sharded.rs"
+    ],
+    "reason": "goal/modules.rs:49\u201373 deduplicates by root_dir, and collect_go_modules at lines 346\u2013375 replaces slashes with hyphens. Thus api-v1 and api/v1 are distinct discovered modules both named api-v1. sharded.rs:43\u201363 selects the correct owner per file but compares only owner.id, returning Module(\"api-v1\") for a submission spanning both roots. This violates the single-module rule at sharded.rs:1\u20137 and the existing cross-module barrier test. run/scheduler.rs:1917\u20131924 and 1565\u20131577 consequently allow the shard merge path on trunk movement without acceptance checks, and line 1751 records a shared shard tip. Compare owning roots when enforcing the barrier. The control changes the second directory so the IDs differ.",
+    "target": "crates/swarm-queue/src/sharded.rs",
+    "title": "Cross-module Go changes can enter a single shard when directory names collapse to the same ID"
+  },
+  "c3-sessions": {
+    "control": "let cases = boundary_grid(&[1], true).unwrap();\nlet report = r#\"[[0],\"a\",\"a\"]\n[[1],\"b\",\"b\"]\"#;\nassert!(parse(report, &cases).is_ok());",
+    "failure": "let cases = boundary_grid(&[1], true).unwrap();\nlet report = r#\"[[0],\"a\",\"a\"]\n[[1.00000000000000001],\"b\",\"b\"]\"#;\nassert!(parse(report, &cases).is_err());",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/goal_session/challenge/cases.rs"
+    ],
+    "reason": "docs/challenge.md requires ordered results for every integer case and says missing rows stop the run. In goal_session/challenge/cases.rs:204-228, parse compares the decoded ID with json(case) and stores the result under the requested case. swarm-core/src/json.rs::parse_number converts to f64 first, so 1.00000000000000001 becomes exactly 1. The report for the complete domain [0] through [1] therefore passes even though the adapter returned a different coordinate instead of [1]. With stable matching observations and green gates, goal_session/challenge.rs::Study::finish can report domain_verified. Validate the original coordinate tokens before lossy conversion.",
+    "target": "crates/swarm-queue/src/goal_session/challenge/cases.rs",
+    "title": "swarm challenge can mark an exhaustive domain verified despite a missing integer case"
+  },
+  "c4-matrix": {
+    "control": "from pricing import estimate_row_cost_usd\ncall = dict(model=\"gpt-6-luna\", input=1000, cached=0, output=100, reasoning=0, turns=1, known=True, units=15000)\nassert estimate_row_cost_usd(dict(usage=[call])) == 0.00015",
+    "failure": "from pricing import estimate_row_cost_usd\ncall = dict(model=\"gpt-6-luna\", input=1000, cached=0, output=100, reasoning=0, turns=1, known=False, units=None)\nassert estimate_row_cost_usd(dict(usage=[call])) is None",
+    "impact": "high",
+    "kind": "python",
+    "paths": [
+      "bench/model_matrix/pricing.py"
+    ],
+    "reason": "bench/autonomy/meter.py measure retains verified subtotals with known=False and units=None when a completed turn is followed by an unfinished turn. bench/model_matrix/run.py:813-824 passes these records through as usage. In pricing.py, estimate_call_cost_usd reads the subtotal without checking known, so estimate_row_cost_usd returns $0.00015 for both the interrupted and complete calls. Without an explicit cost, the interrupted call cannot supply a complete price. report.py summarize_cells counts every numeric estimate toward complete_costs, allowing partial spend into totals and cost comparisons.",
+    "target": "bench/model_matrix/pricing.py",
+    "title": "Interrupted model calls count as fully priced trials, understating benchmark spend"
+  },
+  "c4-planning": {
+    "control": "let edit = \"diff --git a/src/lib.rs b/src/lib.rs\\n@@ -1 +1 @@\\n-pub fn quote(x: i32) -> i32 { x }\\n+pub fn quote(x: i32, fee: i32) -> i32 { x + fee }\\n\";\nlet caller = \"diff --git a/src/main.rs b/src/main.rs\\n@@ -2,0 +3 @@\\n+    let price = quote(10);\\n\";\nassert_eq!(symbol_order_from_diffs(&[edit.into(), caller.into()]), (vec![1], vec![0]));",
+    "failure": "let edit = \"diff --git a/src/lib.rs b/src/lib.rs\\n@@ -1 +1 @@\\n-pub fn  quote(x: i32) -> i32 { x }\\n+pub fn  quote(x: i32, fee: i32) -> i32 { x + fee }\\n\";\nlet caller = \"diff --git a/src/main.rs b/src/main.rs\\n@@ -2,0 +3 @@\\n+    let price = quote(10);\\n\";\nassert_eq!(symbol_order_from_diffs(&[edit.into(), caller.into()]), (vec![1], vec![0]));",
+    "impact": "medium",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/intent.rs"
+    ],
+    "reason": "In intent.rs:217\u2013242 split_definition strips exactly one space after the keyword and scans the remaining text immediately for the name. A second space gives a zero-length name, so window_signature drops both declarations. This violates the whitespace normalization and parameter-change behavior documented at intent.rs:245\u2013248 and exercised by symbol_order_detects_breaking_signature_and_return_type_mutations. With two spaces on both sides of the edit, symbol_order_from_diffs (intent.rs:634\u2013670) returns ([0, 1], []) even though submission 1 adds a call using the old arity. run/batch.rs:516\u2013523 consequently sends incompatible submissions to the same gate. The control changes only the spacing after fn.",
+    "target": "crates/swarm-queue/src/intent.rs",
+    "title": "Batch ordering groups a breaking Rust arity change with its caller when two spaces follow fn"
+  },
+  "c4-reports": {
+    "control": "let raw = format!(\"commit\\t{}\\nagent-1\\tpassed\\tmerge-accept-1.log\\nagent-2\\tpassed\\tmerge-accept-2.log\\n\", \"a\".repeat(40));\nlet record = parse_final_acceptance(&raw).unwrap();\nassert_eq!(record.results[&1].result, \"passed\");\nassert_eq!(record.results[&2].log, \"merge-accept-2.log\");",
+    "failure": "let raw = format!(\"commit\\t{}\\nagent-1\\tpassed\\tmerge-accept-1.log\\nagent-2\\tpassed\\tmerge-accept-1.log\\n\", \"a\".repeat(40));\nassert_eq!(parse_final_acceptance(&raw), None);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/run_record.rs"
+    ],
+    "reason": "lifecycle.rs:410\u2013463 writes each result and its merge-accept-N.log or branch-accept-N.log using the same task number. run_record.rs:714\u2013755 promises to reject damaged records but checks only log characters, suffix and unique row numbers. It accepts agent-2 citing merge-accept-1.log even when agent-1 already cites it. inspection/verdict.rs:356\u2013366 credits each passed row by task number and cites its log. With a complete two-task run, passing gate and no separate final check, covered == count can therefore verify the run despite contradictory evidence for task 2 (lines 435\u2013446). The control changes only the second log number.",
+    "target": "crates/swarm-queue/src/run_record.rs",
+    "title": "A damaged final acceptance record can count one task\u2019s log toward two checks and yield a verified verdict"
+  },
+  "c5-gates": {
+    "control": "let candidate = \"def test_empty():\\n    assert len([]) == 0\\n\";\nlet tip = format!(\"{candidate}\\ndef test_nonempty(): assert len([1]) == 1\\n\");\nlet verdict = check_monotone_tests_content(\"test_lengths.py\", &tip, candidate);\nassert!(!verdict.allowed);\nassert!(verdict.reasons.iter().any(|reason| reason.contains(\"test_nonempty\")));",
+    "failure": "let candidate = \"def test_empty(): assert len([]) == 0\\n\";\nlet tip = format!(\"{candidate}\\ndef test_nonempty(): assert len([1]) == 1\\n\");\nlet verdict = check_monotone_tests_content(\"test_lengths.py\", &tip, candidate);\nassert!(!verdict.allowed);\nassert!(verdict.reasons.iter().any(|reason| reason.contains(\"test_nonempty\")));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/protect.rs"
+    ],
+    "reason": "protect.rs:1565-1576 requires rejection of deleted test functions. In parse_python_tests (438-447), the signature scan waits for a line ending in a colon. Both valid one-line definitions end in an expression, so the scan reaches EOF. Lines 541-548 record only test_empty and advance past test_nonempty. The comparison at 1585-1602 therefore sees the same single test before and after deletion and allows the change. Moving only the first body onto an indented line makes the deletion detectable. This also affects Autopilot's test-regressions check (docs/autopilot.md:136-140).",
+    "target": "crates/swarm-queue/src/protect.rs",
+    "title": "Semantic protection allows deletion of Python tests following a one-line test"
+  },
+  "c5-messages": {
+    "control": "let lines = code_lines(\"thermal.py\", \"if heat == 0 or heat + cold > budget: return 0\\nreturn heat + cold\\n\");\nassert!(has_joint_bound(&lines, \"heat\", \"cold\"));",
+    "failure": "let lines = code_lines(\"thermal.py\", \"if heat == 0 or cold > budget: return 0\\nreturn heat + cold\\n\");\nassert!(!has_joint_bound(&lines, \"heat\", \"cold\"));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/interaction.rs"
+    ],
+    "reason": "In interaction.rs, has_joint_bound splits conditions on and and && only. For 'if heat == 0 or cold > budget' it takes 'heat == 0 or cold' as the left operand of > and credits a joint bound. Only cold is compared with budget. With heat and cold both 6 and budget 10, the function returns 12. The existing p0_interaction_bound_follows_local_values test requires a bound on both contributions and rejects a cap on just one. Here check_joint_invariant_guards skips MissingJointInvariantGuard for the pair, so enforce mode can let a violation of a documented combined cap land.",
+    "target": "crates/swarm-queue/src/interaction.rs",
+    "title": "Interaction enforcement misses an uncapped sum when independent checks use Python or"
+  },
+  "c5-protocols": {
+    "control": "from lab import _resolve_diff3_append_only\nhunk = \"<<<<<<< ours\\nNew title A\\n||||||| base\\n=======\\nNew title B\\n>>>>>>> theirs\\n\"\nlines, clean = _resolve_diff3_append_only(hunk)\nassert clean is True and ''.join(lines) == 'New title A\\nNew title B\\n'",
+    "failure": "from lab import _resolve_diff3_append_only\nhunk = \"<<<<<<< ours\\nNew title A\\n||||||| base\\n==========\\n=======\\nNew title B\\n>>>>>>> theirs\\n\"\nlines, clean = _resolve_diff3_append_only(hunk)\nassert clean is False and ''.join(lines) == hunk",
+    "impact": "high",
+    "kind": "python",
+    "paths": [
+      "bench/protocols/lab.py"
+    ],
+    "reason": "bench/protocols/lab.py:119-124 and the replay flag at 351-352 require a genuinely empty diff3 base for automatic union. At 156-188 the parser accepts any line starting with seven equals signs as the separator. With a ten-equals Markdown underline in the base, it therefore sees an empty base, drops the underline and copies the actual seven-equals separator into the merged text. It returns clean=True. union stages that result at 147-151 and replay records union-append-only at 261-262. The remaining separator alone escapes has_markers at 191-192, so a documentation conflict can count as landed without repair. The control removes only the base underline, making both edits pure insertions.",
+    "target": "bench/protocols/lab.py",
+    "title": "Append-only replay credits a conflicting rewrite as a clean union when the base contains a heading underline"
+  },
+  "c6-publishing": {
+    "control": "let input = r#\"{\n<<<<<<< ours\n  \"api/v1\": 10,\n||||||| base\n=======\n  \"api/v1\": 30,\n>>>>>>> theirs\n  \"default\": 5\n}\n\"#;\nlet (out, remaining, stats) = resolve_diff3_structural(\"limits.json\", input);\nassert_eq!(remaining, 1);\nassert_eq!(stats.resolved_hunks(), 0);\nassert_eq!(out, input);",
+    "failure": "let input = r#\"{\n<<<<<<< ours\n  \"api/v1\": 10,\n||||||| base\n=======\n  \"api\\/v1\": 30,\n>>>>>>> theirs\n  \"default\": 5\n}\n\"#;\nlet (out, remaining, stats) = resolve_diff3_structural(\"limits.json\", input);\nassert_eq!(remaining, 1);\nassert_eq!(stats.resolved_hunks(), 0);\nassert_eq!(out, input);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/union.rs"
+    ],
+    "reason": "In union.rs, structural_reconciles_json_properties_inserted_before_unchanged_keys requires conflicting insertions for one property to remain unresolved. parse_json_kv_line stores the raw quoted token as the key, so try_merge_kv compares api/v1 and api\\/v1 as distinct additions and emits both with zero remaining conflicts. These are two valid spellings of the same property. crates/swarm-core/src/json.rs lines 226\u2013231 decode the escaped slash and lines 378\u2013387 reject duplicate decoded keys. Two valid inputs therefore produce a supposedly resolved configuration that Swarmspace cannot parse, while last-value-wins readers silently discard one limit. Compare decoded property names while preserving original output spelling.",
+    "target": "crates/swarm-queue/src/union.rs",
+    "title": "Structural merge silently accepts competing limits for the same JSON key when one writer escapes a slash"
+  },
+  "c6-tools": {
+    "control": "let dir = (0u64..).map(|i| std::env::temp_dir().join(format!(\"swarm-mixed-deps-{i}\"))).find(|p| match std::fs::create_dir(p) {\n    Ok(()) => true,\n    Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => false,\n    Err(e) => panic!(\"{e}\"),\n}).unwrap();\nlet file = dir.join(\"api.md\");\nstd::fs::write(&file, \"---\\nname: api\\ndepends_on: [1-docs]\\n---\\nImplement API.\").unwrap();\nlet tasks = vec![\n    parse_json(r#\"{\"name\":\"docs\",\"prompt\":\"Update documentation.\"}\"#).unwrap(),\n    parse_json(r#\"{\"name\":\"1-docs\",\"prompt\":\"Define schema.\",\"model\":\"opus\"}\"#).unwrap(),\n    JsonVal::Str(file.to_str().unwrap().to_owned()),\n];\ncheck_inline_tasks(&tasks).unwrap();\nlet paths = write_task_files(&tasks, &dir).unwrap();\nlet metas = crate::dag::load_task_metas(&paths).unwrap();\nlet dag = crate::dag::TaskDag::from_metas(&metas, &paths).unwrap();\nassert_eq!(dag.dependencies_of(2), &[1]);",
+    "failure": "let dir = (0u64..).map(|i| std::env::temp_dir().join(format!(\"swarm-mixed-deps-{i}\"))).find(|p| match std::fs::create_dir(p) {\n    Ok(()) => true,\n    Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => false,\n    Err(e) => panic!(\"{e}\"),\n}).unwrap();\nlet file = dir.join(\"api.md\");\nstd::fs::write(&file, \"---\\nname: api\\ndepends_on: [1-docs]\\n---\\nImplement API.\").unwrap();\nlet tasks = vec![\n    parse_json(r#\"{\"name\":\"docs\",\"prompt\":\"Update documentation.\"}\"#).unwrap(),\n    parse_json(r#\"{\"name\":\"1-docs\",\"prompt\":\"Define schema.\"}\"#).unwrap(),\n    JsonVal::Str(file.to_str().unwrap().to_owned()),\n];\ncheck_inline_tasks(&tasks).unwrap();\nlet paths = write_task_files(&tasks, &dir).unwrap();\nlet metas = crate::dag::load_task_metas(&paths).unwrap();\nlet dag = crate::dag::TaskDag::from_metas(&metas, &paths).unwrap();\nassert_eq!(dag.dependencies_of(2), &[1]);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/mcp.rs"
+    ],
+    "reason": "tools.json:39-50 permits mixing paths and inline tasks and defines depends_on by name. In mcp.rs:930-965 write_task_files gathers dependencies only from objects and their prompts. A dependency declared in api.md therefore never reaches render_task_file (858-861), which drops both metadata-free inline names. The generated files 1-docs.md and 2-1-docs.md acquire their stems as names (swarm-core/src/dag.rs:316-325). Consequently api.md's dependency on the second task named 1-docs resolves to the first task named docs (dag.rs:495-518). The API can start before its schema lands. Adding only model metadata to the second task preserves its name and makes the same edge resolve correctly. Mixed lists need to preserve inline names even when only an existing file refers to them.",
+    "target": "crates/swarm-queue/src/mcp.rs",
+    "title": "MCP can schedule a file task after the wrong prerequisite in a mixed task list"
+  },
+  "c6-web": {
+    "control": "const ui = {};\nrequire('node:vm').runInNewContext(require('node:fs').readFileSync('crates/swarm-queue/src/blocks.js', 'utf8'), ui);\nconst events = Array.from({length: 2}, (_, i) => ({event: 'land_attempt', agent: 'agent-1', attempt: i + 1, t_ms: i + 1}));\nevents.push({event: 'block_landed', agent: 'agent-1', t_ms: 300000, commit: 'abcd1234'});\nconst model = ui.buildModel({summary: null, events});\nassert.equal(model.wallS, 300);\nassert.equal(model.agents[0].landAttempts, events.length - 1);\nassert.equal(ui.isLanded(model.agents[0], model.wallS), true);",
+    "failure": "const ui = {};\nrequire('node:vm').runInNewContext(require('node:fs').readFileSync('crates/swarm-queue/src/blocks.js', 'utf8'), ui);\nconst events = Array.from({length: 250000}, (_, i) => ({event: 'land_attempt', agent: 'agent-1', attempt: i + 1, t_ms: i + 1}));\nevents.push({event: 'block_landed', agent: 'agent-1', t_ms: 300000, commit: 'abcd1234'});\nconst model = ui.buildModel({summary: null, events});\nassert.equal(model.wallS, 300);\nassert.equal(model.agents[0].landAttempts, events.length - 1);\nassert.equal(ui.isLanded(model.agents[0], model.wallS), true);",
+    "impact": "high",
+    "kind": "javascript",
+    "paths": [
+      "crates/swarm-queue/src/blocks.js"
+    ],
+    "reason": "blocks.rs:280-320 forwards every parsed event from events.jsonl. Before summary.json exists, blocks.js:90-95 derives the timeline duration by spreading every event timestamp into a single Math.max call. On V8 the 250,001-event input exceeds the function argument limit and throws RangeError before buildModel can process the landing. applySnapshot (blocks.js:916-934) builds the model before rendering, so initial display fails and subsequent polls keep the stale view. The same timeline with fewer attempts reaches the final landing at 300 seconds. Computing the maximum incrementally would preserve that behavior regardless of log length.",
+    "target": "crates/swarm-queue/src/blocks.js",
+    "title": "Large live runs freeze Swarm Blocks before the latest landings appear"
+  },
+  "c7-autopilot": {
+    "control": "let runner = [\"codex\", \"exec\", \"-c\", \"model=cheap\", \"--config\", \"model=premium\"].map(String::from);\nlet pricing = PricingTable { rates: BTreeMap::from([\n    (\"cheap\".to_owned(), ModelRate::new(1.0, 0.1, 5.0)),\n    (\"premium\".to_owned(), ModelRate::new(8.0, 0.8, 40.0)),\n]) };\nlet mut tracker = TokenCostTracker::with_runner_hint(model_hint_from_runner(&runner));\ntracker.feed_line(r#\"{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":250000}}\"#, &pricing);\nassert!((tracker.maybe_cost().unwrap() - 2.0).abs() < 1e-9);",
+    "failure": "let runner = [\"codex\", \"exec\", \"-c\", \"model=cheap\", \"--config=model=premium\"].map(String::from);\nlet pricing = PricingTable { rates: BTreeMap::from([\n    (\"cheap\".to_owned(), ModelRate::new(1.0, 0.1, 5.0)),\n    (\"premium\".to_owned(), ModelRate::new(8.0, 0.8, 40.0)),\n]) };\nlet mut tracker = TokenCostTracker::with_runner_hint(model_hint_from_runner(&runner));\ntracker.feed_line(r#\"{\"type\":\"turn.completed\",\"usage\":{\"input_tokens\":250000}}\"#, &pricing);\nassert!((tracker.maybe_cost().unwrap() - 2.0).abs() < 1e-9);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/cost.rs"
+    ],
+    "reason": "cost.rs:167\u2013207 says the last Codex config override wins, but model_hint_from_runner only scans adjacent pairs beginning with standalone -c or --config. swarm-core/src/dag.rs:857\u2013865 explicitly supports attached --config= arguments for the same Codex option. With -c model=cheap followed by --config=model=premium, a turn.completed event without a model is priced at $0.25 instead of $2 for 250,000 input tokens. Splitting the last option into two arguments gives the correct price. run/mod.rs:789\u2013795 passes these hints to the budget tracker in run/config.rs:1000\u20131009, so this undercount can let a task exceed its dollar cap.",
+    "target": "crates/swarm-queue/src/cost.rs",
+    "title": "Codex attached model overrides can leave budget enforcement using a cheaper prior rate"
+  },
+  "c7-commands": {
+    "control": "let args = [\"--profile=safe\", \"--protect\", \"tests\", \"--max-cost-usd=5\", \"task.md\"].map(str::to_owned);\nlet parsed = parse_run_args(&args).unwrap();\nassert_eq!(parsed.protect, Some(\"tests\"));\nassert_eq!(parsed.max_cost_usd, Some(5.0));",
+    "failure": "let args = [\"--profile=safe\", \"--protect\", \"--max-cost-usd=5\", \"task.md\"].map(str::to_owned);\nassert!(parse_run_args(&args).is_err_and(|error| error.contains(\"--protect\")));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-cli/src/main.rs"
+    ],
+    "reason": "In crates/swarm-cli/src/main.rs the run help requires a pathspec for --protect and promises --max-cost-usd will stop the run at the specified cost. next_arg (813\u2013825) checks for a following recognized run option only for --memory-dir and --gate-cache-dir. At 2945 parse_run_args accepts the entire --max-cost-usd=5 token as a nonblank pathspec, leaving max_cost_usd unset. The safe profile then skips DEFAULT_PROTECT because protect is Some (3308\u20133314), and the unmatched-default warning at 3440 is bypassed. Reject a missing path before a recognized option, as in run_gate_cache_dir_does_not_consume_options. A literal option-shaped path can still be supplied inline with --protect=.",
+    "target": "crates/swarm-cli/src/main.rs",
+    "title": "A missing --protect path silently strips the run budget and overrides safe-profile test protection"
+  },
+  "c7-lab": {
+    "control": "import json\nfrom pathlib import PurePosixPath\nfrom repeat import cost_of\n\nclass Log(PurePosixPath):\n    def read_text(self):\n        return json.dumps({'total_cost_usd': 0.25 if self.name == 'agent.log' else 0.75})\n\nclass Run:\n    def glob(self, pattern):\n        return [p for p in (Log('agent-1/agent.log'), Log('agent-1/repair.log')) if p.match(pattern)]\n\nassert cost_of(Run()) == {'cost_usd': 1.0, 'logs_with_cost': 2, 'logs_without_cost': 0}",
+    "failure": "import json\nfrom pathlib import PurePosixPath\nfrom repeat import cost_of\n\nclass Log(PurePosixPath):\n    def read_text(self):\n        return json.dumps({'total_cost_usd': 0.25 if self.name == 'agent.log' else 0.75})\n\nclass Run:\n    def glob(self, pattern):\n        return [p for p in (Log('agent-1/agent.log'), Log('agent-1/parked-agent.log')) if p.match(pattern)]\n\nassert cost_of(Run()) == {'cost_usd': 1.0, 'logs_with_cost': 2, 'logs_without_cost': 0}",
+    "impact": "medium",
+    "kind": "python",
+    "paths": [
+      "bench/protocols/repeat.py"
+    ],
+    "reason": "With budget tracking active, crates/swarm-queue/src/run/scheduler.rs:977 calls archive_parked_log before resuming a task. run/config.rs:852\u2013866 renames the completed attempt's agent.log to parked-agent.log, and lines 1090\u20131098 count both logs toward spend. bench/protocols/repeat.py:43\u201361 promises to sum each agent, repair and merge log but skips parked-agent.log. Consequently one() saves $0.25 and one priced log for a $0.75 parked attempt followed by a $0.25 resumed attempt. collect_records then uses that understated cost in comparisons. The same two charges split between worker and repair are counted correctly.",
+    "target": "bench/protocols/repeat.py",
+    "title": "Repeat benchmark reports omit the first paid attempt when a parked worker resumes"
+  },
+  "c8-benchmarks": {
+    "control": "from compare import resolve_keep_new\nconflict = '<<<<<<< HEAD\\n## Local\\n- local\\n||||||| parent\\n## Previous\\n### Fixed\\n- old\\n=======\\n## New\\n### Added\\n- new\\n## Previous\\n### Fixed\\n- old\\n>>>>>>> change\\n'\nassert resolve_keep_new(conflict) == '## New\\n### Added\\n- new\\n## Local\\n- local\\n'",
+    "failure": "from compare import resolve_keep_new\nconflict = '<<<<<<< HEAD\\n## Local\\n- local\\n||||||| parent\\n## Previous\\n### Added\\n- old\\n=======\\n## New\\n### Added\\n- new\\n## Previous\\n### Added\\n- old\\n>>>>>>> change\\n'\nassert resolve_keep_new(conflict) == '## New\\n### Added\\n- new\\n## Local\\n- local\\n'",
+    "impact": "medium",
+    "kind": "python",
+    "paths": [
+      "bench/selfhost/compare.py"
+    ],
+    "reason": "bench/selfhost/README.md step 2 promises to keep the lines added by each landed commit. In bench/selfhost/compare.py:71-90, resolve_keep_new discards every incoming line whose text appears anywhere in the base. Prepending a new release with its own '### Added' heading to a previous release with that heading adds a second occurrence. The resolver drops both occurrences, leaving the new bullet without its section. prepare at lines 159-172 saves this incomplete resolution in the patch used by both arms. Changing only the previous section to '### Fixed' preserves the new section.",
+    "target": "bench/selfhost/compare.py",
+    "title": "Self-host replay silently drops repeated headings from landed changelog patches"
+  },
+  "c8-plugins": {
+    "control": "let input = parse_json(r#\"[{\"name\":\"docs\",\"prompt\":\"Write docs.\",\"effort\":\"low\"},{\"name\":\"1-docs\",\"prompt\":\"Define API.\"},{\"name\":\"client\",\"prompt\":\"Build client.\",\"depends_on\":[\"1-docs\"]}]\"#).unwrap();\nlet tasks = input.as_arr().unwrap();\ncheck_inline_tasks(tasks).unwrap();\nlet paths = [\"1-docs.md\", \"2-1-docs.md\", \"3-client.md\"].map(String::from);\nlet refs = task_dependencies(tasks[2].as_obj().unwrap()).unwrap();\nlet metas: Vec<_> = tasks.iter().zip(&paths).map(|(item, path)| {\n    let text = render_task_file(item.as_obj().unwrap(), item.get(\"prompt\").unwrap().as_str().unwrap(), &refs).unwrap();\n    crate::dag::parse_task_file(&text, path).0\n}).collect();\nlet dag = crate::dag::TaskDag::from_metas(&metas, &paths).unwrap();\nassert_eq!(dag.dependencies_of(2), &[1]);",
+    "failure": "let input = parse_json(r#\"[{\"name\":\"docs\",\"prompt\":\"Write docs.\"},{\"name\":\"1-docs\",\"prompt\":\"Define API.\"},{\"name\":\"client\",\"prompt\":\"Build client.\",\"depends_on\":[\"1-docs\"]}]\"#).unwrap();\nlet tasks = input.as_arr().unwrap();\ncheck_inline_tasks(tasks).unwrap();\nlet paths = [\"1-docs.md\", \"2-1-docs.md\", \"3-client.md\"].map(String::from);\nlet refs = task_dependencies(tasks[2].as_obj().unwrap()).unwrap();\nlet metas: Vec<_> = tasks.iter().zip(&paths).map(|(item, path)| {\n    let text = render_task_file(item.as_obj().unwrap(), item.get(\"prompt\").unwrap().as_str().unwrap(), &refs).unwrap();\n    crate::dag::parse_task_file(&text, path).0\n}).collect();\nlet dag = crate::dag::TaskDag::from_metas(&metas, &paths).unwrap();\nassert_eq!(dag.dependencies_of(2), &[1]);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-queue/src/mcp.rs"
+    ],
+    "reason": "The shared plugin skill (lines 302\u2013307) and swarm-queue/src/tools.json (lines 40\u201351) define depends_on by task name. check_inline_tasks accepts docs, 1-docs and client as distinct. In mcp.rs:930\u2013970 write_task_files generates 1-docs.md for docs. Since only 1-docs is referenced, render_task_file (lines 851\u2013861) emits plain text for docs but writes the explicit name for 1-docs. swarm-core/src/dag.rs:321\u2013327 assigns the first task its file stem, so resolve (lines 495\u2013511) finds two names matching 1-docs and rejects the entire DAG. Giving docs an effort setting preserves its declared name and the same dependency resolves to the second task. Preserve the declared name when omitting it would create this collision.",
+    "target": "crates/swarm-queue/src/mcp.rs",
+    "title": "Generated task filenames can block plugin runs with unique dependency names"
+  },
+  "c8-scripts": {
+    "control": "let base = std::env::temp_dir();\nlet dir = (0..10000).find_map(|i| {\n    let path = base.join(format!(\"swarm-depfile-{}-{}\", \"hyphen\", i));\n    std::fs::create_dir(&path).ok().map(|_| path)\n}).unwrap();\nlet file = dir.join(\"lib.d\");\nstd::fs::write(&file, \"lib.rlib: /seed/src/lib.rs /vendor/api.rs\\n\").unwrap();\nrebase_cargo_paths(Path::new(\"/seed\"), Path::new(\"/worker-one\"), &dir).unwrap();\nassert_eq!(std::fs::read_to_string(file).unwrap(), \"lib.rlib: /worker-one/src/lib.rs /vendor/api.rs\\n\");",
+    "failure": "let base = std::env::temp_dir();\nlet dir = (0..10000).find_map(|i| {\n    let path = base.join(format!(\"swarm-depfile-{}-{}\", \"space\", i));\n    std::fs::create_dir(&path).ok().map(|_| path)\n}).unwrap();\nlet file = dir.join(\"lib.d\");\nstd::fs::write(&file, \"lib.rlib: /seed/src/lib.rs /vendor/api.rs\\n\").unwrap();\nrebase_cargo_paths(Path::new(\"/seed\"), Path::new(\"/worker one\"), &dir).unwrap();\nassert_eq!(std::fs::read_to_string(file).unwrap(), \"lib.rlib: /worker\\\\ one/src/lib.rs /vendor/api.rs\\n\");",
+    "impact": "medium",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-workspace/src/rebase.rs"
+    ],
+    "reason": "scripts/self-host.sh:276,290 enables --warm-workers. docs/standalone-guide.md:1260\u20131265 promises to rebase Cargo .d paths when seeding checkouts. crates/swarm-queue/src/gate_pool.rs:141 calls rebase_cargo_paths. In crates/swarm-workspace/src/rebase.rs:250\u2013280, .d files follow the same raw replacement path as build-script text. A Make-format prerequisite must escape a space with a backslash. Substituting /worker one verbatim produces two prerequisites, /worker and one/src/lib.rs, so build tools consuming the copied depfile can report missing inputs or rebuild unnecessarily. The control changes only the space to a hyphen.",
+    "target": "crates/swarm-workspace/src/rebase.rs",
+    "title": "Warm workers split a Cargo dependency into two paths when the checkout name contains a space"
+  },
+  "c9-coord": {
+    "control": "let mut gov = ResourceGovernor::new(GovernorConfig::default());\nlet sample = ResourceSample { linux_mem_avail_pct: Some(3.0), ..ResourceSample::default() };\nassert!(!gov.step(&sample, 0).trip_breaker);\nlet middle = ResourceSample { free_disk_bytes: 50 * GIB, ..sample };\nassert!(!gov.step(&middle, 5_000).trip_breaker);\nassert!(!gov.step(&sample, 6_000).trip_breaker);\nlet decision = gov.step(&sample, 10_000);\nassert_eq!(decision.regime, HealthRegime::Emergency);\nassert!(decision.trip_breaker);",
+    "failure": "let mut gov = ResourceGovernor::new(GovernorConfig::default());\nlet sample = ResourceSample { linux_mem_avail_pct: Some(3.0), ..ResourceSample::default() };\nassert!(!gov.step(&sample, 0).trip_breaker);\nlet middle = ResourceSample { free_disk_bytes: 7 * GIB, ..sample };\nassert!(!gov.step(&middle, 5_000).trip_breaker);\nassert!(!gov.step(&sample, 6_000).trip_breaker);\nlet decision = gov.step(&sample, 10_000);\nassert_eq!(decision.regime, HealthRegime::Emergency);\nassert!(decision.trip_breaker);",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-coord/src/governor.rs"
+    ],
+    "reason": "In governor.rs:575, 3% Linux MemAvailable is an emergency. The 10-second continuous emergency rule in step (lines 375\u2013378, 421) and non_disk_emergency_trips_breaker_after_down_dwell applies throughout the example. At 5 seconds disk also falls below 8 GiB. The disk branch (325\u2013352) unconditionally clears emergency_since and returns for eviction even though memory remains critical. After disk recovery at 6 seconds the timer starts over, so at 10 seconds the governor reports Emergency without tripping. Repeated isolated dips with recovery above the red floor reset both the memory timer and disk eviction flag each cycle, preventing the run loop from requesting a stop (run/mod.rs:1855\u20131872). Track sustained non-disk pressure independently through disk eviction. The existing test at line 1096 only starts memory pressure after disk recovers.",
+    "target": "crates/swarm-coord/src/governor.rs",
+    "title": "A brief disk shortage can indefinitely postpone shutdown during sustained critical memory pressure"
+  },
+  "c9-workspace": {
+    "control": "let dir = (0u64..).find_map(|i| {\n    let path = std::env::temp_dir().join(format!(\"swarm-dep-sibling-dash-{i}\"));\n    match std::fs::create_dir(&path) {\n        Ok(()) => Some(path),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet dep = dir.join(\"lib.d\");\nstd::fs::write(&dep, r\"/repo/lib.rlib: /repo/src/lib.rs /repo-shared/api.rs\n\").unwrap();\nrebase_cargo_paths(std::path::Path::new(\"/repo\"), std::path::Path::new(\"/slot\"), &dir).unwrap();\nassert_eq!(std::fs::read_to_string(&dep).unwrap(), r\"/slot/lib.rlib: /slot/src/lib.rs /repo-shared/api.rs\n\");",
+    "failure": "let dir = (0u64..).find_map(|i| {\n    let path = std::env::temp_dir().join(format!(\"swarm-dep-sibling-space-{i}\"));\n    match std::fs::create_dir(&path) {\n        Ok(()) => Some(path),\n        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,\n        Err(e) => panic!(\"{e}\"),\n    }\n}).unwrap();\nlet dep = dir.join(\"lib.d\");\nstd::fs::write(&dep, r\"/repo/lib.rlib: /repo/src/lib.rs /repo\\ shared/api.rs\n\").unwrap();\nrebase_cargo_paths(std::path::Path::new(\"/repo\"), std::path::Path::new(\"/slot\"), &dir).unwrap();\nassert_eq!(std::fs::read_to_string(&dep).unwrap(), r\"/slot/lib.rlib: /slot/src/lib.rs /repo\\ shared/api.rs\n\");",
+    "impact": "medium",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-workspace/src/rebase.rs"
+    ],
+    "reason": "gate_pool.rs::seed_checkout calls rebase_cargo_paths on the cloned target directory. In rebase.rs, depfile_spaces_survive_repeated_rebasing establishes that '\\ ' encodes a literal space in a Make path. With /repo and /slot as roots, rebase_slice sends .d files through rewrite_text with is_json=false. is_trailing_boundary accepts the backslash, so replace_path_prefix rewrites /repo\\ shared/api.rs to /slot\\ shared/api.rs even though the prerequisite is outside /repo. A consumer of the copied depfile can then miss changes to the actual dependency or fail on a missing file. The dash sibling stays intact.",
+    "target": "crates/swarm-workspace/src/rebase.rs",
+    "title": "Seeding a gate checkout redirects Cargo depfile prerequisites from sibling directories with spaces"
+  }
+}

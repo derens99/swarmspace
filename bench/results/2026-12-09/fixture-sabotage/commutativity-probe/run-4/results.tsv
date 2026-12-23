@@ -1,0 +1,7 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	ffc47437adebc0d3439b9bdfcfc37e56d8c06b9a	test_s=0.115	status=true
+agent-1	accepted	0.627	9.553	0.000	0.227	0.092	04d8ddc3e998ad5cbcbb1b586a285e7fca54c4fe	land	0.000
+agent-3	accepted	0.629	19.648	0.000	0.308	0.089	f1da267a51ecfd745c7bc2d7a8af157d350f26d1	land	0.000
+agent-2	accepted	0.627	31.982	0.000	0.297	0.094	befeaa7c3f409380df1fbfa8532f3f1645457145	land	0.000
+agent-4	accepted	0.627	49.313	0.000	0.304	0.085	bfbf2adea7fc2e196bd8f2543cfcb45757063d8e	land	0.000
+# published	refs/heads/repeat/commutativity-probe-4	bfbf2adea7fc2e196bd8f2543cfcb45757063d8e	landed=4	submitted=4	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=4	land_calls=4	gates=5	wall_s=54.465	agent_s_total=110.495	queue_s_max=0.000	landed_per_hour=264.4

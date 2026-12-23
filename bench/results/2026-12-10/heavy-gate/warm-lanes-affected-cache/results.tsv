@@ -1,0 +1,5 @@
+arm	rep	pass	status	wall_s	median_gate_s	gate_runs	narrowed_gates	cache_hits	landed	tasks	full_suite	verify_s
+warm-lanes-affected-cache	1	first	ok	25.042	3.917	9	7	-	8	8	pass	7.581
+warm-lanes-affected-cache	1	repeat	ok	13.53	3.306	7	7	-	8	8	pass	7.502
+warm-lanes-affected-cache	2	first	ok	25.127	3.986	9	7	-	8	8	pass	7.498
+warm-lanes-affected-cache	2	repeat	ok	13.743	3.577	7	7	-	8	8	pass	7.492

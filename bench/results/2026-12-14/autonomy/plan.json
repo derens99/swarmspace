@@ -1,0 +1,104 @@
+{
+  "revisions": {
+    "Swarmspace": "2cd1622d625f2efc9de539eca0122fbae3a5ece1",
+    "Swift/Xcode app": "ccf9e020aa5bd944446cb2059ac68743771d8cb6"
+  },
+  "order": [
+    [
+      "S1",
+      "solo"
+    ],
+    [
+      "S1",
+      "swarm"
+    ],
+    [
+      "P1",
+      "swarm"
+    ],
+    [
+      "P1",
+      "solo"
+    ],
+    [
+      "P2",
+      "solo"
+    ],
+    [
+      "P2",
+      "swarm"
+    ],
+    [
+      "S2",
+      "swarm"
+    ],
+    [
+      "S2",
+      "solo"
+    ],
+    [
+      "S3",
+      "solo"
+    ],
+    [
+      "S3",
+      "swarm"
+    ],
+    [
+      "P3",
+      "swarm"
+    ],
+    [
+      "P3",
+      "solo"
+    ],
+    [
+      "P4",
+      "solo"
+    ],
+    [
+      "P4",
+      "swarm"
+    ],
+    [
+      "S4",
+      "swarm"
+    ],
+    [
+      "S4",
+      "solo"
+    ],
+    [
+      "S5",
+      "solo"
+    ],
+    [
+      "S5",
+      "swarm"
+    ],
+    [
+      "P5",
+      "swarm"
+    ],
+    [
+      "P5",
+      "solo"
+    ]
+  ],
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "limit_s": 360,
+  "limit_units": 2500000,
+  "hashes": {
+    "swarm": "78431b41ce398956765f22ea636a1ce8e529ff382ec087bfd18191399d30200e",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "worker.py": "b05e056ccf9418bd716989b493a2f6b7c71b7c38904edb7836d1c51d77340125",
+    "run.py": "aa6d4d02bcb2e18cb6e80751822a644c410530e4d7c6fd22a169610154bc4260",
+    "meter.py": "1777197e23425a805d91c22de9e3eba6baf51c4d368123d2108f40d442d59b04",
+    "test_report.py": "918c3425a9e6c15ddcee8137bbb20ade3b305033be633c1850d11df82ebfc238",
+    "cases.py": "95d8a0750f646bb3e35abeb808424d365adbf3e6d977698f2d9f2c7f2eda6f4e",
+    "test_meter.py": "acce581f3abb16f69bf7afcb6b163aea4cd787a931511be6bc34780424545d71",
+    "probes.py": "2822f93649a5851aaee4a19d97e607f70c19f5013fc76a6c9dbb4510f88eb8f6",
+    "report.py": "245a5c150977c4d2f2b7478efe6260fb097ff0017b7c018099387f5504815db0"
+  }
+}

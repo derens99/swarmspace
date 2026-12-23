@@ -1,0 +1,707 @@
+{
+  "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+  "swarm": "99ca626ee46e",
+  "codex": "0.179.0-alpha.5.1",
+  "model": "gpt-6.3-astra",
+  "effort": "low",
+  "groups": [
+    [
+      18,
+      2,
+      9,
+      16
+    ],
+    [
+      3,
+      4,
+      17,
+      13
+    ],
+    [
+      5,
+      8,
+      15,
+      20
+    ],
+    [
+      6,
+      10,
+      11,
+      12
+    ],
+    [
+      1,
+      7,
+      14,
+      19
+    ]
+  ],
+  "trials": [
+    {
+      "trial": "baseline-1",
+      "tip": "a1e261c693c870d0329061484b3f2a2bb281ab95",
+      "seconds": 35.01,
+      "preparation_s": 0,
+      "landed": 5,
+      "correct": 18,
+      "failed_checks": {
+        "private-B03": [
+          "test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor"
+        ],
+        "private-B06": [
+          "test_tableutils.py::test_to_text_short_headers_padded"
+        ]
+      },
+      "total_agent_s": 146.998,
+      "tokens": {
+        "input_tokens": 355126,
+        "output_tokens": 4625,
+        "cached_input_tokens": 271329,
+        "reasoning_output_tokens": 129,
+        "uncached_input_tokens": 83797
+      },
+      "workers": [
+        {
+          "outcome": "accepted",
+          "seconds": 27.922,
+          "gate": 0.263,
+          "tokens": {
+            "input_tokens": 70139,
+            "output_tokens": 866,
+            "cached_input_tokens": 50710,
+            "reasoning_output_tokens": 46
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 32.698,
+          "gate": 0.252,
+          "tokens": {
+            "input_tokens": 84554,
+            "output_tokens": 1074,
+            "cached_input_tokens": 65694,
+            "reasoning_output_tokens": 34
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 30.163,
+          "gate": 0.24,
+          "tokens": {
+            "input_tokens": 63078,
+            "output_tokens": 1019,
+            "cached_input_tokens": 55135,
+            "reasoning_output_tokens": 10
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 32.705,
+          "gate": 0.253,
+          "tokens": {
+            "input_tokens": 71744,
+            "output_tokens": 1017,
+            "cached_input_tokens": 52028,
+            "reasoning_output_tokens": 21
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 23.51,
+          "gate": 0.237,
+          "tokens": {
+            "input_tokens": 65611,
+            "output_tokens": 649,
+            "cached_input_tokens": 47762,
+            "reasoning_output_tokens": 18
+          }
+        }
+      ]
+    },
+    {
+      "trial": "solo",
+      "tip": "719582651012b671b3a4535e0aedfd83425ef6f0",
+      "seconds": 90.14,
+      "preparation_s": 0,
+      "landed": 1,
+      "correct": 18,
+      "failed_checks": {
+        "private-B03": [
+          "test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor"
+        ],
+        "private-B06": [
+          "test_tableutils.py::test_to_text_empty_table",
+          "test_tableutils.py::test_to_text_short_headers_padded"
+        ]
+      },
+      "total_agent_s": 88.314,
+      "tokens": {
+        "input_tokens": 228527,
+        "output_tokens": 3351,
+        "cached_input_tokens": 205471,
+        "reasoning_output_tokens": 67,
+        "uncached_input_tokens": 23056
+      },
+      "workers": [
+        {
+          "outcome": "accepted",
+          "seconds": 88.314,
+          "gate": 0.246,
+          "tokens": {
+            "input_tokens": 228527,
+            "output_tokens": 3351,
+            "cached_input_tokens": 205471,
+            "reasoning_output_tokens": 67
+          }
+        }
+      ]
+    },
+    {
+      "trial": "pilot",
+      "tip": "d69f647fbee14e40689fb33beb604224937e29a1",
+      "seconds": 29.39,
+      "preparation_s": 0.1498,
+      "landed": 5,
+      "correct": 17,
+      "failed_checks": {
+        "private-B03": [
+          "test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor"
+        ],
+        "B05": [],
+        "private-B05": [
+          "test_timeutils.py::test_us_timezone_dst_fold",
+          "test_timeutils.py::test_us_timezone_fromutc_sets_fold"
+        ],
+        "private-B06": [
+          "test_tableutils.py::test_to_text_empty_table",
+          "test_tableutils.py::test_to_text_short_headers_padded"
+        ]
+      },
+      "total_agent_s": 117.598,
+      "tokens": {
+        "input_tokens": 208556,
+        "output_tokens": 3882,
+        "cached_input_tokens": 125983,
+        "reasoning_output_tokens": 11,
+        "uncached_input_tokens": 82573
+      },
+      "workers": [
+        {
+          "outcome": "accepted",
+          "seconds": 26.613,
+          "gate": 0.226,
+          "tokens": {
+            "input_tokens": 48428,
+            "output_tokens": 881,
+            "cached_input_tokens": 31305,
+            "reasoning_output_tokens": 11
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 23.515,
+          "gate": 0.228,
+          "tokens": {
+            "input_tokens": 55016,
+            "output_tokens": 718,
+            "cached_input_tokens": 36086,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 23.357,
+          "gate": 0.225,
+          "tokens": {
+            "input_tokens": 29046,
+            "output_tokens": 859,
+            "cached_input_tokens": 14094,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 27.274,
+          "gate": 0.221,
+          "tokens": {
+            "input_tokens": 44445,
+            "output_tokens": 898,
+            "cached_input_tokens": 28950,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 16.839,
+          "gate": 0.227,
+          "tokens": {
+            "input_tokens": 31621,
+            "output_tokens": 526,
+            "cached_input_tokens": 15548,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "trial": "baseline-2",
+      "tip": "bf0f7363da78ec1b371e91f8b93d0a52f47f5bb8",
+      "seconds": 35.07,
+      "preparation_s": 0,
+      "landed": 5,
+      "correct": 17,
+      "failed_checks": {
+        "private-B03": [
+          "test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor"
+        ],
+        "private-B06": [
+          "test_tableutils.py::test_to_text_short_headers_padded"
+        ],
+        "private-B18": [
+          "test_ioutils.py::TestSpooledStringIO::test_negative_destination_rejected_without_moving"
+        ]
+      },
+      "total_agent_s": 144.781,
+      "tokens": {
+        "input_tokens": 394125,
+        "output_tokens": 4358,
+        "cached_input_tokens": 310183,
+        "reasoning_output_tokens": 96,
+        "uncached_input_tokens": 83942
+      },
+      "workers": [
+        {
+          "outcome": "accepted",
+          "seconds": 31.167,
+          "gate": 0.226,
+          "tokens": {
+            "input_tokens": 90264,
+            "output_tokens": 881,
+            "cached_input_tokens": 70551,
+            "reasoning_output_tokens": 21
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 30.633,
+          "gate": 0.229,
+          "tokens": {
+            "input_tokens": 85040,
+            "output_tokens": 970,
+            "cached_input_tokens": 65955,
+            "reasoning_output_tokens": 14
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 26.529,
+          "gate": 0.231,
+          "tokens": {
+            "input_tokens": 62779,
+            "output_tokens": 817,
+            "cached_input_tokens": 46102,
+            "reasoning_output_tokens": 32
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 33.207,
+          "gate": 0.223,
+          "tokens": {
+            "input_tokens": 90929,
+            "output_tokens": 1010,
+            "cached_input_tokens": 80171,
+            "reasoning_output_tokens": 18
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 23.245,
+          "gate": 0.227,
+          "tokens": {
+            "input_tokens": 65113,
+            "output_tokens": 680,
+            "cached_input_tokens": 47404,
+            "reasoning_output_tokens": 11
+          }
+        }
+      ]
+    },
+    {
+      "trial": "excerpts-1",
+      "tip": "cfc386d5b66e69eb26d53a0dd54db19baca3b713",
+      "seconds": 36.51,
+      "preparation_s": 0.1551,
+      "landed": 5,
+      "correct": 18,
+      "failed_checks": {
+        "private-B03": [
+          "test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor"
+        ],
+        "private-B06": [
+          "test_tableutils.py::test_to_text_empty_table",
+          "test_tableutils.py::test_to_text_short_headers_padded"
+        ]
+      },
+      "total_agent_s": 125.836,
+      "tokens": {
+        "input_tokens": 284720,
+        "output_tokens": 3896,
+        "cached_input_tokens": 204534,
+        "reasoning_output_tokens": 33,
+        "uncached_input_tokens": 80186
+      },
+      "workers": [
+        {
+          "outcome": "accepted",
+          "seconds": 25.036,
+          "gate": 0.277,
+          "tokens": {
+            "input_tokens": 61577,
+            "output_tokens": 743,
+            "cached_input_tokens": 45502,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 34.486,
+          "gate": 0.229,
+          "tokens": {
+            "input_tokens": 105265,
+            "output_tokens": 998,
+            "cached_input_tokens": 87019,
+            "reasoning_output_tokens": 23
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 24.289,
+          "gate": 0.223,
+          "tokens": {
+            "input_tokens": 45010,
+            "output_tokens": 762,
+            "cached_input_tokens": 29218,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 24.878,
+          "gate": 0.22,
+          "tokens": {
+            "input_tokens": 43484,
+            "output_tokens": 849,
+            "cached_input_tokens": 28373,
+            "reasoning_output_tokens": 10
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 17.147,
+          "gate": 0.225,
+          "tokens": {
+            "input_tokens": 29384,
+            "output_tokens": 544,
+            "cached_input_tokens": 14422,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "trial": "excerpts-2",
+      "tip": "3484cc0f58f56272d46565d6f208e82f7b9abc66",
+      "seconds": 42.28,
+      "preparation_s": 0.1537,
+      "landed": 5,
+      "correct": 18,
+      "failed_checks": {
+        "private-B03": [
+          "test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor"
+        ],
+        "private-B06": [
+          "test_tableutils.py::test_to_text_empty_table",
+          "test_tableutils.py::test_to_text_short_headers_padded"
+        ]
+      },
+      "total_agent_s": 135.037,
+      "tokens": {
+        "input_tokens": 251419,
+        "output_tokens": 4251,
+        "cached_input_tokens": 179774,
+        "reasoning_output_tokens": 8,
+        "uncached_input_tokens": 71645
+      },
+      "workers": [
+        {
+          "outcome": "accepted",
+          "seconds": 25.135,
+          "gate": 0.231,
+          "tokens": {
+            "input_tokens": 64269,
+            "output_tokens": 738,
+            "cached_input_tokens": 47244,
+            "reasoning_output_tokens": 8
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 25.095,
+          "gate": 0.229,
+          "tokens": {
+            "input_tokens": 70275,
+            "output_tokens": 693,
+            "cached_input_tokens": 51901,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 23.409,
+          "gate": 0.226,
+          "tokens": {
+            "input_tokens": 29057,
+            "output_tokens": 856,
+            "cached_input_tokens": 23063,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 40.434,
+          "gate": 0.224,
+          "tokens": {
+            "input_tokens": 59543,
+            "output_tokens": 1420,
+            "cached_input_tokens": 43695,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 20.964,
+          "gate": 0.224,
+          "tokens": {
+            "input_tokens": 28275,
+            "output_tokens": 544,
+            "cached_input_tokens": 13871,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "trial": "batch-1",
+      "tip": "36369c764ec47982d706458b9dae4742123e08d1",
+      "seconds": 23.54,
+      "preparation_s": 0.1572,
+      "landed": 5,
+      "correct": 17,
+      "failed_checks": {
+        "private-B03": [
+          "test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor"
+        ],
+        "private-B06": [
+          "test_tableutils.py::test_to_text_empty_table",
+          "test_tableutils.py::test_to_text_short_headers_padded"
+        ],
+        "private-B18": [
+          "test_ioutils.py::TestSpooledStringIO::test_negative_destination_rejected_without_moving"
+        ]
+      },
+      "total_agent_s": 89.295,
+      "tokens": {
+        "input_tokens": 151090,
+        "output_tokens": 2893,
+        "cached_input_tokens": 74075,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 77015
+      },
+      "workers": [
+        {
+          "outcome": "accepted",
+          "seconds": 14.51,
+          "gate": 0.227,
+          "tokens": {
+            "input_tokens": 30118,
+            "output_tokens": 389,
+            "cached_input_tokens": 14860,
+            "reasoning_output_tokens": 0
+          },
+          "actions": {
+            "command_execution": 0,
+            "file_change": 1
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 17.037,
+          "gate": 0.227,
+          "tokens": {
+            "input_tokens": 33763,
+            "output_tokens": 536,
+            "cached_input_tokens": 16609,
+            "reasoning_output_tokens": 0
+          },
+          "actions": {
+            "command_execution": 0,
+            "file_change": 1
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 19.831,
+          "gate": 0.227,
+          "tokens": {
+            "input_tokens": 28941,
+            "output_tokens": 663,
+            "cached_input_tokens": 14134,
+            "reasoning_output_tokens": 0
+          },
+          "actions": {
+            "command_execution": 0,
+            "file_change": 1
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 21.508,
+          "gate": 0.252,
+          "tokens": {
+            "input_tokens": 28822,
+            "output_tokens": 774,
+            "cached_input_tokens": 14019,
+            "reasoning_output_tokens": 0
+          },
+          "actions": {
+            "command_execution": 0,
+            "file_change": 1
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 16.409,
+          "gate": 0.233,
+          "tokens": {
+            "input_tokens": 29446,
+            "output_tokens": 531,
+            "cached_input_tokens": 14453,
+            "reasoning_output_tokens": 0
+          },
+          "actions": {
+            "command_execution": 0,
+            "file_change": 1
+          }
+        }
+      ]
+    },
+    {
+      "trial": "batch-2",
+      "tip": "75fa1f0a0c616ef80ab761d5842d77d86b2ec31f",
+      "seconds": 24.37,
+      "preparation_s": 0.1662,
+      "landed": 5,
+      "correct": 17,
+      "failed_checks": {
+        "private-B03": [
+          "test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor"
+        ],
+        "private-B06": [
+          "test_tableutils.py::test_to_text_empty_table",
+          "test_tableutils.py::test_to_text_short_headers_padded"
+        ],
+        "private-B18": [
+          "test_ioutils.py::TestSpooledBytesIO::test_buffer_write_rollover_uses_byte_count",
+          "test_ioutils.py::TestSpooledBytesIO::test_buffered_writer_flush",
+          "test_ioutils.py::TestSpooledStringIO::test_negative_destination_rejected_without_moving"
+        ]
+      },
+      "total_agent_s": 94.568,
+      "tokens": {
+        "input_tokens": 182180,
+        "output_tokens": 2779,
+        "cached_input_tokens": 113690,
+        "reasoning_output_tokens": 54,
+        "uncached_input_tokens": 68490
+      },
+      "workers": [
+        {
+          "outcome": "accepted",
+          "seconds": 21.956,
+          "gate": 0.288,
+          "tokens": {
+            "input_tokens": 61435,
+            "output_tokens": 458,
+            "cached_input_tokens": 45515,
+            "reasoning_output_tokens": 25
+          },
+          "actions": {
+            "command_execution": 2,
+            "file_change": 1
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 18.411,
+          "gate": 0.255,
+          "tokens": {
+            "input_tokens": 33793,
+            "output_tokens": 567,
+            "cached_input_tokens": 16609,
+            "reasoning_output_tokens": 0
+          },
+          "actions": {
+            "command_execution": 0,
+            "file_change": 1
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 18.133,
+          "gate": 0.254,
+          "tokens": {
+            "input_tokens": 28889,
+            "output_tokens": 627,
+            "cached_input_tokens": 14134,
+            "reasoning_output_tokens": 13
+          },
+          "actions": {
+            "command_execution": 0,
+            "file_change": 1
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 21.567,
+          "gate": 0.235,
+          "tokens": {
+            "input_tokens": 28780,
+            "output_tokens": 760,
+            "cached_input_tokens": 22979,
+            "reasoning_output_tokens": 16
+          },
+          "actions": {
+            "command_execution": 0,
+            "file_change": 1
+          }
+        },
+        {
+          "outcome": "accepted",
+          "seconds": 14.501,
+          "gate": 0.25,
+          "tokens": {
+            "input_tokens": 29283,
+            "output_tokens": 367,
+            "cached_input_tokens": 14453,
+            "reasoning_output_tokens": 0
+          },
+          "actions": {
+            "command_execution": 0,
+            "file_change": 1
+          }
+        }
+      ]
+    }
+  ]
+}

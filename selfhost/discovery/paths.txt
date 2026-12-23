@@ -1,0 +1,9 @@
+crates/swarm-cli/src/main.rs
+crates/swarm-cli/src/review.rs
+crates/swarm-cli/src/autopilot.rs
+crates/swarm-core/src/dag.rs
+crates/swarm-queue/src/plan.rs
+crates/swarm-queue/src/contract.rs
+crates/swarm-queue/src/review.rs
+crates/swarm-queue/src/inspection.rs
+crates/swarm-queue/src/assist.rs

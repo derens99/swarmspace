@@ -1,0 +1,156 @@
+{
+  "suite": "autonomy",
+  "goal_pack": "standard",
+  "cells": [
+    {
+      "spec": "codex:gpt-6-luna@medium",
+      "cell_id": "codex-gpt-6-luna-medium",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "family": "gpt-6-luna",
+      "is_auto": false
+    }
+  ],
+  "auto_policy": {
+    "low": "codex:gpt-6-luna@medium",
+    "medium": "codex:gpt-6-luna@medium",
+    "high": "codex:gpt-6-luna@high",
+    "retry": "codex:gpt-6.2-sol@high",
+    "planner": "codex:gpt-6-luna@medium"
+  },
+  "arms": [
+    "solo",
+    "team"
+  ],
+  "goals": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6"
+  ],
+  "order": [
+    [
+      "W2",
+      1,
+      "team",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W2",
+      1,
+      "solo",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W4",
+      1,
+      "team",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W4",
+      1,
+      "solo",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W5",
+      1,
+      "solo",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W5",
+      1,
+      "team",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W3",
+      1,
+      "solo",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W3",
+      1,
+      "team",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W6",
+      1,
+      "solo",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W6",
+      1,
+      "team",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W1",
+      1,
+      "team",
+      "codex-gpt-6-luna-medium"
+    ],
+    [
+      "W1",
+      1,
+      "solo",
+      "codex-gpt-6-luna-medium"
+    ]
+  ],
+  "seed": 17224,
+  "reps": 1,
+  "dry_run": false,
+  "rehearsal": false,
+  "bases": {
+    "swarmspace": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "swift-app": "ccf9e020aa5bd944446cb2059ac68743771d8cb6"
+  },
+  "mutation_budget": 8,
+  "mutation_min_kill": 80,
+  "skip_mutation": true,
+  "skip_probes": true,
+  "hashes": {
+    "swarm-auto": "efe6e3a28cad93179288d7405c6d1fa044ad1309efd2555a2b3fbc1ed9dab9aa",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "model_matrix/__init__.py": "99a0d41a2b67cbff250df63c4e2294b673dca8e0f8590ef28babb542c479db21",
+    "model_matrix/dashboard.py": "8b5a48b0146e09343c91b80eb6d2673a43dc65a3985cf26cd4a9225dcd623694",
+    "model_matrix/hard_goals.py": "763c8afdb54b2c9045d62617d680820fb341b43d6278b6760b3deef80d24db8d",
+    "model_matrix/preflight.py": "c4fb7e5f877879fe43e8336f195c362966b641206e7cb6dfd576137eb7665bf9",
+    "model_matrix/pricing.py": "a4090df8173af965295e14093aaca99ecc05cf3a0ea0ea22711606a1b2c867a8",
+    "model_matrix/report.py": "eb7f70470dd2fdef5a26e4b321e294ffa26a8b6d82d88925e15781e003c9cd60",
+    "model_matrix/run.py": "1e1e8a804fa4351d95d258506aad9d9c194c0771d5344c0d06a894079783009d",
+    "model_matrix/scripted_matrix.py": "9ab23c19b3054aa6b55338ffb983ad1b5487e357769033088e7e11b21a9abcf5",
+    "model_matrix/specs.py": "a95ddc43c10fa5e320102775b450e61ccd71438499b56c94e3c1bbe3bb8b7aa0",
+    "model_matrix/vv.py": "6561954b2e677242a5c6dd6e539a93ae55f2a556b47afd42f6bf51d6615f43ea",
+    "auto_policy": "22f0c418c98c8fb6368e131daa7e15ec0298cb1b1fbfcaf64b38b6829af43ea5",
+    "swarm": "40adef26391888063121ae858184ff80079c8d8e513a3384ac400aa669577b8d",
+    "autonomy/goals.py": "71370767ba5a5d52f0cb4bf952cf61629c3d42c559b0f61fe11abdd0ea3b7b49"
+  },
+  "codex_cli": "0.178.0-alpha.5",
+  "extra_team_arguments": [
+    "--auto-route"
+  ],
+  "replay": {
+    "order": [
+      "solo",
+      "team",
+      "manual"
+    ],
+    "setup_stop": {
+      "seconds": 10.75,
+      "model_calls": 0,
+      "reason": "Cargo exit 101 on missing API, remapped to 1 after solo trial for policy compatibility"
+    },
+    "manual": "separate test with scripted assignments and no --auto-route",
+    "base": "1b4377d35e9beaa5d609db075db4f6c59172f5f2",
+    "sha256": "cfba35f61b9a412f70d3dacf5a75b70f134c02c3243a313d93d06a122342ea30"
+  }
+}

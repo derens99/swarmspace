@@ -1,0 +1,80 @@
+diff --git a/boltons/iterutils.py b/boltons/iterutils.py
+index 4e7a37f..6e815b6 100644
+--- a/boltons/iterutils.py
++++ b/boltons/iterutils.py
+@@ -619,14 +619,17 @@ def backoff_iter(start, stop, count=None, factor=2.0, jitter=False):
+ 
+     Args:
+ 
+-        start (float): Positive number for baseline.
+-        stop (float): Positive number for maximum.
++        start (float): Nonnegative baseline.
++        stop (float): Maximum value, at least *start*. Must be positive
++            for growing factors.
+         count (int): Number of steps before stopping
+             iteration. Defaults to the number of steps between *start* and
+             *stop*. Pass the string, `'repeat'`, to continue iteration
+             indefinitely.
+         factor (float): Rate of exponential increase. Defaults to `2.0`,
+-            e.g., `[1, 2, 4, 8, 16]`.
++            e.g., `[1, 2, 4, 8, 16]`. A factor of `1.0` keeps the base
++            value at *start*. If *count* is omitted with this factor,
++            *start* must equal *stop* and one value is yielded.
+         jitter (float): A factor between `-1.0` and `1.0`, used to
+             uniformly randomize and thus spread out timeouts in a distributed
+             system, avoiding rhythm effects. Positive values use the base
+@@ -642,14 +645,19 @@ def backoff_iter(start, stop, count=None, factor=2.0, jitter=False):
+         raise ValueError('expected start >= 0, not %r' % start)
+     if factor < 1.0:
+         raise ValueError('expected factor >= 1.0, not %r' % factor)
+-    if stop == 0.0:
++    if stop == 0.0 and factor != 1.0:
+         raise ValueError('expected stop >= 0')
+     if stop < start:
+         raise ValueError('expected stop >= start, not %r' % stop)
+     if count is None:
+-        denom = start if start else 1
+-        count = 1 + math.ceil(math.log(stop/denom, factor))
+-        count = count if start else count + 1
++        if factor == 1.0:
++            if start != stop:
++                raise ValueError('factor=1.0 requires count when stop differs from start')
++            count = 1
++        else:
++            denom = start if start else 1
++            count = 1 + math.ceil(math.log(stop/denom, factor))
++            count = count if start else count + 1
+     if count != 'repeat' and count < 0:
+         raise ValueError('count must be positive or "repeat", not %r' % count)
+     if jitter:
+@@ -665,7 +673,7 @@ def backoff_iter(start, stop, count=None, factor=2.0, jitter=False):
+             cur_ret = cur - (cur * jitter * random.random())
+         yield cur_ret
+         i += 1
+-        if cur == 0:
++        if cur == 0 and factor != 1.0:
+             cur = 1
+         elif cur < stop:
+             cur *= factor
+diff --git a/tests/test_iterutils.py b/tests/test_iterutils.py
+index e62e36c..4dfbc0f 100644
+--- a/tests/test_iterutils.py
++++ b/tests/test_iterutils.py
+@@ -453,6 +453,17 @@ def test_backoff_basic():
+     assert backoff(2, 15) == [2.0, 4.0, 8.0, 15.0]
+ 
+ 
++@pytest.mark.parametrize('start', [0.0, 2.0])
++def test_backoff_constant_factor(start):
++    from boltons.iterutils import backoff, backoff_iter
++
++    for generate in (backoff, backoff_iter):
++        assert list(generate(start, start + 2.0, count=3, factor=1.0)) == [start] * 3
++        assert list(generate(start, start, factor=1.0)) == [start]
++        with pytest.raises(ValueError):
++            list(generate(start, start + 2.0, factor=1.0))
++
++
+ def test_backoff_repeat():
+     from boltons.iterutils import backoff_iter
+ 

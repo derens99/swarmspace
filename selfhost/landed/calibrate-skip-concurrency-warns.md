@@ -1,0 +1,22 @@
+---
+name: calibrate-skip-concurrency-warns
+accept: cargo test --locked -p swarm-cli --test cli skip_concurrency_warns 2>&1 | grep -q 'test result: ok. [1-9]' && grep -q 'max_concurrent_builds' README.md
+---
+`swarm calibrate --skip-concurrency` skips the probe that finds out whether two builds can run side by side, and records the answer as if it had been "no": `[calibration] exclusive = true` with `exclusivity_reason = "skipped_by_flag"`. From that, `derive_from_calibration` sets `[profile] max_concurrent_builds = 1` and, when less than 50 GiB of disk is free, `[broker] self_check = "shed"` with `max_self_check_queue = 0`. In a self-hosted run of this repository that configuration refused every worker build while a gate ran, and a worker that could not run `cargo` submitted code with an unused constant. Nothing told the person who ran calibration that this would happen.
+
+Do not change what calibration writes. Make it say what it wrote and how to change it.
+
+Where the code is:
+
+- crates/swarm-queue/src/calibrate.rs: the Stage 3 block chooses `(exclusive, exclusivity_reason, parallel_scaling_ratio, stage3_skipped)`; the `opts.skip_concurrency` branch gives the reason `skipped_by_flag`. Progress lines are printed with `eprintln!` and start with `[calibrate]`.
+- crates/swarm-queue/src/config.rs: `derive_from_calibration` turns `exclusive` into the build limit and the broker settings.
+
+What to do:
+
+1. In calibrate.rs, when Stage 3 was skipped because of `--skip-concurrency` (reason `skipped_by_flag` only, not the automatic skips or the exhausted budget), print a warning to standard error after the configuration has been derived, so it can quote the values that were written. It must start with `[calibrate] warning:` and say, in plain words: the concurrency probe was skipped, so the gate is recorded as exclusive; workers will get at most `max_concurrent_builds` builds at once (give the number written) and the self-check policy written (give the value of `[broker] self_check`); and that if builds of this project can run side by side, the fix is to run calibration again without `--skip-concurrency`, or to set `[calibration] exclusive = false` and raise `[profile] max_concurrent_builds` in `swarm.toml` by hand. It may be more than one line; every line starts with `[calibrate]`.
+2. Add a test to crates/swarm-cli/tests/cli.rs named `calibrate_skip_concurrency_warns_about_the_exclusive_setting`. Model it on `calibrate_disk_floor_zero_is_written_and_kept_by_a_later_calibration` in the same file: run `swarm calibrate` with `--skip-concurrency --disk-floor-gb 0` on a scratch repository with SWARM_HOME set to a temporary directory, and check that standard error has a line starting with `[calibrate] warning:` that contains `--skip-concurrency`, and that the output names `max_concurrent_builds` and `exclusive = false`. Add a second assertion in the same test, or a second test whose name also contains `skip_concurrency_warns`, that a calibration without `--skip-concurrency` does not print that warning, if such a run is cheap in that file's existing tests; if it is not, say so in your final message and leave it out.
+3. In README.md, in the `swarm calibrate` row of the command table or the paragraph that describes calibration, add one or two sentences: `--skip-concurrency` records the gate as exclusive without measuring it, which limits workers to one build at a time, and the settings to change by hand are `[calibration] exclusive` and `[profile] max_concurrent_builds`. Update the description of `--skip-concurrency` in the `USAGE` flag table in crates/swarm-cli/src/main.rs to say the gate is then recorded as exclusive (keep it to one sentence), and the matching text in plugins/claude-code/skills/swarmspace/SKILL.md if `--skip-concurrency` is described there, then run `sh scripts/sync-plugin-skills.sh`.
+
+Add one line under "Unreleased / Changed" in CHANGELOG.md.
+
+Follow the conventions in the repository instructions file (zero external crates, errors name what was wrong). Do not run the whole test suite yourself: the merge queue runs it. Run `cargo test --locked -p swarm-cli --test cli skip_concurrency_warns` and `cargo test --locked -p swarm-cli --test help`, then `cargo fmt --all` and `cargo clippy --all-targets --locked -- -D warnings`, then `sh .swarm/accept`. Keep the change small and focused on this task; other agents are changing CHANGELOG.md and README.md at the same time, so do not reformat or reorder text you are not changing.

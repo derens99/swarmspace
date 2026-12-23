@@ -1,0 +1,11 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	caea1c201ca651873a5bee7c762a676fe568b816	test_s=0.030	status=true
+agent-7	accepted	0.094	1.636	0.000	0.375	0.033	3a7276bf3626205d1335a73045cd5f58b651b481	land	0.000
+agent-8	accepted	0.093	3.305	0.000	0.464	3.512	a3bcffd2f814bae8d4e6ff8e61e9ad0f29b276db	land	0.000
+agent-1	accepted	0.094	3.284	0.000	0.222	4.425	dc2a5d94f74cdc056fda5e7393b95f7d3cf9407d	land	0.000
+agent-6	accepted	0.093	3.285	0.000	0.219	4.691	ab56e1a1acb2f49cd954e815ca47a5165f533d5e	land	0.000
+agent-4	accepted	0.094	3.332	0.000	0.568	3.737	232f71d8f60c36d8541adf80984d0752c5a3a93e	land	0.000
+agent-2	accepted	0.090	3.376	0.000	0.212	2.720	7251b5b92e7f0034b47f796472a287159e6fdee8	land	0.000
+agent-3	accepted	0.094	8.824	0.000	0.312	3.100	8a71b41e08b15c8b83e8ee4e8c776e71a5e7b487	land	0.000
+agent-5	accepted	0.094	9.298	0.000	0.272	2.886	c39b1deab76e66c631d332c9da269f686ba8f3cd	land	0.000
+# published	refs/heads/heavy/session-1796929446194055000/warm-lanes-affected-cache-rep1-repeat	c39b1deab76e66c631d332c9da269f686ba8f3cd	landed=8	submitted=8	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=8	land_calls=13	gates=7	wall_s=13.430	agent_s_total=36.340	queue_s_max=0.000	landed_per_hour=2144.5

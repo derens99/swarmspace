@@ -1,0 +1,119 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "seconds": 17.92,
+  "usage": {
+    "input": 12789,
+    "cached": 8576,
+    "output": 769,
+    "reasoning": 468,
+    "turns": 1,
+    "known": true,
+    "units": 89156
+  },
+  "tool_calls": 0,
+  "examples": [
+    {
+      "value": "alpha, beta",
+      "items": [
+        "alpha",
+        "beta"
+      ]
+    },
+    {
+      "value": "[alpha, beta]",
+      "items": [
+        "alpha",
+        "beta"
+      ]
+    },
+    {
+      "value": "'a,b', plain",
+      "items": [
+        "a,b",
+        "plain"
+      ]
+    },
+    {
+      "value": "\"one, #two\", api#x",
+      "items": [
+        "one, #two",
+        "api#x"
+      ]
+    },
+    {
+      "value": "alpha, beta # note, ignored",
+      "items": [
+        "alpha",
+        "beta"
+      ]
+    },
+    {
+      "value": "foo#bar, foo #bar",
+      "items": [
+        "foo#bar",
+        "foo"
+      ]
+    },
+    {
+      "value": "'  keep spaces  ', plain",
+      "items": [
+        "  keep spaces  ",
+        "plain"
+      ]
+    },
+    {
+      "value": "\"a\\\"b\", next",
+      "items": [
+        "a\"b",
+        "next"
+      ]
+    },
+    {
+      "value": "'a\\'b', next",
+      "items": [
+        "a'b",
+        "next"
+      ]
+    },
+    {
+      "value": "\"a\\\\b\", next",
+      "items": [
+        "a\\b",
+        "next"
+      ]
+    },
+    {
+      "value": "\"a\\qb\", next",
+      "items": [
+        "a\\qb",
+        "next"
+      ]
+    },
+    {
+      "value": "O'Reilly, author's test",
+      "items": [
+        "O'Reilly",
+        "author's test"
+      ]
+    },
+    {
+      "value": "[alpha,, ,beta,]",
+      "items": [
+        "alpha",
+        "beta"
+      ]
+    },
+    {
+      "value": "first, \"unfinished",
+      "items": []
+    },
+    {
+      "value": "\"caf\u00e9, \u6771\u4eac\", na\u00efve",
+      "items": [
+        "caf\u00e9, \u6771\u4eac",
+        "na\u00efve"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+pair,arm,seconds,units,input,cached,output,calls,scope,claimed,passed,base,tip,roles,review,review_units,review_seconds,accepted,gate,example,hidden,variant,binary
+W5,team,34.46,238337,78925,66007,863,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,a930e2de64b9d0341ca2f3a967ac60d1efe9e543,worker,,0,0,True,True,True,True,before,b3ff06f63f1aa88b57b4ce1119274123cc5520f6ea1a448f171a7b0672401adb
+W5,team,50.38,469041,177569,152061,1238,2,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,2c52504984f3cf6ede7cfcc917a3b3c7eb1a34d9,worker repair,,0,0,True,True,True,True,after,aa695ea0cc5e6e3dce5d68ca4190e91639858fe5715bbb06e1e356717a0ce9bf
+W6,team,19.28,167758,55471,44428,258,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,ba6251a3e2a0a38d30bcf25b8045710ad4405ff7,worker,,0,0,True,True,True,True,after,aa695ea0cc5e6e3dce5d68ca4190e91639858fe5715bbb06e1e356717a0ce9bf
+W6,team,45.0,376356,112221,89306,1158,2,True,False,False,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,worker repair,,0,0,False,True,False,False,before,b3ff06f63f1aa88b57b4ce1119274123cc5520f6ea1a448f171a7b0672401adb

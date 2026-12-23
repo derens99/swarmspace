@@ -1,0 +1,9 @@
+# base	33ed130c734a739ef568186b6cc6c2f67c081019	test_s=0.123	status=true
+agent-2	accepted	0.072	0.056	0.000	0.105	0.181	a11c878ae38b23897e125d80d2197770367c0ea7	-	0.000
+agent-1	tests_failed	0.072	1.575	0.000	0.106	0.173	23900ad186ef4b41f41496c6ac65ec3278552174	-	0.000
+# published	refs/heads/planted	a11c878ae38b23897e125d80d2197770367c0ea7	landed=1	submitted=2	conflicts=0	conflict_rate=0.0000	rejected=1	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=3	wall_s=2.508	verified_tip=a11c878ae38b23897e125d80d2197770367c0ea7	fast_tip=a11c878ae38b23897e125d80d2197770367c0ea7	reason=created new branch	agent_s_total=1.632	queue_s_max=0.000	landed_per_hour=1435.3
+Run details in $WORK/before-fix-removed-helper-breaker-first/run
+
+--- stderr ---
+swarm: shout: acceptance check failed: `test "$(sh shout.sh hi)" = HI` (see agent-1/test.log)
+swarm: skipping --auto-merge because not all tasks landed; inspect branch planted or run `swarm resume run`

@@ -1,0 +1,29 @@
+[package]
+name = "swarm-queue"
+autotests = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+swarm-checks = { path = "../swarm-checks" }
+swarm-exec = { path = "../swarm-exec" }
+swarm-syntax = { path = "../swarm-syntax" }
+swarm-core = { path = "../swarm-core" }
+swarm-coord = { path = "../swarm-coord" }
+swarm-workspace = { path = "../swarm-workspace" }
+
+# Add ordinary tests to a group via #[path]. Keep process-sensitive tests separate.
+[[test]]
+name = "queue_integration"
+path = "tests/queue_integration.rs"
+
+# Exact-name subprocesses, process-wide environment changes, and timed runs.
+[[test]]
+name = "runner_message_delivery"
+path = "tests/runner_message_delivery.rs"
+
+[[test]]
+name = "queue_runs"
+path = "tests/queue_runs.rs"

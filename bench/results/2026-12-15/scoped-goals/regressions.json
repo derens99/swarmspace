@@ -1,0 +1,13 @@
+{
+  "legacy": [],
+  "scoped": [
+    "quoted-spaces",
+    "literal-brackets"
+  ],
+  "correction": [
+    "literal-brackets"
+  ],
+  "fresh": [
+    "empty-quotes"
+  ]
+}

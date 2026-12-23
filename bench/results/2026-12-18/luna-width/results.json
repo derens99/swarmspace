@@ -1,0 +1,4416 @@
+{
+  "plan": {
+    "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+    "groups": {
+      "1": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      ],
+      "3": [
+        [
+          18,
+          2,
+          4,
+          17,
+          9,
+          16
+        ],
+        [
+          3,
+          6,
+          8,
+          15,
+          13,
+          19,
+          20
+        ],
+        [
+          5,
+          1,
+          7,
+          14,
+          10,
+          11,
+          12
+        ]
+      ],
+      "5": [
+        [
+          18,
+          2,
+          9,
+          16
+        ],
+        [
+          3,
+          4,
+          17,
+          13
+        ],
+        [
+          5,
+          8,
+          15,
+          20
+        ],
+        [
+          6,
+          10,
+          11,
+          12
+        ],
+        [
+          1,
+          7,
+          14,
+          19
+        ]
+      ],
+      "10": [
+        [
+          18
+        ],
+        [
+          3,
+          19
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          1,
+          7,
+          14
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          10,
+          20
+        ]
+      ],
+      "20": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ],
+        [
+          17
+        ],
+        [
+          18
+        ],
+        [
+          19
+        ],
+        [
+          20
+        ]
+      ]
+    },
+    "order": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        20
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        20
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "binary": "be8d92b6eb1cbbf8c83a5f17942b41cdd52034fa1633fa3bd6c2adcaf73fa454",
+    "worker_limit": 360,
+    "trial_limit": 480,
+    "controls": {
+      "base": {
+        "gate": 0,
+        "B01": 1,
+        "private-B01": 1,
+        "B02": 1,
+        "private-B02": 1,
+        "B03": 1,
+        "private-B03": 1,
+        "B04": 1,
+        "private-B04": 1,
+        "B05": 1,
+        "private-B05": 1,
+        "B06": 1,
+        "private-B06": 1,
+        "B07": 1,
+        "private-B07": 1,
+        "B08": 1,
+        "private-B08": 1,
+        "B09": 1,
+        "private-B09": 1,
+        "B10": 1,
+        "private-B10": 1,
+        "B11": 1,
+        "private-B11": 1,
+        "B12": 1,
+        "private-B12": 1,
+        "B13": 1,
+        "private-B13": 1,
+        "B14": 1,
+        "private-B14": 1,
+        "B15": 1,
+        "private-B15": 1,
+        "B16": 1,
+        "private-B16": 1,
+        "B17": 1,
+        "private-B17": 1,
+        "B18": 1,
+        "private-B18": 1,
+        "B19": 1,
+        "private-B19": 1,
+        "B20": 1,
+        "private-B20": 1
+      },
+      "reference": {
+        "gate": 0,
+        "B01": 0,
+        "private-B01": 0,
+        "B02": 0,
+        "private-B02": 0,
+        "B03": 0,
+        "private-B03": 0,
+        "B04": 0,
+        "private-B04": 0,
+        "B05": 0,
+        "private-B05": 0,
+        "B06": 0,
+        "private-B06": 0,
+        "B07": 0,
+        "private-B07": 0,
+        "B08": 0,
+        "private-B08": 0,
+        "B09": 0,
+        "private-B09": 0,
+        "B10": 0,
+        "private-B10": 0,
+        "B11": 0,
+        "private-B11": 0,
+        "B12": 0,
+        "private-B12": 0,
+        "B13": 0,
+        "private-B13": 0,
+        "B14": 0,
+        "private-B14": 0,
+        "B15": 0,
+        "private-B15": 0,
+        "B16": 0,
+        "private-B16": 0,
+        "B17": 0,
+        "private-B17": 0,
+        "B18": 0,
+        "private-B18": 0,
+        "B19": 0,
+        "private-B19": 0,
+        "B20": 0,
+        "private-B20": 0
+      }
+    },
+    "grader": {
+      "grader/tests/test_dictutils.py": "25fc6f2a8cdb0dbe33047f44f315d6f4a8a18e90dfe246efc66c282d9901993b",
+      "grader/tests/test_excutils.py": "96c3c988b09eb08c16108b788e20bf5cf59e7022102f395fa8edd2a6239c5fd6",
+      "grader/tests/test_fileutils.py": "6a590a63060bb1a4d82230930efe6e429499bccd2d985138e3b88a24667680ad",
+      "grader/tests/test_ioutils.py": "cc9b6dec8438ad98ffea457c730152d9f60135d1235f03dbb4e94bf4b6b9121f",
+      "grader/tests/test_iterutils.py": "3c1678baebaaace978f2e41cf3d6dd47b20391a3f91d9996eac2f02824c79e6d",
+      "grader/tests/test_listutils.py": "0de9d2bbfde8e7f1fc780060030085d6621eaaecd7bf80dcf734d7e075566b15",
+      "grader/tests/test_mathutils.py": "9331906c1e944368f677e06731bda4fb114a50d8eb1df992fe87767e644ea94b",
+      "grader/tests/test_namedutils.py": "bfbe635be39c1cdc0b58a23a80ea990967559eb3dfebceb719c02c4be0f62bec",
+      "grader/tests/test_setutils.py": "d2fe4f387d796b53ea1611fd900c41e20e9400147ff2c9bb3c869f78533e4c3e",
+      "grader/tests/test_statsutils.py": "88a5d3c87273cf076d348d5ffd72098e8c9adbad63c7eb812fa7757bb1f580a2",
+      "grader/tests/test_strutils.py": "e9ae5102d71c34dca7f15460d6eb93a2543697e92bc5f48631285c97196a9494",
+      "grader/tests/test_tableutils.py": "7b33dc0aad2fdc9d95703646e900ca421f011014aa177f117cde86b85de75394",
+      "grader/tests/test_tbutils_parsed_exc.py": "77f79a73c04b0d605ca2f50174a2ee432c301c69eeba6f8a70f43da0a0a43626",
+      "grader/tests/test_timeutils.py": "cddc2058890e50557eac094d460313fc92f7edc5678609dfcc154317353861d6",
+      "grader/tests/test_urlutils.py": "369c4c90ed0801b5cdcc90832dcff55bf7a917f0eae4f442c988a86e97906aaa"
+    }
+  },
+  "sizes": {
+    "gate": 340,
+    "private-B01": 1,
+    "private-B02": 1,
+    "private-B03": 2,
+    "private-B04": 1,
+    "private-B05": 2,
+    "private-B06": 4,
+    "private-B07": 4,
+    "private-B08": 1,
+    "private-B09": 1,
+    "private-B10": 1,
+    "private-B11": 1,
+    "private-B12": 1,
+    "private-B13": 8,
+    "private-B14": 1,
+    "private-B15": 1,
+    "private-B16": 4,
+    "private-B17": 1,
+    "private-B18": 6,
+    "private-B19": 1,
+    "private-B20": 3
+  },
+  "trials": [
+    {
+      "rep": 1,
+      "width": 3,
+      "seconds": 51.9816,
+      "status": 0,
+      "tip": "29feb53d0e11358c1958095d007f5d7e5ad37347",
+      "blobs": {
+        "boltons/dictutils.py": "a181a3a00622e88416226aebb37352b8d1900b1c",
+        "boltons/excutils.py": "e8d63da0e09058968b353933a413a28f026caf5e",
+        "boltons/fileutils.py": "750a95d960f50bcc2f12524059d18057138facb5",
+        "boltons/ioutils.py": "adb34b41c9dacd27aad7b3b389009acafebd0bd0",
+        "boltons/iterutils.py": "f1fe747580da0c752667348076968e2d40faf5dc",
+        "boltons/listutils.py": "2c5ea60ca8159125e61df809503bf052091feb2a",
+        "boltons/mathutils.py": "2ca8713d71086994ae0cef076335d12a62f7d50f",
+        "boltons/namedutils.py": "4dc171ce2b02db317ad0534a6fcee3a144d95853",
+        "boltons/setutils.py": "bde14d7640b1e11512936ccc363c972403497e2f",
+        "boltons/statsutils.py": "5e73f8f3890a98ca7b204a5e685b19bd5b284946",
+        "boltons/strutils.py": "610b221543ee1264c29ea7bbd9efa34268955691",
+        "boltons/tableutils.py": "36907deb57727a8fa6cb1d02729b59f545602ac2",
+        "boltons/tbutils.py": "d4ac89f7533d68149a9a46ec3954ccd72e578d05",
+        "boltons/timeutils.py": "270fb947c12a461e04d89db391019bd69d7ae33d",
+        "boltons/urlutils.py": "7d42f9930aecfb370a28dedfe9102f05813b83ff"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            2.0318,
+            34.7204
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 32.69,
+            "returncode": 0,
+            "input": 165851,
+            "cached": 151435,
+            "output": 1145,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 352845,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            2.0312,
+            50.1964
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 48.16,
+            "returncode": 0,
+            "input": 223780,
+            "cached": 200674,
+            "output": 1711,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 517284,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            2.0306,
+            40.0703
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 38.04,
+            "returncode": 0,
+            "input": 145137,
+            "cached": 121682,
+            "output": 1366,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 424532,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 3,
+        "submitted": 3,
+        "gates": 4,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 51.349,
+        "agent_s_total": 119.257,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": true,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": true,
+          "passed": 2,
+          "failed": 2
+        },
+        "B07": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B10": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B11": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B12": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B13": {
+          "public": true,
+          "passed": 8,
+          "failed": 0
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B17": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B18": {
+          "public": true,
+          "passed": 2,
+          "failed": 4
+        },
+        "B19": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B20": {
+          "public": false,
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "grade_s": 10.998,
+      "outcomes": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "task_sha256": [
+        "0adb76f0321f7c7db77af52ff552d17ee7e8a9c0469ea79f2260922b3f75b160",
+        "6a3191d07e45042567c207f10e681e53b95fe282207205a3b2f655224d042b24",
+        "438f9b1f6cb0a76db32dd7e126e2f97ccb6c8dca95f35b8fa009a904f09198c3"
+      ]
+    },
+    {
+      "rep": 1,
+      "width": 10,
+      "seconds": 40.0964,
+      "status": 0,
+      "tip": "667a81669e80e4ff379b38d5ad8bd71d2a33b2bd",
+      "blobs": {
+        "boltons/dictutils.py": "a181a3a00622e88416226aebb37352b8d1900b1c",
+        "boltons/excutils.py": "e773b2f9d6d044c3be9674812f00fc53d40dc600",
+        "boltons/fileutils.py": "b97c191dc30632443f91ab6c0cf535579af0da5f",
+        "boltons/ioutils.py": "b1620612d357ba000ba83caebeeb64f3bfa3e9df",
+        "boltons/iterutils.py": "b9506edcc96be88e7ac4d744045eab02d9ff7e05",
+        "boltons/listutils.py": "7280fd07b739377d0db7578ad18965dde1cf6e3a",
+        "boltons/mathutils.py": "2519165aa7393690c7f7c18aa563daa1c46f3181",
+        "boltons/namedutils.py": "df2220f50eae8a2f99cfe1e255e28154da67b664",
+        "boltons/setutils.py": "7cbad5118338b0e1088b405724a41a6a37334529",
+        "boltons/statsutils.py": "e3c4dfec93fb43f9926a94c13b4100a9fa4cb744",
+        "boltons/strutils.py": "66bfc92b661e17dfdeedba1e01050c8ee911bce4",
+        "boltons/tableutils.py": "f51388586faebdb281a8f2f3284fe7130a922377",
+        "boltons/tbutils.py": "2268c37cb5b36f23ce5160a5d67ef2ed1b5d4693",
+        "boltons/timeutils.py": "d47f5711451ba8e0956fbbefd84418cabebd8a6e",
+        "boltons/urlutils.py": "7d42f9930aecfb370a28dedfe9102f05813b83ff"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.7742,
+            29.2839
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 27.51,
+            "returncode": 0,
+            "input": 103678,
+            "cached": 93694,
+            "output": 913,
+            "reasoning": 66,
+            "turns": 1,
+            "known": true,
+            "units": 239184,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            1.773,
+            33.5614
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 31.79,
+            "returncode": 0,
+            "input": 152321,
+            "cached": 140370,
+            "output": 912,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 305480,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            1.7757,
+            26.7996
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 25.02,
+            "returncode": 0,
+            "input": 90487,
+            "cached": 79535,
+            "output": 627,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 220405,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 4,
+          "interval": [
+            1.7727,
+            32.773
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 31.0,
+            "returncode": 0,
+            "input": 167801,
+            "cached": 153405,
+            "output": 1037,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 349215,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 5,
+          "interval": [
+            1.7733,
+            38.2732
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 36.5,
+            "returncode": 0,
+            "input": 170777,
+            "cached": 158460,
+            "output": 1140,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 338630,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 6,
+          "interval": [
+            1.7757,
+            19.6461
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 17.87,
+            "returncode": 0,
+            "input": 75519,
+            "cached": 68563,
+            "output": 394,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 157823,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 7,
+          "interval": [
+            1.7715,
+            30.6001
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 28.83,
+            "returncode": 0,
+            "input": 138591,
+            "cached": 116393,
+            "output": 551,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 365923,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 8,
+          "interval": [
+            1.7734,
+            33.0833
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 31.31,
+            "returncode": 0,
+            "input": 127018,
+            "cached": 118619,
+            "output": 853,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 245259,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 9,
+          "interval": [
+            1.7741,
+            26.3582
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 24.58,
+            "returncode": 0,
+            "input": 142830,
+            "cached": 132386,
+            "output": 648,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 269226,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 10,
+          "interval": [
+            1.7717,
+            34.7971
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 33.02,
+            "returncode": 0,
+            "input": 118591,
+            "cached": 100156,
+            "output": 1153,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 342156,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 10,
+        "submitted": 10,
+        "gates": 10,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 39.769,
+        "agent_s_total": 289.067,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": true,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": true,
+          "passed": 2,
+          "failed": 2
+        },
+        "B07": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B10": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B11": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B12": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B13": {
+          "public": true,
+          "passed": 8,
+          "failed": 0
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B17": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B18": {
+          "public": true,
+          "passed": 3,
+          "failed": 3
+        },
+        "B19": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B20": {
+          "public": true,
+          "passed": 3,
+          "failed": 0
+        }
+      },
+      "grade_s": 10.934,
+      "outcomes": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "task_sha256": [
+        "d4fab3227d585be4ac7908f9fb032fc66c4203089655c9946e6f3cc25c8dce21",
+        "b354d40475d92c02638679229af8237f32aa2f03d5e59322b168c69c4d26fa66",
+        "1bc8434cbf9cc0b46d8badbd05f63808aac10dadfb4f4ec64ecdacf166f7563a",
+        "9983cc6c63abde2d44766401c79de501f619d67a03f642a96e7ba9884a4e1f8e",
+        "7391093c0641f9b1384ae1631ba443940a0b07af93704930e611e9a064508c49",
+        "06e620d6633b98b2a9f5e4a03061792054db7cfc4a9bdd3a75c36556fa45a727",
+        "c9f65a38ece97583d8933c8ecf50d610232af93762065648facc3afb93e044f1",
+        "801f1e987e5d435e79a6cf247f929789e8fe6eddbeb07ed4c598b3d712ae35d8",
+        "c43da0595a2c87ac9d859cd39567ab45a183e51a30c657627c850427ee4f696a",
+        "7cc08a81f8628f577107d8d2861f4d8d94a5605547e5b4cc76a2d3507c01f14d"
+      ]
+    },
+    {
+      "rep": 1,
+      "width": 1,
+      "seconds": 5.4372,
+      "status": 0,
+      "tip": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+      "blobs": {},
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.5772,
+            5.1108
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 3.53,
+            "returncode": 0,
+            "input": 16507,
+            "cached": 8704,
+            "output": 36,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 88534,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 0,
+        "submitted": 0,
+        "gates": 1,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 5.206,
+        "agent_s_total": 3.682,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B02": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B03": {
+          "public": false,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B07": {
+          "public": false,
+          "passed": 2,
+          "failed": 2
+        },
+        "B08": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B09": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B10": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B11": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B12": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B13": {
+          "public": false,
+          "passed": 4,
+          "failed": 4
+        },
+        "B14": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B15": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B16": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B17": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B18": {
+          "public": false,
+          "passed": 0,
+          "failed": 6
+        },
+        "B19": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B20": {
+          "public": false,
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "grade_s": 10.556,
+      "outcomes": [
+        "no_changes"
+      ],
+      "task_sha256": [
+        "1bdc2b80c98fdd8e8a180f40b70a5e6d413e4804705c36ff9bad9c189922659d"
+      ]
+    },
+    {
+      "rep": 1,
+      "width": 20,
+      "seconds": 78.9755,
+      "status": 0,
+      "tip": "12593e109dee2b0c42358fd3bdb5ce59ea72b51d",
+      "blobs": {
+        "boltons/dictutils.py": "a181a3a00622e88416226aebb37352b8d1900b1c",
+        "boltons/excutils.py": "49b8c3f2b817aad2d85b64c2141a865660d91a2f",
+        "boltons/fileutils.py": "e5d77416e5bfda2a07c767ec8de58c145103b62f",
+        "boltons/ioutils.py": "1bb068390f2b987287756dd397846d2ec370bf50",
+        "boltons/iterutils.py": "8e55a0b1360c8c3d2f84e784ab91a2fcd1c889c6",
+        "boltons/listutils.py": "5ce33d70dfaba3127079be3fd61b54061fa7bc4c",
+        "boltons/mathutils.py": "2519165aa7393690c7f7c18aa563daa1c46f3181",
+        "boltons/namedutils.py": "b0092ee2b53a254376b6d6644710cc8137b85761",
+        "boltons/setutils.py": "03d5c049e09aa6956caae3bdd56c7c51ece98bea",
+        "boltons/statsutils.py": "1bc5bc971fd703ad76e5363b84461b29378737ba",
+        "boltons/strutils.py": "66bfc92b661e17dfdeedba1e01050c8ee911bce4",
+        "boltons/tableutils.py": "338d6e910c4cf6077f87b52a959c391461459bde",
+        "boltons/tbutils.py": "fa71ddb72bace542e92eb4672e211c566b0c7641",
+        "boltons/timeutils.py": "8ec0f04d56691cd2088bc28c84acf0882cac60fa",
+        "boltons/urlutils.py": "7d42f9930aecfb370a28dedfe9102f05813b83ff"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            2.5694,
+            31.2608
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 28.69,
+            "returncode": 0,
+            "input": 95544,
+            "cached": 87402,
+            "output": 499,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 193772,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            2.6415,
+            26.5125
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 23.84,
+            "returncode": 0,
+            "input": 46088,
+            "cached": 30108,
+            "output": 307,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 205258,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            2.227,
+            31.0527
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 28.82,
+            "returncode": 0,
+            "input": 78088,
+            "cached": 70269,
+            "output": 614,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 179159,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 4,
+          "interval": [
+            2.5876,
+            27.1375
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 24.53,
+            "returncode": 0,
+            "input": 59592,
+            "cached": 52879,
+            "output": 441,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 142059,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 5,
+          "interval": [
+            2.5594,
+            76.9683
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 74.41,
+            "returncode": 0,
+            "input": 152554,
+            "cached": 133540,
+            "output": 2895,
+            "reasoning": 681,
+            "turns": 1,
+            "known": true,
+            "units": 468430,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 6,
+          "interval": [
+            2.5095,
+            46.5472
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 44.04,
+            "returncode": 0,
+            "input": 162877,
+            "cached": 151785,
+            "output": 1352,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 330305,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 7,
+          "interval": [
+            2.6728,
+            30.0483
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 27.37,
+            "returncode": 0,
+            "input": 79534,
+            "cached": 71518,
+            "output": 551,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 179228,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 8,
+          "interval": [
+            2.5785,
+            30.0136
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 27.43,
+            "returncode": 0,
+            "input": 91371,
+            "cached": 84284,
+            "output": 405,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 175404,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 9,
+          "interval": [
+            2.495,
+            32.7391
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 30.24,
+            "returncode": 0,
+            "input": 95705,
+            "cached": 87418,
+            "output": 456,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 193088,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 10,
+          "interval": [
+            2.454,
+            29.0061
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 26.53,
+            "returncode": 0,
+            "input": 65066,
+            "cached": 56658,
+            "output": 561,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 168788,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 11,
+          "interval": [
+            2.7483,
+            23.7889
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 21.04,
+            "returncode": 0,
+            "input": 59244,
+            "cached": 43927,
+            "output": 367,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 215447,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 12,
+          "interval": [
+            2.54,
+            30.988
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 28.45,
+            "returncode": 0,
+            "input": 76646,
+            "cached": 60731,
+            "output": 475,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 243631,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 13,
+          "interval": [
+            2.7483,
+            35.3122
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 32.56,
+            "returncode": 0,
+            "input": 104100,
+            "cached": 94226,
+            "output": 706,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 228266,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 14,
+          "interval": [
+            2.7076,
+            26.9678
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 24.25,
+            "returncode": 0,
+            "input": 78958,
+            "cached": 62630,
+            "output": 358,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 243810,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 15,
+          "interval": [
+            2.7399,
+            28.6141
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 25.86,
+            "returncode": 0,
+            "input": 59431,
+            "cached": 44101,
+            "output": 349,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 214851,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 16,
+          "interval": [
+            2.7051,
+            34.3622
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 31.66,
+            "returncode": 0,
+            "input": 112699,
+            "cached": 104381,
+            "output": 525,
+            "reasoning": 25,
+            "turns": 1,
+            "known": true,
+            "units": 213811,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 17,
+          "interval": [
+            2.4978,
+            32.3021
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 29.8,
+            "returncode": 0,
+            "input": 77766,
+            "cached": 61409,
+            "output": 605,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 255229,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 18,
+          "interval": [
+            2.7364,
+            48.11
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 45.37,
+            "returncode": 0,
+            "input": 163309,
+            "cached": 143775,
+            "output": 883,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 383265,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 19,
+          "interval": [
+            2.6864,
+            31.7339
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 29.04,
+            "returncode": 0,
+            "input": 80671,
+            "cached": 72604,
+            "output": 438,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 175174,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 20,
+          "interval": [
+            2.7954,
+            32.7041
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 29.91,
+            "returncode": 0,
+            "input": 77248,
+            "cached": 69699,
+            "output": 614,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 175889,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 20,
+        "submitted": 20,
+        "gates": 11,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 78.43,
+        "agent_s_total": 640.276,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": true,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": true,
+          "passed": 2,
+          "failed": 0
+        },
+        "B06": {
+          "public": true,
+          "passed": 2,
+          "failed": 2
+        },
+        "B07": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B10": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B11": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B12": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B13": {
+          "public": true,
+          "passed": 8,
+          "failed": 0
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B17": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B18": {
+          "public": true,
+          "passed": 2,
+          "failed": 4
+        },
+        "B19": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B20": {
+          "public": true,
+          "passed": 3,
+          "failed": 0
+        }
+      },
+      "grade_s": 10.666,
+      "outcomes": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "task_sha256": [
+        "5b050653c560fff8799b73b7ec2c2825b588b77e9433b413cdc6e59f314a7cd4",
+        "82ed23ec19177d84af31fddefd3b5465ff5ae7a84314d43b66511418e305a604",
+        "014ff784731e239de4034a8940454ebfe2d131d948df39ac26b9e49bbbc2bcc7",
+        "f1d23e080688f5656d2d487c69ee1a0f346fee2c0e81a9d1a161ab7291eab39d",
+        "aa7f8dd381239bfe46b056c9ebc20363d89563973cfd696342d0e32635108ebc",
+        "743c97a6b911c2f024cfbda5731125e164a55302c39a19638d3be4f5c3609c45",
+        "597e89df006ea72983cb34550884aa9552b7dce0844e2802b8a9632e1b5e6aa8",
+        "1319b19b0648b884273e0219ec620929284802b094452b2681e0b3b6ad49acd5",
+        "13c492333e250a7edbd9bbea03962d0a3579e23cd48c83edbdff4c51dda9fed0",
+        "b6522fb4ca45bbbf5952855f5c42f7e28ea7280241b17b040a2484d9ec0002a3",
+        "66c2565742ca0a0c18570db4813c9ed94a8082274e7b8babdbd808534123a0cb",
+        "4a6215389030e66bfbdfe5185543357410f5fde6ed77b51eaa600c00846e392c",
+        "d9f0df3f11fc1cafc6e38c95a4551a233c7f7d3f8ee234d73684ffb004625428",
+        "3d6c55beff878c5bc6ef901654eb1c7f33a6e4466c5a03c270334070974c7d23",
+        "046868ede8b97c1985a7761cbc83641e7b0a883fc0cabcb893f964f82a682ef7",
+        "30624311d0674cbf00f024699bf93c4b2c72c1fcb8be396114ae17cab599b338",
+        "7f1a646fc1d82b5c7cb8846708d96ab4783f5e2250cb1371468bfbd113493527",
+        "3d894eac6660740ccb0adf4853c01f9d76d2d05b3b57fa37dc7d3e353821c35f",
+        "e5b987a48485f73e4025beae829dec90efb3dda55a594d7937d48bcf25ea6a89",
+        "e9af07942887d1481bb84324742814bc9c79730ca6c5c8b06438b99f4f4e94cf"
+      ]
+    },
+    {
+      "rep": 1,
+      "width": 5,
+      "seconds": 49.3284,
+      "status": 0,
+      "tip": "1841402ee449a0ab197d34eeac81a157f33f915c",
+      "blobs": {
+        "boltons/dictutils.py": "a181a3a00622e88416226aebb37352b8d1900b1c",
+        "boltons/excutils.py": "09a075e05da25d2bf0e131c026c4b85db9a927f7",
+        "boltons/ioutils.py": "374c144dcc86539f23a7d8c800485b52f53cff18",
+        "boltons/iterutils.py": "b18fb1e2934be658cd18d20bc9e820587bb55b83",
+        "boltons/listutils.py": "1c685c45b94777eb330b158ffc2d96441eb8e0e6",
+        "boltons/mathutils.py": "2519165aa7393690c7f7c18aa563daa1c46f3181",
+        "boltons/namedutils.py": "eb925be76504cc5b799a997c4d583cc29040e2da",
+        "boltons/setutils.py": "8e9878febbb26e73c331ca6cce31e8ca643e688f",
+        "boltons/statsutils.py": "c46f8ef0aca04d53063550a15794276804a01629",
+        "boltons/strutils.py": "8525712a08b6b949017ad974d47aec1b5ec0101a",
+        "boltons/tableutils.py": "fa0c271bf503aebd1f6ac85f2c30f7c919924da4",
+        "boltons/tbutils.py": "fa71ddb72bace542e92eb4672e211c566b0c7641",
+        "boltons/timeutils.py": "30dc12608aff5813ee17ef763a8cd44c5f943504",
+        "boltons/urlutils.py": "7d42f9930aecfb370a28dedfe9102f05813b83ff"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.5749,
+            25.7709
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 24.2,
+            "returncode": 0,
+            "input": 159219,
+            "cached": 141526,
+            "output": 779,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 357406,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            1.5749,
+            28.5889
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 27.01,
+            "returncode": 0,
+            "input": 111372,
+            "cached": 99470,
+            "output": 915,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 264240,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            1.5749,
+            23.0781
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 21.5,
+            "returncode": 0,
+            "input": 82697,
+            "cached": 73639,
+            "output": 736,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 201019,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 4,
+          "interval": [
+            1.5748,
+            47.5166
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 45.94,
+            "returncode": 0,
+            "input": 170402,
+            "cached": 149290,
+            "output": 1790,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 449910,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 5,
+          "interval": [
+            1.5748,
+            38.3703
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 36.79,
+            "returncode": 0,
+            "input": 165484,
+            "cached": 153752,
+            "output": 1311,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 336622,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 5,
+        "submitted": 5,
+        "gates": 6,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 48.892,
+        "agent_s_total": 156.156,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": true,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": true,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": true,
+          "passed": 2,
+          "failed": 2
+        },
+        "B07": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B10": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B11": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B12": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B13": {
+          "public": true,
+          "passed": 8,
+          "failed": 0
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B17": {
+          "public": true,
+          "passed": 0,
+          "failed": 1
+        },
+        "B18": {
+          "public": true,
+          "passed": 3,
+          "failed": 3
+        },
+        "B19": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B20": {
+          "public": false,
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "grade_s": 10.863,
+      "outcomes": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "task_sha256": [
+        "f7a282a9a2cc725d45592f76c6f9fa57223963064dacd9fd7168b56aa8615b5d",
+        "542fd84c985471ba3308312ad06e0f829efe129fefdb06c7d29667d886329491",
+        "be3d4707f5b7cc2893d8360ad244e431bc8a2a8b33b0a1485afd80b5acc112b7",
+        "0508fe81adb4fe067d2eeadef4f7c6559e885c708e4a491fe3198a2d6485a4cc",
+        "7f93f8ad66f307cd01c5c2ff751c5633c5d29f1365e02cef183e577199a8e2e2"
+      ]
+    },
+    {
+      "rep": 2,
+      "width": 5,
+      "seconds": 46.7048,
+      "status": 1,
+      "tip": "a8790e3435ff07477b0d524d72ad273fbae1b739",
+      "blobs": {
+        "boltons/excutils.py": "9655e65c6049b222af9ddcf1d107e1f656059544",
+        "boltons/fileutils.py": "f5ec0686bcb1930d97ec36a85b9a79ddb8d11e59",
+        "boltons/iterutils.py": "f1fe747580da0c752667348076968e2d40faf5dc",
+        "boltons/mathutils.py": "2519165aa7393690c7f7c18aa563daa1c46f3181",
+        "boltons/namedutils.py": "b71358fc7624f3737bed40980f9060b91e0668ee",
+        "boltons/statsutils.py": "c6f3d958c94e839ae15c5e86c7a5ad282495ac90",
+        "boltons/tbutils.py": "789800b4ac9bbaf77ae9882f043545626cdc6228",
+        "boltons/timeutils.py": "e49481fa3e5746b57f3eeebd5516d3ae08db8e56"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.5549,
+            28.7094
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 27.15,
+            "returncode": 0,
+            "input": 171159,
+            "cached": 155915,
+            "output": 897,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 353205,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            1.5549,
+            34.7273
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 33.17,
+            "returncode": 0,
+            "input": 130119,
+            "cached": 117865,
+            "output": 1285,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 304655,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            1.5549,
+            32.5939
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 31.04,
+            "returncode": 0,
+            "input": 120999,
+            "cached": 110931,
+            "output": 1162,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 269711,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 4,
+          "interval": [
+            1.5549,
+            44.8947
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 43.34,
+            "returncode": 0,
+            "input": 194140,
+            "cached": 181598,
+            "output": 1525,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 383268,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 5,
+          "interval": [
+            1.5549,
+            36.4922
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 34.94,
+            "returncode": 0,
+            "input": 105122,
+            "cached": 94187,
+            "output": 1296,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 268337,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 3,
+        "submitted": 5,
+        "gates": 6,
+        "conflicts": 0,
+        "rejected": 2,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 46.275,
+        "agent_s_total": 170.358,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B03": {
+          "public": true,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B07": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B10": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B11": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B12": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B13": {
+          "public": true,
+          "passed": 8,
+          "failed": 0
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B17": {
+          "public": true,
+          "passed": 0,
+          "failed": 1
+        },
+        "B18": {
+          "public": false,
+          "passed": 0,
+          "failed": 6
+        },
+        "B19": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B20": {
+          "public": true,
+          "passed": 3,
+          "failed": 0
+        }
+      },
+      "grade_s": 10.928,
+      "outcomes": [
+        "tests_failed",
+        "accepted",
+        "accepted",
+        "tests_failed",
+        "accepted"
+      ],
+      "task_sha256": [
+        "f7a282a9a2cc725d45592f76c6f9fa57223963064dacd9fd7168b56aa8615b5d",
+        "542fd84c985471ba3308312ad06e0f829efe129fefdb06c7d29667d886329491",
+        "be3d4707f5b7cc2893d8360ad244e431bc8a2a8b33b0a1485afd80b5acc112b7",
+        "0508fe81adb4fe067d2eeadef4f7c6559e885c708e4a491fe3198a2d6485a4cc",
+        "7f93f8ad66f307cd01c5c2ff751c5633c5d29f1365e02cef183e577199a8e2e2"
+      ]
+    },
+    {
+      "rep": 2,
+      "width": 20,
+      "seconds": 46.5124,
+      "status": 0,
+      "tip": "fdf32a77c529807e0b60d8bf780bcf797b46dff2",
+      "blobs": {
+        "boltons/dictutils.py": "a181a3a00622e88416226aebb37352b8d1900b1c",
+        "boltons/excutils.py": "cdc5ff6b072193f1bfcd3db99954ac1a5bb594f0",
+        "boltons/fileutils.py": "7825587e0ec0b93942b73474bfad2119883ba07a",
+        "boltons/ioutils.py": "5c20adbe7b0ebb05053e2aa4a1145d55a9b55d21",
+        "boltons/iterutils.py": "72d5cc0dfc6c0d6f272176de98bc3f3621586ec4",
+        "boltons/listutils.py": "40f26fbcfada7d700f77e9ba4916069993aff971",
+        "boltons/mathutils.py": "668cda607afcd4b49328a12e8239739c52c6533e",
+        "boltons/namedutils.py": "b0092ee2b53a254376b6d6644710cc8137b85761",
+        "boltons/setutils.py": "03d5c049e09aa6956caae3bdd56c7c51ece98bea",
+        "boltons/statsutils.py": "61e8eba69647c30a30f6a92c6085925edc63e1e9",
+        "boltons/strutils.py": "e795fd19ad4db921ef9928f549b594b26272ed9e",
+        "boltons/tableutils.py": "7567c5ecac3ce7427da2608f8e7e08b7cf692133",
+        "boltons/tbutils.py": "54592ee26683fa87003e428b25ef975c5f7ca9eb",
+        "boltons/timeutils.py": "54287fb5e6a93136d78af98e25888492bb13ae4d",
+        "boltons/urlutils.py": "7d42f9930aecfb370a28dedfe9102f05813b83ff"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            2.1071,
+            31.9625
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 29.85,
+            "returncode": 0,
+            "input": 95307,
+            "cached": 87195,
+            "output": 802,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 208415,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            2.107,
+            26.8673
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 24.76,
+            "returncode": 0,
+            "input": 94751,
+            "cached": 86539,
+            "output": 414,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 189359,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            2.1204,
+            39.4995
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 37.38,
+            "returncode": 0,
+            "input": 100625,
+            "cached": 82616,
+            "output": 695,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 297456,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 4,
+          "interval": [
+            2.3358,
+            29.2506
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 26.91,
+            "returncode": 0,
+            "input": 61009,
+            "cached": 45358,
+            "output": 371,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 220418,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 5,
+          "interval": [
+            2.053,
+            44.2916
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 42.24,
+            "returncode": 0,
+            "input": 146784,
+            "cached": 138238,
+            "output": 1014,
+            "reasoning": 114,
+            "turns": 1,
+            "known": true,
+            "units": 274398,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 6,
+          "interval": [
+            2.2888,
+            36.4435
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 34.15,
+            "returncode": 0,
+            "input": 112038,
+            "cached": 103551,
+            "output": 873,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 232071,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 7,
+          "interval": [
+            2.5284,
+            28.3825
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 25.85,
+            "returncode": 0,
+            "input": 108625,
+            "cached": 101010,
+            "output": 593,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 206810,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 8,
+          "interval": [
+            2.3788,
+            24.6212
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 22.24,
+            "returncode": 0,
+            "input": 75565,
+            "cached": 68699,
+            "output": 370,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 155859,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 9,
+          "interval": [
+            2.5056,
+            36.8635
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 34.36,
+            "returncode": 0,
+            "input": 176479,
+            "cached": 157712,
+            "output": 618,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 376282,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 10,
+          "interval": [
+            2.4948,
+            36.9963
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 34.5,
+            "returncode": 0,
+            "input": 102073,
+            "cached": 92606,
+            "output": 935,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 234026,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 11,
+          "interval": [
+            2.4818,
+            32.79
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 30.31,
+            "returncode": 0,
+            "input": 90721,
+            "cached": 83699,
+            "output": 601,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 183969,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 12,
+          "interval": [
+            2.3973,
+            28.9865
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 26.59,
+            "returncode": 0,
+            "input": 91430,
+            "cached": 84145,
+            "output": 574,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 185695,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 13,
+          "interval": [
+            2.4975,
+            28.6439
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 26.14,
+            "returncode": 0,
+            "input": 85463,
+            "cached": 75898,
+            "output": 442,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 193648,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 14,
+          "interval": [
+            2.6167,
+            21.4292
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 18.81,
+            "returncode": 0,
+            "input": 60167,
+            "cached": 53513,
+            "output": 256,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 132853,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 15,
+          "interval": [
+            2.6136,
+            21.6931
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 19.08,
+            "returncode": 0,
+            "input": 63804,
+            "cached": 55893,
+            "output": 352,
+            "reasoning": 39,
+            "turns": 1,
+            "known": true,
+            "units": 152603,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 16,
+          "interval": [
+            2.5179,
+            30.8854
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 28.37,
+            "returncode": 0,
+            "input": 106438,
+            "cached": 99342,
+            "output": 491,
+            "reasoning": 26,
+            "turns": 1,
+            "known": true,
+            "units": 194852,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 17,
+          "interval": [
+            2.2881,
+            33.8311
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 31.54,
+            "returncode": 0,
+            "input": 113019,
+            "cached": 104529,
+            "output": 656,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 222229,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 18,
+          "interval": [
+            2.4226,
+            37.5758
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 35.15,
+            "returncode": 0,
+            "input": 109567,
+            "cached": 98217,
+            "output": 911,
+            "reasoning": 98,
+            "turns": 1,
+            "known": true,
+            "units": 257267,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 19,
+          "interval": [
+            2.5015,
+            28.8184
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 26.31,
+            "returncode": 0,
+            "input": 93563,
+            "cached": 85869,
+            "output": 528,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 189209,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 20,
+          "interval": [
+            2.451,
+            30.2312
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 27.78,
+            "returncode": 0,
+            "input": 74990,
+            "cached": 68088,
+            "output": 702,
+            "reasoning": 135,
+            "turns": 1,
+            "known": true,
+            "units": 172208,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 20,
+        "submitted": 20,
+        "gates": 14,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 45.79,
+        "agent_s_total": 587.278,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": true,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": true,
+          "passed": 2,
+          "failed": 2
+        },
+        "B07": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B10": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B11": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B12": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B13": {
+          "public": true,
+          "passed": 8,
+          "failed": 0
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B17": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B18": {
+          "public": true,
+          "passed": 4,
+          "failed": 2
+        },
+        "B19": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B20": {
+          "public": true,
+          "passed": 3,
+          "failed": 0
+        }
+      },
+      "grade_s": 10.988,
+      "outcomes": [
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "task_sha256": [
+        "5b050653c560fff8799b73b7ec2c2825b588b77e9433b413cdc6e59f314a7cd4",
+        "82ed23ec19177d84af31fddefd3b5465ff5ae7a84314d43b66511418e305a604",
+        "014ff784731e239de4034a8940454ebfe2d131d948df39ac26b9e49bbbc2bcc7",
+        "f1d23e080688f5656d2d487c69ee1a0f346fee2c0e81a9d1a161ab7291eab39d",
+        "aa7f8dd381239bfe46b056c9ebc20363d89563973cfd696342d0e32635108ebc",
+        "743c97a6b911c2f024cfbda5731125e164a55302c39a19638d3be4f5c3609c45",
+        "597e89df006ea72983cb34550884aa9552b7dce0844e2802b8a9632e1b5e6aa8",
+        "1319b19b0648b884273e0219ec620929284802b094452b2681e0b3b6ad49acd5",
+        "13c492333e250a7edbd9bbea03962d0a3579e23cd48c83edbdff4c51dda9fed0",
+        "b6522fb4ca45bbbf5952855f5c42f7e28ea7280241b17b040a2484d9ec0002a3",
+        "66c2565742ca0a0c18570db4813c9ed94a8082274e7b8babdbd808534123a0cb",
+        "4a6215389030e66bfbdfe5185543357410f5fde6ed77b51eaa600c00846e392c",
+        "d9f0df3f11fc1cafc6e38c95a4551a233c7f7d3f8ee234d73684ffb004625428",
+        "3d6c55beff878c5bc6ef901654eb1c7f33a6e4466c5a03c270334070974c7d23",
+        "046868ede8b97c1985a7761cbc83641e7b0a883fc0cabcb893f964f82a682ef7",
+        "30624311d0674cbf00f024699bf93c4b2c72c1fcb8be396114ae17cab599b338",
+        "7f1a646fc1d82b5c7cb8846708d96ab4783f5e2250cb1371468bfbd113493527",
+        "3d894eac6660740ccb0adf4853c01f9d76d2d05b3b57fa37dc7d3e353821c35f",
+        "e5b987a48485f73e4025beae829dec90efb3dda55a594d7937d48bcf25ea6a89",
+        "e9af07942887d1481bb84324742814bc9c79730ca6c5c8b06438b99f4f4e94cf"
+      ]
+    },
+    {
+      "rep": 2,
+      "width": 1,
+      "seconds": 14.2865,
+      "status": 0,
+      "tip": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+      "blobs": {},
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.5097,
+            13.9164
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 12.41,
+            "returncode": 0,
+            "input": 52954,
+            "cached": 43670,
+            "output": 356,
+            "reasoning": 12,
+            "turns": 1,
+            "known": true,
+            "units": 154310,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 0,
+        "submitted": 0,
+        "gates": 1,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 13.997,
+        "agent_s_total": 12.531,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B02": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B03": {
+          "public": false,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B07": {
+          "public": false,
+          "passed": 2,
+          "failed": 2
+        },
+        "B08": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B09": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B10": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B11": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B12": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B13": {
+          "public": false,
+          "passed": 4,
+          "failed": 4
+        },
+        "B14": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B15": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B16": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B17": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B18": {
+          "public": false,
+          "passed": 0,
+          "failed": 6
+        },
+        "B19": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B20": {
+          "public": false,
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "grade_s": 10.746,
+      "outcomes": [
+        "no_changes"
+      ],
+      "task_sha256": [
+        "1bdc2b80c98fdd8e8a180f40b70a5e6d413e4804705c36ff9bad9c189922659d"
+      ]
+    },
+    {
+      "rep": 2,
+      "width": 10,
+      "seconds": 39.7138,
+      "status": 1,
+      "tip": "2258ef3677b71fbba15212d7b3407687e87b10ac",
+      "blobs": {
+        "boltons/dictutils.py": "a181a3a00622e88416226aebb37352b8d1900b1c",
+        "boltons/excutils.py": "03c9a7d5dfb9cf819d0e15c943bc1c32bfbcd9f4",
+        "boltons/fileutils.py": "c4193772a9619638c5a803ceacc2e7e078db2818",
+        "boltons/iterutils.py": "f1fe747580da0c752667348076968e2d40faf5dc",
+        "boltons/listutils.py": "8e422fbc752b4171aaeec71f178a7dfdeaab5781",
+        "boltons/mathutils.py": "668cda607afcd4b49328a12e8239739c52c6533e",
+        "boltons/namedutils.py": "eb925be76504cc5b799a997c4d583cc29040e2da",
+        "boltons/setutils.py": "03d5c049e09aa6956caae3bdd56c7c51ece98bea",
+        "boltons/statsutils.py": "bb421407fcff5d6d5776bbdc0cedb72c5d743cd0",
+        "boltons/strutils.py": "66bfc92b661e17dfdeedba1e01050c8ee911bce4",
+        "boltons/tableutils.py": "39fbdf22c20f05f4b5589003b6d682060f5d0f13",
+        "boltons/tbutils.py": "c9d14d52ccc4b15fc82aff49dacec9d74f67b206",
+        "boltons/timeutils.py": "c0da368547f68bf5d94318dc7150340226b3663d",
+        "boltons/urlutils.py": "7d42f9930aecfb370a28dedfe9102f05813b83ff"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.7757,
+            18.6786
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 16.9,
+            "returncode": 0,
+            "input": 66538,
+            "cached": 57028,
+            "output": 476,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 175928,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            1.7712,
+            37.7977
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 36.03,
+            "returncode": 0,
+            "input": 147589,
+            "cached": 127125,
+            "output": 1392,
+            "reasoning": 184,
+            "turns": 1,
+            "known": true,
+            "units": 401365,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            1.7714,
+            28.7137
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 26.94,
+            "returncode": 0,
+            "input": 99691,
+            "cached": 90609,
+            "output": 900,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 226429,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 4,
+          "interval": [
+            1.7814,
+            28.3511
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 26.57,
+            "returncode": 0,
+            "input": 104816,
+            "cached": 94846,
+            "output": 932,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 241146,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 5,
+          "interval": [
+            1.7836,
+            25.664
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 23.88,
+            "returncode": 0,
+            "input": 100326,
+            "cached": 90915,
+            "output": 711,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 220575,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 6,
+          "interval": [
+            1.7949,
+            15.5124
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 13.72,
+            "returncode": 0,
+            "input": 45767,
+            "cached": 38631,
+            "output": 405,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 130241,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 7,
+          "interval": [
+            1.7808,
+            32.2219
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 30.44,
+            "returncode": 0,
+            "input": 167407,
+            "cached": 155103,
+            "output": 877,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 321993,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 8,
+          "interval": [
+            1.7808,
+            23.2284
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 21.45,
+            "returncode": 0,
+            "input": 92720,
+            "cached": 85352,
+            "output": 609,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 189482,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 9,
+          "interval": [
+            1.7751,
+            27.0563
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 25.28,
+            "returncode": 0,
+            "input": 144827,
+            "cached": 133912,
+            "output": 764,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 281262,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 10,
+          "interval": [
+            1.8021,
+            27.8221
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 26.02,
+            "returncode": 0,
+            "input": 102152,
+            "cached": 92236,
+            "output": 926,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 237696,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 9,
+        "submitted": 10,
+        "gates": 10,
+        "conflicts": 0,
+        "rejected": 1,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 39.206,
+        "agent_s_total": 248.633,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": true,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": true,
+          "passed": 2,
+          "failed": 2
+        },
+        "B07": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B10": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B11": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B12": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B13": {
+          "public": true,
+          "passed": 8,
+          "failed": 0
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B17": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B18": {
+          "public": false,
+          "passed": 0,
+          "failed": 6
+        },
+        "B19": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B20": {
+          "public": true,
+          "passed": 3,
+          "failed": 0
+        }
+      },
+      "grade_s": 10.871,
+      "outcomes": [
+        "tests_failed",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "task_sha256": [
+        "d4fab3227d585be4ac7908f9fb032fc66c4203089655c9946e6f3cc25c8dce21",
+        "b354d40475d92c02638679229af8237f32aa2f03d5e59322b168c69c4d26fa66",
+        "1bc8434cbf9cc0b46d8badbd05f63808aac10dadfb4f4ec64ecdacf166f7563a",
+        "9983cc6c63abde2d44766401c79de501f619d67a03f642a96e7ba9884a4e1f8e",
+        "7391093c0641f9b1384ae1631ba443940a0b07af93704930e611e9a064508c49",
+        "06e620d6633b98b2a9f5e4a03061792054db7cfc4a9bdd3a75c36556fa45a727",
+        "c9f65a38ece97583d8933c8ecf50d610232af93762065648facc3afb93e044f1",
+        "801f1e987e5d435e79a6cf247f929789e8fe6eddbeb07ed4c598b3d712ae35d8",
+        "c43da0595a2c87ac9d859cd39567ab45a183e51a30c657627c850427ee4f696a",
+        "7cc08a81f8628f577107d8d2861f4d8d94a5605547e5b4cc76a2d3507c01f14d"
+      ]
+    },
+    {
+      "rep": 2,
+      "width": 3,
+      "seconds": 52.8152,
+      "status": 0,
+      "tip": "46ab7655fd3039dfc00586c8c59353baaff33782",
+      "blobs": {
+        "boltons/dictutils.py": "a181a3a00622e88416226aebb37352b8d1900b1c",
+        "boltons/excutils.py": "7f72a47031252f3148f7e15da7e49b084cb5fa33",
+        "boltons/ioutils.py": "adb34b41c9dacd27aad7b3b389009acafebd0bd0",
+        "boltons/iterutils.py": "f1fe747580da0c752667348076968e2d40faf5dc",
+        "boltons/listutils.py": "c03d3ef848bb8414dea812b932801e5fc8ffef51",
+        "boltons/mathutils.py": "2ca8713d71086994ae0cef076335d12a62f7d50f",
+        "boltons/namedutils.py": "b71358fc7624f3737bed40980f9060b91e0668ee",
+        "boltons/setutils.py": "de72e58e130de06b192f84204c02d9bbbba9dbcd",
+        "boltons/statsutils.py": "d301b4acebe12029b2988512f36dc1d09c18a6b2",
+        "boltons/strutils.py": "8525712a08b6b949017ad974d47aec1b5ec0101a",
+        "boltons/tableutils.py": "0f389d550b9e068728756cbe16866e117f405f68",
+        "boltons/timeutils.py": "5f385ce2232b22196beeac967bbaf3cd60351b83",
+        "boltons/urlutils.py": "59f11e326126fe817de78190ea4cf0e1b918ff2d"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.6969,
+            50.9623
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 49.26,
+            "returncode": 0,
+            "input": 290212,
+            "cached": 273437,
+            "output": 1653,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 523837,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            1.6969,
+            43.9149
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 42.22,
+            "returncode": 0,
+            "input": 170530,
+            "cached": 154765,
+            "output": 1706,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 397715,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            1.6969,
+            37.945
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 36.25,
+            "returncode": 0,
+            "input": 145495,
+            "cached": 130582,
+            "output": 1409,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 350162,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 3,
+        "submitted": 3,
+        "gates": 4,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 52.387,
+        "agent_s_total": 128.519,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": false,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B07": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": true,
+          "passed": 0,
+          "failed": 1
+        },
+        "B10": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B11": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B12": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B13": {
+          "public": true,
+          "passed": 8,
+          "failed": 0
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B17": {
+          "public": true,
+          "passed": 0,
+          "failed": 1
+        },
+        "B18": {
+          "public": true,
+          "passed": 2,
+          "failed": 4
+        },
+        "B19": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B20": {
+          "public": false,
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "grade_s": 10.864,
+      "outcomes": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "task_sha256": [
+        "0adb76f0321f7c7db77af52ff552d17ee7e8a9c0469ea79f2260922b3f75b160",
+        "6a3191d07e45042567c207f10e681e53b95fe282207205a3b2f655224d042b24",
+        "438f9b1f6cb0a76db32dd7e126e2f97ccb6c8dca95f35b8fa009a904f09198c3"
+      ]
+    },
+    {
+      "rep": 3,
+      "width": 1,
+      "seconds": 45.1819,
+      "status": 0,
+      "tip": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+      "blobs": {},
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.4675,
+            44.8371
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 43.37,
+            "returncode": 0,
+            "input": 220639,
+            "cached": 206542,
+            "output": 1682,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 431612,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 0,
+        "submitted": 0,
+        "gates": 1,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 44.912,
+        "agent_s_total": 43.478,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B02": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B03": {
+          "public": false,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B07": {
+          "public": false,
+          "passed": 2,
+          "failed": 2
+        },
+        "B08": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B09": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B10": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B11": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B12": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B13": {
+          "public": false,
+          "passed": 4,
+          "failed": 4
+        },
+        "B14": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B15": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B16": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B17": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B18": {
+          "public": false,
+          "passed": 0,
+          "failed": 6
+        },
+        "B19": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B20": {
+          "public": false,
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "grade_s": 10.813,
+      "outcomes": [
+        "no_changes"
+      ],
+      "task_sha256": [
+        "1bdc2b80c98fdd8e8a180f40b70a5e6d413e4804705c36ff9bad9c189922659d"
+      ]
+    },
+    {
+      "rep": 4,
+      "width": 1,
+      "seconds": 26.493,
+      "status": 0,
+      "tip": "4d8224e51c4337b3ad8ad8c062216a8d10cbc19b",
+      "blobs": {
+        "boltons/iterutils.py": "0785401af7fbbbb7a7502ecd7dbccfe27ba66aec",
+        "boltons/strutils.py": "8525712a08b6b949017ad974d47aec1b5ec0101a"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.5496,
+            24.6308
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 23.08,
+            "returncode": 0,
+            "input": 136232,
+            "cached": 124336,
+            "output": 719,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 279246,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 1,
+        "submitted": 1,
+        "gates": 2,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 26.114,
+        "agent_s_total": 23.211,
+        "interrupted": false
+      },
+      "events": {},
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": false,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B07": {
+          "public": false,
+          "passed": 2,
+          "failed": 2
+        },
+        "B08": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B09": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B10": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B11": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B12": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B13": {
+          "public": false,
+          "passed": 4,
+          "failed": 4
+        },
+        "B14": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B15": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B16": {
+          "public": false,
+          "passed": 0,
+          "failed": 4
+        },
+        "B17": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B18": {
+          "public": false,
+          "passed": 0,
+          "failed": 6
+        },
+        "B19": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B20": {
+          "public": false,
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "grade_s": 10.951,
+      "outcomes": [
+        "accepted"
+      ],
+      "task_sha256": [
+        "1bdc2b80c98fdd8e8a180f40b70a5e6d413e4804705c36ff9bad9c189922659d"
+      ]
+    },
+    {
+      "rep": 3,
+      "width": 3,
+      "seconds": 125.5985,
+      "status": 0,
+      "tip": "3fa01716d730eea57e0786fc1de9539de7a118a8",
+      "blobs": {
+        "boltons/dictutils.py": "a181a3a00622e88416226aebb37352b8d1900b1c",
+        "boltons/iterutils.py": "f1fe747580da0c752667348076968e2d40faf5dc",
+        "boltons/listutils.py": "8e422fbc752b4171aaeec71f178a7dfdeaab5781",
+        "boltons/mathutils.py": "2519165aa7393690c7f7c18aa563daa1c46f3181",
+        "boltons/namedutils.py": "f3e0f9e196bfa0ce8d694facc102939a983b7884",
+        "boltons/setutils.py": "8e8d5d0e4a50d89230559349d65331f4f90e56fd",
+        "boltons/statsutils.py": "6134d43ae86f65afaa7ebcac6d7fa424dd600b5f",
+        "boltons/strutils.py": "f190f79e70c48e89afd1735c929da1ef2397b325",
+        "boltons/tableutils.py": "3d01a74ce16e6f478a1a496a47be0d75d88a37ac",
+        "boltons/timeutils.py": "9a4b8af33f529ccdd0aeb80941064c9e1560efc1",
+        "boltons/urlutils.py": "7d42f9930aecfb370a28dedfe9102f05813b83ff"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.4573,
+            50.9121
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 49.45,
+            "returncode": 0,
+            "input": 215955,
+            "cached": 200547,
+            "output": 1681,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 438677,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            95.5419,
+            123.7307
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 28.19,
+            "returncode": 0,
+            "input": 137467,
+            "cached": 124633,
+            "output": 975,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 301723,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            51.4252,
+            95.0311
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 43.61,
+            "returncode": 0,
+            "input": 167622,
+            "cached": 152920,
+            "output": 1463,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 373090,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 3,
+        "submitted": 3,
+        "gates": 4,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 125.287,
+        "agent_s_total": 121.637,
+        "interrupted": false
+      },
+      "events": {},
+      "jobs": 1,
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": false,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": true,
+          "passed": 2,
+          "failed": 2
+        },
+        "B07": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B10": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B11": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B12": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B13": {
+          "public": true,
+          "passed": 8,
+          "failed": 0
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B17": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B18": {
+          "public": false,
+          "passed": 0,
+          "failed": 6
+        },
+        "B19": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B20": {
+          "public": false,
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "grade_s": 11.125,
+      "outcomes": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "task_sha256": [
+        "0adb76f0321f7c7db77af52ff552d17ee7e8a9c0469ea79f2260922b3f75b160",
+        "6a3191d07e45042567c207f10e681e53b95fe282207205a3b2f655224d042b24",
+        "438f9b1f6cb0a76db32dd7e126e2f97ccb6c8dca95f35b8fa009a904f09198c3"
+      ]
+    },
+    {
+      "rep": 4,
+      "width": 3,
+      "seconds": 124.9418,
+      "status": 0,
+      "tip": "2b6c52b1bddcebe572ab8e571810b6bdc4ea4ae3",
+      "blobs": {
+        "boltons/dictutils.py": "a181a3a00622e88416226aebb37352b8d1900b1c",
+        "boltons/ioutils.py": "adb34b41c9dacd27aad7b3b389009acafebd0bd0",
+        "boltons/iterutils.py": "c78018ff99d6919e2ff9b8097b35d598e691416f",
+        "boltons/listutils.py": "2c5ea60ca8159125e61df809503bf052091feb2a",
+        "boltons/mathutils.py": "2ca8713d71086994ae0cef076335d12a62f7d50f",
+        "boltons/setutils.py": "dc55f95f0ca8ba86d0e532eb9a3109abd2da6e82",
+        "boltons/statsutils.py": "fbf7b50c83340505c39c803ac8ee19c9b6f47c92",
+        "boltons/strutils.py": "653658190e9ae940217d1192a9009f81215e7b4b",
+        "boltons/tableutils.py": "0f947af8109cb5d3a3e90f602edc0acc74b8ccfe",
+        "boltons/timeutils.py": "71c2addce6d5c133502a45c22d69fe65b7bd4688",
+        "boltons/urlutils.py": "7d42f9930aecfb370a28dedfe9102f05813b83ff"
+      },
+      "calls": [
+        {
+          "worker": 1,
+          "interval": [
+            1.5246,
+            42.4803
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 40.96,
+            "returncode": 0,
+            "input": 281597,
+            "cached": 264113,
+            "output": 1530,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 515453,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 2,
+          "interval": [
+            43.0334,
+            77.367
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 34.33,
+            "returncode": 0,
+            "input": 151796,
+            "cached": 138738,
+            "output": 912,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 314918,
+            "cache_write": 0
+          }
+        },
+        {
+          "worker": 3,
+          "interval": [
+            77.9079,
+            123.1881
+          ],
+          "meter": {
+            "role": "worker",
+            "model": "gpt-6-luna",
+            "effort": "medium",
+            "seconds": 45.28,
+            "returncode": 0,
+            "input": 235877,
+            "cached": 220401,
+            "output": 1681,
+            "reasoning": 0,
+            "turns": 1,
+            "known": true,
+            "units": 459211,
+            "cache_write": 0
+          }
+        }
+      ],
+      "queue": {
+        "landed": 3,
+        "submitted": 3,
+        "gates": 4,
+        "conflicts": 0,
+        "rejected": 0,
+        "notes": 0,
+        "repaired": 0,
+        "wall_s": 124.631,
+        "agent_s_total": 121.016,
+        "interrupted": false
+      },
+      "events": {},
+      "jobs": 1,
+      "regressions": 0,
+      "grade": {
+        "B01": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B02": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B03": {
+          "public": false,
+          "passed": 1,
+          "failed": 1
+        },
+        "B04": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B05": {
+          "public": false,
+          "passed": 0,
+          "failed": 2
+        },
+        "B06": {
+          "public": true,
+          "passed": 2,
+          "failed": 2
+        },
+        "B07": {
+          "public": true,
+          "passed": 3,
+          "failed": 1
+        },
+        "B08": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B09": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B10": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B11": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B12": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B13": {
+          "public": false,
+          "passed": 4,
+          "failed": 4
+        },
+        "B14": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B15": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B16": {
+          "public": true,
+          "passed": 4,
+          "failed": 0
+        },
+        "B17": {
+          "public": true,
+          "passed": 1,
+          "failed": 0
+        },
+        "B18": {
+          "public": true,
+          "passed": 2,
+          "failed": 4
+        },
+        "B19": {
+          "public": false,
+          "passed": 0,
+          "failed": 1
+        },
+        "B20": {
+          "public": false,
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "grade_s": 11.032,
+      "outcomes": [
+        "accepted",
+        "accepted",
+        "accepted"
+      ],
+      "task_sha256": [
+        "0adb76f0321f7c7db77af52ff552d17ee7e8a9c0469ea79f2260922b3f75b160",
+        "6a3191d07e45042567c207f10e681e53b95fe282207205a3b2f655224d042b24",
+        "438f9b1f6cb0a76db32dd7e126e2f97ccb6c8dca95f35b8fa009a904f09198c3"
+      ]
+    }
+  ]
+}

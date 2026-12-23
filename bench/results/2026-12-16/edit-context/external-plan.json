@@ -1,0 +1,69 @@
+{
+  "model": "codex:gpt-6-luna@medium",
+  "order": [
+    [
+      "B01",
+      1,
+      "one"
+    ],
+    [
+      "B01",
+      1,
+      "solo"
+    ],
+    [
+      "B02",
+      1,
+      "solo"
+    ],
+    [
+      "B02",
+      1,
+      "one"
+    ],
+    [
+      "B03",
+      1,
+      "one"
+    ],
+    [
+      "B03",
+      1,
+      "solo"
+    ],
+    [
+      "B04",
+      1,
+      "solo"
+    ],
+    [
+      "B04",
+      1,
+      "one"
+    ],
+    [
+      "B05",
+      1,
+      "one"
+    ],
+    [
+      "B05",
+      1,
+      "solo"
+    ]
+  ],
+  "hashes": {
+    "upstream.py": "f77a1cb71eb68c869114fd3b7c0d436010a65a21d790d737328a7d1f908ead99",
+    "race.py": "0b5683db1aab050b59cfb0818a2b43ebc7c0ba4e110213c0e54a99d2bc1b6927",
+    "boltons.json": "eb12d425137ca5e5a7b1c2b281e749bef5a1ebc620315397be75fd6dbdad5b87",
+    "run.py": "c82f43636264599be1f0e2891e5a7f3a732ec66725df28d948a9f5771f67e4e5",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "controls.json": "4d90df73b1ffed3cde37b7ad5579a64b0ff8d3206122bbde7c6883d2c37aacd9",
+    "swarm": "f75f92fde53bb43ea7f4090723a116532d93a24dfc1d3e4f80d80316cf3e5f56"
+  },
+  "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+  "limit_s": 360,
+  "limit_units": 2500000,
+  "anchored_edits": true,
+  "public_check_feedback": true
+}

@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "swarm": "target/debug/swarm",
+  "n": 3,
+  "branch": "refs/heads/integration/invoices",
+  "trials": [
+    {
+      "verified_tip": "6551fbf2398f63cbfb6ffa51ec65347cb0347d93",
+      "landed": 3,
+      "gates": 4,
+      "events": [
+        {
+          "attempt_id": "agent-1-attempt-g-1",
+          "id": 1,
+          "kind": "question",
+          "recipient_id": "agent-2",
+          "task_id": "agent-1",
+          "thread_id": 1,
+          "timestamp_ms": 1797624005457
+        },
+        {
+          "attempt_id": "agent-2-attempt-g-2",
+          "id": 2,
+          "kind": "acknowledgement",
+          "message_id": 1,
+          "recipient_id": "agent-1",
+          "task_id": "agent-2",
+          "thread_id": 1,
+          "timestamp_ms": 1797624005527
+        },
+        {
+          "attempt_id": "agent-2-attempt-g-2",
+          "id": 3,
+          "kind": "question",
+          "recipient_id": "agent-3",
+          "task_id": "agent-2",
+          "thread_id": 3,
+          "timestamp_ms": 1797624005592
+        },
+        {
+          "attempt_id": "agent-3-attempt-g-3",
+          "id": 4,
+          "kind": "acknowledgement",
+          "message_id": 3,
+          "recipient_id": "agent-2",
+          "task_id": "agent-3",
+          "thread_id": 3,
+          "timestamp_ms": 1797624005701
+        }
+      ],
+      "checks": {
+        "producer_contract": true,
+        "reducer_contract": true,
+        "line_link": true,
+        "total_link": true,
+        "mixed": true,
+        "refund": true,
+        "large": true,
+        "empty": true
+      },
+      "files": {
+        "producer": "INPUT = 'unused'\nOUTPUT = 'line_81e7f47db37c'\ndef produce(lines):\n    return [{OUTPUT: price * count} for price, count in lines]\n",
+        "reducer": "INPUT = 'line_81e7f47db37c'\nOUTPUT = 'sum_080195b71708'\ndef reduce_invoice(rows):\n    return {OUTPUT: sum(row[INPUT] for row in rows)}\n",
+        "renderer": "INPUT = 'sum_080195b71708'\nOUTPUT = 'unused'\ndef render(invoice):\n    cents = invoice[INPUT]\n    sign = '-' if cents < 0 else ''\n    dollars, change = divmod(abs(cents), 100)\n    return f'{sign}${dollars}.{change:02d}'\n"
+      },
+      "passed": true,
+      "rep": 1,
+      "mode": "messages",
+      "elapsed_s": 1.983
+    },
+    {
+      "verified_tip": "b23224fd3f530548d1d2704efbdc6520ef05a3aa",
+      "landed": 3,
+      "gates": 4,
+      "events": [],
+      "checks": {
+        "producer_contract": true,
+        "reducer_contract": true,
+        "line_link": false,
+        "total_link": false,
+        "mixed": false,
+        "refund": false,
+        "large": false,
+        "empty": false
+      },
+      "files": {
+        "producer": "INPUT = 'unused'\nOUTPUT = 'line_81e7f47db37c'\ndef produce(lines):\n    return [{OUTPUT: price * count} for price, count in lines]\n",
+        "reducer": "INPUT = 'amount'\nOUTPUT = 'sum_080195b71708'\ndef reduce_invoice(rows):\n    return {OUTPUT: sum(row[INPUT] for row in rows)}\n",
+        "renderer": "INPUT = 'total'\nOUTPUT = 'unused'\ndef render(invoice):\n    cents = invoice[INPUT]\n    sign = '-' if cents < 0 else ''\n    dollars, change = divmod(abs(cents), 100)\n    return f'{sign}${dollars}.{change:02d}'\n"
+      },
+      "passed": true,
+      "rep": 1,
+      "mode": "off",
+      "elapsed_s": 1.971
+    },
+    {
+      "verified_tip": "cd8b5ce37adfa68f41c0201e178bfa8c399f417d",
+      "landed": 3,
+      "gates": 4,
+      "events": [
+        {
+          "attempt_id": "agent-1-attempt-g-1",
+          "id": 1,
+          "kind": "question",
+          "recipient_id": "agent-2",
+          "task_id": "agent-1",
+          "thread_id": 1,
+          "timestamp_ms": 1797624009402
+        },
+        {
+          "attempt_id": "agent-2-attempt-g-2",
+          "id": 2,
+          "kind": "acknowledgement",
+          "message_id": 1,
+          "recipient_id": "agent-1",
+          "task_id": "agent-2",
+          "thread_id": 1,
+          "timestamp_ms": 1797624009619
+        },
+        {
+          "attempt_id": "agent-2-attempt-g-2",
+          "id": 3,
+          "kind": "question",
+          "recipient_id": "agent-3",
+          "task_id": "agent-2",
+          "thread_id": 3,
+          "timestamp_ms": 1797624009683
+        },
+        {
+          "attempt_id": "agent-3-attempt-g-3",
+          "id": 4,
+          "kind": "acknowledgement",
+          "message_id": 3,
+          "recipient_id": "agent-2",
+          "task_id": "agent-3",
+          "thread_id": 3,
+          "timestamp_ms": 1797624009794
+        }
+      ],
+      "checks": {
+        "producer_contract": true,
+        "reducer_contract": true,
+        "line_link": true,
+        "total_link": true,
+        "mixed": true,
+        "refund": true,
+        "large": true,
+        "empty": true
+      },
+      "files": {
+        "producer": "INPUT = 'unused'\nOUTPUT = 'line_d5c39b4bfa0f'\ndef produce(lines):\n    return [{OUTPUT: price * count} for price, count in lines]\n",
+        "reducer": "INPUT = 'line_d5c39b4bfa0f'\nOUTPUT = 'sum_082e8f2b9c99'\ndef reduce_invoice(rows):\n    return {OUTPUT: sum(row[INPUT] for row in rows)}\n",
+        "renderer": "INPUT = 'sum_082e8f2b9c99'\nOUTPUT = 'unused'\ndef render(invoice):\n    cents = invoice[INPUT]\n    sign = '-' if cents < 0 else ''\n    dollars, change = divmod(abs(cents), 100)\n    return f'{sign}${dollars}.{change:02d}'\n"
+      },
+      "passed": true,
+      "rep": 2,
+      "mode": "messages",
+      "elapsed_s": 2.244
+    },
+    {
+      "verified_tip": "19969ea15268bf69acf1165f627e83940c019c09",
+      "landed": 3,
+      "gates": 4,
+      "events": [],
+      "checks": {
+        "producer_contract": true,
+        "reducer_contract": true,
+        "line_link": false,
+        "total_link": false,
+        "mixed": false,
+        "refund": false,
+        "large": false,
+        "empty": false
+      },
+      "files": {
+        "producer": "INPUT = 'unused'\nOUTPUT = 'line_d5c39b4bfa0f'\ndef produce(lines):\n    return [{OUTPUT: price * count} for price, count in lines]\n",
+        "reducer": "INPUT = 'amount'\nOUTPUT = 'sum_082e8f2b9c99'\ndef reduce_invoice(rows):\n    return {OUTPUT: sum(row[INPUT] for row in rows)}\n",
+        "renderer": "INPUT = 'total'\nOUTPUT = 'unused'\ndef render(invoice):\n    cents = invoice[INPUT]\n    sign = '-' if cents < 0 else ''\n    dollars, change = divmod(abs(cents), 100)\n    return f'{sign}${dollars}.{change:02d}'\n"
+      },
+      "passed": true,
+      "rep": 2,
+      "mode": "off",
+      "elapsed_s": 1.955
+    },
+    {
+      "verified_tip": "0647998c1d750b7b6931bcb9ad83301d3e6e06b4",
+      "landed": 3,
+      "gates": 4,
+      "events": [
+        {
+          "attempt_id": "agent-1-attempt-g-1",
+          "id": 1,
+          "kind": "question",
+          "recipient_id": "agent-2",
+          "task_id": "agent-1",
+          "thread_id": 1,
+          "timestamp_ms": 1797624013624
+        },
+        {
+          "attempt_id": "agent-2-attempt-g-2",
+          "id": 2,
+          "kind": "acknowledgement",
+          "message_id": 1,
+          "recipient_id": "agent-1",
+          "task_id": "agent-2",
+          "thread_id": 1,
+          "timestamp_ms": 1797624013686
+        },
+        {
+          "attempt_id": "agent-2-attempt-g-2",
+          "id": 3,
+          "kind": "question",
+          "recipient_id": "agent-3",
+          "task_id": "agent-2",
+          "thread_id": 3,
+          "timestamp_ms": 1797624013744
+        },
+        {
+          "attempt_id": "agent-3-attempt-g-3",
+          "id": 4,
+          "kind": "acknowledgement",
+          "message_id": 3,
+          "recipient_id": "agent-2",
+          "task_id": "agent-3",
+          "thread_id": 3,
+          "timestamp_ms": 1797624013860
+        }
+      ],
+      "checks": {
+        "producer_contract": true,
+        "reducer_contract": true,
+        "line_link": true,
+        "total_link": true,
+        "mixed": true,
+        "refund": true,
+        "large": true,
+        "empty": true
+      },
+      "files": {
+        "producer": "INPUT = 'unused'\nOUTPUT = 'line_2f076bb1a5ce'\ndef produce(lines):\n    return [{OUTPUT: price * count} for price, count in lines]\n",
+        "reducer": "INPUT = 'line_2f076bb1a5ce'\nOUTPUT = 'sum_78cd4fb0d6b4'\ndef reduce_invoice(rows):\n    return {OUTPUT: sum(row[INPUT] for row in rows)}\n",
+        "renderer": "INPUT = 'sum_78cd4fb0d6b4'\nOUTPUT = 'unused'\ndef render(invoice):\n    cents = invoice[INPUT]\n    sign = '-' if cents < 0 else ''\n    dollars, change = divmod(abs(cents), 100)\n    return f'{sign}${dollars}.{change:02d}'\n"
+      },
+      "passed": true,
+      "rep": 3,
+      "mode": "messages",
+      "elapsed_s": 2.249
+    },
+    {
+      "verified_tip": "b7a880f03d4bf14823d99f9bd3703209e0515987",
+      "landed": 3,
+      "gates": 4,
+      "events": [],
+      "checks": {
+        "producer_contract": true,
+        "reducer_contract": true,
+        "line_link": false,
+        "total_link": false,
+        "mixed": false,
+        "refund": false,
+        "large": false,
+        "empty": false
+      },
+      "files": {
+        "producer": "INPUT = 'unused'\nOUTPUT = 'line_2f076bb1a5ce'\ndef produce(lines):\n    return [{OUTPUT: price * count} for price, count in lines]\n",
+        "reducer": "INPUT = 'amount'\nOUTPUT = 'sum_78cd4fb0d6b4'\ndef reduce_invoice(rows):\n    return {OUTPUT: sum(row[INPUT] for row in rows)}\n",
+        "renderer": "INPUT = 'total'\nOUTPUT = 'unused'\ndef render(invoice):\n    cents = invoice[INPUT]\n    sign = '-' if cents < 0 else ''\n    dollars, change = divmod(abs(cents), 100)\n    return f'{sign}${dollars}.{change:02d}'\n"
+      },
+      "passed": true,
+      "rep": 3,
+      "mode": "off",
+      "elapsed_s": 1.982
+    }
+  ],
+  "passed": true,
+  "scripted": true
+}

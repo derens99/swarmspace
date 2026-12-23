@@ -1,0 +1,1 @@
+{"branch": "repeat/union-repair-1", "tip": "d3fd9ae784bf166c3e5538152d4821ee59180984", "landed": 6, "submitted": 6, "conflicts": 3, "rejected": 0, "unioned": 3, "repaired": 1, "wall_s": 57.040, "self_landed": 0, "land_calls": 0, "gates": 8, "agent_s_total": 135.802, "queue_s_max": 2.951, "interrupted": false}

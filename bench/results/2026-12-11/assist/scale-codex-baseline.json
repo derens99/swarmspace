@@ -1,0 +1,1010 @@
+{
+  "experiment": "scale",
+  "gate_sleep_s": 20,
+  "setup": {
+    "protocol": "scale-preflight-v2",
+    "mode": "codex-chatgpt",
+    "repetitions_per_arm": 1,
+    "gate": "sleep 20 && python3 -B -m unittest discover -s tests -t .",
+    "base_flags": [
+      "--land",
+      "--union=append-only",
+      "--timeout",
+      "900",
+      "--test-timeout",
+      "120",
+      "--max-cost-usd",
+      "3",
+      "--train",
+      "--jobs",
+      "6"
+    ],
+    "swarm": {
+      "path": "${PINNED_BUILD}/target/release/swarm",
+      "sha256": "5c6804ab3d08607492c80889da5b91cdacae5472e8bd30758a18ae0677465f8f",
+      "commit": "3b90d8099eb9c3c3d96da186f27c27b0d90fbcbc"
+    },
+    "runner": {
+      "command": [
+        "${UV_PYTHON_BIN}/python3.14",
+        "-B",
+        "${REPO}/bench/protocols/fixture-scale/codex_runner.py"
+      ],
+      "sha256": "1c4fc444d4dcf01d64c76ffec27834551254e494a211f34b00ad438e07cabfb6",
+      "cli": "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+      "version": "codex-cli 0.174.0-alpha.17",
+      "auth": "ChatGPT",
+      "model": "gpt-6.2-sol",
+      "effort": "high",
+      "runner_source_sha256": "af54b4d7947b71daaf5fb44b54c5b393a56a29b5858f1160acf50bcd718874eb",
+      "cli_sha256": "fc619f029971ada5ad68194b4fef0155f84d08d24378d8e07fde30ebf240ca30",
+      "account_credits": {
+        "available": false,
+        "unlimited": false
+      }
+    },
+    "feedback_sha256": "0a4dd4aa43151cfa77cac321995dbba36f164e49f64876765ad143bad7fe0e13",
+    "scorer_sha256": "5dc8d12bebfb98cde916e4026a90b82c7f7b1ced6f2baf2325207b7c342f6625",
+    "score_manifest": [
+      "base",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "combined"
+    ],
+    "task_sha256": {
+      "01-inventory.md": "46a43f9fc500523e23f6256ee1e97515053e82cde11f85c482736db283c4a4b9",
+      "02-coupons.md": "4d91eb81d1d8809e3e9c4b32a266ecc3fe075dc4ee93a1ad5b8eade05e840775",
+      "03-currency.md": "cc33bf553b8bbc0ef404f82873280105d49a213c319526da08200a0363f4a63b",
+      "04-audit.md": "0b30ae30c410f21fd8c7be257d7f998be3c50c0e43ef40b055795b2ce3407371",
+      "05-warehouse.md": "2db113268b0d513a5ee174e8eca95c3b247ef8ed1385ce4dd13d5bfc70968be2",
+      "06-volume-discount.md": "98978dbb1a8273cf92501670d900905a040ef17d5095131f63ed7e6d3cc78d7d",
+      "07-member-discount.md": "7ed04cc3ae549124e645f9171c658dc7db6fb17cdf3b7f190eab2033793e0860",
+      "08-promo-flat.md": "fab33c095b5b6b414dcc3b9a9e7a8701983a9ce8908dc80cda2d347257b9c242",
+      "09-shipping-tier.md": "56533629486112990ef2b6d499b806cabd68dea16380c2df900c0de5831ddb1d",
+      "10-handling-fee.md": "22870c320b4f114ab93ad8b10ca1f099e6e51a6500b1d2f105d2e3a4b0ec1cbf",
+      "11-tax-region.md": "67b95a20a891611a648fccc82c87f5dbe1eabca2f87b62739dc270cbaad2a3ac",
+      "12-price-breakdown.md": "d421fd1c51f3c15356fbd5cd7294125bb2c6eb5216cfe53437564eb898e1f525"
+    },
+    "platform": {
+      "os": "macOS 27.2 (26B5112a)",
+      "arch": "arm64",
+      "uv": "0.13.9",
+      "scoring_python": "3.14.10",
+      "worker_python3": "3.14.3"
+    }
+  },
+  "arms": [
+    {
+      "label": "off-1",
+      "flags": [
+        "--no-accept-preflight"
+      ],
+      "wall_s": 420.8,
+      "exit": 0,
+      "repo": "${TRIAL}/work/scale/repo-off-1",
+      "run_dir": "${TRIAL}/work/scale/run-off-1",
+      "tip": "9477e8eb08df30d041011300b976ee54dd01894b",
+      "summary": {
+        "branch": "bench/off-1",
+        "tip": "9477e8eb08df30d041011300b976ee54dd01894b",
+        "landed": 12,
+        "submitted": 12,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 420.469,
+        "self_landed": 12,
+        "land_calls": 23,
+        "gates": 14,
+        "agent_s_total": 1089.04,
+        "queue_s_max": 21.974,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 12,
+        "accept_failures": 0,
+        "accept_preflight_runs": 0,
+        "accept_land_rejections": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 38.424,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 255082,
+            "cached_input_tokens": 231040,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1929,
+            "reasoning_output_tokens": 0
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "bb93f3d76364fa2efbd94b12537f73bd5ce5145ea645c29ba3f4d83b1ca05466",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 6,
+            "other_permission_errors": 0,
+            "raw_attempts": 1,
+            "raw_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-10",
+          "outcome": "accepted",
+          "agent_s": 182.158,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 625645,
+            "cached_input_tokens": 595456,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 4017,
+            "reasoning_output_tokens": 661
+          },
+          "land_attempts": 4,
+          "agent_log_sha256": "4ad9fc05322225a56e8b3826018d1433eee6da09c87d8c7737c1ba9b658f690b",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 38,
+            "other_permission_errors": 0,
+            "raw_attempts": 4,
+            "raw_success": 4,
+            "land_attempts": 4,
+            "land_success": 1,
+            "overlap_responses": 3,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-11",
+          "outcome": "accepted",
+          "agent_s": 83.813,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 445681,
+            "cached_input_tokens": 419712,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2837,
+            "reasoning_output_tokens": 478
+          },
+          "land_attempts": 2,
+          "agent_log_sha256": "219b279e7d3e182f9b6967401eb422f2694921a95ef77ee2feb059b31ff88e68",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 22,
+            "other_permission_errors": 0,
+            "raw_attempts": 3,
+            "raw_success": 3,
+            "land_attempts": 3,
+            "land_success": 1,
+            "overlap_responses": 2,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-12",
+          "outcome": "accepted",
+          "agent_s": 292.849,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 1346102,
+            "cached_input_tokens": 1283328,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5148,
+            "reasoning_output_tokens": 428
+          },
+          "land_attempts": 6,
+          "agent_log_sha256": "d8328c3e647861e5dc32f25558d47ed80bdfeaf693bd3e055292353aa7089dc7",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 47,
+            "other_permission_errors": 0,
+            "raw_attempts": 6,
+            "raw_success": 6,
+            "land_attempts": 8,
+            "land_success": 1,
+            "overlap_responses": 3,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 32.31,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 161135,
+            "cached_input_tokens": 152320,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1318,
+            "reasoning_output_tokens": 0
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "4485c65c5751320871ffb421508b7a26dee016bf57e9353151c60bf57fb569dd",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 6,
+            "other_permission_errors": 0,
+            "raw_attempts": 1,
+            "raw_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 38.107,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 208520,
+            "cached_input_tokens": 168576,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1766,
+            "reasoning_output_tokens": 149
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "a00504dfd69843f55b50cf252c803441a0682f9473e6201f4e7514c852e5dcd8",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 6,
+            "other_permission_errors": 0,
+            "raw_attempts": 1,
+            "raw_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 58.735,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 241216,
+            "cached_input_tokens": 221056,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2709,
+            "reasoning_output_tokens": 323
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "e62ae8de277a759c52dbe89b581931376716a735df9731629e9164a9e948d4d5",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 12,
+            "other_permission_errors": 0,
+            "raw_attempts": 1,
+            "raw_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 38.285,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 160170,
+            "cached_input_tokens": 139136,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1135,
+            "reasoning_output_tokens": 0
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "5e0729cb84b06b9383d3f3807b992e853b38994f579d711df815c8500217f481",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 6,
+            "other_permission_errors": 0,
+            "raw_attempts": 1,
+            "raw_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-6",
+          "outcome": "accepted",
+          "agent_s": 46.245,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 208162,
+            "cached_input_tokens": 163584,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1781,
+            "reasoning_output_tokens": 431
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "f9c25f8e5fc0df10e1f6a64465129ba12c060698116a93584c6dfc58f2135e3e",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 4,
+            "other_permission_errors": 0,
+            "raw_attempts": 1,
+            "raw_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-7",
+          "outcome": "accepted",
+          "agent_s": 138.284,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 547032,
+            "cached_input_tokens": 529664,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3514,
+            "reasoning_output_tokens": 361
+          },
+          "land_attempts": 2,
+          "agent_log_sha256": "eac7f1e2d9f433ffc57ca97074cccccd42297c1b4c5d47e96157be667fb559b4",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 24,
+            "other_permission_errors": 0,
+            "raw_attempts": 4,
+            "raw_success": 4,
+            "land_attempts": 4,
+            "land_success": 1,
+            "overlap_responses": 3,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-8",
+          "outcome": "accepted",
+          "agent_s": 81.654,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 410645,
+            "cached_input_tokens": 367872,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2877,
+            "reasoning_output_tokens": 255
+          },
+          "land_attempts": 2,
+          "agent_log_sha256": "821ec73d1250b92f4c0e93a29014b21c85d4d7a011c3d0cf723b336fd1dcdc53",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 15,
+            "other_permission_errors": 0,
+            "raw_attempts": 3,
+            "raw_success": 3,
+            "land_attempts": 3,
+            "land_success": 1,
+            "overlap_responses": 2,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-9",
+          "outcome": "accepted",
+          "agent_s": 58.175,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 282339,
+            "cached_input_tokens": 258688,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2320,
+            "reasoning_output_tokens": 541
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "834d943ccbd642ec27191b837bb5d3171789811586296ade927e08c5dbcce235",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 14,
+            "other_permission_errors": 0,
+            "raw_attempts": 2,
+            "raw_success": 2,
+            "land_attempts": 2,
+            "land_success": 1,
+            "overlap_responses": 1,
+            "turn.completed": 1
+          }
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 58.455,
+      "median_turns": 1.0,
+      "total_cost_usd": null,
+      "token_usage": {
+        "input_tokens": 4891729,
+        "cached_input_tokens": 4530432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 31351,
+        "reasoning_output_tokens": 3627
+      },
+      "base_tree": "c12bc7c42efb5fd936c3641dfbd1dbdb6e82e7fa",
+      "correct": {
+        "base": true,
+        "01": true,
+        "02": true,
+        "03": true,
+        "04": true,
+        "05": true,
+        "06": true,
+        "07": true,
+        "08": true,
+        "09": true,
+        "10": true,
+        "11": true,
+        "12": true,
+        "combined": true
+      },
+      "correct_count": 14,
+      "correct_total": 14,
+      "score_failed": 0,
+      "score_missing": 0,
+      "score_cases": {
+        "base": {
+          "status": "passed",
+          "exit": 0
+        },
+        "01": {
+          "status": "passed",
+          "exit": 0
+        },
+        "02": {
+          "status": "passed",
+          "exit": 0
+        },
+        "03": {
+          "status": "passed",
+          "exit": 0
+        },
+        "04": {
+          "status": "passed",
+          "exit": 0
+        },
+        "05": {
+          "status": "passed",
+          "exit": 0
+        },
+        "06": {
+          "status": "passed",
+          "exit": 0
+        },
+        "07": {
+          "status": "passed",
+          "exit": 0
+        },
+        "08": {
+          "status": "passed",
+          "exit": 0
+        },
+        "09": {
+          "status": "passed",
+          "exit": 0
+        },
+        "10": {
+          "status": "passed",
+          "exit": 0
+        },
+        "11": {
+          "status": "passed",
+          "exit": 0
+        },
+        "12": {
+          "status": "passed",
+          "exit": 0
+        },
+        "combined": {
+          "status": "passed",
+          "exit": 0
+        }
+      },
+      "suite_passes": true,
+      "command_evidence": {
+        "git_global_ignore_warnings": 200,
+        "other_permission_errors": 0,
+        "raw_attempts": 28,
+        "raw_success": 28,
+        "land_attempts": 30,
+        "land_success": 12,
+        "overlap_responses": 14,
+        "turn.completed": 12
+      }
+    },
+    {
+      "label": "on-1",
+      "flags": [],
+      "wall_s": 318.5,
+      "exit": 0,
+      "repo": "${TRIAL}/work/scale/repo-on-1",
+      "run_dir": "${TRIAL}/work/scale/run-on-1",
+      "tip": "4774e7b49c3077177f939999265078c2a9288ce1",
+      "summary": {
+        "branch": "bench/on-1",
+        "tip": "4774e7b49c3077177f939999265078c2a9288ce1",
+        "landed": 12,
+        "submitted": 12,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 318.31,
+        "self_landed": 12,
+        "land_calls": 18,
+        "gates": 10,
+        "agent_s_total": 852.231,
+        "queue_s_max": 22.019,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 12,
+        "accept_failures": 0,
+        "accept_preflight_runs": 45,
+        "accept_land_rejections": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 38.39,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 208924,
+            "cached_input_tokens": 185728,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1609,
+            "reasoning_output_tokens": 0
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "1098f2423436d5719c5fa8e0e19cd38b284a994ce6f51727fb25f5d0a7c4c9d9",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 6,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 1,
+            "wrapper_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-10",
+          "outcome": "accepted",
+          "agent_s": 62.615,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 309617,
+            "cached_input_tokens": 289536,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2526,
+            "reasoning_output_tokens": 234
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "2ecc71a692607bdabe99b2bd22d5709523d313ed4349a3393b1d0d41d6acb58d",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 11,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 2,
+            "wrapper_success": 2,
+            "land_attempts": 2,
+            "land_success": 1,
+            "overlap_responses": 1,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-11",
+          "outcome": "accepted",
+          "agent_s": 126.671,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 727956,
+            "cached_input_tokens": 697984,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3672,
+            "reasoning_output_tokens": 707
+          },
+          "land_attempts": 3,
+          "agent_log_sha256": "ffcfc9e8c2560afac02c6d9ec95a9a579a58a9bfd935b3d2a4a70ca0e7bf43a0",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 27,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 5,
+            "wrapper_success": 5,
+            "land_attempts": 4,
+            "land_success": 1,
+            "overlap_responses": 3,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-12",
+          "outcome": "accepted",
+          "agent_s": 189.379,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 751703,
+            "cached_input_tokens": 729856,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 4695,
+            "reasoning_output_tokens": 507
+          },
+          "land_attempts": 3,
+          "agent_log_sha256": "2190d463bcf4f892bab3fe8eea44525348f68666825569756be47eeb9fb8ed88",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 34,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 5,
+            "wrapper_success": 5,
+            "land_attempts": 5,
+            "land_success": 1,
+            "overlap_responses": 4,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 28.091,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 160840,
+            "cached_input_tokens": 118528,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1118,
+            "reasoning_output_tokens": 0
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "f3d486bab716739b724361189e8a1d73f1964c196e35fd263287bd14d43d8122",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 6,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 1,
+            "wrapper_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 37.249,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 208038,
+            "cached_input_tokens": 197376,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1678,
+            "reasoning_output_tokens": 144
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "b97617b526fa581399d04e6eafada62b8a7ccc66758ff0a325cd4e12ccb35e66",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 8,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 1,
+            "wrapper_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 56.744,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 156629,
+            "cached_input_tokens": 121728,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2399,
+            "reasoning_output_tokens": 728
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "2dead23ba96e825169fe95f92874ff7df9a4210e5bc22dad17b06e2099637810",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 10,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 1,
+            "wrapper_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 30.393,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 223349,
+            "cached_input_tokens": 162432,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1342,
+            "reasoning_output_tokens": 0
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "396d83ccbaf4c2e6a66cc54da900f70530cc66b64e1e8560ae68ddc96133aa96",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 4,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 1,
+            "wrapper_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-6",
+          "outcome": "accepted",
+          "agent_s": 41.384,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 163191,
+            "cached_input_tokens": 141184,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1223,
+            "reasoning_output_tokens": 155
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "dba4f61627491f926d05ed9d0ed143deba8e00fcb7fad0d4d28da22d942e3c20",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 4,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 1,
+            "wrapper_success": 1,
+            "land_attempts": 1,
+            "land_success": 1,
+            "overlap_responses": 0,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-7",
+          "outcome": "accepted",
+          "agent_s": 113.374,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 548252,
+            "cached_input_tokens": 495616,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3300,
+            "reasoning_output_tokens": 443
+          },
+          "land_attempts": 2,
+          "agent_log_sha256": "5d080d4a535d6c55f916a7aba4471899a701746900dee49d0f648001395db27f",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 26,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 4,
+            "wrapper_success": 4,
+            "land_attempts": 4,
+            "land_success": 1,
+            "overlap_responses": 3,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-8",
+          "outcome": "accepted",
+          "agent_s": 73.504,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 447800,
+            "cached_input_tokens": 399232,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2125,
+            "reasoning_output_tokens": 112
+          },
+          "land_attempts": 2,
+          "agent_log_sha256": "934b1c12113c81221f408350cfe19f5b5fac0e66c14ae3b416a2216c3e5d9635",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 16,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 3,
+            "wrapper_success": 3,
+            "land_attempts": 3,
+            "land_success": 1,
+            "overlap_responses": 2,
+            "turn.completed": 1
+          }
+        },
+        {
+          "agent": "agent-9",
+          "outcome": "accepted",
+          "agent_s": 54.438,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 308748,
+            "cached_input_tokens": 265856,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2178,
+            "reasoning_output_tokens": 257
+          },
+          "land_attempts": 1,
+          "agent_log_sha256": "ae6b504005e65ad24f7d2ae53d6c6ea708c44d3eeccd3ae710804a0795e4019b",
+          "commands_and_events": {
+            "git_global_ignore_warnings": 14,
+            "other_permission_errors": 0,
+            "wrapper_attempts": 2,
+            "wrapper_success": 2,
+            "land_attempts": 2,
+            "land_success": 1,
+            "overlap_responses": 1,
+            "turn.completed": 1
+          }
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 55.591,
+      "median_turns": 1.0,
+      "total_cost_usd": null,
+      "token_usage": {
+        "input_tokens": 4215047,
+        "cached_input_tokens": 3805056,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 27865,
+        "reasoning_output_tokens": 3287
+      },
+      "base_tree": "c12bc7c42efb5fd936c3641dfbd1dbdb6e82e7fa",
+      "correct": {
+        "base": true,
+        "01": true,
+        "02": true,
+        "03": true,
+        "04": true,
+        "05": true,
+        "06": true,
+        "07": true,
+        "08": true,
+        "09": true,
+        "10": true,
+        "11": true,
+        "12": true,
+        "combined": true
+      },
+      "correct_count": 14,
+      "correct_total": 14,
+      "score_failed": 0,
+      "score_missing": 0,
+      "score_cases": {
+        "base": {
+          "status": "passed",
+          "exit": 0
+        },
+        "01": {
+          "status": "passed",
+          "exit": 0
+        },
+        "02": {
+          "status": "passed",
+          "exit": 0
+        },
+        "03": {
+          "status": "passed",
+          "exit": 0
+        },
+        "04": {
+          "status": "passed",
+          "exit": 0
+        },
+        "05": {
+          "status": "passed",
+          "exit": 0
+        },
+        "06": {
+          "status": "passed",
+          "exit": 0
+        },
+        "07": {
+          "status": "passed",
+          "exit": 0
+        },
+        "08": {
+          "status": "passed",
+          "exit": 0
+        },
+        "09": {
+          "status": "passed",
+          "exit": 0
+        },
+        "10": {
+          "status": "passed",
+          "exit": 0
+        },
+        "11": {
+          "status": "passed",
+          "exit": 0
+        },
+        "12": {
+          "status": "passed",
+          "exit": 0
+        },
+        "combined": {
+          "status": "passed",
+          "exit": 0
+        }
+      },
+      "suite_passes": true,
+      "command_evidence": {
+        "git_global_ignore_warnings": 166,
+        "other_permission_errors": 0,
+        "wrapper_attempts": 27,
+        "wrapper_success": 27,
+        "land_attempts": 26,
+        "land_success": 12,
+        "overlap_responses": 14,
+        "turn.completed": 12
+      }
+    }
+  ]
+}

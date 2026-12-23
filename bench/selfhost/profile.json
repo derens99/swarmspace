@@ -1,0 +1,71 @@
+{
+  "name": "swarmspace-selfhost",
+  "base": "db63b9e1eeab88959578a018865673d01bab8124",
+  "config_revision": "daaaaf2fb141816aa110a81558d8c2feaa5b3f14",
+  "union_paths": ["CHANGELOG.md"],
+  "tasks": [
+    {
+      "id": "test-linux-platform-option",
+      "revision": "ef254fab7399bd30657477182cb5433cc2005ab9",
+      "task_revision": "db63b9e1eeab88959578a018865673d01bab8124",
+      "depends_on": [],
+      "agent_s": 39.324
+    },
+    {
+      "id": "broker-tests-ignore-ambient-lease",
+      "revision": "946795806683f21686d5c4bd1667422c4a32b59d",
+      "task_revision": "db63b9e1eeab88959578a018865673d01bab8124",
+      "depends_on": [],
+      "agent_s": 72.906
+    },
+    {
+      "id": "viz-http-resume-route",
+      "revision": "607157dc6d9ed54b9ffe760422364b25662d53cb",
+      "task_revision": "db63b9e1eeab88959578a018865673d01bab8124",
+      "depends_on": [],
+      "agent_s": 142.716
+    },
+    {
+      "id": "plan-flags-tasks-without-accept",
+      "revision": "590a0655b1936e3416ee802842530d629aee3507",
+      "task_revision": "db63b9e1eeab88959578a018865673d01bab8124",
+      "depends_on": [],
+      "agent_s": 154.348
+    },
+    {
+      "id": "gate-sandbox-wrapper-script",
+      "revision": "2781bfb46ea32601dbb0cc5d3af4e779b3a1cfc9",
+      "task_revision": "db63b9e1eeab88959578a018865673d01bab8124",
+      "depends_on": [],
+      "agent_s": 163.342
+    },
+    {
+      "id": "self-hosting-guide",
+      "revision": "32b163f5c8af8416a1882810be22700dba7b80b1",
+      "task_revision": "db63b9e1eeab88959578a018865673d01bab8124",
+      "depends_on": [],
+      "agent_s": 94.95
+    },
+    {
+      "id": "self-host-disk-preflight",
+      "revision": "f6b0874b294e644bcbed6b01c1871372f2761292",
+      "task_revision": "8f3f76a14fb2b7707bfd643a36a3240e27be0eff",
+      "depends_on": ["self-hosting-guide"],
+      "agent_s": 81.088
+    },
+    {
+      "id": "calibrate-disk-floor-option",
+      "revision": "1cfaa7561ef8f4b110fd935c22398cbca4a41ebd",
+      "task_revision": "8f3f76a14fb2b7707bfd643a36a3240e27be0eff",
+      "depends_on": [],
+      "agent_s": 331.538
+    },
+    {
+      "id": "process-table-without-ps-on-macos",
+      "revision": "ad5d0b626d4c0f74ebf63c99e7b9b7dd77941dd1",
+      "task_revision": "8f3f76a14fb2b7707bfd643a36a3240e27be0eff",
+      "depends_on": ["gate-sandbox-wrapper-script"],
+      "agent_s": 508.422
+    }
+  ]
+}

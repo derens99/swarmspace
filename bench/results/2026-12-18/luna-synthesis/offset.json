@@ -1,0 +1,229 @@
+{
+  "plan": {
+    "rounds": [
+      [
+        103,
+        203,
+        [
+          "adaptive",
+          "off",
+          "solo"
+        ]
+      ]
+    ],
+    "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+    "model": "gpt-6-luna",
+    "binary": "be8d92b6eb1cbbf8c83a5f17942b41cdd52034fa1633fa3bd6c2adcaf73fa454",
+    "patches": {
+      "103": "ece8a3a0e33eb02bf6382006e95337d6d2b6659a217814812ebee52e31cfe6ee",
+      "203": "1741d5032af27166101478facc65448509e88fbbe34d6a47d7f8acdbefb1ad52",
+      "303": "24daa485b0ec99a5e9fa426247a879ad5732e373c43383e9264519fc29a94408"
+    },
+    "offset": "from boltons.tbutils import ParsedException\nplain = 'Traceback (most recent call last):\\n  File \"demo.py\", line 9, in run\\n    output = a / b\\n             ~~^~~\\nArithmeticError: demo'\nfor margin in ('', '   '):\n    pasted = '\\n'.join(margin + line for line in plain.splitlines())\n    parsed = ParsedException.from_string(pasted)\n    assert parsed.frames[0]['source_line_anchor'] == '         ~~^~~'\n    assert parsed.to_string().splitlines()[3] == '             ~~^~~'\n"
+  },
+  "controls": {
+    "base": {
+      "public": false,
+      "regressions": 0,
+      "misses": [
+        "test_parsed_exc_with_anchor"
+      ],
+      "sha256": "ad9e3b3002301252d519b54ea36842c2f53b0475af8b992b27aafe5648e224d7"
+    },
+    "reference": {
+      "public": true,
+      "regressions": 0,
+      "misses": [],
+      "sha256": "7cd7fb1b7ce1873c37ee3053bb59d8166b671cf667013bd27e2fdbc52ab03e29"
+    }
+  },
+  "trials": [
+    {
+      "rep": 1,
+      "arm": "adaptive",
+      "status": 1,
+      "tip": "1dd6953ec1909d61cf2bf11ae093601a33a105e7",
+      "scope": true,
+      "seconds": 63.036,
+      "landed": 1,
+      "gates": 3,
+      "events": {},
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "parser",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 28.7,
+          "returncode": 0,
+          "input": 112996,
+          "cached": 104605,
+          "output": 920,
+          "reasoning": 27,
+          "turns": 1,
+          "known": true,
+          "units": 234515,
+          "cache_write": 0
+        },
+        {
+          "role": "renderer",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 29.67,
+          "returncode": 0,
+          "input": 129268,
+          "cached": 111893,
+          "output": 794,
+          "reasoning": 47,
+          "turns": 1,
+          "known": true,
+          "units": 325343,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 62.265,
+      "helper_errors": {},
+      "published": true,
+      "accept_failures": 1,
+      "stages": [
+        {
+          "commit": "1dd6953ec1909d61cf2bf11ae093601a33a105e7",
+          "public": false,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "503a0637c8ca4e2499dfd641d9c88c1b5699af62b9b0034c7259ea11fe6c0577"
+        }
+      ],
+      "grading_s": 1.056
+    },
+    {
+      "rep": 1,
+      "arm": "off",
+      "status": 1,
+      "tip": "4d018642ccb5d300df1c257c6c7b5767d3723253",
+      "scope": true,
+      "seconds": 74.386,
+      "landed": 1,
+      "gates": 3,
+      "events": {},
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "parser",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 20.38,
+          "returncode": 0,
+          "input": 80326,
+          "cached": 72245,
+          "output": 628,
+          "reasoning": 0,
+          "turns": 1,
+          "known": true,
+          "units": 184455,
+          "cache_write": 0
+        },
+        {
+          "role": "renderer",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 49.65,
+          "returncode": 0,
+          "input": 153663,
+          "cached": 135223,
+          "output": 2126,
+          "reasoning": 661,
+          "turns": 1,
+          "known": true,
+          "units": 425923,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 73.888,
+      "helper_errors": {},
+      "published": true,
+      "accept_failures": 1,
+      "stages": [
+        {
+          "commit": "4d018642ccb5d300df1c257c6c7b5767d3723253",
+          "public": false,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "7ea9ea33abf78fae6e37ff5a4930b67b6e23cfa56792ffcf6efde3e1538e1ced"
+        }
+      ],
+      "grading_s": 1.049
+    },
+    {
+      "rep": 1,
+      "arm": "solo",
+      "status": 1,
+      "tip": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+      "scope": false,
+      "seconds": 47.614,
+      "landed": 0,
+      "gates": 2,
+      "events": {},
+      "notes": 0,
+      "changes": 0,
+      "outstanding": 0,
+      "meters": [
+        {
+          "role": "solo",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "seconds": 45.02,
+          "returncode": 0,
+          "input": 174166,
+          "cached": 164061,
+          "output": 1659,
+          "reasoning": 495,
+          "turns": 1,
+          "known": true,
+          "units": 348061,
+          "cache_write": 0
+        }
+      ],
+      "queue_s": 47.345,
+      "helper_errors": {},
+      "published": true,
+      "accept_failures": 1,
+      "stages": [
+        {
+          "commit": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+          "public": false,
+          "regressions": 0,
+          "misses": [
+            "test_parsed_exc_with_anchor"
+          ],
+          "sha256": "ad9e3b3002301252d519b54ea36842c2f53b0475af8b992b27aafe5648e224d7"
+        }
+      ],
+      "grading_s": 1.025
+    }
+  ],
+  "normalization": {
+    "original": {
+      "public": false,
+      "regressions": 0,
+      "misses": [
+        "test_parsed_exc_with_anchor_indented"
+      ],
+      "sha256": "d90c171bab960a9da77c07f4ca325aded5886a6e3a6c347e636ef409fbdaade2"
+    },
+    "corrected": {
+      "public": true,
+      "regressions": 0,
+      "misses": [],
+      "sha256": "eddf3634808aca55dda23f36622a7887d3db64b6d68444450d23c065267387e0"
+    }
+  }
+}

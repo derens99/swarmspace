@@ -1,0 +1,91 @@
+{
+  "accepted": true,
+  "author_valid": true,
+  "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+  "candidates": [
+    {
+      "failed": 0,
+      "gate": true,
+      "gate_detail": "",
+      "passed": 8,
+      "properties": [
+        {
+          "example": null,
+          "property": "Normalized output invariant under coordinate 0",
+          "supported_pairs": 7,
+          "unsupported_pairs": 0,
+          "violations": 0
+        },
+        {
+          "example": null,
+          "property": "all cases pass",
+          "supported_pairs": 2,
+          "unsupported_pairs": 0,
+          "violations": 0
+        }
+      ],
+      "role": "A",
+      "sha256": "fd6eae8f3b4363d00fc0f30baccb8377c018488eb347aa8e843bb8c4d7f36269",
+      "unverified": 0
+    },
+    {
+      "failed": 8,
+      "gate": true,
+      "gate_detail": "",
+      "passed": 0,
+      "properties": [
+        {
+          "example": null,
+          "property": "Normalized output invariant under coordinate 0",
+          "supported_pairs": 7,
+          "unsupported_pairs": 0,
+          "violations": 0
+        },
+        {
+          "example": null,
+          "property": "all cases pass",
+          "supported_pairs": 2,
+          "unsupported_pairs": 0,
+          "violations": 0
+        }
+      ],
+      "role": "B",
+      "sha256": "1eafaa39b0544a597a1e71bb7061fd356a20cc6331862ce360bdcb3a68b274e6",
+      "unverified": 0
+    },
+    {
+      "failed": 0,
+      "gate": true,
+      "gate_detail": "",
+      "passed": 8,
+      "properties": [
+        {
+          "example": null,
+          "property": "Normalized output invariant under coordinate 0",
+          "supported_pairs": 7,
+          "unsupported_pairs": 0,
+          "violations": 0
+        },
+        {
+          "example": null,
+          "property": "all cases pass",
+          "supported_pairs": 2,
+          "unsupported_pairs": 0,
+          "violations": 0
+        }
+      ],
+      "role": "synthesis",
+      "sha256": "fd6eae8f3b4363d00fc0f30baccb8377c018488eb347aa8e843bb8c4d7f36269",
+      "unverified": 0
+    }
+  ],
+  "cases": 8,
+  "disagreements": 8,
+  "domain_verified": true,
+  "exhaustive": true,
+  "path": "boltons/tbutils.py",
+  "recalled": 0,
+  "resolved": 8,
+  "selected": "A",
+  "synthesis_regressions": []
+}

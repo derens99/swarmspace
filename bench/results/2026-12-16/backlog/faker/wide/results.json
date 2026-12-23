@@ -1,0 +1,276 @@
+[
+  {
+    "group": "F",
+    "rep": 1,
+    "arm": "team",
+    "tip": "df237bf41515e2f71227659f36669313b1f40142",
+    "changed": [
+      "faker/cli.py",
+      "faker/factory.py",
+      "faker/providers/address/en_GB/__init__.py",
+      "faker/providers/address/pt_PT/__init__.py",
+      "faker/providers/company/fr_FR/__init__.py",
+      "faker/providers/python/__init__.py",
+      "faker/proxy.py",
+      "faker/proxy.pyi"
+    ],
+    "seconds": 45.87,
+    "scope": true,
+    "runner_status": 1,
+    "reported": false,
+    "codes": {
+      "F03": 0,
+      "private-F03": 1,
+      "F04": 1,
+      "private-F04": 1,
+      "F05": 1,
+      "private-F05": 1,
+      "F06": 0,
+      "private-F06": 1,
+      "F07": 0,
+      "private-F07": 0,
+      "F08": 1,
+      "private-F08": 1,
+      "F10": 0,
+      "private-F10": 0,
+      "F11": 0,
+      "private-F11": 0,
+      "F13": 0,
+      "private-F13": 0,
+      "gate": 0
+    },
+    "solved": [
+      "F07",
+      "F10",
+      "F11",
+      "F13"
+    ],
+    "total": 9,
+    "scopes": [
+      [
+        "faker/providers/python/__init__.py"
+      ],
+      [
+        "faker/cli.py"
+      ],
+      [
+        "faker/proxy.py"
+      ],
+      [
+        "faker/providers/date_time/__init__.py"
+      ],
+      [
+        "faker/providers/address/pt_PT/__init__.py"
+      ],
+      [
+        "faker/factory.py"
+      ],
+      [
+        "faker/providers/address/en_GB/__init__.py"
+      ],
+      [
+        "faker/providers/company/fr_FR/__init__.py",
+        "faker/proxy.pyi"
+      ]
+    ],
+    "units": 1514423,
+    "input": 589191,
+    "cached": 507043,
+    "output": 3718,
+    "calls": 8
+  },
+  {
+    "group": "F",
+    "rep": 1,
+    "arm": "solo",
+    "tip": "4ea3145958f96825cb3e0aee74d1a2c80e7de12c",
+    "changed": [
+      "faker/cli.py",
+      "faker/factory.py",
+      "faker/providers/address/en_GB/__init__.py",
+      "faker/providers/address/pt_PT/__init__.py",
+      "faker/providers/date_time/__init__.py",
+      "faker/proxy.py"
+    ],
+    "seconds": 37.3,
+    "scope": true,
+    "runner_status": 0,
+    "reported": false,
+    "codes": {
+      "F03": 1,
+      "private-F03": 1,
+      "F04": 1,
+      "private-F04": 1,
+      "F05": 1,
+      "private-F05": 1,
+      "F06": 0,
+      "private-F06": 1,
+      "F07": 1,
+      "private-F07": 1,
+      "F08": 0,
+      "private-F08": 0,
+      "F10": 0,
+      "private-F10": 0,
+      "F11": 0,
+      "private-F11": 1,
+      "F13": 0,
+      "private-F13": 0,
+      "gate": 0
+    },
+    "solved": [
+      "F08",
+      "F10",
+      "F13"
+    ],
+    "total": 9,
+    "scopes": [
+      [
+        "faker/proxy.py",
+        "faker/providers/company/fr_FR/__init__.py",
+        "faker/proxy.pyi",
+        "faker/providers/address/en_GB/__init__.py",
+        "faker/cli.py",
+        "faker/providers/python/__init__.py",
+        "faker/providers/date_time/__init__.py",
+        "faker/factory.py",
+        "faker/providers/address/pt_PT/__init__.py"
+      ]
+    ],
+    "units": 389697,
+    "input": 166778,
+    "cached": 148837,
+    "output": 1229,
+    "calls": 1
+  },
+  {
+    "group": "F",
+    "rep": 2,
+    "arm": "solo",
+    "tip": "0c462e20a9dff0c1b68e8503098f1f08eae8a1c0",
+    "changed": [],
+    "seconds": 15.48,
+    "scope": true,
+    "runner_status": 0,
+    "reported": false,
+    "codes": {
+      "F03": 1,
+      "private-F03": 1,
+      "F04": 1,
+      "private-F04": 1,
+      "F05": 1,
+      "private-F05": 1,
+      "F06": 1,
+      "private-F06": 1,
+      "F07": 1,
+      "private-F07": 1,
+      "F08": 1,
+      "private-F08": 1,
+      "F10": 1,
+      "private-F10": 1,
+      "F11": 1,
+      "private-F11": 1,
+      "F13": 1,
+      "private-F13": 1,
+      "gate": 0
+    },
+    "solved": [],
+    "total": 9,
+    "scopes": [
+      [
+        "faker/proxy.py",
+        "faker/providers/company/fr_FR/__init__.py",
+        "faker/proxy.pyi",
+        "faker/providers/address/en_GB/__init__.py",
+        "faker/cli.py",
+        "faker/providers/python/__init__.py",
+        "faker/providers/date_time/__init__.py",
+        "faker/factory.py",
+        "faker/providers/address/pt_PT/__init__.py"
+      ]
+    ],
+    "units": 293295,
+    "input": 89851,
+    "cached": 68835,
+    "output": 286,
+    "calls": 1
+  },
+  {
+    "group": "F",
+    "rep": 2,
+    "arm": "team",
+    "tip": "fd9b1f8dbbad81dc981c0ad6eca4859cd3a57716",
+    "changed": [
+      "faker/cli.py",
+      "faker/factory.py",
+      "faker/providers/address/en_GB/__init__.py",
+      "faker/providers/address/pt_PT/__init__.py",
+      "faker/providers/company/fr_FR/__init__.py",
+      "faker/providers/date_time/__init__.py",
+      "faker/providers/python/__init__.py"
+    ],
+    "seconds": 44.12,
+    "scope": true,
+    "runner_status": 1,
+    "reported": false,
+    "codes": {
+      "F03": 1,
+      "private-F03": 1,
+      "F04": 1,
+      "private-F04": 1,
+      "F05": 0,
+      "private-F05": 0,
+      "F06": 0,
+      "private-F06": 1,
+      "F07": 1,
+      "private-F07": 1,
+      "F08": 0,
+      "private-F08": 0,
+      "F10": 0,
+      "private-F10": 0,
+      "F11": 0,
+      "private-F11": 0,
+      "F13": 1,
+      "private-F13": 1,
+      "gate": 0
+    },
+    "solved": [
+      "F05",
+      "F08",
+      "F10",
+      "F11"
+    ],
+    "total": 9,
+    "scopes": [
+      [
+        "faker/providers/date_time/__init__.py"
+      ],
+      [
+        "faker/cli.py"
+      ],
+      [
+        "faker/providers/company/fr_FR/__init__.py",
+        "faker/proxy.pyi"
+      ],
+      [
+        "faker/providers/python/__init__.py"
+      ],
+      [
+        "faker/proxy.py"
+      ],
+      [
+        "faker/providers/address/pt_PT/__init__.py"
+      ],
+      [
+        "faker/factory.py"
+      ],
+      [
+        "faker/providers/address/en_GB/__init__.py"
+      ]
+    ],
+    "units": 1606432,
+    "input": 727452,
+    "cached": 648632,
+    "output": 3392,
+    "calls": 8
+  }
+]

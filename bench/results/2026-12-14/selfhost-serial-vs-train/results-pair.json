@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "logical_cpus": 10,
+    "swarm": "swarm 0.2.0",
+    "swarm_sha256": "63add84711695c581547b07879e9c2d52fef432a17de6dba53f4a3fc5522a5a2",
+    "source_head": "dcc170e3abc83295e3f9d6a6dc7622d9a9634991",
+    "base": "db63b9e1eeab88959578a018865673d01bab8124",
+    "bases": {
+      "serial": "2d0614f80d7a0e6d2c542d03e3a5fcad4ee50934",
+      "train": "eb944a156418ae27271d99db33632b65637d86bf"
+    },
+    "workers": "replay",
+    "jobs": 4,
+    "gate": "cargo fmt --all --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked --all",
+    "common_flags": [
+      "--union=append-only",
+      "--warm-workers",
+      "--no-broker",
+      "--timeout",
+      "2400"
+    ],
+    "arms": {
+      "serial": [],
+      "train": [
+        "--train",
+        "--max-train-size",
+        "4"
+      ]
+    },
+    "model": null,
+    "replay_scale": 1.0,
+    "tasks": [
+      "test-linux-platform-option",
+      "broker-tests-ignore-ambient-lease",
+      "viz-http-resume-route",
+      "plan-flags-tasks-without-accept",
+      "gate-sandbox-wrapper-script",
+      "self-hosting-guide",
+      "self-host-disk-preflight",
+      "calibrate-disk-floor-option",
+      "process-table-without-ps-on-macos"
+    ],
+    "qualification": {
+      "gate": true,
+      "accept": {
+        "test-linux-platform-option": true,
+        "broker-tests-ignore-ambient-lease": true,
+        "viz-http-resume-route": true,
+        "plan-flags-tasks-without-accept": true,
+        "gate-sandbox-wrapper-script": true,
+        "self-hosting-guide": true,
+        "self-host-disk-preflight": true,
+        "calibrate-disk-floor-option": true,
+        "process-table-without-ps-on-macos": true
+      },
+      "apply": {
+        "test-linux-platform-option": "clean",
+        "broker-tests-ignore-ambient-lease": "clean",
+        "viz-http-resume-route": "3way",
+        "plan-flags-tasks-without-accept": "union",
+        "gate-sandbox-wrapper-script": "union",
+        "self-hosting-guide": "clean",
+        "self-host-disk-preflight": "clean",
+        "calibrate-disk-floor-option": "union",
+        "process-table-without-ps-on-macos": "union"
+      }
+    }
+  },
+  "trials": [
+    {
+      "workers": "replay",
+      "arm": "serial",
+      "code": 0,
+      "requested": 9,
+      "landed": 9,
+      "verified": 9,
+      "verified_by_task": {
+        "test-linux-platform-option": true,
+        "broker-tests-ignore-ambient-lease": true,
+        "viz-http-resume-route": true,
+        "plan-flags-tasks-without-accept": true,
+        "gate-sandbox-wrapper-script": true,
+        "self-hosting-guide": true,
+        "self-host-disk-preflight": true,
+        "calibrate-disk-floor-option": true,
+        "process-table-without-ps-on-macos": true
+      },
+      "audit_gate": true,
+      "gates": 10,
+      "conflicts": 4,
+      "rejected": 0,
+      "unioned": 4,
+      "repaired": 0,
+      "wall_s": 1756.5,
+      "audit_s": 190.3,
+      "agent_s_total": 1590.025,
+      "queue_s_max": 383.966,
+      "cost_usd": 0.0,
+      "tip": "640c1abff4529abb7c617af81dc567938f76464c"
+    },
+    {
+      "workers": "replay",
+      "arm": "train",
+      "code": 1,
+      "requested": 9,
+      "landed": 8,
+      "verified": 8,
+      "verified_by_task": {
+        "test-linux-platform-option": true,
+        "broker-tests-ignore-ambient-lease": true,
+        "viz-http-resume-route": true,
+        "plan-flags-tasks-without-accept": true,
+        "gate-sandbox-wrapper-script": true,
+        "self-hosting-guide": true,
+        "self-host-disk-preflight": true,
+        "calibrate-disk-floor-option": true,
+        "process-table-without-ps-on-macos": false
+      },
+      "audit_gate": true,
+      "gates": 8,
+      "conflicts": 0,
+      "rejected": 1,
+      "unioned": 0,
+      "repaired": 0,
+      "wall_s": 1412.0,
+      "audit_s": 186.5,
+      "agent_s_total": 1589.908,
+      "queue_s_max": 338.351,
+      "cost_usd": 0.0,
+      "tip": "9ed150b1cebdf3b60f5363e43aed92b69361e3fa"
+    }
+  ]
+}

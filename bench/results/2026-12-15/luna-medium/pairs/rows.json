@@ -1,0 +1,202 @@
+[
+  {
+    "pair": "W1",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "bba0af19e8446af7b8d9e726dbbd2144a88c1e84",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 33.85,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 90034,
+        "cached": 79240,
+        "output": 1207,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 247530,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 90034,
+    "cached": 79240,
+    "output": 1207,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 247530,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  {
+    "pair": "W1",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "df765d5fc4115a85b365c5af04fe196030987dbb",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 27.71,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "passed"
+    ],
+    "usage": [
+      {
+        "input": 70207,
+        "cached": 59833,
+        "output": 1047,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 215923,
+        "role": "solo",
+        "code": 0
+      }
+    ],
+    "input": 70207,
+    "cached": 59833,
+    "output": 1047,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 215923,
+    "calls": 1,
+    "roles": [
+      "solo"
+    ]
+  },
+  {
+    "pair": "W4",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "dd358de17e29b3ceaf1e7da948f95f58db288362",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 24.54,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "passed"
+    ],
+    "usage": [
+      {
+        "input": 128040,
+        "cached": 116816,
+        "output": 855,
+        "reasoning": 22,
+        "turns": 1,
+        "known": true,
+        "units": 271806,
+        "role": "solo",
+        "code": 0
+      }
+    ],
+    "input": 128040,
+    "cached": 116816,
+    "output": 855,
+    "reasoning": 22,
+    "turns": 1,
+    "known": true,
+    "units": 271806,
+    "calls": 1,
+    "roles": [
+      "solo"
+    ]
+  },
+  {
+    "pair": "W4",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "ae9e7d9baee57159197ef81e1074b6123819bfef",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 30.18,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 109401,
+        "cached": 98411,
+        "output": 780,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 247311,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 109401,
+    "cached": 98411,
+    "output": 780,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 247311,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  }
+]

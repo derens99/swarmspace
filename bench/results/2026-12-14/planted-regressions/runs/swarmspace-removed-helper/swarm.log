@@ -1,0 +1,8 @@
+# base	ee09ca8462a72961a96b8fcfe8e96af348c89d0e	test_s=0.124	status=true
+agent-1	accepted	0.072	0.059	0.000	0.109	0.174	18f27acfb2ce81c914cb5d48c0026b8eadb365b1	-	0.000
+agent-2	accepted	0.072	1.593	0.000	0.108	0.179	9e1cb3d751000f1e7f1957b38ccb04182ec73173	-	0.000
+# published	refs/heads/planted	9e1cb3d751000f1e7f1957b38ccb04182ec73173	landed=2	submitted=2	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=3	wall_s=2.558	verified_tip=9e1cb3d751000f1e7f1957b38ccb04182ec73173	fast_tip=9e1cb3d751000f1e7f1957b38ccb04182ec73173	reason=created new branch	agent_s_total=1.652	queue_s_max=0.000	landed_per_hour=2815.1
+Run details in $WORK/swarmspace-removed-helper/run
+
+--- stderr ---
+swarm: auto-merge failed: acceptance check of agent-1 ($WORK/swarmspace-removed-helper/shout.md) fails on the combined commit; see run/merge-accept-1.log; not merged, branch planted kept for inspection

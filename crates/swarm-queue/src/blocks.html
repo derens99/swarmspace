@@ -1,0 +1,63 @@
+<header>
+  <div class="title">
+    <span>Swarm Blocks</span>
+    <span id="run-pill" class="pill"></span>
+    <span id="live-pill" class="pill" style="display:none">LIVE</span>
+  </div>
+  <select id="run-select" aria-label="Run" hidden></select>
+  <div id="stats-bar" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+  <div id="run-actions" style="display:flex;gap:8px;" hidden>
+    <button id="merge-btn" data-action="merge">Merge to main</button>
+    <button id="rollback-btn" class="danger" data-action="rollback">Rollback</button>
+    <button id="resume-btn" data-action="resume">Resume run</button>
+  </div>
+  <div id="confirmation" role="group" aria-label="Confirm action" hidden>
+    <span id="confirm-message"></span>
+    <button id="confirm-btn" class="armed" aria-describedby="confirm-message"></button>
+    <button id="cancel-btn">Cancel</button>
+  </div>
+</header>
+<div id="empty-state" class="panel" hidden>No active or recent swarm runs yet.</div>
+<div id="stale-view" class="reason" role="status" hidden>Connection lost. Showing the last update while reconnecting.</div>
+<div id="run-overview" hidden></div>
+<div class="controls">
+  <label for="scrubber">Queue replay</label>
+  <button id="play-btn">Play</button>
+  <button id="speed-btn">2x</button>
+  <input id="scrubber" type="range" min="0" max="1000" value="1000" />
+  <span id="time-readout" class="mono" style="font-size:12px;min-width:92px;text-align:right;">0.0s</span>
+</div>
+<main id="main-grid">
+  <div class="column">
+  <section class="panel">
+    <h2><span>Shared Branch Tower</span><span id="tower-count" class="mono"></span></h2>
+    <div id="tower" class="tower"></div>
+  </section>
+  <section class="panel">
+    <h2><span>Quarantined / Blocked</span><span id="quarantine-count" class="mono"></span></h2>
+    <div id="quarantine" class="quarantine"></div>
+  </section>
+  </div>
+  <div class="column">
+  <section class="panel">
+    <h2><span>Agent Workbenches</span><span id="bench-status" class="mono"></span></h2>
+    <div id="benches" class="benches"></div>
+    <div id="inspector" class="inspector">Select a block or worker to see its files, timing and checks.</div>
+    <div id="worker-controls" class="agent-actions" hidden>
+      <span id="worker-label" class="mono"></span>
+      <input id="rescue-hint" class="hint" placeholder="Optional hint for rescue" aria-label="Rescue hint" />
+      <button data-action="rescue">Rescue</button>
+      <button data-action="kill" class="danger">Kill Worker</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2><span>File-Overlap Blueprint</span><span id="blueprint-status" class="mono"></span></h2>
+    <div id="blueprint" class="blueprint-scroll"></div>
+  </section>
+  <section id="semantic-events-panel" class="panel" hidden>
+    <h2><span>Proof &amp; Concurrency Events</span><span id="semantic-events-count" class="mono"></span></h2>
+    <div id="semantic-events" class="event-stream"></div>
+  </section>
+  </div>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>

@@ -1,0 +1,13 @@
+{
+  "arm": "warm-land",
+  "status": "ok",
+  "runs": 2,
+  "wall_s": 57.555,
+  "repeat_wall_s": null,
+  "median_gate_s": 5.13,
+  "gate_runs": 18,
+  "narrowed_gates": 0,
+  "cache_hits": null,
+  "full_suite_pass": "2/2",
+  "speedup_vs_cold_serial": 1.25
+}

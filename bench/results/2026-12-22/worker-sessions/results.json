@@ -1,0 +1,3902 @@
+{
+  "plan": {
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "version": "swarm 0.4.0-dev (0de491dee495)",
+    "swarm_sha256": "19d93882a473736f96765da44f1c4acde9e1207d2506082205c5f174c35e05ef",
+    "plan": [
+      [
+        1,
+        "booking",
+        "solo"
+      ],
+      [
+        1,
+        "booking",
+        "previous"
+      ],
+      [
+        1,
+        "booking",
+        "swarm"
+      ],
+      [
+        1,
+        "orders",
+        "previous"
+      ],
+      [
+        1,
+        "orders",
+        "swarm"
+      ],
+      [
+        1,
+        "orders",
+        "solo"
+      ],
+      [
+        2,
+        "booking",
+        "previous"
+      ],
+      [
+        2,
+        "booking",
+        "swarm"
+      ],
+      [
+        2,
+        "booking",
+        "solo"
+      ],
+      [
+        2,
+        "orders",
+        "swarm"
+      ],
+      [
+        2,
+        "orders",
+        "solo"
+      ],
+      [
+        2,
+        "orders",
+        "previous"
+      ],
+      [
+        3,
+        "booking",
+        "swarm"
+      ],
+      [
+        3,
+        "booking",
+        "solo"
+      ],
+      [
+        3,
+        "booking",
+        "previous"
+      ],
+      [
+        3,
+        "orders",
+        "solo"
+      ],
+      [
+        3,
+        "orders",
+        "previous"
+      ],
+      [
+        3,
+        "orders",
+        "swarm"
+      ]
+    ],
+    "arms": [
+      "solo",
+      "previous",
+      "swarm"
+    ],
+    "issues": {
+      "booking": [
+        "merge",
+        "clip",
+        "ticks",
+        "longest",
+        "counts",
+        "running",
+        "streak",
+        "totals",
+        "gaps",
+        "covered",
+        "start",
+        "options",
+        "maximum",
+        "excess",
+        "overload",
+        "deficit"
+      ],
+      "orders": [
+        "balance",
+        "reserve",
+        "shortfall",
+        "packages",
+        "portion",
+        "split",
+        "price",
+        "discount",
+        "latest",
+        "compress",
+        "history",
+        "invalid",
+        "zones",
+        "cheapest",
+        "loads",
+        "arrival",
+        "reorder",
+        "unfilled",
+        "boxes",
+        "debt",
+        "invoice",
+        "quote",
+        "refunds",
+        "tax",
+        "pending",
+        "changes",
+        "violations",
+        "histogram",
+        "freight",
+        "buckets",
+        "schedule",
+        "unused"
+      ]
+    },
+    "baseline_sha256": "24da2f7708f35ecbf7637406a8ceefb6bf0377ed4e87b82121cf3ed9ae46de53",
+    "helper_sha256": "c812030fea7eaa245527afd45cb3cfa5b567fc851bb4fd78e08a1fba0a5765df",
+    "timeout_s": 180,
+    "independent": true,
+    "sessions_dynamic": true,
+    "independent_sha256": {
+      "booking/clip.md": "bb24e7d4193a8c80727d35b27397f449ed90cdb2af5bc0ec0eb46b59a8b2a39d",
+      "booking/counts.md": "378f00fc4dc8214b7a8d23d6ec153316bc01ffdbf5d4324a14a530c2a1c8e81e",
+      "booking/covered.md": "72d9d58c21de95a1daad7604236093d186c1fceb43095634cf3cddc6364ea082",
+      "booking/deficit.md": "5deb97d2370dd8851fb970e4bc3b20083c692f11e4d0d9f087009c2e7ab79aea",
+      "booking/excess.md": "7b41116b8b8268202f69047c8f4f7f48b55ea608920e28b1f3176c26ecf2bf4d",
+      "booking/gaps.md": "9ebed2decbc9ee3d37635039418b32afcc95734fbc0d6611667792c1c146a925",
+      "booking/longest.md": "2ce07c340ed31a7cdda4306112f1ae69cbc17346c833ce1a35ccf2e3655177a8",
+      "booking/maximum.md": "0aa2594af00a54c15eba31070c59aaea34e9ae7fd19b1bf5f401f6b5dabc8586",
+      "booking/merge.md": "8cd046ac0ac96c51e742c69633da5ff0c4cb54eac8766320704894229a765980",
+      "booking/options.md": "7ee5458fbbd87110096aec9d008f4bc4367dbc7a5260554d3ae0eefb3555353d",
+      "booking/overload.md": "e8844f7fc77588a353cd260a9d78c3781173c501a73be00c4d5b6ef9edb84a5c",
+      "booking/running.md": "bb3fc62ca413dac8225b1322f6821c8a415f0f223d68c91c2fb268bcdced8d67",
+      "booking/start.md": "570e2f368a4706ff9848750583e0140b0c07049f1e09919745dcc84219b6f652",
+      "booking/streak.md": "8c4960c9eff657f8974b987d8fc99115ec6a179297bb46343037fb604055fa82",
+      "booking/ticks.md": "74ecc4f7ebbb38d762a1896af413a8636a96d2cfa60dbf17a8b21ac8895f831b",
+      "booking/totals.md": "430450dd7aa525c0cd5c745eb8533dee1035b7723d1819a3b3de83a82efeecf6",
+      "orders/arrival.md": "f2bc1b4af78d8f3d796d84a8a75691d2f722becd47890a78b6e2213422b0ede6",
+      "orders/balance.md": "a8cc3bca01f62b0712c12038307965742c6cb5014318bd7ba92f15423088c45c",
+      "orders/boxes.md": "4bdbe758139d65af7ba6acbbd136f1a878ccec6d58f590745fd697d9fc3e5d40",
+      "orders/buckets.md": "99784c938972a860ee388d330d89d0e3cdff1a6bccc4931b34eee72d7c8b1acd",
+      "orders/changes.md": "9f9c28f823f5af511a0a69fe7d1e0b028e9c18516dfae8d6d2f49dc294b93105",
+      "orders/cheapest.md": "66c5254424630ca511055fb8c640b11b526349885229d6b2a1a70d08137c9b9c",
+      "orders/compress.md": "e28f8f25a9abc53f87e795ede76c8c7d04fc4f4227c968d9296ed0c54330a62b",
+      "orders/debt.md": "5fdb411e4886d46066c6cba007640748d8522581462d23deb26a5c231f4baee6",
+      "orders/discount.md": "7b52096bbe952e52509525c0660e43e12d9f334882f29cc06c41256b4db0eaf8",
+      "orders/freight.md": "709da79445ff803757cf5f9b789f67a9e0034b704c723967a8360820f084ae8d",
+      "orders/histogram.md": "e9d3e8eca5aeb5f699b736240c3b5ef0e6b0b0d7c07266923c691f3e695523b5",
+      "orders/history.md": "dcbefb2c6e55262f3fa12ca2030c07d1ca7459398fd3fbc1fbe1f9247b4406c8",
+      "orders/invalid.md": "81387ceb9556f860569aec74b0607a924de677fa400a22632972e908db85323a",
+      "orders/invoice.md": "9f82eaf66df3cb4947146941da57de8f168303ebd39f6fa583e7606bd7676d03",
+      "orders/latest.md": "66760e75f73996b1e2f9fb8c41cbd666c069a77f6845427b128215c7f6861110",
+      "orders/loads.md": "2673670ab858ade471bed43088edac5d0bda07008fcb70d0a1cf7c66a3814a7f",
+      "orders/packages.md": "429d603726fcc311b6856528249deb0bf63f9b875ed5ac404a0b7efa8a9c1083",
+      "orders/pending.md": "7ed79936153ad1f5bec44dc04d109af58dea702b9d5acad354e236a59d89201c",
+      "orders/portion.md": "ca0e5adb3f023207e3a982e676db5968f1190570abae2272eac5b1911757d208",
+      "orders/price.md": "a84803add0315911a465d577451972b49266ddc4a4cd9c5d37edd0b9ee60b9b2",
+      "orders/quote.md": "a14b4ca94ef03543f0001978aa192a15c28315511687d10aa29bd6fef21fe7d6",
+      "orders/refunds.md": "07f7550e38a172ff697d423d8c22b2b00d09c2cc980c78b6b91940b918ad95a8",
+      "orders/reorder.md": "ea7b632cf46b65ed53817cdbbc7bdae6330592b7328ec90df3bb7a970c291a43",
+      "orders/reserve.md": "c21ff8883b62fee26cd432df6cd4683f3fd3fedab7180b1c307cbf22288e7214",
+      "orders/schedule.md": "a8139c1b7647c2938b2e420aaebdf5d6bf00debd145896feadb357cc83021a07",
+      "orders/shortfall.md": "0ff1b510f5f2a62b0ed8892b316b58154d3bfc202f590b4da5498aeb2e05e672",
+      "orders/split.md": "5399f802d656b50b55ebf44660b2b39108cf256af2e73e12d77ada868c656b16",
+      "orders/tax.md": "faab0c5c14b9ba965e1c0e359d00d9e36d9f6ef6348154f4e88b33537854b352",
+      "orders/unfilled.md": "b8c0c4b833283ca68034a68362b1c3031991c7118cb026b459a430cc77b733f1",
+      "orders/unused.md": "074e7d3baaa5af3dace0e00207d30c4b8780d258e3680985e32fdfaca583acdf",
+      "orders/violations.md": "3511a5658f34fac6664a572501a8fb281cdf7ead322b497d869ba3ce6644444f",
+      "orders/zones.md": "647047f73c51ca1c52827fb0567564f479a6407f9c1ad48b83c1a5f62a95d888"
+    },
+    "policy": "group-checked, split unresolved on retry",
+    "references": {
+      "booking": "5424a17a3b23bbcf2883b42ab2f56848dd380913",
+      "orders": "621a15655abb93b7b24b47b4b1742e0663397978"
+    },
+    "python": "3.12.16",
+    "usd_per_million": [
+      0.5,
+      0.05,
+      3.0
+    ],
+    "usage_basis": "Difference between consecutive thread totals on confirmed resumes",
+    "platform": "macOS arm64",
+    "codex": "0.179.0",
+    "resumes_reconciled": 18,
+    "credits_per_million": [
+      25,
+      1.25,
+      125
+    ]
+  },
+  "trials": [
+    {
+      "groups": null,
+      "project": "booking",
+      "arm": "solo",
+      "base": "55f140b3424bb04f6f78204405494798057fe161612b49708b6c363722859994",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-merge",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 61083,
+            "cached_input_tokens": 53983,
+            "output_tokens": 1227
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "hidden": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "independent": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        }
+      },
+      "scope": true,
+      "tree": "95e43a6874ac9c55101863a48c9b631ff7e134a7",
+      "setup_s": 0.06287204194813967,
+      "run_s": 33.510150208021514,
+      "grading_s": 9.960740042035468,
+      "total_s": 43.533762375009246,
+      "diff_sha256": "c5fba9b1e0ec3d5ce129bae8341d35ddae4c15b86852d8d00e5656296ae7e7a0",
+      "round": 1,
+      "estimated_usd": 0.00993015
+    },
+    {
+      "groups": [
+        [
+          "merge",
+          "clip",
+          "ticks",
+          "longest"
+        ],
+        [
+          "counts",
+          "running",
+          "streak",
+          "totals"
+        ],
+        [
+          "gaps",
+          "covered",
+          "start",
+          "options"
+        ],
+        [
+          "maximum",
+          "excess",
+          "overload",
+          "deficit"
+        ]
+      ],
+      "project": "booking",
+      "arm": "previous",
+      "base": "55f140b3424bb04f6f78204405494798057fe161612b49708b6c363722859994",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57233,
+            "cached_input_tokens": 51943,
+            "output_tokens": 565
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57188,
+            "cached_input_tokens": 51915,
+            "output_tokens": 546
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 58186,
+            "cached_input_tokens": 52585,
+            "output_tokens": 550
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 58681,
+            "cached_input_tokens": 52948,
+            "output_tokens": 428
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "hidden": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "independent": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        }
+      },
+      "scope": true,
+      "tree": "49932e1854fbe44f04c636d3c6cff883e7f34eb9",
+      "setup_s": 0.05846708395984024,
+      "run_s": 40.758509082952514,
+      "grading_s": 10.055337750003673,
+      "total_s": 50.87231395894196,
+      "diff_sha256": "d4b4c34a596ae662eaf08fe09bad6f3591f25b8bf89db7b5ef87b15e866fbfaf",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.0,
+          "agent_s_total": 69.728,
+          "wall_s": 38.481,
+          "dispatch": []
+        }
+      ],
+      "round": 1,
+      "estimated_usd": 0.027685050000000003
+    },
+    {
+      "groups": [
+        [
+          "merge",
+          "clip",
+          "ticks",
+          "longest"
+        ],
+        [
+          "counts",
+          "running",
+          "streak",
+          "totals"
+        ],
+        [
+          "gaps",
+          "covered",
+          "start",
+          "options"
+        ],
+        [
+          "maximum",
+          "excess",
+          "overload",
+          "deficit"
+        ]
+      ],
+      "project": "booking",
+      "arm": "swarm",
+      "base": "55f140b3424bb04f6f78204405494798057fe161612b49708b6c363722859994",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 54479,
+            "cached_input_tokens": 49878,
+            "output_tokens": 528
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57198,
+            "cached_input_tokens": 51919,
+            "output_tokens": 548
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 104598,
+            "cached_input_tokens": 100383,
+            "output_tokens": 741
+          },
+          "commands": 4,
+          "denials": 1,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 159077,
+            "cached_input_tokens": 150261,
+            "output_tokens": 1269
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 51390,
+            "cached_input_tokens": 48402,
+            "output_tokens": 556
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 108588,
+            "cached_input_tokens": 100321,
+            "output_tokens": 1104
+          }
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "hidden": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "independent": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        }
+      },
+      "scope": true,
+      "tree": "19516cb26847c397d952bfe2dc38ac0d515cf3c0",
+      "setup_s": 0.05614225007593632,
+      "run_s": 46.15272487490438,
+      "grading_s": 9.996696582995355,
+      "total_s": 56.20556379202753,
+      "diff_sha256": "34f6ebd4043a82e160a686f9b8d2958b866ece28709d9ffe8a09273c131749a1",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.0,
+          "agent_s_total": 78.352,
+          "wall_s": 43.73,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 2,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 2,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 2,
+              "from": "agent-1",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-4",
+              "width": 2,
+              "from": "agent-2",
+              "confirmed": true
+            }
+          ]
+        }
+      ],
+      "round": 1,
+      "estimated_usd": 0.0281896
+    },
+    {
+      "groups": [
+        [
+          "balance",
+          "reserve",
+          "shortfall",
+          "packages"
+        ],
+        [
+          "portion",
+          "split",
+          "price",
+          "discount"
+        ],
+        [
+          "latest",
+          "compress",
+          "history",
+          "invalid"
+        ],
+        [
+          "zones",
+          "cheapest",
+          "loads",
+          "arrival"
+        ],
+        [
+          "reorder",
+          "unfilled",
+          "boxes",
+          "debt"
+        ],
+        [
+          "invoice",
+          "quote",
+          "refunds",
+          "tax"
+        ],
+        [
+          "pending",
+          "changes",
+          "violations",
+          "histogram"
+        ],
+        [
+          "freight",
+          "buckets",
+          "schedule",
+          "unused"
+        ]
+      ],
+      "project": "orders",
+      "arm": "previous",
+      "base": "147cff03ba2688b5900faab82d0505c0a30779819a9e183434f362c2a40b8ad9",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57123,
+            "cached_input_tokens": 51890,
+            "output_tokens": 491
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57114,
+            "cached_input_tokens": 51881,
+            "output_tokens": 490
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 56921,
+            "cached_input_tokens": 51713,
+            "output_tokens": 553
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 57396,
+            "cached_input_tokens": 52041,
+            "output_tokens": 591
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": {
+            "input_tokens": 57893,
+            "cached_input_tokens": 52436,
+            "output_tokens": 421
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-6",
+          "usage": {
+            "input_tokens": 57663,
+            "cached_input_tokens": 52274,
+            "output_tokens": 401
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-7",
+          "usage": {
+            "input_tokens": 57921,
+            "cached_input_tokens": 52425,
+            "output_tokens": 479
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-8",
+          "usage": {
+            "input_tokens": 58124,
+            "cached_input_tokens": 52575,
+            "output_tokens": 470
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "hidden": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "independent": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        }
+      },
+      "scope": true,
+      "tree": "1643b552805f8d3830e70684469e81d4dd1617ae",
+      "setup_s": 0.06837408302817494,
+      "run_s": 43.41006312496029,
+      "grading_s": 19.67980504198931,
+      "total_s": 63.15824229095597,
+      "diff_sha256": "51e14e8a8438bd0ec524868c261d9c012ad7c4d185a629ec0615b2ff72ac9cf8",
+      "passes": [
+        {
+          "submitted": 8,
+          "landed": 8,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 9,
+          "accept_runs": 8,
+          "accept_failures": 0,
+          "queue_s_max": 0.833,
+          "agent_s_total": 134.577,
+          "wall_s": 39.0,
+          "dispatch": []
+        }
+      ],
+      "round": 1,
+      "estimated_usd": 0.05400975
+    },
+    {
+      "groups": [
+        [
+          "balance",
+          "reserve",
+          "shortfall",
+          "packages"
+        ],
+        [
+          "portion",
+          "split",
+          "price",
+          "discount"
+        ],
+        [
+          "latest",
+          "compress",
+          "history",
+          "invalid"
+        ],
+        [
+          "zones",
+          "cheapest",
+          "loads",
+          "arrival"
+        ],
+        [
+          "reorder",
+          "unfilled",
+          "boxes",
+          "debt"
+        ],
+        [
+          "invoice",
+          "quote",
+          "refunds",
+          "tax"
+        ],
+        [
+          "pending",
+          "changes",
+          "violations",
+          "histogram"
+        ],
+        [
+          "freight",
+          "buckets",
+          "schedule",
+          "unused"
+        ]
+      ],
+      "project": "orders",
+      "arm": "swarm",
+      "base": "147cff03ba2688b5900faab82d0505c0a30779819a9e183434f362c2a40b8ad9",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57148,
+            "cached_input_tokens": 51905,
+            "output_tokens": 499
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57108,
+            "cached_input_tokens": 51878,
+            "output_tokens": 487
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 56917,
+            "cached_input_tokens": 51710,
+            "output_tokens": 546
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 57396,
+            "cached_input_tokens": 52041,
+            "output_tokens": 589
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": {
+            "input_tokens": 119820,
+            "cached_input_tokens": 116596,
+            "output_tokens": 905
+          },
+          "commands": 5,
+          "denials": 2,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 176968,
+            "cached_input_tokens": 168501,
+            "output_tokens": 1404
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-6",
+          "usage": {
+            "input_tokens": 85779,
+            "cached_input_tokens": 82681,
+            "output_tokens": 801
+          },
+          "commands": 3,
+          "denials": 1,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 142887,
+            "cached_input_tokens": 134559,
+            "output_tokens": 1288
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-7",
+          "usage": {
+            "input_tokens": 67926,
+            "cached_input_tokens": 64871,
+            "output_tokens": 606
+          },
+          "commands": 3,
+          "denials": 1,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 124843,
+            "cached_input_tokens": 116581,
+            "output_tokens": 1152
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-8",
+          "usage": {
+            "input_tokens": 69531,
+            "cached_input_tokens": 66400,
+            "output_tokens": 596
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 126927,
+            "cached_input_tokens": 118441,
+            "output_tokens": 1185
+          }
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "hidden": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "independent": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        }
+      },
+      "scope": true,
+      "tree": "fbfe2157f8a2c7c9da11b1e847c8ab01621232ee",
+      "setup_s": 0.06859837507363409,
+      "run_s": 58.088471584022045,
+      "grading_s": 20.218304415931925,
+      "total_s": 78.37537445907947,
+      "diff_sha256": "5481e1e27258851b67f9baa750caa117431db64b28c8882d17e469a7465b876a",
+      "passes": [
+        {
+          "submitted": 8,
+          "landed": 8,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 9,
+          "accept_runs": 8,
+          "accept_failures": 0,
+          "queue_s_max": 0.779,
+          "agent_s_total": 169.167,
+          "wall_s": 53.734,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-6",
+              "width": 4,
+              "from": "agent-2",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-7",
+              "width": 4,
+              "from": "agent-3",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-8",
+              "width": 4,
+              "from": "agent-4",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-5",
+              "width": 4,
+              "from": "agent-1",
+              "confirmed": true
+            }
+          ]
+        }
+      ],
+      "round": 1,
+      "estimated_usd": 0.058762600000000005
+    },
+    {
+      "groups": null,
+      "project": "orders",
+      "arm": "solo",
+      "base": "147cff03ba2688b5900faab82d0505c0a30779819a9e183434f362c2a40b8ad9",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-balance",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 110490,
+            "cached_input_tokens": 97558,
+            "output_tokens": 5109
+          },
+          "result": "accepted",
+          "commands": 5,
+          "denials": 2,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "hidden": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "independent": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        }
+      },
+      "scope": true,
+      "tree": "f4639876bb243b9ffcc14338f37ddfa83200b58f",
+      "setup_s": 0.06815954204648733,
+      "run_s": 110.67950075003318,
+      "grading_s": 19.208742291899398,
+      "total_s": 129.9564026669832,
+      "diff_sha256": "7e5d9997b93c11b672d0ccc242b2b764fac7cbc2ef8f1988a18a880d8a3ee934",
+      "round": 1,
+      "estimated_usd": 0.0266709
+    },
+    {
+      "groups": [
+        [
+          "merge",
+          "clip",
+          "ticks",
+          "longest"
+        ],
+        [
+          "counts",
+          "running",
+          "streak",
+          "totals"
+        ],
+        [
+          "gaps",
+          "covered",
+          "start",
+          "options"
+        ],
+        [
+          "maximum",
+          "excess",
+          "overload",
+          "deficit"
+        ]
+      ],
+      "project": "booking",
+      "arm": "previous",
+      "base": "55f140b3424bb04f6f78204405494798057fe161612b49708b6c363722859994",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57187,
+            "cached_input_tokens": 51920,
+            "output_tokens": 544
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57199,
+            "cached_input_tokens": 51922,
+            "output_tokens": 563
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 58296,
+            "cached_input_tokens": 52636,
+            "output_tokens": 621
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 58146,
+            "cached_input_tokens": 52574,
+            "output_tokens": 437
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "hidden": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "independent": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        }
+      },
+      "scope": true,
+      "tree": "d805a333dbc80eded075a41b97b42273a16fe345",
+      "setup_s": 0.06746116606518626,
+      "run_s": 45.08455933397636,
+      "grading_s": 10.02008475002367,
+      "total_s": 55.17210529104341,
+      "diff_sha256": "f5e5c9a89c4736cc2b983d1e92f804d295980ad903c62d98f3eea028e2428287",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.474,
+          "agent_s_total": 71.764,
+          "wall_s": 42.694,
+          "dispatch": []
+        }
+      ],
+      "round": 2,
+      "estimated_usd": 0.0278356
+    },
+    {
+      "groups": [
+        [
+          "merge",
+          "clip",
+          "ticks",
+          "longest"
+        ],
+        [
+          "counts",
+          "running",
+          "streak",
+          "totals"
+        ],
+        [
+          "gaps",
+          "covered",
+          "start",
+          "options"
+        ],
+        [
+          "maximum",
+          "excess",
+          "overload",
+          "deficit"
+        ]
+      ],
+      "project": "booking",
+      "arm": "swarm",
+      "base": "55f140b3424bb04f6f78204405494798057fe161612b49708b6c363722859994",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57233,
+            "cached_input_tokens": 51944,
+            "output_tokens": 565
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57202,
+            "cached_input_tokens": 51922,
+            "output_tokens": 552
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 69388,
+            "cached_input_tokens": 66196,
+            "output_tokens": 669
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 126621,
+            "cached_input_tokens": 118140,
+            "output_tokens": 1234
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 87168,
+            "cached_input_tokens": 83786,
+            "output_tokens": 622
+          },
+          "commands": 3,
+          "denials": 1,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 144370,
+            "cached_input_tokens": 135708,
+            "output_tokens": 1174
+          }
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "hidden": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "independent": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        }
+      },
+      "scope": true,
+      "tree": "7f9732f93984db7310c4c23143da81fa5f71b1b4",
+      "setup_s": 0.05658679094631225,
+      "run_s": 44.13958779198583,
+      "grading_s": 9.8962482920615,
+      "total_s": 54.09242295799777,
+      "diff_sha256": "55ce9cbaa09a04d82dca39a4e138a34a163c3239bd7fc8919131c6a1c6a661be",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.0,
+          "agent_s_total": 74.816,
+          "wall_s": 41.811,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 2,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 2,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 2,
+              "from": "agent-2",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-3",
+              "width": 2,
+              "from": "agent-1",
+              "confirmed": true
+            }
+          ]
+        }
+      ],
+      "round": 2,
+      "estimated_usd": 0.0284879
+    },
+    {
+      "groups": null,
+      "project": "booking",
+      "arm": "solo",
+      "base": "55f140b3424bb04f6f78204405494798057fe161612b49708b6c363722859994",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-merge",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 45998,
+            "cached_input_tokens": 39098,
+            "output_tokens": 1116
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "hidden": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "independent": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        }
+      },
+      "scope": true,
+      "tree": "14af85104c3ae22ec52e2907e22d5b74ca8d6660",
+      "setup_s": 0.06297129206359386,
+      "run_s": 29.359712832956575,
+      "grading_s": 9.90552358306013,
+      "total_s": 39.328207749989815,
+      "diff_sha256": "436b6d5e405d4be75bc369e6a8a8b50c37807e95344b89542d14075c6f37937f",
+      "round": 2,
+      "estimated_usd": 0.0087529
+    },
+    {
+      "groups": [
+        [
+          "balance",
+          "reserve",
+          "shortfall",
+          "packages"
+        ],
+        [
+          "portion",
+          "split",
+          "price",
+          "discount"
+        ],
+        [
+          "latest",
+          "compress",
+          "history",
+          "invalid"
+        ],
+        [
+          "zones",
+          "cheapest",
+          "loads",
+          "arrival"
+        ],
+        [
+          "reorder",
+          "unfilled",
+          "boxes",
+          "debt"
+        ],
+        [
+          "invoice",
+          "quote",
+          "refunds",
+          "tax"
+        ],
+        [
+          "pending",
+          "changes",
+          "violations",
+          "histogram"
+        ],
+        [
+          "freight",
+          "buckets",
+          "schedule",
+          "unused"
+        ]
+      ],
+      "project": "orders",
+      "arm": "swarm",
+      "base": "147cff03ba2688b5900faab82d0505c0a30779819a9e183434f362c2a40b8ad9",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57127,
+            "cached_input_tokens": 51892,
+            "output_tokens": 496
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57108,
+            "cached_input_tokens": 51878,
+            "output_tokens": 487
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 56917,
+            "cached_input_tokens": 51710,
+            "output_tokens": 553
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 57263,
+            "cached_input_tokens": 51973,
+            "output_tokens": 525
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": {
+            "input_tokens": 68094,
+            "cached_input_tokens": 65282,
+            "output_tokens": 597
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 125221,
+            "cached_input_tokens": 117174,
+            "output_tokens": 1093
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-6",
+          "usage": {
+            "input_tokens": 84463,
+            "cached_input_tokens": 81741,
+            "output_tokens": 568
+          },
+          "commands": 3,
+          "denials": 1,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 141571,
+            "cached_input_tokens": 133619,
+            "output_tokens": 1055
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-7",
+          "usage": {
+            "input_tokens": 85525,
+            "cached_input_tokens": 82406,
+            "output_tokens": 643
+          },
+          "commands": 3,
+          "denials": 1,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 142442,
+            "cached_input_tokens": 134116,
+            "output_tokens": 1196
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-8",
+          "usage": {
+            "input_tokens": 86218,
+            "cached_input_tokens": 83015,
+            "output_tokens": 666
+          },
+          "commands": 3,
+          "denials": 1,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 143481,
+            "cached_input_tokens": 134988,
+            "output_tokens": 1191
+          }
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "hidden": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "independent": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        }
+      },
+      "scope": true,
+      "tree": "ffba69db84f32236a4a8fb25a9c69b7ed704f6da",
+      "setup_s": 0.0644255829975009,
+      "run_s": 53.79653362499084,
+      "grading_s": 19.115118624991737,
+      "total_s": 72.97607787500601,
+      "diff_sha256": "af20a1c9764b2a30bc9b873e2b234f7e32b3fa9327db440fa4780f09f65bbcff",
+      "passes": [
+        {
+          "submitted": 8,
+          "landed": 8,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 9,
+          "accept_runs": 8,
+          "accept_failures": 0,
+          "queue_s_max": 0.461,
+          "agent_s_total": 162.456,
+          "wall_s": 49.651,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-5",
+              "width": 4,
+              "from": "agent-1",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-6",
+              "width": 4,
+              "from": "agent-2",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-8",
+              "width": 4,
+              "from": "agent-4",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-7",
+              "width": 4,
+              "from": "agent-3",
+              "confirmed": true
+            }
+          ]
+        }
+      ],
+      "round": 2,
+      "estimated_usd": 0.056008850000000006
+    },
+    {
+      "groups": null,
+      "project": "orders",
+      "arm": "solo",
+      "base": "147cff03ba2688b5900faab82d0505c0a30779819a9e183434f362c2a40b8ad9",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-balance",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 110772,
+            "cached_input_tokens": 97739,
+            "output_tokens": 5003
+          },
+          "result": "accepted",
+          "commands": 5,
+          "denials": 2,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "hidden": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "independent": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        }
+      },
+      "scope": true,
+      "tree": "b675d36ca92020119168fc03006c7284cab8b295",
+      "setup_s": 0.06299208395648748,
+      "run_s": 112.59208870795555,
+      "grading_s": 19.000519667053595,
+      "total_s": 131.6556005839957,
+      "diff_sha256": "6a53514289234669f297a4dbc6efd2507f1ad7e9edc45f0a5fe6b9a0c85b2673",
+      "round": 2,
+      "estimated_usd": 0.02641245
+    },
+    {
+      "groups": [
+        [
+          "balance",
+          "reserve",
+          "shortfall",
+          "packages"
+        ],
+        [
+          "portion",
+          "split",
+          "price",
+          "discount"
+        ],
+        [
+          "latest",
+          "compress",
+          "history",
+          "invalid"
+        ],
+        [
+          "zones",
+          "cheapest",
+          "loads",
+          "arrival"
+        ],
+        [
+          "reorder",
+          "unfilled",
+          "boxes",
+          "debt"
+        ],
+        [
+          "invoice",
+          "quote",
+          "refunds",
+          "tax"
+        ],
+        [
+          "pending",
+          "changes",
+          "violations",
+          "histogram"
+        ],
+        [
+          "freight",
+          "buckets",
+          "schedule",
+          "unused"
+        ]
+      ],
+      "project": "orders",
+      "arm": "previous",
+      "base": "147cff03ba2688b5900faab82d0505c0a30779819a9e183434f362c2a40b8ad9",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57128,
+            "cached_input_tokens": 51893,
+            "output_tokens": 493
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57103,
+            "cached_input_tokens": 51875,
+            "output_tokens": 486
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 56911,
+            "cached_input_tokens": 51707,
+            "output_tokens": 548
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 57398,
+            "cached_input_tokens": 52041,
+            "output_tokens": 587
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": {
+            "input_tokens": 57987,
+            "cached_input_tokens": 52486,
+            "output_tokens": 461
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-6",
+          "usage": {
+            "input_tokens": 57568,
+            "cached_input_tokens": 52222,
+            "output_tokens": 361
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-7",
+          "usage": {
+            "input_tokens": 57928,
+            "cached_input_tokens": 52430,
+            "output_tokens": 487
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-8",
+          "usage": {
+            "input_tokens": 58334,
+            "cached_input_tokens": 52679,
+            "output_tokens": 576
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "hidden": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "independent": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        }
+      },
+      "scope": true,
+      "tree": "e2fa74d1fb8383cd3f2c1988174945c22354a00f",
+      "setup_s": 0.07035854097921401,
+      "run_s": 47.1789162090281,
+      "grading_s": 19.841924707987346,
+      "total_s": 67.09119954099879,
+      "diff_sha256": "46281f6af8e1715a21ac0d9dda5a2390f254194c436f76faeb28ee4e425573d7",
+      "passes": [
+        {
+          "submitted": 8,
+          "landed": 8,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 9,
+          "accept_runs": 8,
+          "accept_failures": 0,
+          "queue_s_max": 1.862,
+          "agent_s_total": 140.393,
+          "wall_s": 43.075,
+          "dispatch": []
+        }
+      ],
+      "round": 2,
+      "estimated_usd": 0.054375650000000005
+    },
+    {
+      "groups": [
+        [
+          "merge",
+          "clip",
+          "ticks",
+          "longest"
+        ],
+        [
+          "counts",
+          "running",
+          "streak",
+          "totals"
+        ],
+        [
+          "gaps",
+          "covered",
+          "start",
+          "options"
+        ],
+        [
+          "maximum",
+          "excess",
+          "overload",
+          "deficit"
+        ]
+      ],
+      "project": "booking",
+      "arm": "swarm",
+      "base": "55f140b3424bb04f6f78204405494798057fe161612b49708b6c363722859994",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57234,
+            "cached_input_tokens": 51944,
+            "output_tokens": 566
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57206,
+            "cached_input_tokens": 51923,
+            "output_tokens": 531
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 68457,
+            "cached_input_tokens": 65303,
+            "output_tokens": 647
+          },
+          "commands": 3,
+          "denials": 1,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 125691,
+            "cached_input_tokens": 117247,
+            "output_tokens": 1213
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 68783,
+            "cached_input_tokens": 65794,
+            "output_tokens": 551
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 125989,
+            "cached_input_tokens": 117717,
+            "output_tokens": 1082
+          }
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "hidden": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "independent": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        }
+      },
+      "scope": true,
+      "tree": "f88457b39be5227db3fc4b4bb191ce37b48436aa",
+      "setup_s": 0.060713125043548644,
+      "run_s": 44.68592645798344,
+      "grading_s": 9.421105624991469,
+      "total_s": 54.16774525004439,
+      "diff_sha256": "4e2f9102956d7c2bbc1e29a5c9ba97ea15bd5fc36485c7075e33bece1f62f887",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 1.208,
+          "agent_s_total": 75.318,
+          "wall_s": 42.389,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 2,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 2,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 2,
+              "from": "agent-2",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-3",
+              "width": 2,
+              "from": "agent-1",
+              "confirmed": true
+            }
+          ]
+        }
+      ],
+      "round": 3,
+      "estimated_usd": 0.0269912
+    },
+    {
+      "groups": null,
+      "project": "booking",
+      "arm": "solo",
+      "base": "55f140b3424bb04f6f78204405494798057fe161612b49708b6c363722859994",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-merge",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 77516,
+            "cached_input_tokens": 70358,
+            "output_tokens": 1277
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "hidden": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "independent": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        }
+      },
+      "scope": true,
+      "tree": "155ff2f5609582b7b50ecca1587b63416095ad4c",
+      "setup_s": 0.05629395798314363,
+      "run_s": 38.81569929199759,
+      "grading_s": 9.4114317499334,
+      "total_s": 48.28342508291826,
+      "diff_sha256": "99ba2d09f94ee7c0af47e421670c34c47df69489d07a4c82765fe0bd36e0c2dc",
+      "round": 3,
+      "estimated_usd": 0.010927899999999999
+    },
+    {
+      "groups": [
+        [
+          "merge",
+          "clip",
+          "ticks",
+          "longest"
+        ],
+        [
+          "counts",
+          "running",
+          "streak",
+          "totals"
+        ],
+        [
+          "gaps",
+          "covered",
+          "start",
+          "options"
+        ],
+        [
+          "maximum",
+          "excess",
+          "overload",
+          "deficit"
+        ]
+      ],
+      "project": "booking",
+      "arm": "previous",
+      "base": "55f140b3424bb04f6f78204405494798057fe161612b49708b6c363722859994",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57190,
+            "cached_input_tokens": 51921,
+            "output_tokens": 546
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57337,
+            "cached_input_tokens": 51989,
+            "output_tokens": 634
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 58161,
+            "cached_input_tokens": 52568,
+            "output_tokens": 552
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 58693,
+            "cached_input_tokens": 52952,
+            "output_tokens": 428
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "hidden": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        },
+        "independent": {
+          "merge": true,
+          "clip": true,
+          "ticks": true,
+          "longest": true,
+          "counts": true,
+          "running": true,
+          "streak": true,
+          "totals": true,
+          "gaps": true,
+          "covered": true,
+          "start": true,
+          "options": true,
+          "maximum": true,
+          "excess": true,
+          "overload": true,
+          "deficit": true
+        }
+      },
+      "scope": true,
+      "tree": "b811357aa7342fc6d8642901f33b6dde279d1555",
+      "setup_s": 0.05701570806559175,
+      "run_s": 46.90316741692368,
+      "grading_s": 9.407389958039857,
+      "total_s": 56.36757316603325,
+      "diff_sha256": "884c69e7171cffea9c8eaf081aba610aec750c27550d4b89a46e28bfdca1fa7c",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.0,
+          "agent_s_total": 76.396,
+          "wall_s": 44.649,
+          "dispatch": []
+        }
+      ],
+      "round": 3,
+      "estimated_usd": 0.027927
+    },
+    {
+      "groups": null,
+      "project": "orders",
+      "arm": "solo",
+      "base": "147cff03ba2688b5900faab82d0505c0a30779819a9e183434f362c2a40b8ad9",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-balance",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 67886,
+            "cached_input_tokens": 58258,
+            "output_tokens": 1962
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "hidden": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "independent": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        }
+      },
+      "scope": true,
+      "tree": "9450601f98adc34e80579ab7f6ca709216a8bd5b",
+      "setup_s": 0.06260149995796382,
+      "run_s": 50.91907037503552,
+      "grading_s": 19.12391679198481,
+      "total_s": 70.10558874998242,
+      "diff_sha256": "afd90f172616c65e3d07ebfa70d758d132c7eafcec1b06390091ceb091319f53",
+      "round": 3,
+      "estimated_usd": 0.013612899999999999
+    },
+    {
+      "groups": [
+        [
+          "balance",
+          "reserve",
+          "shortfall",
+          "packages"
+        ],
+        [
+          "portion",
+          "split",
+          "price",
+          "discount"
+        ],
+        [
+          "latest",
+          "compress",
+          "history",
+          "invalid"
+        ],
+        [
+          "zones",
+          "cheapest",
+          "loads",
+          "arrival"
+        ],
+        [
+          "reorder",
+          "unfilled",
+          "boxes",
+          "debt"
+        ],
+        [
+          "invoice",
+          "quote",
+          "refunds",
+          "tax"
+        ],
+        [
+          "pending",
+          "changes",
+          "violations",
+          "histogram"
+        ],
+        [
+          "freight",
+          "buckets",
+          "schedule",
+          "unused"
+        ]
+      ],
+      "project": "orders",
+      "arm": "previous",
+      "base": "147cff03ba2688b5900faab82d0505c0a30779819a9e183434f362c2a40b8ad9",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57132,
+            "cached_input_tokens": 51896,
+            "output_tokens": 493
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57095,
+            "cached_input_tokens": 51873,
+            "output_tokens": 473
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 56905,
+            "cached_input_tokens": 51704,
+            "output_tokens": 545
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 57261,
+            "cached_input_tokens": 51973,
+            "output_tokens": 522
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": {
+            "input_tokens": 57868,
+            "cached_input_tokens": 52424,
+            "output_tokens": 405
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-6",
+          "usage": {
+            "input_tokens": 57612,
+            "cached_input_tokens": 52240,
+            "output_tokens": 397
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-7",
+          "usage": {
+            "input_tokens": 57934,
+            "cached_input_tokens": 52431,
+            "output_tokens": 490
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-8",
+          "usage": {
+            "input_tokens": 58205,
+            "cached_input_tokens": 52613,
+            "output_tokens": 528
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "hidden": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "independent": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        }
+      },
+      "scope": true,
+      "tree": "fd180962ea07d940f1da23c1a895d002d5b66d04",
+      "setup_s": 0.06305929098743945,
+      "run_s": 43.3753392919898,
+      "grading_s": 19.760320832952857,
+      "total_s": 63.19871949998196,
+      "diff_sha256": "2c79ffc4232a1cb320f3fdae25d97ffad2720a2d1ff7fff9a2cd2f7944bf30f6",
+      "passes": [
+        {
+          "submitted": 8,
+          "landed": 8,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 9,
+          "accept_runs": 8,
+          "accept_failures": 0,
+          "queue_s_max": 0.693,
+          "agent_s_total": 134.162,
+          "wall_s": 39.038,
+          "dispatch": []
+        }
+      ],
+      "round": 3,
+      "estimated_usd": 0.053845699999999996
+    },
+    {
+      "groups": [
+        [
+          "balance",
+          "reserve",
+          "shortfall",
+          "packages"
+        ],
+        [
+          "portion",
+          "split",
+          "price",
+          "discount"
+        ],
+        [
+          "latest",
+          "compress",
+          "history",
+          "invalid"
+        ],
+        [
+          "zones",
+          "cheapest",
+          "loads",
+          "arrival"
+        ],
+        [
+          "reorder",
+          "unfilled",
+          "boxes",
+          "debt"
+        ],
+        [
+          "invoice",
+          "quote",
+          "refunds",
+          "tax"
+        ],
+        [
+          "pending",
+          "changes",
+          "violations",
+          "histogram"
+        ],
+        [
+          "freight",
+          "buckets",
+          "schedule",
+          "unused"
+        ]
+      ],
+      "project": "orders",
+      "arm": "swarm",
+      "base": "147cff03ba2688b5900faab82d0505c0a30779819a9e183434f362c2a40b8ad9",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57133,
+            "cached_input_tokens": 51896,
+            "output_tokens": 496
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57112,
+            "cached_input_tokens": 51881,
+            "output_tokens": 489
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 56923,
+            "cached_input_tokens": 51715,
+            "output_tokens": 553
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 57267,
+            "cached_input_tokens": 51976,
+            "output_tokens": 527
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": {
+            "input_tokens": 85746,
+            "cached_input_tokens": 82630,
+            "output_tokens": 617
+          },
+          "commands": 3,
+          "denials": 1,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 142879,
+            "cached_input_tokens": 134526,
+            "output_tokens": 1113
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-6",
+          "usage": {
+            "input_tokens": 102727,
+            "cached_input_tokens": 99529,
+            "output_tokens": 903
+          },
+          "commands": 5,
+          "denials": 2,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 159839,
+            "cached_input_tokens": 151410,
+            "output_tokens": 1392
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-7",
+          "usage": {
+            "input_tokens": 68705,
+            "cached_input_tokens": 65651,
+            "output_tokens": 580
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 125628,
+            "cached_input_tokens": 117366,
+            "output_tokens": 1133
+          }
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-8",
+          "usage": {
+            "input_tokens": 69320,
+            "cached_input_tokens": 66171,
+            "output_tokens": 610
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "cumulative_usage": {
+            "input_tokens": 126587,
+            "cached_input_tokens": 118147,
+            "output_tokens": 1137
+          }
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "hidden": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        },
+        "independent": {
+          "balance": true,
+          "reserve": true,
+          "shortfall": true,
+          "packages": true,
+          "portion": true,
+          "split": true,
+          "price": true,
+          "discount": true,
+          "latest": true,
+          "compress": true,
+          "history": true,
+          "invalid": true,
+          "zones": true,
+          "cheapest": true,
+          "loads": true,
+          "arrival": true,
+          "reorder": true,
+          "unfilled": true,
+          "boxes": true,
+          "debt": true,
+          "invoice": true,
+          "quote": true,
+          "refunds": true,
+          "tax": true,
+          "pending": true,
+          "changes": true,
+          "violations": true,
+          "histogram": true,
+          "freight": true,
+          "buckets": true,
+          "schedule": true,
+          "unused": true
+        }
+      },
+      "scope": true,
+      "tree": "c0c8fab0fe84bedb1fe93a70e2581c7ed55eb62a",
+      "setup_s": 0.06761354091577232,
+      "run_s": 55.958505500108004,
+      "grading_s": 19.68205808394123,
+      "total_s": 75.7081771659432,
+      "diff_sha256": "f8c8bdeab37ca082ee5ab1b64745b39384889477ea888cea61e28717631760ac",
+      "passes": [
+        {
+          "submitted": 8,
+          "landed": 8,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 9,
+          "accept_runs": 8,
+          "accept_failures": 0,
+          "queue_s_max": 1.475,
+          "agent_s_total": 159.942,
+          "wall_s": 51.577,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 4,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-5",
+              "width": 4,
+              "from": "agent-1",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-6",
+              "width": 4,
+              "from": "agent-2",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-7",
+              "width": 4,
+              "from": "agent-3",
+              "confirmed": true
+            },
+            {
+              "worker": "agent-8",
+              "width": 4,
+              "from": "agent-4",
+              "confirmed": true
+            }
+          ]
+        }
+      ],
+      "round": 3,
+      "estimated_usd": 0.057139449999999994
+    }
+  ]
+}

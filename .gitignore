@@ -1,0 +1,4 @@
+/target
+plugins/antigravity/app/node_modules/
+.ruff_cache/
+.DS_Store

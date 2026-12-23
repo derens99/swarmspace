@@ -1,0 +1,77 @@
+{
+  "W5": {
+    "commit": "2a4ddd08ce6cf6eef22a1194f8818444a4755699",
+    "files": {
+      "crates/swarm-queue/src/json.rs": {
+        "insertions": [
+          [
+            18,
+            18,
+            "    /// Build a JSON object. Later pairs replace earlier values for the same key.\n    pub fn object(pairs: Vec<(String, JsonVal)>) -> JsonVal {\n        let mut object = BTreeMap::new();\n        for (key, value) in pairs {\n            object.insert(key, value);\n        }\n        Self::Obj(object)\n    }\n\n    /// Build a JSON array containing the given strings in order.\n    pub fn strings(items: &[String]) -> JsonVal {\n        Self::Arr(items.iter().cloned().map(Self::Str).collect())\n    }\n\n"
+          ]
+        ],
+        "sha256": "3bdae68da7976170687aa22466d79bf5cc32c895430d207c5a3cfa3946453ffb"
+      },
+      "crates/swarm-queue/src/toml_lite.rs": {
+        "insertions": [
+          [
+            276,
+            276,
+            "    }\n\n    /// Convert the document into a JSON object, preserving each TOML section\n    /// as a member (with dotted section names kept intact).\n    pub fn to_json(&self) -> crate::json::JsonVal {\n        use crate::json::JsonVal;\n\n        let mut pairs = Vec::new();\n        for section in &self.sections {\n            let entries = section.entries.iter().map(|(key, value)| {\n                let value = match value {\n                    TomlVal::Str(s) => JsonVal::Str(s.clone()),\n                    TomlVal::Int(n) => JsonVal::Num(*n as f64),\n                    TomlVal::Float(n) if n.is_finite() => JsonVal::Num(*n),\n                    TomlVal::Float(_) => JsonVal::Null,\n                    TomlVal::Bool(b) => JsonVal::Bool(*b),\n                    TomlVal::StrArray(items) => JsonVal::strings(items),\n                };\n                (key.clone(), value)\n            }).collect::<Vec<_>>();\n            let value = JsonVal::object(entries);\n            if section.name.is_empty() {\n                pairs.extend(match value {\n                    JsonVal::Obj(map) => map.into_iter().collect(),\n                    _ => unreachable!(),\n                });\n            } else {\n                pairs.push((section.name.clone(), value));\n            }\n        }\n        JsonVal::object(pairs)\n"
+          ]
+        ],
+        "sha256": "f2077a2d3f298a68b3d109c7757cf7665906d04a06f4d3182ba9bf85b97bcb5e"
+      }
+    }
+  },
+  "W6": {
+    "commit": "ea72d33d137f4ea742ca8e3e9350ce4e275fb907",
+    "files": {
+      "crates/swarm-queue/src/json.rs": {
+        "insertions": [
+          [
+            69,
+            69,
+            "    }\n\n    /// Follow object keys and array indices through this value.\n    pub fn at(&self, path: &[&str]) -> Option<&JsonVal> {\n        let mut value = self;\n        for segment in path {\n            value = match value {\n                Self::Obj(map) => map.get(*segment)?,\n                Self::Arr(items) => {\n                    let bytes = segment.as_bytes();\n                    if bytes.is_empty()\n                        || !bytes.iter().all(u8::is_ascii_digit)\n                        || (bytes.len() > 1 && bytes[0] == b'0')\n                    {\n                        return None;\n                    }\n                    let index = segment.parse::<usize>().ok()?;\n                    items.get(index)?\n                }\n                _ => return None,\n            };\n        }\n        Some(value)\n"
+          ]
+        ],
+        "sha256": "df67914afbf1b6341c0e0d33d350992181093517eaca5d3057b4c924cbe629c3"
+      },
+      "crates/swarm-queue/src/events.rs": {
+        "insertions": [
+          [
+            8,
+            8,
+            "\n/// Extract a scalar field from one JSON event line by its object/array path.\npub fn event_field(line: &str, path: &[&str]) -> Option<String> {\n    let value = crate::json::parse_json(line).ok()?.at(path)?;\n    match value {\n        crate::json::JsonVal::Str(text) => Some(text.clone()),\n        crate::json::JsonVal::Bool(_) | crate::json::JsonVal::Num(_) => {\n            Some(value.to_json_string())\n        }\n        _ => None,\n    }\n}\n"
+          ]
+        ],
+        "sha256": "a2a7e3054d10a56657d01b93467fef0c461fd6a24ee6dcd81fd21cd40e79bf9f"
+      }
+    }
+  },
+  "W3": {
+    "commit": "b7f6b0ebe540e43f54ed5a232fba550d50b49b0c",
+    "files": {
+      "crates/swarm-queue/src/events.rs": {
+        "insertions": [
+          [
+            274,
+            274,
+            "/// Decode the contents of a JSON string literal, without its surrounding quotes.\npub fn json_unescape(text: &str) -> Option<String> {\n    let mut chars = text.chars();\n    let mut out = String::with_capacity(text.len());\n    while let Some(ch) = chars.next() {\n        match ch {\n            '\"' => return None,\n            c if (c as u32) < 0x20 => return None,\n            '\\\\' => {\n                let escaped = chars.next()?;\n                match escaped {\n                    '\"' => out.push('\"'),\n                    '\\\\' => out.push('\\\\'),\n                    '/' => out.push('/'),\n                    'b' => out.push('\\u{0008}'),\n                    'f' => out.push('\\u{000c}'),\n                    'n' => out.push('\\n'),\n                    'r' => out.push('\\r'),\n                    't' => out.push('\\t'),\n                    'u' => {\n                        let first = parse_hex4(&mut chars)?;\n                        let scalar = if (0xd800..=0xdbff).contains(&first) {\n                            if chars.next()? != '\\\\' || chars.next()? != 'u' {\n                                return None;\n                            }\n                            let second = parse_hex4(&mut chars)?;\n                            if !(0xdc00..=0xdfff).contains(&second) {\n                                return None;\n                            }\n                            0x10000 + ((first - 0xd800) << 10) + (second - 0xdc00)\n                        } else if (0xdc00..=0xdfff).contains(&first) {\n                            return None;\n                        } else {\n                            first\n                        };\n                        out.push(char::from_u32(scalar)?);\n                    }\n                    _ => return None,\n                }\n            }\n            c => out.push(c),\n        }\n    }\n    Some(out)\n}\n\nfn parse_hex4(chars: &mut std::str::Chars<'_>) -> Option<u32> {\n    let mut value = 0;\n    for _ in 0..4 {\n        value = value * 16 + chars.next()?.to_digit(16)?;\n    }\n    Some(value)\n}\n\n"
+          ]
+        ],
+        "sha256": "189148de68452af51de510e6525b63d12c4ae9bb597a815cf250c8de0586a9ce"
+      },
+      "crates/swarm-queue/src/dag.rs": {
+        "insertions": [
+          [
+            356,
+            356,
+            "    }\n\n    /// Return a longest dependency chain, from its earliest dependency to its\n    /// final dependent. Ties are resolved by lexicographic order of indices.\n    pub fn longest_chain(&self) -> Vec<usize> {\n        let mut chains = vec![Vec::new(); self.len()];\n        for idx in 0..self.len() {\n            let mut best = Vec::new();\n            for &dep in &self.dependencies[idx] {\n                if chains[dep].len() > best.len()\n                    || (chains[dep].len() == best.len() && chains[dep] < best)\n                {\n                    best.clone_from(&chains[dep]);\n                }\n            }\n            best.push(idx);\n            chains[idx] = best;\n        }\n        chains.into_iter().max_by(|a, b| a.len().cmp(&b.len()).then_with(|| b.cmp(a))).unwrap_or_default()\n"
+          ]
+        ],
+        "sha256": "b3afb8cb9726e53f5593bc81ba80b3ca12a41b0e8aed9f6a831b50827db7575d"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "coord": {
+    "control": "let mut q = BrokerQueue::new(1);\nlet AcquireOutcome::Granted { lease_id, .. } = q.enqueue(AcquireRequest::new(BuildPriority::Repair, \"busy\")) else { panic!() };\nlet mut req = AcquireRequest::new(BuildPriority::GateFull, \"leader\");\nreq.run_id = \"run\".into();\nreq.key = Some(\"same-build\".into());\nlet AcquireOutcome::Queued { waiter_id: leader, .. } = q.enqueue(req.clone()) else { panic!() };\nassert_eq!(q.release(lease_id, None, false).1, vec![leader]);\nreq.worker = \"duplicate\".into();\nlet AcquireOutcome::Coalesced { waiter_id: follower, .. } = q.enqueue(req) else { panic!() };\nlet WaiterOutcome::Granted { lease_id, .. } = q.poll_waiter(leader) else { panic!() };\nq.release(lease_id, None, false);\nassert_eq!(q.used_capacity(), 0);\nassert!(matches!(q.poll_waiter(follower), WaiterOutcome::Shed { reason: ShedReason::Superseded, .. }));\nassert!(q.is_idle());",
+    "failure": "let mut q = BrokerQueue::new(1);\nlet AcquireOutcome::Granted { lease_id, .. } = q.enqueue(AcquireRequest::new(BuildPriority::Repair, \"busy\")) else { panic!() };\nlet mut req = AcquireRequest::new(BuildPriority::GateFull, \"leader\");\nreq.run_id = \"run\".into();\nreq.key = Some(\"same-build\".into());\nlet AcquireOutcome::Queued { waiter_id: leader, .. } = q.enqueue(req.clone()) else { panic!() };\nassert_eq!(q.release(lease_id, None, false).1, vec![leader]);\nreq.worker = \"duplicate\".into();\nlet AcquireOutcome::Coalesced { waiter_id: follower, .. } = q.enqueue(req) else { panic!() };\nq.cancel_waiter(leader);\nassert_eq!(q.used_capacity(), 0);\nassert!(matches!(q.poll_waiter(follower), WaiterOutcome::Shed { reason: ShedReason::Superseded, .. }));\nassert!(q.is_idle());",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-coord/src/broker_queue.rs"
+    ],
+    "reason": "In broker_queue.rs, drain_waiters makes the promoted lease active before its owner polls, so enqueue can already attach a same-run duplicate. If the owner disconnects in this window (broker.rs:1262–1266), cancel_waiter at broker_queue.rs:646–649 removes the lease directly. It bypasses release_with_result, which clears both follower maps and sheds followers as Superseded when no result exists. Consequently poll_waiter keeps returning WaitingCoalesced for a nonexistent lease and is_idle stays false. The existing cancellation test covers only ordinary queued successors. The control lets the owner poll and release without a result.",
+    "target": "crates/swarm-coord/src/broker_queue.rs",
+    "title": "Cancelling a promoted build can leave duplicate gates waiting forever"
+  },
+  "core": {
+    "control": "let metas = [TaskMeta::default(), TaskMeta::default(), TaskMeta::default()];\nlet paths = [\"a.md\".to_owned(), \"b.md\".to_owned(), \"c.md\".to_owned()];\nlet dag = TaskDag::from_metas_with_dependencies(&metas, &paths, 3, [(1, 0), (2, 1), (2, 0)]).unwrap();\nlet mut scheduler = DagScheduler::new(dag);\nscheduler.mark_running(0);\nscheduler.mark_landed(0);\nscheduler.mark_running(1);\nassert_eq!(scheduler.started_dependents(0), vec![1]);\nlet blocked = scheduler.mark_failed(0);\nassert!(scheduler.is_running(1));\nscheduler.mark_landed(1);\nassert!(scheduler.ready_tasks().is_empty());\nassert_eq!(blocked, vec![2]);\nassert!(scheduler.is_finished());",
+    "failure": "let metas = [TaskMeta::default(), TaskMeta::default(), TaskMeta::default()];\nlet paths = [\"a.md\".to_owned(), \"b.md\".to_owned(), \"c.md\".to_owned()];\nlet dag = TaskDag::from_metas_with_dependencies(&metas, &paths, 3, [(1, 0), (2, 1)]).unwrap();\nlet mut scheduler = DagScheduler::new(dag);\nscheduler.mark_running(0);\nscheduler.mark_landed(0);\nscheduler.mark_running(1);\nassert_eq!(scheduler.started_dependents(0), vec![1]);\nlet blocked = scheduler.mark_failed(0);\nassert!(scheduler.is_running(1));\nscheduler.mark_landed(1);\nassert!(scheduler.ready_tasks().is_empty());\nassert_eq!(blocked, vec![2]);\nassert!(scheduler.is_finished());",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-core/src/dag.rs"
+    ],
+    "reason": "crates/swarm-core/src/dag.rs:676-693 promises to block every pending task downstream. When full verification removes landed A, unland_quarantined in crates/swarm-queue/src/run/scheduler.rs:770-797 uses mark_failed to report dependency_failed. For B depending on A and C depending only on B, mark_failed queues only pending neighbors, so it stops at running B and never visits pending C. Once B lands, ready_tasks checks only C's direct dependency and releases C onto a branch missing A. The existing rollback test at dag.rs:1252 gives the running task's child a direct edge to A as well, masking the traversal gap. The control restores that redundant edge.",
+    "target": "crates/swarm-core/src/dag.rs",
+    "title": "Pending tasks can start after an upstream prerequisite is quarantined if an intermediate task was running"
+  },
+  "workspace": {
+    "control": "let row = \"Filesystem 1024-blocks Used Available Capacity Mounted on\\nvolume 100000 95500 0 100% mount\\n\";\nlet space = parse_df_pk_output(row).unwrap();\nassert_eq!((space.total_bytes, space.free_bytes), (102400000, 0));",
+    "failure": "let row = \"Filesystem 1024-blocks Used Available Capacity Mounted on\\nvolume 100000 96000 -500 101% mount\\n\";\nlet space = parse_df_pk_output(row).unwrap();\nassert_eq!((space.total_bytes, space.free_bytes), (102400000, 0));",
+    "impact": "high",
+    "kind": "rust",
+    "paths": [
+      "crates/swarm-workspace/src/disk.rs"
+    ],
+    "reason": "POSIX df -Pk permits negative Available blocks when usage eats into reserved space. disk.rs:106-149 promises POSIX parsing but parses Available as u64, rejecting -500 even though the 101% capacity parses. The conservative available-byte count promised at disk.rs:96-99 is zero in this case, with total capacity unchanged. evict_to_floor_with_probe propagates the initial probe error before any cache or idle slot cleanup (disk.rs:439-483). Consequently acquire_specific (slot.rs:579-591) fails for a new worker or gate even when reclaimable artifacts could restore the floor. The control keeps the same 95500 non-reserved blocks with usage exactly at that limit.",
+    "target": "crates/swarm-workspace/src/disk.rs",
+    "title": "Negative available blocks prevent new slots from reclaiming disk space"
+  }
+}

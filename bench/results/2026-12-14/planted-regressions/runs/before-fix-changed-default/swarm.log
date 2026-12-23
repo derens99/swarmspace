@@ -1,0 +1,8 @@
+# base	b59fbfad2c3553404431859c336794cc8ff7ddf1	test_s=0.117	status=true
+agent-1	accepted	0.069	0.056	0.000	0.113	0.179	6aa8c70ec10bec060ccd3e8990a974b94265f860	-	0.000
+agent-2	accepted	0.069	1.547	0.000	0.107	0.187	2e1e64d9888f6720627859302a18c1197c0200fe	-	0.000
+# published	refs/heads/planted	2e1e64d9888f6720627859302a18c1197c0200fe	landed=2	submitted=2	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=3	wall_s=2.486	verified_tip=2e1e64d9888f6720627859302a18c1197c0200fe	fast_tip=2e1e64d9888f6720627859302a18c1197c0200fe	reason=created new branch	agent_s_total=1.603	queue_s_max=0.000	landed_per_hour=2895.8
+Run details in $WORK/before-fix-changed-default/run
+# merged	main	2e1e64d9888f6720627859302a18c1197c0200fe	rollback=refs/swarm/pre-merge/planted	ff=true
+
+--- stderr ---

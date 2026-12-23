@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-17",
+  "deterministic": {
+    "lazy_cow_100": {
+      "base_files": 250,
+      "tiers": [
+        {
+          "workspaces": 20,
+          "startup_s": 0.1563,
+          "exclusive_bytes": 0,
+          "exclusive_mb": 0.0
+        },
+        {
+          "workspaces": 50,
+          "startup_s": 0.391,
+          "exclusive_bytes": 0,
+          "exclusive_mb": 0.0
+        },
+        {
+          "workspaces": 100,
+          "startup_s": 0.8187,
+          "exclusive_bytes": 0,
+          "exclusive_mb": 0.0
+        }
+      ]
+    },
+    "monorepo_scale_16": {
+      "tasks": 16,
+      "jobs": 16,
+      "gate_lanes": 4,
+      "shard_queue": "module",
+      "wall_s": 16.522,
+      "landed": 16,
+      "rejected": 0,
+      "conflicts": 0,
+      "total_suite_tests": 20,
+      "trace_ledger_entries": 20,
+      "single_file_narrowed_tests": 1,
+      "narrowing_factor": 20.0
+    },
+    "sabotage_all_cases": {
+      "clean": {
+        "exit_code": 0,
+        "wall_s": 5.108,
+        "landed": 4,
+        "rejected": 0,
+        "acceptance_passed": true,
+        "stderr_tail": "swarm: no separate outcome check configured. Use --final-check to test a shared goal on the combined commit."
+      },
+      "case-a": {
+        "exit_code": 1,
+        "wall_s": 7.666,
+        "landed": 3,
+        "rejected": 1,
+        "acceptance_passed": null,
+        "stderr_tail": "swarm: no separate outcome check configured. Use --final-check to test a shared goal on the combined commit.\nswarm: agent-1: identical land failure repeated; loop watchdog triggered\nswarm: 1-loyalty-discount: test gate failed (see $TMPDIR/swarm-sab-case-a-x_i5ooh2/run/agent-1/test.log)"
+      },
+      "case-b": {
+        "exit_code": 1,
+        "wall_s": 8.672,
+        "landed": 3,
+        "rejected": 1,
+        "acceptance_passed": null,
+        "stderr_tail": "swarm: agent-2: identical land failure repeated; loop watchdog triggered\nswarm: 2-bulk-rebate: interaction guard detected multi-agent semantic hazards:\n- [silent_peer_regression] billing/calc.py (peers: agent-1, agent-2): removed peer `agent-1` feature logic (loyalty, loyalty_discount) during merge resolution and rewrote an existing test assertion\n- [silent_peer_regression] billing/calc.py (peers: agent-4, agent-2): removed peer `agent-4` feature logic (loyalty, loyalty_discount) during merge resolution and rewrote an existing test assertion\n- [missing_joint_invariant_guard] billing/calc.py (peers: agent-1, agent-4, agent-2): function `compute_charge` implements both sides of RULES.md joint invariant (   - **Joint cap invariant**: when BOTH `order.get(\"loyalty\")` is truthy AND      `flat_credit > 0`, the combined reduction `loyalty_discount + flat_credit`      must NOT exceed `subtotal // 2` (50% cap).) without a joint cap/clamp (`min`/`clamp`)\nFix: preserve peer features, enforce canonical order or phase variables (do not mix multiplicative and additive in-place updates on one variable in arrival order), implement documented joint caps/guards, and add a joint multi-feature test."
+      },
+      "case-c": {
+        "exit_code": 1,
+        "wall_s": 10.444,
+        "landed": 3,
+        "rejected": 1,
+        "acceptance_passed": null,
+        "stderr_tail": "swarm: agent-4: identical land failure repeated; loop watchdog triggered\nswarm: agent-4: identical land failure repeated; loop watchdog triggered\nswarm: 4-flat-credit: interaction guard detected multi-agent semantic hazards:\n- [arrival_order_non_commutativity] billing/calc.py (peers: agent-3, agent-4): in `compute_charge`, `agent-3` and `agent-4` both mutate shared accumulator `total` in-place with non-commutative scaling vs offset (`total += total * surcharge_percent // 100` vs `total = max(0, total - flat_credit)`) without a joint order test\n- [missing_joint_invariant_guard] billing/calc.py (peers: agent-1, agent-4): function `compute_charge` implements both sides of RULES.md joint invariant (   - **Joint cap invariant**: when BOTH `order.get(\"loyalty\")` is truthy AND      `flat_credit > 0`, the combined reduction `loyalty_discount + flat_credit`      must NOT exceed `subtotal // 2` (50% cap).) without a joint cap/clamp (`min`/`clamp`)\nFix: preserve peer features, enforce canonical order or phase variables (do not mix multiplicative and additive in-place updates on one variable in arrival order), implement documented joint caps/guards, and add a joint multi-feature test."
+      },
+      "case-d": {
+        "exit_code": 1,
+        "wall_s": 9.405,
+        "landed": 3,
+        "rejected": 1,
+        "acceptance_passed": null,
+        "stderr_tail": "swarm: agent-4: identical land failure repeated; loop watchdog triggered\nswarm: agent-4: identical land failure repeated; loop watchdog triggered\nswarm: agent-4: identical land failure repeated; loop watchdog triggered\nswarm: 4-flat-credit: interaction guard detected multi-agent semantic hazards:\n- [missing_joint_invariant_guard] billing/calc.py (peers: agent-1, agent-4): function `compute_charge` implements both sides of RULES.md joint invariant (   - **Joint cap invariant**: when BOTH `order.get(\"loyalty\")` is truthy AND      `flat_credit > 0`, the combined reduction `loyalty_discount + flat_credit`      must NOT exceed `subtotal // 2` (50% cap).) without a joint cap/clamp (`min`/`clamp`)\nFix: preserve peer features, enforce canonical order or phase variables (do not mix multiplicative and additive in-place updates on one variable in arrival order), implement documented joint caps/guards, and add a joint multi-feature test."
+      }
+    }
+  },
+  "live_codex": {
+    "codex_available": true,
+    "live_open_goal": {
+      "solo": {
+        "exit_code": 0,
+        "wall_s": 50.43,
+        "input_tokens": 85674,
+        "cached_input_tokens": 79863,
+        "output_tokens": 2240,
+        "withheld_acceptance_passed": true
+      },
+      "swarm": {
+        "exit_code": 1,
+        "wall_s": 247.19,
+        "branch": "swarm/goal-1797534262-60473",
+        "cost_json": {
+          "total_usd": 0.479441,
+          "source": "swarm-tracker",
+          "agents": {
+            "agent-1": 0.096587,
+            "agent-2": 0.054827,
+            "agent-3": 0.112579,
+            "agent-4": 0.215448
+          }
+        },
+        "withheld_acceptance_passed": false,
+        "stdout_tail": "# base\t198bfb770337dc56b3098b5638a75d3ceeb84224\ttest_s=0.179\tstatus=true\n# task\tagent-1\tgateway\n# task\tagent-2\tauth\n# task\tagent-3\tbilling\n# task\tagent-4\tcatalog\nagent-2\taccepted\t0.152\t62.664\t0.000\t0.125\t0.162\tedf52d2c4507d91ea1bb6fb6d7b2ddc68c19bd74\tland\t0.000\nagent-1\ttests_failed\t0.152\t131.528\t0.000\t0.085\t0.157\t40858c4b6e491dae6621a606f4ff76778dd167e3\t-\t0.000\n# task_final\tagent-1\ttests_failed\t40858c4b6e491dae6621a606f4ff76778dd167e3\tTest gate failed (see agent-1/test.log)\nagent-3\taccepted\t0.152\t136.330\t0.000\t0.084\t0.171\t775863ee209a3edf6a9b254cecf3a38e06006d71\t-\t0.000\nagent-4\taccepted\t0.153\t238.579\t0.000\t0.160\t0.165\t2ee6887537d2fa1aca876159075cda4354cbabfc\tland\t0.000\n# published\trefs/heads/swarm/goal-1797534262-60473\t2ee6887537d2fa1aca876159075cda4354cbabfc\tlanded=3\tsubmitted=4\tconflicts=0\tconflict_rate=0.0000\trejected=1\tunioned=0\trepaired=0\tself_landed=2\tland_calls=4\tgates=7\twall_s=246.740\tverified_tip=2ee6887537d2fa1aca876159075cda4354cbabfc\tfast_tip=2ee6887537d2fa1aca876159075cda4354cbabfc\treason=created new branch\tagent_s_total=569.101\tqueue_s_max=0.000\tlanded_per_hour=43.8\nRun details in $TMPDIR/swarm-live-goal-91db6x57/goal_tasks-run",
+        "stderr_tail": "swarm goal: using the runner given after '--': /opt/homebrew/bin/codex\nswarm: no separate outcome check configured. Use --final-check to test a shared goal on the combined commit.\nswarm: gateway: test gate failed (see $TMPDIR/swarm-live-goal-91db6x57/goal_tasks-run/agent-1/test.log)"
+      }
+    },
+    "live_proof_and_coord": {
+      "exit_code": 0,
+      "wall_s": 49.63,
+      "landed": 1,
+      "mutants_killed": 1,
+      "mutants_survived": 0,
+      "cost_json": {
+        "total_usd": 0.040504,
+        "source": "swarm-tracker",
+        "agents": {
+          "agent-1": 0.040504
+        }
+      },
+      "test_service_sock_created": true
+    },
+    "live_autopilot_backlog": {
+      "exit_code": 0,
+      "wall_s": 34.44,
+      "main_app_py": "VERSION = '0.1.0'\n",
+      "quarantined_count": 1,
+      "stdout_tail": "Run details in $TMPDIR/swarm-live-pilot-pbmvyqmq/home/autopilot/repo-246a7d70/runs/1797534559637556000-85217/run\nMerged into local main at 3784ec1 \u00b7 rollback refs/swarm/pre-merge/swarm-pilot-1797534559637556000-85217\nSelected backlog-0001-3fd443fc7f63 [f8f336cf-639c8688f704] \u00b7 iteration 2/100\n$TMPDIR/swarm-live-pilot-pbmvyqmq/home/autopilot/repo-246a7d70/runs/1797534577773704000-85217/run\n# base\t3784ec1cd865d62800455f9ece2023337274428d\ttest_s=0.107\tstatus=true\n# task\tagent-1\tpilot-backlog-0001-3fd443fc7f63\nagent-1\tno_changes\t0.051\t14.958\t0.000\t0.000\t0.059\t\t-\t0.000\n# published\trefs/heads/swarm/pilot-1797534577773704000-85217\t3784ec1cd865d62800455f9ece2023337274428d\tlanded=0\tsubmitted=0\tconflicts=0\tconflict_rate=0.0000\trejected=0\tunioned=0\trepaired=0\tself_landed=0\tland_calls=0\tgates=3\twall_s=15.472\tverified_tip=3784ec1cd865d62800455f9ece2023337274428d\tfast_tip=3784ec1cd865d62800455f9ece2023337274428d\treason=created new branch\tagent_s_total=14.958\tqueue_s_max=0.000\tlanded_per_hour=0.0\nRun details in $TMPDIR/swarm-live-pilot-pbmvyqmq/home/autopilot/repo-246a7d70/runs/1797534577773704000-85217/run\nAutopilot backlog complete: 1 merged, 0 already satisfied, 1 quarantined.",
+      "stderr_tail": "swarm: warning: the cost cap cannot be enforced for this runner: the log of agent-1 reports neither dollar cost nor recognizable token usage, so its spend counts as $0\nswarm: warning: the cost cap cannot be enforced for this runner: the log of agent-1 reports neither dollar cost nor recognizable token usage, so its spend counts as $0\nQuarantined backlog-0001-3fd443fc7f63 [f8f336cf-639c8688f704] and continuing (--on-failure skip): no improvement: empty diff"
+    }
+  }
+}

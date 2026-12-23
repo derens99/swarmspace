@@ -1,0 +1,2 @@
+pair,arm,seconds,units,input,cached,output,calls,scope,claimed,passed,base,tip,roles,review,review_units,review_seconds,accepted,gate,example,hidden,variant,binary
+W3,one,28.18,361016,89270,62276,576,2,True,True,False,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,997e71cb2c6b54ed87c11f7a8fea1c3d96363a07,designer reviewer,pass,361016,21.23,False,True,True,False,prior W3,aa695ea0cc5e6e3dce5d68ca4190e91639858fe5715bbb06e1e356717a0ce9bf

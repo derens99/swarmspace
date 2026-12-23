@@ -1,0 +1,320 @@
+{
+  "755f56c": {
+    "invoices": [
+      {
+        "mode": "messages",
+        "rep": 1,
+        "elapsed_s": 2.273,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": true,
+          "total_link": true,
+          "mixed": true,
+          "refund": true,
+          "large": true,
+          "empty": true
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "off",
+        "rep": 1,
+        "elapsed_s": 1.966,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": false,
+          "total_link": false,
+          "mixed": false,
+          "refund": false,
+          "large": false,
+          "empty": false
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "messages",
+        "rep": 2,
+        "elapsed_s": 2.239,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": true,
+          "total_link": true,
+          "mixed": true,
+          "refund": true,
+          "large": true,
+          "empty": true
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "off",
+        "rep": 2,
+        "elapsed_s": 2.232,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": false,
+          "total_link": false,
+          "mixed": false,
+          "refund": false,
+          "large": false,
+          "empty": false
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "messages",
+        "rep": 3,
+        "elapsed_s": 2.245,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": true,
+          "total_link": true,
+          "mixed": true,
+          "refund": true,
+          "large": true,
+          "empty": true
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "off",
+        "rep": 3,
+        "elapsed_s": 1.986,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": false,
+          "total_link": false,
+          "mixed": false,
+          "refund": false,
+          "large": false,
+          "empty": false
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      }
+    ],
+    "scheduling": [
+      {
+        "iteration": 0,
+        "seconds": 6.119,
+        "order": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      },
+      {
+        "iteration": 1,
+        "seconds": 6.044,
+        "order": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      },
+      {
+        "iteration": 2,
+        "seconds": 6.246,
+        "order": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      }
+    ]
+  },
+  "d998dbb": {
+    "invoices": [
+      {
+        "mode": "messages",
+        "rep": 1,
+        "elapsed_s": 2.3,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": true,
+          "total_link": true,
+          "mixed": true,
+          "refund": true,
+          "large": true,
+          "empty": true
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "off",
+        "rep": 1,
+        "elapsed_s": 2.256,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": false,
+          "total_link": false,
+          "mixed": false,
+          "refund": false,
+          "large": false,
+          "empty": false
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "messages",
+        "rep": 2,
+        "elapsed_s": 2.292,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": true,
+          "total_link": true,
+          "mixed": true,
+          "refund": true,
+          "large": true,
+          "empty": true
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "off",
+        "rep": 2,
+        "elapsed_s": 2.269,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": false,
+          "total_link": false,
+          "mixed": false,
+          "refund": false,
+          "large": false,
+          "empty": false
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "messages",
+        "rep": 3,
+        "elapsed_s": 2.514,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": true,
+          "total_link": true,
+          "mixed": true,
+          "refund": true,
+          "large": true,
+          "empty": true
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      },
+      {
+        "mode": "off",
+        "rep": 3,
+        "elapsed_s": 2.255,
+        "checks": {
+          "producer_contract": true,
+          "reducer_contract": true,
+          "line_link": false,
+          "total_link": false,
+          "mixed": false,
+          "refund": false,
+          "large": false,
+          "empty": false
+        },
+        "landed": 3,
+        "gates": 4,
+        "passed": true
+      }
+    ],
+    "scheduling": [
+      {
+        "iteration": 0,
+        "seconds": 5.749,
+        "order": [
+          [
+            "a"
+          ],
+          [
+            "b"
+          ],
+          [
+            "c"
+          ]
+        ]
+      },
+      {
+        "iteration": 1,
+        "seconds": 4.724,
+        "order": [
+          [
+            "c"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a"
+          ]
+        ]
+      },
+      {
+        "iteration": 2,
+        "seconds": 4.71,
+        "order": [
+          [
+            "c"
+          ],
+          [
+            "b"
+          ],
+          [
+            "a"
+          ]
+        ]
+      }
+    ]
+  }
+}

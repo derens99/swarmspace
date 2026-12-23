@@ -1,0 +1,16 @@
+pair,arm,seconds,units,input,cached,output,calls,scope,claimed,passed,base,tip,roles,review,review_units,review_seconds,accepted,gate,example,hidden
+W2,team,46.81,621966,150576,107616,1695,4,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,22b532d3aca9f2539c4e6f69c5c597d62ff7b382,worker worker designer reviewer,pass,291751,15.81,True,True,True,True
+W2,solo,23.01,197176,67514,57946,871,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,7a593e2f60eb4df04b3a5cd2f2031208c312b391,solo,,0,0,True,True,True,True
+W4,team,35.24,314736,124063,107516,835,2,True,False,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,e0babcbc7e1d587d76a8322742391eac83553233,worker designer,invalid,64694,2.78,False,True,True,True
+W4,solo,26.95,279408,129704,118098,905,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,5177d638497da31dc37da4993a96141773aecd04,solo,,0,0,True,True,True,True
+W5,solo,21.92,232694,91873,80504,770,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,2d126ebed920d6ee29c4e7f9d8f3ee32accc0ccf,solo,,0,0,True,True,True,True
+W5,team,46.23,623405,126874,80265,1541,3,True,False,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,e72393613300d94b67deac10c33580b99fc41398,worker designer reviewer,invalid,308225,18.72,False,True,True,True
+W3,solo,29.36,293637,116753,103477,1148,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,00b9c0bc4632032c0e5db973de25999f5d242519,solo,,0,0,True,True,True,True
+W3,team,49.51,774682,234093,185922,2141,4,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,632e91b3f640826807ac84c55ebbd3a370182775,worker worker designer reviewer,pass,378271,20.59,True,True,True,True
+W6,solo,31.06,383327,157966,138037,920,2,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,6c1d73cd1329bf77c5df75962c6f3d3ef5094f25,solo correction,,0,0,True,True,True,True
+W6,team,61.08,597291,190472,154581,1676,4,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,af535b3d32b7ad9e12f58178c621403b79d16398,worker worker designer reviewer,pass,217820,19.59,True,True,True,True
+W1,team,45.4,652740,168879,125250,1824,4,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,08cafb9c4b92f8f19deed953b7235c3f9fe41905,worker worker designer reviewer,pass,291017,15.34,True,True,True,True
+W1,solo,26.03,220166,70217,59656,1098,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,759990a3be94ed9425a623af48b1b366e1298a2d,solo,,0,0,True,True,True,True
+R1,solo,61.15,340903,125990,110583,1525,1,True,True,False,1b4377d35e9beaa5d609db075db4f6c59172f5f2,9d560cf04a7ec3d2c1b735261258553e58ef3299,solo,,0,0,False,True,True,False
+R1,team,78.24,513898,150180,119028,1667,2,True,False,False,1b4377d35e9beaa5d609db075db4f6c59172f5f2,c366027fa305ab49136afa0d432b82be45487241,worker designer,invalid,65554,4.02,False,True,True,False
+R1,manual,65.8,521474,173698,146384,2039,3,True,False,False,1b4377d35e9beaa5d609db075db4f6c59172f5f2,07cbcbe96f16a6ae8ed2cd7cb332fbdb7b4524b5,worker worker designer,invalid,65554,2.88,False,True,True,False

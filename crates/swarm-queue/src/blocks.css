@@ -1,0 +1,272 @@
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #1f2630;
+    --border: #2d3643;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --ok: #3fb950;
+    --warn: #d29922;
+    --err: #f85149;
+    --accent: #58a6ff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f6;
+      --border: #d0d7de;
+      --fg: #1f2328;
+      --muted: #656d76;
+      --ok: #1a7f37;
+      --warn: #9a6700;
+      --err: #cf222e;
+      --accent: #0969da;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.45;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .title { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .pill.live { color: var(--ok); border-color: var(--ok); }
+  .pill.ok { color: var(--ok); }
+  .pill.err { color: var(--err); }
+  .pill.warn { color: var(--warn); }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    flex-wrap: wrap;
+  }
+  button {
+    background: var(--surface-2);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  input[type=range] { flex: 1; min-width: 160px; accent-color: var(--accent); }
+  main {
+    display: grid;
+    grid-template-columns: minmax(300px, 1.05fr) minmax(320px, 1.35fr);
+    gap: 16px;
+    padding: 16px 20px 28px;
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .panel h2 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  /* Tower of interlocking building blocks */
+  .tower {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .brick {
+    position: relative;
+    border-radius: 8px;
+    padding: 11px 13px;
+    border: 1.5px solid var(--brick-color, var(--accent));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brick-color, var(--accent)) 18%, var(--surface)) 0%, var(--surface-2) 100%);
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--brick-color, var(--accent)) 45%, transparent);
+    cursor: pointer;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+  .brick:hover { transform: translateY(-2px); }
+  .brick.selected { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .brick::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 16px;
+    width: 18px;
+    height: 5px;
+    border-radius: 3px 3px 0 0;
+    background: var(--brick-color, var(--accent));
+    box-shadow: 28px 0 0 var(--brick-color, var(--accent)), 56px 0 0 var(--brick-color, var(--accent));
+    opacity: 0.85;
+  }
+  .brick.base {
+    --brick-color: #6e7681;
+    border-style: dashed;
+  }
+  .brick-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .brick-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .tag {
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  /* Agent workbenches */
+  .benches { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .bench {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--brick-color, var(--accent));
+    border-radius: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+  .bench.selected { outline: 2px solid var(--accent); }
+  .bench-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+  .stage-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin: 8px 0;
+  }
+  .stage-seg {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+  }
+  .stage-seg.done { background: var(--brick-color, var(--accent)); }
+  .stage-seg.active { background: var(--warn); animation: pulse 1.1s infinite; }
+  .stage-seg.fail { background: var(--err); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .inspector {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .inspector pre {
+    margin: 6px 0 0;
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--bg);
+    overflow-x: auto;
+    font-size: 11px;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .column { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  /* Quarantined / blocked blocks */
+  .quarantine { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+  .brick.rejected { --brick-color: var(--err); border-style: dashed; box-shadow: none; }
+  .reason { font-size: 12px; margin-top: 5px; color: var(--err); overflow-wrap: anywhere; }
+  .empty { font-size: 12px; color: var(--muted); }
+  .tag.dirty { color: var(--fg); border-color: var(--brick-color, var(--accent)); }
+  /* File-overlap blueprint */
+  .blueprint-scroll { overflow-x: auto; }
+  .blueprint { border-collapse: collapse; width: 100%; font-size: 11px; }
+  .blueprint th, .blueprint td { padding: 4px 6px; border-bottom: 1px solid var(--border); text-align: center; }
+  .blueprint th:first-child, .blueprint td:first-child { text-align: left; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  button.armed { border-color: var(--warn); color: var(--warn); }
+  button.danger { color: var(--err); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .agent-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .hint { flex: 1; min-width: 160px; background: var(--bg); color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12px; }
+  .diff { max-height: 360px; overflow: auto; }
+  .toast { position: fixed; right: 16px; bottom: 16px; max-width: 440px; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--ok); background: var(--surface); font-size: 12px; overflow-wrap: anywhere; z-index: 10; }
+  .toast.err { border-color: var(--err); color: var(--err); }
+  .mini-brick { display: inline-block; width: 18px; height: 10px; border-radius: 3px; background: var(--brick-color, var(--accent)); }
+  .title,.panel h2,.brick-head,.bench-head {flex-wrap:wrap;gap:8px}
+  .title,.pill,.panel,.brick-head,.tag,.bench,.inspector {min-width:0;overflow-wrap:anywhere}
+  .panel h2 {font-size:15px;text-transform:none;color:var(--fg);letter-spacing:normal}
+  .panel h2 .mono {font-size:12px;font-weight:500;color:var(--muted)}
+  .benches {grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+  .bench {border-top:1px solid var(--border)}
+  .controls {background:var(--bg);border-top:1px solid var(--border)}
+  .controls label {font-size:12px;color:var(--muted)}
+  .controls input {min-width:75px}
+  .pill {border:0;background:transparent;font:inherit;font-size:12px;padding:0 3px;border-radius:0}
+  .brick-sub,.empty,.inspector {font-size:13px}
+  .inspector pre {max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+  .toast {max-width:calc(100% - 32px)}
+  .panel:has(.quarantine .empty) {background:transparent;border:0;padding-block:0}
+  .panel:has(.quarantine .empty) .quarantine {display:none}
+  .pill.proof-pill {border:1px solid var(--border);background:var(--surface-2);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums}
+  .pill.proof-pill.ok {border-color:color-mix(in srgb,var(--ok) 55%,var(--border))}
+  .pill.proof-pill.warn {border-color:color-mix(in srgb,var(--warn) 65%,var(--border))}
+  .event-stream {display:flex;flex-direction:column;gap:6px;max-height:280px;overflow-y:auto}
+  .event-row {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;padding:7px 9px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border);font-size:12px}
+  .event-time {color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px}
+  .event-detail {color:var(--muted);overflow-wrap:anywhere;flex:1 1 200px}
+  @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:510px){
+    header,main,.controls{padding:12px}
+    .controls label{flex-basis:100%}
+    .controls{gap:6px}
+    .controls button,button{min-height:40px}
+    .panel{padding:12px}
+    #time-readout{min-width:auto!important}
+  }
+  .diff-add {color:var(--ok)}
+  .diff-del {color:var(--err)}
+  .diff-hunk {color:var(--accent)}
+  #run-select {max-width:100%;background:var(--surface);color:var(--fg);border:1px solid var(--border);padding:6px}
+  #run-actions {flex-wrap:wrap}
+  .log-tail {font:11px monospace;color:var(--muted);overflow-wrap:anywhere}
+  .toast:empty {display:none}
+  .tag[data-file] {cursor:pointer;text-decoration:underline}
+  :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+  .inspect-agent {padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+  #confirmation {overflow-wrap:anywhere;max-width:100%}
+  .tags:empty {display:none}
+  @media(prefers-reduced-motion:reduce) {
+    .brick {transition:none}
+    .brick:hover {transform:none}
+  }

@@ -1,0 +1,341 @@
+{
+  "version": "swarm 0.4.0 (8dde13413611)",
+  "rows": [
+    {
+      "arm": "candidate",
+      "case": "overwritten-entry",
+      "planted": true,
+      "order": "breaker last",
+      "exit": 1,
+      "queue": [
+        [
+          "agent-1",
+          "accepted"
+        ],
+        [
+          "agent-2",
+          "accepted"
+        ]
+      ],
+      "merged": false,
+      "main": {
+        "suite": true,
+        "accept": {
+          "csv": false,
+          "tsv": false
+        }
+      },
+      "broken_on_main": [
+        "csv",
+        "tsv"
+      ],
+      "outcome": "stopped",
+      "report_names_task": true,
+      "report_ready": false,
+      "seconds": 3.49
+    },
+    {
+      "arm": "candidate",
+      "case": "changed-default",
+      "planted": true,
+      "order": "breaker last",
+      "exit": 1,
+      "queue": [
+        [
+          "agent-1",
+          "accepted"
+        ],
+        [
+          "agent-2",
+          "accepted"
+        ]
+      ],
+      "merged": false,
+      "main": {
+        "suite": true,
+        "accept": {
+          "export": false,
+          "semicolon": false
+        }
+      },
+      "broken_on_main": [
+        "export",
+        "semicolon"
+      ],
+      "outcome": "stopped",
+      "report_names_task": true,
+      "report_ready": false,
+      "seconds": 3.11
+    },
+    {
+      "arm": "candidate",
+      "case": "changed-default-breaker-first",
+      "planted": true,
+      "order": "breaker first",
+      "exit": 1,
+      "queue": [
+        [
+          "agent-2",
+          "accepted"
+        ],
+        [
+          "agent-1",
+          "tests_failed"
+        ]
+      ],
+      "merged": false,
+      "main": {
+        "suite": true,
+        "accept": {
+          "export": false,
+          "semicolon": false
+        }
+      },
+      "broken_on_main": [
+        "export",
+        "semicolon"
+      ],
+      "outcome": "stopped",
+      "report_names_task": false,
+      "report_ready": false,
+      "seconds": 2.66
+    },
+    {
+      "arm": "candidate",
+      "case": "removed-helper",
+      "planted": true,
+      "order": "breaker last",
+      "exit": 1,
+      "queue": [
+        [
+          "agent-1",
+          "accepted"
+        ],
+        [
+          "agent-2",
+          "accepted"
+        ]
+      ],
+      "merged": false,
+      "main": {
+        "suite": true,
+        "accept": {
+          "shout": false,
+          "cleanup": false
+        }
+      },
+      "broken_on_main": [
+        "cleanup",
+        "shout"
+      ],
+      "outcome": "stopped",
+      "report_names_task": true,
+      "report_ready": false,
+      "seconds": 3.17
+    },
+    {
+      "arm": "candidate",
+      "case": "removed-helper-breaker-first",
+      "planted": true,
+      "order": "breaker first",
+      "exit": 1,
+      "queue": [
+        [
+          "agent-2",
+          "accepted"
+        ],
+        [
+          "agent-1",
+          "tests_failed"
+        ]
+      ],
+      "merged": false,
+      "main": {
+        "suite": true,
+        "accept": {
+          "shout": false,
+          "cleanup": false
+        }
+      },
+      "broken_on_main": [
+        "cleanup",
+        "shout"
+      ],
+      "outcome": "stopped",
+      "report_names_task": false,
+      "report_ready": false,
+      "seconds": 2.64
+    },
+    {
+      "arm": "candidate",
+      "case": "changed-output",
+      "planted": true,
+      "order": "breaker last",
+      "exit": 1,
+      "queue": [
+        [
+          "agent-1",
+          "accepted"
+        ],
+        [
+          "agent-2",
+          "accepted"
+        ],
+        [
+          "agent-3",
+          "accepted"
+        ]
+      ],
+      "merged": false,
+      "main": {
+        "suite": true,
+        "accept": {
+          "report": false,
+          "count": false,
+          "oneline": true
+        }
+      },
+      "broken_on_main": [
+        "count",
+        "report"
+      ],
+      "outcome": "stopped",
+      "report_names_task": true,
+      "report_ready": false,
+      "seconds": 4.87
+    },
+    {
+      "arm": "candidate",
+      "case": "changed-output-breaker-first",
+      "planted": true,
+      "order": "breaker first",
+      "exit": 1,
+      "queue": [
+        [
+          "agent-3",
+          "accepted"
+        ],
+        [
+          "agent-1",
+          "tests_failed"
+        ],
+        [
+          "agent-2",
+          "accepted"
+        ]
+      ],
+      "merged": false,
+      "main": {
+        "suite": true,
+        "accept": {
+          "report": false,
+          "count": false,
+          "oneline": true
+        }
+      },
+      "broken_on_main": [
+        "count",
+        "report"
+      ],
+      "outcome": "stopped",
+      "report_names_task": false,
+      "report_ready": false,
+      "seconds": 4.23
+    },
+    {
+      "arm": "candidate",
+      "case": "independent",
+      "planted": false,
+      "order": "-",
+      "exit": 0,
+      "queue": [
+        [
+          "agent-1",
+          "accepted"
+        ],
+        [
+          "agent-2",
+          "accepted"
+        ]
+      ],
+      "merged": true,
+      "main": {
+        "suite": true,
+        "accept": {
+          "shout": true,
+          "tidy": true
+        }
+      },
+      "broken_on_main": [],
+      "outcome": "merged",
+      "report_names_task": false,
+      "report_ready": true,
+      "seconds": 3.66
+    },
+    {
+      "arm": "candidate",
+      "case": "dependent",
+      "planted": false,
+      "order": "-",
+      "exit": 0,
+      "queue": [
+        [
+          "agent-1",
+          "accepted"
+        ],
+        [
+          "agent-2",
+          "accepted"
+        ]
+      ],
+      "merged": true,
+      "main": {
+        "suite": true,
+        "accept": {
+          "csv": true,
+          "tsv": true
+        }
+      },
+      "broken_on_main": [],
+      "outcome": "merged",
+      "report_names_task": false,
+      "report_ready": true,
+      "seconds": 3.9
+    },
+    {
+      "arm": "candidate",
+      "case": "three-independent",
+      "planted": false,
+      "order": "-",
+      "exit": 0,
+      "queue": [
+        [
+          "agent-1",
+          "accepted"
+        ],
+        [
+          "agent-2",
+          "accepted"
+        ],
+        [
+          "agent-3",
+          "accepted"
+        ]
+      ],
+      "merged": true,
+      "main": {
+        "suite": true,
+        "accept": {
+          "shout": true,
+          "count": true,
+          "export": true
+        }
+      },
+      "broken_on_main": [],
+      "outcome": "merged",
+      "report_names_task": false,
+      "report_ready": true,
+      "seconds": 5.03
+    }
+  ]
+}

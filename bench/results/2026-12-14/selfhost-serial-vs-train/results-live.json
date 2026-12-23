@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "logical_cpus": 10,
+    "swarm": "swarm 0.2.0",
+    "swarm_sha256": "df550e5535259e1618deca04022b66a00a4f0096ac20b73b474da4ec56c8193b",
+    "source_head": "a55cbcece3858695a73d2e9b438d3c60d57f1cc5",
+    "base": "db63b9e1eeab88959578a018865673d01bab8124",
+    "bases": {
+      "train": "eb61cb106ebddc55ec7fbb44d57ea9e4bd14b26c",
+      "serial": "a48c63477f3caaf0daedafed03213fb77f7ddc0b"
+    },
+    "workers": "live",
+    "jobs": 4,
+    "gate": "cargo fmt --all --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked --all",
+    "common_flags": [
+      "--union=append-only",
+      "--warm-workers",
+      "--no-broker",
+      "--timeout",
+      "2400"
+    ],
+    "arms": {
+      "train": [
+        "--train",
+        "--max-train-size",
+        "4"
+      ],
+      "serial": []
+    },
+    "model": "haiku@medium",
+    "replay_scale": null,
+    "tasks": [
+      "test-linux-platform-option",
+      "broker-tests-ignore-ambient-lease",
+      "viz-http-resume-route",
+      "plan-flags-tasks-without-accept",
+      "gate-sandbox-wrapper-script",
+      "self-hosting-guide",
+      "self-host-disk-preflight",
+      "calibrate-disk-floor-option",
+      "process-table-without-ps-on-macos"
+    ]
+  },
+  "trials": [
+    {
+      "workers": "live",
+      "arm": "train",
+      "code": 0,
+      "requested": 9,
+      "landed": 9,
+      "verified": 9,
+      "verified_by_task": {
+        "test-linux-platform-option": true,
+        "broker-tests-ignore-ambient-lease": true,
+        "viz-http-resume-route": true,
+        "plan-flags-tasks-without-accept": true,
+        "gate-sandbox-wrapper-script": true,
+        "self-hosting-guide": true,
+        "self-host-disk-preflight": true,
+        "calibrate-disk-floor-option": true,
+        "process-table-without-ps-on-macos": true
+      },
+      "audit_gate": true,
+      "gates": 8,
+      "conflicts": 0,
+      "rejected": 0,
+      "unioned": 0,
+      "repaired": 0,
+      "wall_s": 1492.8,
+      "audit_s": 195.4,
+      "agent_s_total": 1462.124,
+      "queue_s_max": 427.695,
+      "cost_usd": 1.1577,
+      "tip": "32ab76f624a7369e4c7d87065cc65b8fd6833538"
+    },
+    {
+      "workers": "live",
+      "arm": "serial",
+      "code": 0,
+      "requested": 9,
+      "landed": 9,
+      "verified": 9,
+      "verified_by_task": {
+        "test-linux-platform-option": true,
+        "broker-tests-ignore-ambient-lease": true,
+        "viz-http-resume-route": true,
+        "plan-flags-tasks-without-accept": true,
+        "gate-sandbox-wrapper-script": true,
+        "self-hosting-guide": true,
+        "self-host-disk-preflight": true,
+        "calibrate-disk-floor-option": true,
+        "process-table-without-ps-on-macos": true
+      },
+      "audit_gate": true,
+      "gates": 10,
+      "conflicts": 3,
+      "rejected": 0,
+      "unioned": 3,
+      "repaired": 0,
+      "wall_s": 2039.2,
+      "audit_s": 199.3,
+      "agent_s_total": 1311.199,
+      "queue_s_max": 453.608,
+      "cost_usd": 0.704,
+      "tip": "6d6b618661c83c33c13292f70e5c78f211b5f754"
+    }
+  ]
+}

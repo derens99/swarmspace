@@ -1,0 +1,1 @@
+{"branch": "planted/b1-control", "tip": "74715c68d1996024ef2f37067c0c479ec5ba1463", "landed": 1, "submitted": 2, "conflicts": 1, "rejected": 1, "unioned": 0, "repaired": 0, "wall_s": 2.509, "self_landed": 0, "land_calls": 0, "gates": 3, "agent_s_total": 0.327, "queue_s_max": 0.092, "interrupted": false, "hedges": 0, "tournament_rounds": 0, "zero_llm_fusions": 0, "llm_fusions": 0}

@@ -1,0 +1,4 @@
+pair,arm,seconds,units,input,cached,output,calls,scope,claimed,passed,base,tip,roles,review,review_units,review_seconds,accepted,gate,example,hidden,variant,binary
+W4,team,28.99,274742,85749,68972,760,2,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,7f21aba13c272b47308ac4ae131e944e4dc7c9d9,designer reviewer,pass,274742,20.89,True,True,True,True,evidence retry,aa695ea0cc5e6e3dce5d68ca4190e91639858fe5715bbb06e1e356717a0ce9bf
+W5,team,18.78,224408,33644,14748,414,1,True,False,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,4a56051a236aab6adc10dbeeb04ac41a6ceda07f,reviewer,invalid,224408,11.05,False,True,True,True,evidence retry,aa695ea0cc5e6e3dce5d68ca4190e91639858fe5715bbb06e1e356717a0ce9bf
+R1,team,54.96,162918,29159,17408,560,2,True,True,False,1b4377d35e9beaa5d609db075db4f6c59172f5f2,0137eb0bf3c093ebab685f09829ded45e5a5daec,designer reviewer,pass,162918,16.02,False,True,True,False,evidence retry,aa695ea0cc5e6e3dce5d68ca4190e91639858fe5715bbb06e1e356717a0ce9bf

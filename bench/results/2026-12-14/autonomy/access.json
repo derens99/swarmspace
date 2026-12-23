@@ -1,0 +1,32 @@
+{
+  "P1": [
+    {
+      "event": "command",
+      "exit_code": 0,
+      "output_characters": 3310,
+      "matching_types": [
+        "PlayerPerformancePolicy",
+        "PlayerStarRating"
+      ]
+    }
+  ],
+  "P3": [
+    {
+      "event": "command",
+      "exit_code": 0,
+      "output_characters": 4026,
+      "matching_types": [
+        "LateGameClock",
+        "OvertimeFormat"
+      ]
+    },
+    {
+      "event": "edit",
+      "status": "completed",
+      "files": [
+        "LateGameClock.swift",
+        "OvertimeFormat.swift"
+      ]
+    }
+  ]
+}

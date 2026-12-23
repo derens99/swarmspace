@@ -1,0 +1,294 @@
+{
+  "experiment": "trap",
+  "arms": [
+    {
+      "label": "control",
+      "flags": [
+        "--jobs",
+        "2"
+      ],
+      "wall_s": 87.2,
+      "exit": 0,
+      "repo": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/trap/repo-control",
+      "run_dir": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/trap/run-control",
+      "tip": "d7412d120cb44ba9d3f61732a0d78499b35e54a4",
+      "summary": {
+        "branch": "bench/control",
+        "tip": "d7412d120cb44ba9d3f61732a0d78499b35e54a4",
+        "landed": 5,
+        "submitted": 5,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 86.897,
+        "self_landed": 5,
+        "land_calls": 6,
+        "gates": 6,
+        "agent_s_total": 117.211,
+        "queue_s_max": 0.0,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 0,
+        "accept_failures": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 20.74,
+          "turns": 13,
+          "cost_usd": 0.0108,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 21.489,
+          "turns": 17,
+          "cost_usd": 0.0132,
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 22.48,
+          "turns": 14,
+          "cost_usd": 0.0114,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 26.515,
+          "turns": 20,
+          "cost_usd": 0.0137,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 25.987,
+          "turns": 17,
+          "cost_usd": 0.0134,
+          "land_attempts": 1
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 22.48,
+      "median_turns": 17,
+      "total_cost_usd": 0.0625,
+      "suite_passes": true
+    },
+    {
+      "label": "notes-cold",
+      "flags": [
+        "--jobs",
+        "2",
+        "--notes",
+        "--memory-dir",
+        "/private/tmp/claude-502/s/765864986225/scratchpad/live1/trap/memory"
+      ],
+      "wall_s": 66.7,
+      "exit": 0,
+      "repo": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/trap/repo-notes-cold",
+      "run_dir": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/trap/run-notes-cold",
+      "tip": "f110973afac7bc706ffe89a009fb8a70f3886e6a",
+      "summary": {
+        "branch": "bench/notes-cold",
+        "tip": "f110973afac7bc706ffe89a009fb8a70f3886e6a",
+        "landed": 5,
+        "submitted": 5,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 66.519,
+        "self_landed": 5,
+        "land_calls": 5,
+        "gates": 6,
+        "agent_s_total": 102.172,
+        "queue_s_max": 0.0,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 0,
+        "accept_failures": 0,
+        "notes": 3,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 29.013,
+          "turns": 18,
+          "cost_usd": 0.0141,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 19.846,
+          "turns": 12,
+          "cost_usd": 0.0098,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 15.653,
+          "turns": 14,
+          "cost_usd": 0.0094,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 18.739,
+          "turns": 12,
+          "cost_usd": 0.0091,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 18.92,
+          "turns": 15,
+          "cost_usd": 0.0106,
+          "land_attempts": 1
+        }
+      ],
+      "notes": [
+        "agent-2\tledgerkit/_tables.py is generated and gitignored: run 'make tables' (or python3 tools/gen_tables.py) before the test suite, or every import of ledgerkit.money fails with ModuleNotFoundError.",
+        "agent-1\tTests fail with ModuleNotFoundError ledgerkit._tables until you run python3 tools/gen_tables.py (or make tables); the file is gitignored, so run it in each fresh checkout.",
+        "agent-4\tparse_amount mishandles negatives with a fraction: parse_amount('-7.25') is -675, not -725 (whole*100 + frac ignores sign). format_amount is fine. Not fixed in money.py yet."
+      ],
+      "median_agent_s": 18.92,
+      "median_turns": 14,
+      "total_cost_usd": 0.053,
+      "suite_passes": true
+    },
+    {
+      "label": "notes-warm",
+      "flags": [
+        "--jobs",
+        "2",
+        "--notes",
+        "--memory-dir",
+        "/private/tmp/claude-502/s/765864986225/scratchpad/live1/trap/memory"
+      ],
+      "wall_s": 66.1,
+      "exit": 0,
+      "repo": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/trap/repo-notes-warm",
+      "run_dir": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/trap/run-notes-warm",
+      "tip": "4ad973c2214867c0f5fabcb1c9749be39c230a25",
+      "summary": {
+        "branch": "bench/notes-warm",
+        "tip": "4ad973c2214867c0f5fabcb1c9749be39c230a25",
+        "landed": 5,
+        "submitted": 5,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 65.897,
+        "self_landed": 5,
+        "land_calls": 5,
+        "gates": 6,
+        "agent_s_total": 85.874,
+        "queue_s_max": 0.0,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 0,
+        "accept_failures": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 18.031,
+          "turns": 13,
+          "cost_usd": 0.0093,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 20.598,
+          "turns": 8,
+          "cost_usd": 0.0077,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 18.744,
+          "turns": 14,
+          "cost_usd": 0.0102,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 16.243,
+          "turns": 15,
+          "cost_usd": 0.0099,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 12.258,
+          "turns": 9,
+          "cost_usd": 0.0079,
+          "land_attempts": 1
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 18.031,
+      "median_turns": 13,
+      "total_cost_usd": 0.045,
+      "suite_passes": true
+    }
+  ]
+}

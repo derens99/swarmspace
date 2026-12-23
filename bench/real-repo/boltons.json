@@ -1,0 +1,195 @@
+{
+  "name": "boltons",
+  "tag": "26.1.0",
+  "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+  "source_path": "boltons",
+  "patch_context": 3,
+  "gate_paths": [
+    "tests"
+  ],
+  "full_oracle": true,
+  "tasks": [
+    {
+      "id": "01-backoff",
+      "title": "fix: backoff_iter with factor=1.0 and no count raised ZeroDivisionError",
+      "revision": "ead236e278ca0466bf468de746b5960fb12d7e5b",
+      "cases": [
+        "tests/test_iterutils.py::test_backoff_constant_factor"
+      ]
+    },
+    {
+      "id": "02-pluralize",
+      "title": "Pluralize words ending in \"x\" with \"-es\" (box -> boxes)",
+      "revision": "8c3fc2850693eacd2f2f8c95e7581adbb65b1269",
+      "cases": [
+        "tests/test_strutils.py::test_pluralize_x"
+      ]
+    },
+    {
+      "id": "03-traceback",
+      "title": "tbutils: round-trip traceback anchor lines in ParsedException (#333)",
+      "revision": "7b577b0f3cc7adc2418733ce5c7dcdf6af82187d",
+      "cases": [
+        "tests/test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor",
+        "tests/test_tbutils_parsed_exc.py::test_parsed_exc_with_anchor_indented"
+      ]
+    },
+    {
+      "id": "04-pearson",
+      "title": "Classify Pearson types IV/V/VI instead of raising 'missed a spot'",
+      "revision": "346fc650de373926803ad6d497bf75e93e960971",
+      "cases": [
+        "tests/test_statsutils.py::test_pearson_type_covers_kappa_ge_zero"
+      ]
+    },
+    {
+      "id": "05-timezone",
+      "title": "Fix US timezone fold handling",
+      "revision": "99dec84c99d02d8259093c0d520769b28d4d2aaf",
+      "cases": [
+        "tests/test_timeutils.py::test_us_timezone_dst_fold",
+        "tests/test_timeutils.py::test_us_timezone_fromutc_sets_fold"
+      ]
+    },
+    {
+      "id": "06-boltons",
+      "title": "tableutils: fix Table.to_text crashes on degenerate tables and headers",
+      "revision": "eb659013fbe4f355561fbead2116868366ba6e26",
+      "cases": [
+        "tests/test_tableutils.py::test_to_text_empty_table",
+        "tests/test_tableutils.py::test_to_text_none_headers",
+        "tests/test_tableutils.py::test_to_text_no_headers",
+        "tests/test_tableutils.py::test_to_text_short_headers_padded"
+      ]
+    },
+    {
+      "id": "07-boltons",
+      "title": "iterutils: unify xfrange with frange's count-based semantics",
+      "revision": "3e9983db7b59578add73c01cd31fa7ecd8da2e04",
+      "cases": [
+        "tests/test_iterutils.py::test_xfrange_descending",
+        "tests/test_iterutils.py::test_frange_inexact_boundary_counts",
+        "tests/test_iterutils.py::test_xfrange_matches_frange",
+        "tests/test_iterutils.py::test_frange_xfrange_zero_step"
+      ]
+    },
+    {
+      "id": "08-boltons",
+      "title": "Fix off-by-one in Bits length check",
+      "revision": "c1c25da365cf14878cf5317147e7a09b5d124df5",
+      "cases": [
+        "tests/test_mathutils.py::test_bits_len_bound"
+      ]
+    },
+    {
+      "id": "09-boltons",
+      "title": "Fix issupserset typo in _ComplementSet comparisons (#438)",
+      "revision": "ec1ff9f6728f5f857402b294c218be731c62af5f",
+      "cases": [
+        "tests/test_setutils.py::test_complement_set"
+      ]
+    },
+    {
+      "id": "10-boltons",
+      "title": "Normalize BarrelList slice bounds and reverse steps",
+      "revision": "448b1db11afdde8edaf7c2c280a5b38f0d8672a7",
+      "cases": [
+        "tests/test_listutils.py::test_barrellist_slicing_matches_list"
+      ]
+    },
+    {
+      "id": "11-boltons",
+      "title": "urlutils: honor parse_qsl encoding (#455)",
+      "revision": "d45cc414e33aa4e08a73e0993574df4397e2e9db",
+      "cases": [
+        "tests/test_urlutils.py::test_parse_qsl_encoding"
+      ]
+    },
+    {
+      "id": "12-boltons",
+      "title": "dictutils: preserve iterator values in addlist (#458)",
+      "revision": "a1ea1030ed85137e999c0bd9b11d16368d3ab241",
+      "cases": [
+        "tests/test_dictutils.py::test_addlist_iterator"
+      ]
+    },
+    {
+      "id": "13-boltons",
+      "title": "namedutils: reject empty type and field names (#462)",
+      "revision": "970051b66474ac37383c5d990c169c794e20eb88",
+      "cases": [
+        "tests/test_namedutils.py::test_empty_field_name_raises_value_error",
+        "tests/test_namedutils.py::test_empty_type_name_raises_value_error",
+        "tests/test_namedutils.py::test_invalid_character_still_raises_value_error",
+        "tests/test_namedutils.py::test_valid_names_still_accepted"
+      ]
+    },
+    {
+      "id": "14-boltons",
+      "title": "iterutils: correct inclusive GUIDerator size message (#451)",
+      "revision": "f5f5cd867ee98f15def2b6a19bfba203de29b961",
+      "cases": [
+        "tests/test_iterutils.py::test_guiderator_size_bounds"
+      ]
+    },
+    {
+      "id": "15-boltons",
+      "title": "mathutils: resolve negative Bits indices (#450)",
+      "revision": "5eb6cc045560abf320712f262346ae95fb66d448",
+      "cases": [
+        "tests/test_mathutils.py::test_bits"
+      ]
+    },
+    {
+      "id": "16-boltons",
+      "title": "setutils: flatten inputs to IndexedSet.update (#474)",
+      "revision": "a180020c760b532e8889f161d97d05647adfee8c",
+      "cases": [
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables",
+        "tests/test_setutils.py::test_indexed_set_update_multiple_iterables_with_tuple_items"
+      ]
+    },
+    {
+      "id": "17-boltons",
+      "title": "statsutils: handle zero interquartile range in histograms (#467)",
+      "revision": "1cdc0e9d36f3eb32608f3b34885717697643e9b8",
+      "cases": [
+        "tests/test_statsutils.py::test_histogram_zero_interquartile_range"
+      ]
+    },
+    {
+      "id": "18-boltons",
+      "title": "Fix spooled stream write compatibility and backwards text seeks (#513)",
+      "revision": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+      "cases": [
+        "tests/test_ioutils.py::TestSpooledBytesIO::test_write_returns_byte_count",
+        "tests/test_ioutils.py::TestSpooledBytesIO::test_buffered_writer_flush",
+        "tests/test_ioutils.py::TestSpooledBytesIO::test_buffer_write_rollover_uses_byte_count",
+        "tests/test_ioutils.py::TestSpooledStringIO::test_write_returns_character_count",
+        "tests/test_ioutils.py::TestSpooledStringIO::test_relative_backwards_seek_uses_character_position",
+        "tests/test_ioutils.py::TestSpooledStringIO::test_negative_destination_rejected_without_moving"
+      ]
+    },
+    {
+      "id": "19-boltons",
+      "title": "excutils: render causes wrapped outside an exception handler (#562)",
+      "revision": "2ecf547be07e4458fa6b22129d208402392317c9",
+      "cases": [
+        "tests/test_excutils.py::test_cause_str_outside_handler"
+      ]
+    },
+    {
+      "id": "20-boltons",
+      "title": "fileutils: keep the requested number of rotate_file generations (#483)",
+      "revision": "1c2db4664d24cea0f3f466772c730a5f78919b36",
+      "cases": [
+        "tests/test_fileutils.py::test_rotate_file_full_rotation",
+        "tests/test_fileutils.py::test_rotate_file_full_rotation_no_ext",
+        "tests/test_fileutils.py::test_rotate_file_keep_one"
+      ]
+    }
+  ],
+  "oracle_exclude": [
+    "tests/test_iterutils.py::test_xfrange_wrong_direction"
+  ]
+}

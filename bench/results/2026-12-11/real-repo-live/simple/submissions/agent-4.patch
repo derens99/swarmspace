@@ -1,0 +1,44 @@
+diff --git a/boltons/statsutils.py b/boltons/statsutils.py
+index 36a8223..18139be 100644
+--- a/boltons/statsutils.py
++++ b/boltons/statsutils.py
+@@ -448,6 +448,12 @@ class Stats:
+             k = c1 ** 2 / (4 * c0 * c2)
+             if k < 0:
+                 return 1  # Beta
++            if round(k, precision) == 1:
++                return 5
++            if 0 < k < 1:
++                return 4
++            if k > 1:
++                return 6
+         raise RuntimeError('missed a spot')
+     pearson_type = _StatsProperty('pearson_type', _calc_pearson_type)
+ 
+diff --git a/tests/test_statsutils.py b/tests/test_statsutils.py
+index c04a045..1d07e30 100644
+--- a/tests/test_statsutils.py
++++ b/tests/test_statsutils.py
+@@ -11,6 +11,22 @@ def test_stats_basic():
+     assert da.median == 9.5
+ 
+ 
++def test_pearson_type_positive_kappa():
++    assert Stats([-1, 0, 0, 1, 1, 1, 1, 1, 3]).pearson_type == 4
++    assert Stats([-1, -1] + [0] * 11 + [1, 2]).pearson_type == 6
++
++
++def test_pearson_type_kappa_precision():
++    below_one = [-1, 0, 0, 0, 1, 1, 1, 1, 1, 3]
++    above_one = [-1, -1] + [0] * 12 + [1, 1, 2]
++
++    for data, precise_type in ((below_one, 4), (above_one, 6)):
++        assert Stats(data).pearson_type == 5
++        stats = Stats(data)
++        stats._pearson_precision = 2
++        assert stats.pearson_type == precise_type
++
++
+ def _test_pearson():
+     import random
+     from statsutils import pearson_type

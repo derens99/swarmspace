@@ -1,0 +1,100 @@
+{
+  "arms": [
+    "solo",
+    "one",
+    "team"
+  ],
+  "order": [
+    [
+      "W4",
+      1,
+      "solo"
+    ],
+    [
+      "W4",
+      1,
+      "team"
+    ],
+    [
+      "W4",
+      1,
+      "one"
+    ],
+    [
+      "K4",
+      1,
+      "solo"
+    ],
+    [
+      "K4",
+      1,
+      "one"
+    ],
+    [
+      "K4",
+      1,
+      "team"
+    ],
+    [
+      "K1",
+      1,
+      "one"
+    ],
+    [
+      "K1",
+      1,
+      "team"
+    ],
+    [
+      "K1",
+      1,
+      "solo"
+    ],
+    [
+      "W1",
+      1,
+      "team"
+    ],
+    [
+      "W1",
+      1,
+      "one"
+    ],
+    [
+      "W1",
+      1,
+      "solo"
+    ]
+  ],
+  "seed": 20261215,
+  "reps": 1,
+  "dry_run": false,
+  "rehearsal": false,
+  "bases": {
+    "swarmspace": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "swift-app": "ccf9e020aa5bd944446cb2059ac68743771d8cb6"
+  },
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "solo_turns": 3,
+  "limit_s": 360,
+  "limit_units": 2500000,
+  "hashes": {
+    "swarm": "d2a7ce9f1ae881613ab0d32f5909c4ea8271c3277a851898352768d32ee1bd98",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "ablation.py": "fd173170751ff85c6173dff6de3ec916fa17486532c81e46b92e31a8afbb885a",
+    "scripted.py": "716516c26d4fcf32e34e65ea76c31756ddeb39af9fb5d31301410486acbf1180",
+    "disagree.py": "fdf6dd29482134f3e35f89dc4400e9e0151693805a6e5d7666fd43c282e7142e",
+    "parser.py": "d65448c8ed46241449bccdc3156a9304d29e8f00c16fa4e4a647f7f7ab5c9c1b",
+    "compare.py": "e5787cc7aac46fd5d3a20e1cb010fc2299426ea7c0f432bd9220768798195e2a",
+    "worker.py": "d8949005ce9ab0e166868dc8173ca49b290b0b428af5dce1f772e6628592810a",
+    "run.py": "a946daa891c3049a43319ff63fb77f332096f1e9ed30ef5a100458148a46ad64",
+    "meter.py": "1777197e23425a805d91c22de9e3eba6baf51c4d368123d2108f40d442d59b04",
+    "goals.py": "71370767ba5a5d52f0cb4bf952cf61629c3d42c559b0f61fe11abdd0ea3b7b49",
+    "test_report.py": "918c3425a9e6c15ddcee8137bbb20ade3b305033be633c1850d11df82ebfc238",
+    "cases.py": "d3653e370e750155666a40782cfa533667f2d3e656d65012148e8b95ee03a2e2",
+    "test_meter.py": "acce581f3abb16f69bf7afcb6b163aea4cd787a931511be6bc34780424545d71",
+    "probes.py": "45512594db710a105c8522d11fe1d3d501c3109a7ccbe5e6246ad33056800445",
+    "report.py": "245a5c150977c4d2f2b7478efe6260fb097ff0017b7c018099387f5504815db0"
+  }
+}

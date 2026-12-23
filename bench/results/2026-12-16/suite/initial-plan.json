@@ -1,0 +1,101 @@
+{
+  "bases": [
+    "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+    "0c462e20a9dff0c1b68e8503098f1f08eae8a1c0"
+  ],
+  "jobs": 3,
+  "model": "codex:gpt-6-luna@medium",
+  "order": [
+    [
+      "A",
+      1,
+      "solo"
+    ],
+    [
+      "A",
+      1,
+      "team"
+    ],
+    [
+      "B",
+      1,
+      "team"
+    ],
+    [
+      "B",
+      1,
+      "solo"
+    ],
+    [
+      "C",
+      1,
+      "solo"
+    ],
+    [
+      "C",
+      1,
+      "team"
+    ],
+    [
+      "F",
+      1,
+      "team"
+    ],
+    [
+      "F",
+      1,
+      "solo"
+    ],
+    [
+      "A",
+      2,
+      "team"
+    ],
+    [
+      "A",
+      2,
+      "solo"
+    ],
+    [
+      "B",
+      2,
+      "solo"
+    ],
+    [
+      "B",
+      2,
+      "team"
+    ],
+    [
+      "C",
+      2,
+      "team"
+    ],
+    [
+      "C",
+      2,
+      "solo"
+    ],
+    [
+      "F",
+      2,
+      "solo"
+    ],
+    [
+      "F",
+      2,
+      "team"
+    ]
+  ],
+  "limit_s": 360,
+  "limit_units": 2500000,
+  "hashes": {
+    "swarm": "8f35a168ab54e01b970e9ea1bfd11e7f0c861352a4bc217daf1d359f8c268af8",
+    "backlog-plan": "0f761dacb38d130d53e31a8b754f9ff121a8f713e0cedc333d8bf4fe404885b5",
+    "faker-plan": "ca4f3710b0dc0c80848be0a656cbd1719b3de573c5f1456eceaa0cb515d93e80",
+    "compare.py": "fc4044529b0b71e759d25e988c93d5096f558908349664d85b75f7f20e5fc90b",
+    "suite_replay.py": "966e5d9a31921b0ac957fcf01a62321465173e55145332379a32e9690dbf39b0",
+    "protocol.md": "20f0f4f1e141e8351507ee7332b5bdd8fe54ff44f9dc7b348657070eb0072fff",
+    "report.py": "13f58facbf2d5eabda04b20aa0d7d5066b0c9ece59b18532dc8b0d4ada1c6036"
+  }
+}

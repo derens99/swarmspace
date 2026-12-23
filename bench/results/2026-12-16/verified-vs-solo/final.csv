@@ -1,0 +1,8 @@
+pair,arm,seconds,units,input,cached,output,calls,scope,claimed,passed,base,tip,roles,review,review_units,review_seconds,accepted,gate,example,hidden
+W2,team,59.62,767259,189533,135219,1778,5,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,895487ec5990b633bc743d2f01193f01ce2b5138,worker worker repair designer reviewer,pass,289885,15.55,True,True,True,True
+W4,team,52.07,503923,176022,148683,1637,3,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,8c5cb6e1bc2aae56d966eae194c5974df53346af,worker designer reviewer,pass,273047,22.26,True,True,True,True
+W5,team,60.99,790456,182407,125146,1854,4,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,5afc09092f69e2578f500b3b35d607e0e9cd97ea,worker designer reviewer reviewer,pass,458393,32.58,True,True,True,True
+W3,team,43.51,638921,209424,172241,1897,4,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,25e6b186b5203c837abb4cee9363b71ead3f94b6,worker worker designer reviewer,pass,218952,13.7,True,True,True,True
+W6,team,58.96,647726,219309,180246,1537,4,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,2c1e60675de65a98766716d7cc1f661625320681,worker worker designer reviewer,pass,214981,15.25,True,True,True,True
+W1,team,52.78,662543,168565,125073,2051,4,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,cddbadd45fc1c713948daf7f83768b11bec6965b,worker worker designer reviewer,pass,224976,24.98,True,True,True,True
+R1,team,99.05,662364,241492,208534,2485,3,True,True,False,1b4377d35e9beaa5d609db075db4f6c59172f5f2,47241795f5b1a6c1cee2863c64f090b53a3ed5b4,worker designer reviewer,pass,291135,23.96,False,True,True,False

@@ -1,0 +1,701 @@
+[
+  {
+    "pair": "W6",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "cce563ed84c897641f7ab3a3152c822fcdfff58e",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 59.41,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "gate+example failed",
+      "passed"
+    ],
+    "usage": [
+      {
+        "input": 69145,
+        "cached": 50470,
+        "output": 609,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 267670,
+        "role": "solo",
+        "code": 0
+      },
+      {
+        "input": 50580,
+        "cached": 32514,
+        "output": 259,
+        "reasoning": 42,
+        "turns": 1,
+        "known": true,
+        "units": 226124,
+        "role": "correction",
+        "code": 0
+      }
+    ],
+    "input": 119725,
+    "cached": 82984,
+    "output": 868,
+    "reasoning": 42,
+    "turns": 2,
+    "known": true,
+    "units": 493794,
+    "calls": 2,
+    "roles": [
+      "solo",
+      "correction"
+    ]
+  },
+  {
+    "pair": "W6",
+    "rep": 1,
+    "arm": "team",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "f6dcb5d47fc2fc07022e2e06345bcc83a23040a2",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 55.05,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "resume_pending",
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 14270,
+        "cached": 8704,
+        "output": 94,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 69064,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 69924,
+        "cached": 50986,
+        "output": 630,
+        "reasoning": 14,
+        "turns": 1,
+        "known": true,
+        "units": 271866,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 69794,
+        "cached": 50994,
+        "output": 607,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 269344,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 153988,
+    "cached": 110684,
+    "output": 1331,
+    "reasoning": 14,
+    "turns": 3,
+    "known": true,
+    "units": 610274,
+    "calls": 3,
+    "roles": [
+      "planner",
+      "worker",
+      "worker"
+    ]
+  },
+  {
+    "pair": "W6",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "a6307702ea82955838c8ff970878a50227617ee6",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 43.21,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "resume_pending",
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 89669,
+        "cached": 79140,
+        "output": 612,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 215030,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 70916,
+        "cached": 51562,
+        "output": 609,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 275552,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 160585,
+    "cached": 130702,
+    "output": 1221,
+    "reasoning": 0,
+    "turns": 2,
+    "known": true,
+    "units": 490582,
+    "calls": 2,
+    "roles": [
+      "worker",
+      "worker"
+    ]
+  },
+  {
+    "pair": "W3",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "27db2876b95026b88b55c19f6755a7c8b2323362",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 44.98,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "passed"
+    ],
+    "usage": [
+      {
+        "input": 96312,
+        "cached": 74134,
+        "output": 1147,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 353264,
+        "role": "solo",
+        "code": 0
+      }
+    ],
+    "input": 96312,
+    "cached": 74134,
+    "output": 1147,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 353264,
+    "calls": 1,
+    "roles": [
+      "solo"
+    ]
+  },
+  {
+    "pair": "W3",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "ce9fc2b0152d767010531c39e96f90cc7428415f",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 32.06,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 96056,
+        "cached": 82911,
+        "output": 1138,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 271261,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 96056,
+    "cached": 82911,
+    "output": 1138,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 271261,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  {
+    "pair": "W3",
+    "rep": 1,
+    "arm": "team",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "f60a5e1ce6357fe4f65fa6b836567895cefbf808",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 36.23,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 14233,
+        "cached": 0,
+        "output": 175,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 151080,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 85076,
+        "cached": 66167,
+        "output": 758,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 293157,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 75776,
+        "cached": 59852,
+        "output": 857,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 261942,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 175085,
+    "cached": 126019,
+    "output": 1790,
+    "reasoning": 0,
+    "turns": 3,
+    "known": true,
+    "units": 706179,
+    "calls": 3,
+    "roles": [
+      "planner",
+      "worker",
+      "worker"
+    ]
+  },
+  {
+    "pair": "W2",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "41729efc60ef555285f0fa9357305077b3d40237",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 26.46,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 51457,
+        "cached": 32617,
+        "output": 857,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 263867,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 51457,
+    "cached": 32617,
+    "output": 857,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 263867,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  {
+    "pair": "W2",
+    "rep": 1,
+    "arm": "team",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "3702d3bc49c590a1f3b7bb5ee634600ba4ba8202",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 31.54,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 14277,
+        "cached": 0,
+        "output": 158,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 150670,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 51745,
+        "cached": 41460,
+        "output": 862,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 187410,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 66022,
+    "cached": 41460,
+    "output": 1020,
+    "reasoning": 0,
+    "turns": 2,
+    "known": true,
+    "units": 338080,
+    "calls": 2,
+    "roles": [
+      "planner",
+      "worker"
+    ]
+  },
+  {
+    "pair": "W2",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "637dbf9d082dd8e1453ae15706f365201edb1a6b",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 22.25,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "passed"
+    ],
+    "usage": [
+      {
+        "input": 50649,
+        "cached": 40773,
+        "output": 805,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 179783,
+        "role": "solo",
+        "code": 0
+      }
+    ],
+    "input": 50649,
+    "cached": 40773,
+    "output": 805,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 179783,
+    "calls": 1,
+    "roles": [
+      "solo"
+    ]
+  },
+  {
+    "pair": "W5",
+    "rep": 1,
+    "arm": "team",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "ec23277fc8dda5fe9dd4892fd10f9124f6478515",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 30.31,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 14289,
+        "cached": 8704,
+        "output": 98,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 69454,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 72821,
+        "cached": 52647,
+        "output": 826,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 295687,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 87110,
+    "cached": 61351,
+    "output": 924,
+    "reasoning": 0,
+    "turns": 2,
+    "known": true,
+    "units": 365141,
+    "calls": 2,
+    "roles": [
+      "planner",
+      "worker"
+    ]
+  },
+  {
+    "pair": "W5",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "6762f09cf18a8fc2a12f9a540c1871b167dd443f",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 28.57,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 94334,
+        "cached": 73603,
+        "output": 846,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 323213,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 94334,
+    "cached": 73603,
+    "output": 846,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 323213,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  {
+    "pair": "W5",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "e4abd5425de5c4a62df284121d50005dedacc516",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 27.93,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "passed"
+    ],
+    "usage": [
+      {
+        "input": 71924,
+        "cached": 60608,
+        "output": 774,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 212468,
+        "role": "solo",
+        "code": 0
+      }
+    ],
+    "input": 71924,
+    "cached": 60608,
+    "output": 774,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 212468,
+    "calls": 1,
+    "roles": [
+      "solo"
+    ]
+  }
+]

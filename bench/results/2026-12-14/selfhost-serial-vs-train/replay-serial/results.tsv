@@ -1,0 +1,12 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	2d0614f80d7a0e6d2c542d03e3a5fcad4ee50934	test_s=184.750	status=true
+agent-1	accepted	0.669	39.456	0.000	0.125	156.836	d07b3f937b61128ef768dbabd5956989af98046e	-	0.000
+agent-2	accepted	0.467	72.987	123.674	0.145	169.693	f6a1299c3f143bbd865c62460b63928a552a0b07	-	0.000
+agent-3	accepted	0.361	142.863	223.923	0.135	171.365	d33bf22f724c6cec52982f158ed51e6ba590bd26	-	0.000
+agent-4	accepted	0.563	154.444	383.966	0.825	173.388	8b8854ab770282a1797d7a1512080f73571d41f6	union	0.000
+agent-5	accepted	0.122	163.501	352.349	0.764	162.847	896aee2b8bcfafb236c6a3cae58232986677d33f	union	0.000
+agent-6	accepted	0.138	95.030	68.369	0.135	161.000	85791c7d807022d3a23e963faf886c64edc9a468	-	0.000
+agent-8	accepted	0.131	331.848	0.000	0.664	173.998	038f33f7f4d23cfb4c0c4ffa8a3fab48f4f81bed	union	0.000
+agent-7	accepted	0.168	81.193	100.357	0.127	156.279	6c469027fa323392f99a7ff797ffd0bce09e826e	-	0.000
+agent-9	accepted	0.115	508.705	0.000	0.955	183.428	640c1abff4529abb7c617af81dc567938f76464c	union	0.000
+# published	refs/heads/selfhost-compare	640c1abff4529abb7c617af81dc567938f76464c	landed=9	submitted=9	conflicts=4	conflict_rate=0.4444	rejected=0	unioned=4	repaired=0	self_landed=0	land_calls=0	gates=10	wall_s=1755.876	verified_tip=640c1abff4529abb7c617af81dc567938f76464c	fast_tip=640c1abff4529abb7c617af81dc567938f76464c	reason=created new branch	agent_s_total=1590.025	queue_s_max=383.966	landed_per_hour=18.5

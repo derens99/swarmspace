@@ -1,0 +1,8 @@
+# base	94489c763edc764ef9c25caec45c7d99a9a95c79	test_s=0.122	status=true
+agent-1	accepted	0.070	0.058	0.000	0.107	0.188	74e3a7c330a0956b14084342dbdc1c80d38b1e22	-	0.000
+agent-2	accepted	0.070	1.571	0.000	0.116	0.187	6fa6accce86eec9ef31be01e06b7a4b3bce7f01b	-	0.000
+# published	refs/heads/planted	6fa6accce86eec9ef31be01e06b7a4b3bce7f01b	landed=2	submitted=2	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=3	wall_s=2.529	verified_tip=6fa6accce86eec9ef31be01e06b7a4b3bce7f01b	fast_tip=6fa6accce86eec9ef31be01e06b7a4b3bce7f01b	reason=created new branch	agent_s_total=1.629	queue_s_max=0.000	landed_per_hour=2847.5
+Run details in $WORK/swarmspace-changed-default/run
+
+--- stderr ---
+swarm: auto-merge failed: acceptance check of agent-1 ($WORK/swarmspace-changed-default/export.md) fails on the combined commit; see run/merge-accept-1.log; not merged, branch planted kept for inspection

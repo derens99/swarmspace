@@ -1,0 +1,453 @@
+{
+  "boltons": {
+    "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+    "files": 30,
+    "seconds": 0.04,
+    "rows": {
+      "B01": {
+        "bm25": [
+          "boltons/iterutils.py",
+          "boltons/listutils.py",
+          "boltons/timeutils.py"
+        ],
+        "structured": [
+          "boltons/iterutils.py",
+          "boltons/setutils.py",
+          "boltons/listutils.py"
+        ],
+        "actual": [
+          "boltons/iterutils.py"
+        ]
+      },
+      "B02": {
+        "bm25": [
+          "boltons/strutils.py",
+          "boltons/timeutils.py",
+          "boltons/dictutils.py"
+        ],
+        "structured": [
+          "boltons/strutils.py",
+          "boltons/setutils.py",
+          "boltons/dictutils.py"
+        ],
+        "actual": [
+          "boltons/strutils.py"
+        ]
+      },
+      "B03": {
+        "bm25": [
+          "boltons/tbutils.py",
+          "boltons/dictutils.py",
+          "boltons/urlutils.py"
+        ],
+        "structured": [
+          "boltons/tbutils.py",
+          "boltons/dictutils.py",
+          "boltons/urlutils.py"
+        ],
+        "actual": [
+          "boltons/tbutils.py"
+        ]
+      },
+      "B04": {
+        "bm25": [
+          "boltons/statsutils.py",
+          "boltons/timeutils.py",
+          "boltons/iterutils.py"
+        ],
+        "structured": [
+          "boltons/statsutils.py",
+          "boltons/iterutils.py",
+          "boltons/cacheutils.py"
+        ],
+        "actual": [
+          "boltons/statsutils.py"
+        ]
+      },
+      "B05": {
+        "bm25": [
+          "boltons/timeutils.py",
+          "boltons/ecoutils.py",
+          "boltons/fileutils.py"
+        ],
+        "structured": [
+          "boltons/timeutils.py",
+          "boltons/fileutils.py",
+          "boltons/dictutils.py"
+        ],
+        "actual": [
+          "boltons/timeutils.py"
+        ]
+      },
+      "B06": {
+        "bm25": [
+          "boltons/tableutils.py",
+          "boltons/urlutils.py",
+          "boltons/iterutils.py"
+        ],
+        "structured": [
+          "boltons/tableutils.py",
+          "boltons/urlutils.py",
+          "boltons/iterutils.py"
+        ],
+        "actual": [
+          "boltons/tableutils.py"
+        ]
+      },
+      "B07": {
+        "bm25": [
+          "boltons/iterutils.py",
+          "boltons/timeutils.py",
+          "boltons/listutils.py"
+        ],
+        "structured": [
+          "boltons/iterutils.py",
+          "boltons/listutils.py",
+          "boltons/setutils.py"
+        ],
+        "actual": [
+          "boltons/iterutils.py"
+        ]
+      },
+      "B08": {
+        "bm25": [
+          "boltons/funcutils.py",
+          "boltons/mathutils.py",
+          "boltons/urlutils.py"
+        ],
+        "structured": [
+          "boltons/mathutils.py",
+          "boltons/funcutils.py",
+          "boltons/urlutils.py"
+        ],
+        "actual": [
+          "boltons/mathutils.py"
+        ]
+      },
+      "B09": {
+        "bm25": [
+          "boltons/setutils.py",
+          "boltons/timeutils.py",
+          "boltons/iterutils.py"
+        ],
+        "structured": [
+          "boltons/setutils.py",
+          "boltons/timeutils.py",
+          "boltons/iterutils.py"
+        ],
+        "actual": [
+          "boltons/setutils.py"
+        ]
+      },
+      "B10": {
+        "bm25": [
+          "boltons/listutils.py",
+          "boltons/iterutils.py",
+          "boltons/strutils.py"
+        ],
+        "structured": [
+          "boltons/listutils.py",
+          "boltons/iterutils.py",
+          "boltons/strutils.py"
+        ],
+        "actual": [
+          "boltons/listutils.py"
+        ]
+      },
+      "B14": {
+        "bm25": [
+          "boltons/iterutils.py",
+          "boltons/urlutils.py",
+          "boltons/tbutils.py"
+        ],
+        "structured": [
+          "boltons/iterutils.py",
+          "boltons/urlutils.py",
+          "boltons/tbutils.py"
+        ],
+        "actual": [
+          "boltons/iterutils.py"
+        ]
+      },
+      "B15": {
+        "bm25": [
+          "boltons/iterutils.py",
+          "boltons/listutils.py",
+          "boltons/mathutils.py"
+        ],
+        "structured": [
+          "boltons/mathutils.py",
+          "boltons/iterutils.py",
+          "boltons/listutils.py"
+        ],
+        "actual": [
+          "boltons/mathutils.py"
+        ]
+      },
+      "B11": {
+        "bm25": [
+          "boltons/urlutils.py",
+          "boltons/fileutils.py",
+          "boltons/iterutils.py"
+        ],
+        "structured": [
+          "boltons/urlutils.py",
+          "boltons/cacheutils.py",
+          "boltons/dictutils.py"
+        ],
+        "actual": [
+          "boltons/urlutils.py"
+        ]
+      },
+      "B12": {
+        "bm25": [
+          "boltons/urlutils.py",
+          "boltons/dictutils.py",
+          "boltons/iterutils.py"
+        ],
+        "structured": [
+          "boltons/urlutils.py",
+          "boltons/dictutils.py",
+          "boltons/iterutils.py"
+        ],
+        "actual": [
+          "boltons/dictutils.py",
+          "boltons/urlutils.py"
+        ]
+      },
+      "B13": {
+        "bm25": [
+          "boltons/namedutils.py",
+          "boltons/urlutils.py",
+          "boltons/dictutils.py"
+        ],
+        "structured": [
+          "boltons/namedutils.py",
+          "boltons/socketutils.py",
+          "boltons/urlutils.py"
+        ],
+        "actual": [
+          "boltons/namedutils.py"
+        ]
+      },
+      "B16": {
+        "bm25": [
+          "boltons/setutils.py",
+          "boltons/iterutils.py",
+          "boltons/urlutils.py"
+        ],
+        "structured": [
+          "boltons/setutils.py",
+          "boltons/cacheutils.py",
+          "boltons/urlutils.py"
+        ],
+        "actual": [
+          "boltons/setutils.py"
+        ]
+      },
+      "B17": {
+        "bm25": [
+          "boltons/statsutils.py",
+          "boltons/iterutils.py",
+          "boltons/timeutils.py"
+        ],
+        "structured": [
+          "boltons/statsutils.py",
+          "boltons/iterutils.py",
+          "boltons/dictutils.py"
+        ],
+        "actual": [
+          "boltons/statsutils.py"
+        ]
+      },
+      "B18": {
+        "bm25": [
+          "boltons/ioutils.py",
+          "boltons/jsonutils.py",
+          "boltons/strutils.py"
+        ],
+        "structured": [
+          "boltons/ioutils.py",
+          "boltons/urlutils.py",
+          "boltons/fileutils.py"
+        ],
+        "actual": [
+          "boltons/ioutils.py"
+        ]
+      },
+      "B19": {
+        "bm25": [
+          "boltons/debugutils.py",
+          "boltons/funcutils.py",
+          "boltons/excutils.py"
+        ],
+        "structured": [
+          "boltons/excutils.py",
+          "boltons/debugutils.py",
+          "boltons/funcutils.py"
+        ],
+        "actual": [
+          "boltons/excutils.py"
+        ]
+      },
+      "B20": {
+        "bm25": [
+          "boltons/fileutils.py",
+          "boltons/iterutils.py",
+          "boltons/mboxutils.py"
+        ],
+        "structured": [
+          "boltons/fileutils.py",
+          "boltons/urlutils.py",
+          "boltons/iterutils.py"
+        ],
+        "actual": [
+          "boltons/fileutils.py"
+        ]
+      }
+    }
+  },
+  "faker": {
+    "base": "0c462e20a9dff0c1b68e8503098f1f08eae8a1c0",
+    "files": 705,
+    "seconds": 0.321,
+    "rows": {
+      "F03": {
+        "bm25": [
+          "faker/providers/__init__.py",
+          "faker/proxy.py",
+          "faker/providers/ssn/es_MX/__init__.py"
+        ],
+        "structured": [
+          "faker/proxy.py",
+          "faker/providers/__init__.py",
+          "faker/proxy.pyi"
+        ],
+        "actual": [
+          "faker/proxy.py"
+        ]
+      },
+      "F04": {
+        "bm25": [
+          "faker/providers/misc/__init__.py",
+          "faker/proxy.pyi",
+          "faker/providers/__init__.py"
+        ],
+        "structured": [
+          "faker/proxy.pyi",
+          "faker/proxy.py",
+          "faker/providers/company/fr_FR/__init__.py"
+        ],
+        "actual": [
+          "faker/providers/company/fr_FR/__init__.py",
+          "faker/proxy.pyi"
+        ]
+      },
+      "F05": {
+        "bm25": [
+          "faker/providers/address/en_NZ/__init__.py",
+          "faker/utils/distribution.py",
+          "faker/proxy.py"
+        ],
+        "structured": [
+          "faker/providers/address/az_AZ/__init__.py",
+          "faker/proxy.pyi",
+          "faker/providers/address/en_GB/__init__.py"
+        ],
+        "actual": [
+          "faker/providers/address/en_GB/__init__.py"
+        ]
+      },
+      "F06": {
+        "bm25": [
+          "faker/cli.py",
+          "faker/providers/date_time/th_TH/__init__.py",
+          "faker/sphinx/validator.py"
+        ],
+        "structured": [
+          "faker/cli.py",
+          "faker/proxy.pyi",
+          "faker/providers/date_time/th_TH/__init__.py"
+        ],
+        "actual": [
+          "faker/cli.py"
+        ]
+      },
+      "F07": {
+        "bm25": [
+          "faker/providers/python/__init__.py",
+          "faker/generator.py",
+          "faker/providers/misc/__init__.py"
+        ],
+        "structured": [
+          "faker/providers/python/__init__.py",
+          "faker/proxy.pyi",
+          "faker/generator.py"
+        ],
+        "actual": [
+          "faker/providers/python/__init__.py"
+        ]
+      },
+      "F08": {
+        "bm25": [
+          "faker/providers/date_time/__init__.py",
+          "faker/proxy.pyi",
+          "faker/providers/date_time/th_TH/__init__.py"
+        ],
+        "structured": [
+          "faker/providers/date_time/__init__.py",
+          "faker/proxy.pyi",
+          "faker/providers/date_time/th_TH/__init__.py"
+        ],
+        "actual": [
+          "faker/providers/date_time/__init__.py"
+        ]
+      },
+      "F10": {
+        "bm25": [
+          "faker/cli.py",
+          "faker/proxy.py",
+          "faker/factory.py"
+        ],
+        "structured": [
+          "faker/factory.py",
+          "faker/providers/file/__init__.py",
+          "faker/cli.py"
+        ],
+        "actual": [
+          "faker/factory.py"
+        ]
+      },
+      "F11": {
+        "bm25": [
+          "faker/providers/ssn/en_US/__init__.py",
+          "faker/providers/barcode/en_US/__init__.py",
+          "faker/providers/ssn/en_CA/__init__.py"
+        ],
+        "structured": [
+          "faker/generator.py",
+          "faker/proxy.pyi",
+          "faker/providers/sbn/sbn.py"
+        ],
+        "actual": [
+          "faker/providers/address/pt_PT/__init__.py"
+        ]
+      },
+      "F13": {
+        "bm25": [
+          "faker/proxy.py",
+          "faker/providers/ssn/es_MX/__init__.py",
+          "faker/utils/distribution.py"
+        ],
+        "structured": [
+          "faker/proxy.py",
+          "faker/proxy.pyi",
+          "faker/providers/__init__.py"
+        ],
+        "actual": [
+          "faker/proxy.py"
+        ]
+      }
+    }
+  }
+}

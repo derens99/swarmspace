@@ -1,0 +1,119 @@
+{
+  "accepted": false,
+  "author_valid": true,
+  "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+  "candidates": [
+    {
+      "failed": 8,
+      "gate": true,
+      "gate_detail": "",
+      "passed": 0,
+      "properties": [
+        {
+          "example": null,
+          "property": "Normalized output invariant under coordinate 0",
+          "supported_pairs": 7,
+          "unsupported_pairs": 0,
+          "violations": 0
+        },
+        {
+          "example": null,
+          "property": "all cases pass",
+          "supported_pairs": 2,
+          "unsupported_pairs": 0,
+          "violations": 0
+        }
+      ],
+      "role": "A",
+      "sha256": "bc073f2d571edb9b1e6ec7ee5f5f092d42650f40c6e1fae6b2ca20beca0a4982",
+      "unverified": 0
+    },
+    {
+      "failed": 7,
+      "gate": true,
+      "gate_detail": "",
+      "passed": 1,
+      "properties": [
+        {
+          "example": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "property": "Normalized output invariant under coordinate 0",
+          "supported_pairs": 7,
+          "unsupported_pairs": 0,
+          "violations": 7
+        },
+        {
+          "example": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "property": "all cases pass",
+          "supported_pairs": 2,
+          "unsupported_pairs": 0,
+          "violations": 2
+        }
+      ],
+      "role": "B",
+      "sha256": "414bc5f53bac10369a5bab104f16779bd559e10d7d8c70bd6ee64ed65c4fa820",
+      "unverified": 0
+    },
+    {
+      "failed": 7,
+      "gate": true,
+      "gate_detail": "",
+      "passed": 1,
+      "properties": [
+        {
+          "example": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "property": "Normalized output invariant under coordinate 0",
+          "supported_pairs": 7,
+          "unsupported_pairs": 0,
+          "violations": 7
+        },
+        {
+          "example": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "property": "all cases pass",
+          "supported_pairs": 2,
+          "unsupported_pairs": 0,
+          "violations": 2
+        }
+      ],
+      "role": "synthesis",
+      "sha256": "414bc5f53bac10369a5bab104f16779bd559e10d7d8c70bd6ee64ed65c4fa820",
+      "unverified": 0
+    }
+  ],
+  "cases": 8,
+  "disagreements": 1,
+  "domain_verified": false,
+  "exhaustive": true,
+  "path": "boltons/tableutils.py",
+  "recalled": 0,
+  "resolved": 1,
+  "selected": "B",
+  "synthesis_regressions": []
+}

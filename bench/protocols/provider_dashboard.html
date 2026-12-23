@@ -1,0 +1,2339 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swarmspace · Worker comparison</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0b0f17;
+      color: #e6edf7;
+      font:
+        15px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        Segoe UI,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    header,
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    header {
+      color: #e6edf7;
+      background: #131926;
+      padding: 15px max(4vw, (100vw - 1190px)/2);
+      border-bottom: 1px solid #253249;
+    }
+    header b {
+      font-size: 17px;
+    }
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 24px 30px 56px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 29px;
+      letter-spacing: -0.03em;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 28px 0 10px;
+    }
+    small,
+    p,
+    th,
+    footer {
+      color: #a8b7ce;
+    }
+    p {
+      margin: 4px 0 18px;
+    }
+    small {
+      font-size: 13px;
+    }
+    #live {
+      color: #56dca9;
+    }
+    select,
+    button {
+      font: inherit;
+      color: #e6edf7;
+      background: #192233;
+      border: 1px solid #354560;
+      border-radius: 7px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+    :focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: 2px;
+    }
+    .scroll {
+      color: #e6edf7;
+      overflow: auto;
+      border: 1px solid #253249;
+      border-radius: 12px;
+      background: #131926;
+    }
+    table {
+      width: 100%;
+      white-space: nowrap;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 14px;
+    }
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #253249;
+    }
+    th {
+      font-weight: 500;
+      font-size: 13px;
+      background: #192233;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: #131926;
+    }
+    tr:last-child td {
+      border: 0;
+    }
+    tr:hover td {
+      background: #192233;
+    }
+    td small {
+      margin-left: 8px;
+    }
+    .bar {
+      display: inline-block;
+      height: 9px;
+      width: 88px;
+      margin-right: 10px;
+      background: #29374d;
+      vertical-align: middle;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      background: #56dca9;
+    }
+    .clock i {
+      background: #78afff;
+    }
+    .running {
+      color: #78afff;
+    }
+    .waiting {
+      color: #f5bf79;
+    }
+    .bad {
+      color: #ff9289;
+    }
+    footer {
+      margin-top: 18px;
+      font-size: 13px;
+    }
+    @media (max-width: 650px) {
+      main {
+        padding: 16px 12px;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      td,
+      th {
+        padding: 10px;
+      }
+      td small {
+        display: block;
+        margin: 0;
+      }
+      .bar {
+        display: none;
+      }
+    }
+
+    #stream {
+      margin: 0 0 18px;
+      padding: 13px 16px;
+      border: 1px solid #354560;
+      border-radius: 12px;
+      background: #131926;
+    }
+    #stream h2 {
+      margin: 0;
+      font-size: 15px;
+    }
+    .jobs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+      gap: 12px 22px;
+    }
+    .job {
+      font-size: 14px;
+      min-width: 0;
+    }
+    .track,
+    .rail {
+      display: flex;
+      gap: 3px;
+      margin: 8px 0;
+    }
+    .track i,
+    .rail i {
+      height: 7px;
+      background: #34445b;
+      border-radius: 1px;
+      flex: 1;
+    }
+    .track .Editing,
+    .rail .Running {
+      background: #78afff;
+    }
+    .track .Checking,
+    .rail .Grading,
+    .rail .Awaiting {
+      background: #efb565;
+    }
+    .track .Landed,
+    .rail .Scored {
+      background: #56dca9;
+    }
+    .track .Timed,
+    .track .Failed,
+    .rail .Failed {
+      background: #ff8b7d;
+    }
+    .rail i {
+      height: 5px;
+    }
+    .rail {
+      margin: 0 0 16px;
+    }
+    label,
+    select {
+      font-size: 14px;
+    }
+    #filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .legend {
+      font-size: 13px;
+      color: #a8b7ce;
+    }
+    #more td,
+    #more th {
+      padding: 8px 6px;
+      text-align: center;
+    }
+    #more tr > :first-child {
+      text-align: left;
+      padding-left: 14px;
+    }
+    #more button {
+      border-radius: 4px;
+      border: none;
+      width: 100%;
+      min-width: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px;
+    }
+    .pass {
+      color: #8cebc9;
+      background: #164039;
+    }
+    .miss {
+      color: #ffb6af;
+      background: #5a292b;
+    }
+    .partial {
+      color: #f9d49b;
+      background: #543f22;
+    }
+    #more button:hover {
+      outline: 1px solid currentColor;
+    }
+    #detail {
+      margin-top: 12px;
+      max-width: 85ch;
+      color: #c1cde0;
+      overflow-wrap: anywhere;
+    }
+    #detail strong {
+      color: #fff;
+    }
+    .note {
+      margin-top: 16px;
+    }
+    .log {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 10px 24px;
+    }
+    .log div {
+      border-top: 1px solid #253249;
+      padding: 9px 0;
+      font-size: 14px;
+    }
+    .log small {
+      display: block;
+    }
+    @media (max-width: 900px) {
+      .jobs {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      .jobs {
+        grid-template-columns: 1fr;
+      }
+      .legend {
+        margin-bottom: 5px;
+      }
+    }
+    dialog {
+      padding: 0;
+      width: min(560px, 100vw);
+      max-width: 100%;
+      margin: 0 0 0 auto;
+      height: 100dvh;
+      max-height: 100dvh;
+      background: #131926;
+      color: #e6edf7;
+      border: none;
+      border-left: 1px solid #354560;
+    }
+    dialog::backdrop {
+      background: #03071299;
+    }
+    .drawer {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .drawer header {
+      padding: 15px 22px;
+    }
+    .drawer h2 {
+      margin: 0;
+    }
+    #reading {
+      overflow: auto;
+      padding: 20px 24px;
+      overflow-wrap: anywhere;
+    }
+    #reading h3 {
+      margin: 18px 0 4px;
+      font-size: 20px;
+    }
+    h4 {
+      margin: 20px 0 4px;
+    }
+    #reading p {
+      font-size: 14px;
+      margin: 7px 0 16px;
+    }
+    .rule,
+    details {
+      padding: 9px 0;
+      border-bottom: 1px solid #253249;
+    }
+    summary {
+      cursor: pointer;
+      color: #f5bf79;
+    }
+    .desc {
+      margin-top: 8px;
+      color: #d2deee;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tabs button {
+      font-size: 14px;
+    }
+    .tabs [aria-pressed="true"] {
+      background: #284572;
+      color: white;
+      border-color: #78afff;
+    }
+    .plain {
+      border: 0;
+      background: none;
+      padding: 0;
+      font-size: inherit;
+      text-align: inherit;
+      border-radius: 2px;
+    }
+    [data-open] {
+      cursor: pointer;
+    }
+    button:hover,
+    [data-open]:hover strong,
+    summary:hover {
+      color: #92c5ff;
+    }
+    button.job {
+      text-align: left;
+      display: block;
+      width: 100%;
+    }
+    #list td:first-child strong {
+      color: #a3cbff;
+    }
+    #list button {
+      min-height: 24px;
+    }
+    #list td {
+      padding-block: 10px;
+    }
+    .ok {
+      color: #56dca9;
+    }
+    .log button {
+      text-align: left;
+      width: 100%;
+      display: block;
+      padding: 8px 0;
+    }
+    .rail button {
+      padding: 0;
+      border: none;
+      flex: 1;
+      height: 12px;
+      background: transparent;
+    }
+    .rail button i {
+      display: block;
+      width: 100%;
+    }
+    #issueMap {
+      display: grid;
+      grid-template-columns: repeat(20, minmax(0, 1fr));
+      gap: 5px;
+      margin: 14px 0 8px;
+    }
+    @media (max-width: 1080px) {
+      #issueMap {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 480px) {
+      #issueMap {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+    #issueMap button {
+      padding: 7px 0;
+      font-size: 13px;
+      color: #b4c5df;
+      border-radius: 5px;
+    }
+    #issueMap button[data-status="Passed"] {
+      background: #13352e;
+      border-color: #286b5d;
+      color: #79e9ba;
+    }
+    #issueMap button[data-status="Missed"] {
+      background: #442929;
+      border-color: #894445;
+      color: #ffb7af;
+    }
+    #issueMap button[data-status="Active"] {
+      background: #284572;
+      border-color: #78afff;
+      color: white;
+    }
+    #issueMap button[aria-pressed="true"] {
+      border-bottom: 3px solid #c1d9ff;
+    }
+    #issueText {
+      max-width: 76ch;
+      color: #d1deef;
+    }
+    #issueText button {
+      color: #91c2ff;
+      font-size: 14px;
+    }
+    #issueText small {
+      display: block;
+      margin: 6px 0;
+    }
+    #labForm {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      align-items: end;
+      gap: 12px;
+      padding: 16px 0;
+    }
+    #lab label {
+      color: #a8b7ce;
+      font-size: 13px;
+    }
+    #lab select {
+      display: block;
+      color: #e6edf7;
+      margin-top: 5px;
+      font-size: 14px;
+    }
+    #lab button:disabled,
+    #lab select:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+    #launch {
+      background: #91c2ff;
+      color: #0b1827;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    #launch:enabled:hover {
+      background: #b6d8ff;
+    }
+    #labQueue {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 4px 18px;
+    }
+    #labQueue div {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #253249;
+      padding: 5px 0;
+    }
+    #lab .phase {
+      color: #91c2ff;
+      font-weight: 600;
+      margin: 12px 0 8px;
+    }
+    #lab .steps {
+      padding-left: 12px;
+      border-left: 2px solid #354560;
+      color: #c2cee0;
+      line-height: 1.8;
+      margin: 10px 0 24px;
+      font-size: 14px;
+    }
+    #lab .steps div {
+      overflow-wrap: anywhere;
+    }
+
+    #lab .steps div:nth-child(even) {
+      color: #a8b7ce;
+    }
+    #lab details {
+      margin-top: 16px;
+    }
+    #lab .line select {
+      min-width: 0;
+    }
+    #lab .line {
+      gap: 6px;
+    }
+    #lab .scroll {
+      margin-top: 12px;
+    }
+    #lab .scroll:focus-visible {
+      outline: 2px solid #78afff;
+    }
+    #lab td:nth-child(2) {
+      color: #91c2ff;
+      font-weight: 600;
+    }
+    #labForm label:has(#strategy) {
+      grid-column: span 2;
+      min-width: 0;
+    }
+    #labForm select {
+      width: 100%;
+    }
+    @media (max-width: 375px) {
+      #labForm label:has(#strategy) {
+        grid-column: 1;
+      }
+    }
+    #lab th,
+    #lab td {
+      padding: 10px 12px;
+    }
+    #lab summary {
+      color: #a3cbff;
+    }
+    #labHistory {
+      max-width: 100%;
+    }
+    #lab form + p {
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      #lab form select,
+      #launch {
+        width: 100%;
+      }
+
+      #lab th,
+      #lab td {
+        padding: 9px 8px;
+      }
+    }
+  </style>
+  <header><b>Swarmspace</b><small id="live" role="status"></small></header>
+  <main>
+    <nav class="tabs" style="margin-bottom: 18px">
+      <button id="comparisonTab">Comparison</button><button id="labTab">Lab</button>
+    </nav>
+    <section id="lab" hidden>
+      <div class="line">
+        <h1>Luna Lab</h1>
+        <select id="labHistory" aria-label="Experiment history"></select>
+      </div>
+      <p id="labSubtitle">Boltons · 20 issues · Target 19/20 from Helium Medium</p>
+      <div id="labLive"></div>
+      <details id="configure">
+        <summary>Configure a new experiment</summary>
+        <form id="labForm">
+          <label
+            >Experiment<select id="labMode">
+              <option value="authored">Agent-written tests · Fresh start</option>
+              <option value="workshop">Single issue + peer review</option>
+              <option value="together">Concurrent team</option>
+              <option value="focus">Sequential handoff</option>
+              <option value="batch">Batch and repair</option>
+            </select></label
+          >
+          <label
+            >Agents per issue<select id="agents">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option selected>5</option>
+              <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+            </select></label>
+          <label>Issue<select id="labIssue"></select></label>
+          <label>Team repair rounds<select id="teamRepairs">
+            <option>0</option><option>1</option><option>2</option><option selected>3</option>
+          </select></label>
+          <label>Issue group<select id="labStart">
+              <option value="1">B01–B05</option><option value="6">B06–B10</option>
+              <option value="11">B11–B15</option><option value="16">B16–B20</option>
+            </select></label
+          >
+          <label
+            >Luna 6 effort<select id="effort">
+              <option>medium</option>
+              <option>low</option>
+            </select></label
+          >
+          <label
+            >Verification<select id="verification">
+              <option value="both">Suite + examples</option>
+              <option value="suite">Suite only</option>
+              <option value="public">Examples only</option>
+              <option value="off">Off</option>
+            </select></label
+          >
+          <label
+            >Feedback<select id="feedback">
+              <option value="diagnostics">Failure details</option>
+              <option value="ids">Check IDs only</option>
+            </select></label
+          >
+          <label
+            >Team setup<select id="strategy">
+              <option value="all">Compare all three</option>
+              <option value="compare" selected>Repair vs. peers</option>
+              <option value="mail">Peers with vs. without mail</option>
+              <option value="solo">Repair only</option>
+              <option value="peer">Peers with mail</option>
+            </select></label
+          >
+          <label
+            >Repair limit<select id="passes">
+              <option value="2">2 passes</option>
+              <option value="1">1 pass</option>
+              <option value="0">No repairs</option>
+            </select></label
+          >
+          <label
+            >Rounds<select id="rounds">
+              <option>2</option>
+              <option>1</option>
+            </select></label
+          >
+          <button type="submit" id="launch">Run experiment</button>
+        </form>
+        <p id="labHint"></p>
+        <div role="status" id="labNotice"></div>
+      </details>
+      <div id="labResults"></div>
+      <footer id="batchNotes">
+        Each round starts with five fresh workers. Repairs share the same starting code within a round. Peer
+        reviewers get their teammate’s patch after it lands. Only the independent grader uses withheld tests.
+        Times include verification and repairs, excluding grading. Costs use estimated token rates. A dash means
+        data is unavailable.
+      </footer>
+    </section>
+    <div id="comparison">
+    <div class="line">
+      <h1>Worker comparison</h1>
+      <div id="filters">
+        <button id="setup">Run settings</button
+        ><select id="filter" aria-label="Model family">
+          <option value="all">All models</option>
+          <option value="helium">Helium</option>
+          <option value="neon">Neon</option>
+          <option value="carbon">Carbon</option>
+          <option value="terra">Terra</option>
+          <option value="sonnet">Sonnet 5.5</option>
+          <option value="sol">Sol</option>
+          <option value="luna">Luna</option>
+          <option value="agy">Antigravity</option>
+          <option value="codex">Codex</option></select
+        ><select id="sort" aria-label="Sort trials">
+          <option value="score">Correctness</option>
+          <option value="time">Fastest</option>
+          <option value="effort">Effort</option>
+          <option value="cost">Est. cost</option></select
+        ><select id="view" aria-label="Trial group">
+          <option value="all">Both rounds</option>
+          <option value="1">Round 1</option>
+          <option value="2">Round 2</option>
+          <option value="0">Earlier Helium &amp; Astra</option>
+        </select>
+      </div>
+    </div>
+    <p id="progress"></p>
+    <div id="rail" class="rail"></div>
+    <section id="stream"></section>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Worker</th>
+            <th>Correct</th>
+            <th>Queue time</th>
+            <th>Round 1</th>
+            <th>Round 2</th>
+            <th>Input</th>
+            <th>Output</th>
+            <th>Est. USD</th>
+          </tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+    </div>
+    <footer>
+      Select a model or round for worker and test details. Five workers per trial. Scores require the
+      existing suite, public example and withheld regression. Times exclude grading. A failed submission can
+      leave the base unchanged. Token counts follow each CLI’s accounting. Dollar estimates use local
+      reference rates. A dash means unavailable.
+    </footer>
+    <section id="more">
+      <h2>Issue results</h2>
+      <p>
+        Each cell shows passes out of graded trials. Select a cell to see the requirement and check
+        outcomes.
+      </p>
+      <div class="scroll"><table id="heat"></table></div>
+      <div id="detail" aria-live="polite"></div>
+    </section>
+    <section id="replays"></section>
+    <section id="recent"></section>
+    <section id="pilot"></section>
+    <footer>
+      Low is Luna’s lightest effort. Codex reports cached input as part of input. Antigravity reports cache
+      reads separately. Pricing uses the repository’s reference table and excludes trials with incomplete
+      usage. Times include provider delays and overlapping local work. The earlier build used a different
+      binary.
+    </footer>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="title">
+    <div class="drawer">
+      <header>
+        <h2 id="title"></h2>
+        <button id="close">Close</button>
+      </header>
+      <div id="reading"></div>
+    </div>
+  </dialog>
+  <script>
+    const live = __SWARM_LIVE__;
+    let data = __SWARM_DATA__;
+    const $ = (id) => document.getElementById(id),
+      num = (n) => (n == null ? "—" : Math.round(n).toLocaleString("en-US")),
+      avg = (xs) =>
+        xs.length && xs.every(Number.isFinite) ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+    const name = (r) =>
+      ({
+        terra: "6.1 Terra",
+        sol: "6.2 Sol",
+        helium: "Helium",
+        neon: "Neon",
+        carbon: "Carbon",
+        sonnet: "Sonnet 5.5",
+        astra: "6.3 Astra",
+      })[r.cell.split("-")[0]] || "6 Luna";
+    function label(r) {
+      return "<strong>" + name(r) + "</strong><small>" + r.effort + "</small>";
+    }
+    function state(r) {
+      if (!r) return "—";
+      if (r.workers?.every((w) => w === "Timed out")) return '<span class="bad">Timed out</span>';
+      if (r.landed === 0) return '<span class="bad">No submission</span>';
+      if (r.correct && !r.gate) return '<span class="bad">Suite failed</span>';
+      if (r.correct)
+        return r.correct.length + "/20" + (r.landed === 5 ? "" : " · " + r.landed + "/5 landed");
+      return (
+        '<span class="' +
+        (r.state === "Running" ? "running" : r.seconds ? "waiting" : "") +
+        '">' +
+        r.state +
+        "</span>"
+      );
+    }
+    function bar(p, t, c = "") {
+      return '<span class="bar ' + c + '"><i style="width:' + p + '%"></i></span>' + t;
+    }
+    let selected = null;
+    const clock = (n) => new Date(n).toLocaleTimeString();
+    const family = (r, k) =>
+      k === "all" ||
+      (k === "agy"
+        ? !r.model.startsWith("gpt")
+        : k === "codex"
+          ? r.model.startsWith("gpt")
+          : r.cell.startsWith(k));
+    function activity(rows) {
+      const active = rows.filter((r) => ["Running", "Grading"].includes(r.state));
+      $("rail").innerHTML = rows
+        .map(
+          (r) =>
+            "<button " +
+            openAttrs(r) +
+            ' aria-label="' +
+            name(r) +
+            " " +
+            r.effort +
+            " round " +
+            r.rep +
+            " " +
+            r.state +
+            '"><i class="' +
+            (r.landed === 0 ? "Failed" : r.state) +
+            '" title="' +
+            name(r) +
+            " " +
+            r.effort +
+            " · Round " +
+            r.rep +
+            " · " +
+            r.state +
+            '"></i></button>',
+        )
+        .join("");
+      $("stream").hidden = !active.length;
+      $("stream").innerHTML =
+        '<div class="line"><h2>In progress</h2><span class="legend">Blue editing · Amber checking · Green landed</span></div><div class="jobs">' +
+        active
+          .map((r) => {
+            const n = r.workers.filter((w) => w === "Landed").length,
+              grade = r.state === "Grading";
+            const run = grade ? r.probes + " / 41 checks started" : n + " / 5 landed";
+            return (
+              '<button class="plain job" ' +
+              openAttrs(r) +
+              '><div class="track">' +
+              (grade
+                ? Array.from(
+                    { length: 41 },
+                    (_, i) => '<i class="' + (i < r.probes ? "Checking" : "") + '"></i>',
+                  ).join("")
+                : r.workers
+                    .map((w, i) => '<i title="Worker ' + (i + 1) + " · " + w + '" class="' + w + '"></i>')
+                    .join("")) +
+              '</div><div class="line">' +
+              label(r) +
+              "<small>R" +
+              r.rep +
+              " · " +
+              run +
+              "</small></div><small>" +
+              (grade
+                ? "Independent grading"
+                : r.start
+                  ? "Started " +
+                    clock(r.start) +
+                    " · " +
+                    Math.max(0, Math.floor((Date.now() - r.start) / 1000)) +
+                    "s elapsed"
+                  : "Starting") +
+              "</small></button>"
+            );
+          })
+          .join("") +
+        "</div>";
+    }
+    function details(rows) {
+      if (!selected) return;
+      const [cell, k] = selected,
+        runs = rows.filter((r) => r.cell === cell && r.correct);
+      $("detail").textContent = runs.length
+        ? name(runs[0]) +
+          " " +
+          runs[0].effort +
+          " · " +
+          k +
+          " · " +
+          runs
+            .map(
+              (r) =>
+                (r.rep ? "R" + r.rep : "Earlier") +
+                " " +
+                (!r.landed
+                  ? "No submission"
+                  : !r.gate
+                    ? "Suite failed"
+                    : !r.public.includes(k)
+                      ? "Public check failed"
+                      : !r.private.includes(k)
+                        ? "Withheld check failed"
+                        : "Passed"),
+            )
+            .join(" / ") +
+          " — " +
+          data.issues[k]
+        : "";
+    }
+    function heat(groups, rows) {
+      const keys = Object.keys(data.issues);
+      $("more").hidden = !rows.some((r) => r.correct);
+      $("heat").innerHTML =
+        "<thead><tr><th>Worker</th>" +
+        keys.map((k) => "<th>" + k + "</th>").join("") +
+        "</tr></thead><tbody>" +
+        groups
+          .filter((g) => g.done.length)
+          .map(
+            (g) =>
+              "<tr><td>" +
+              label(g.a[0]) +
+              "</td>" +
+              keys
+                .map((k) => {
+                  const n = g.done.filter((r) => r.correct.includes(k)).length,
+                    m = g.done.length;
+                  return (
+                    '<td><button data-cell="' +
+                    g.a[0].cell +
+                    '" data-key="' +
+                    k +
+                    '" aria-label="' +
+                    name(g.a[0]) +
+                    " " +
+                    g.a[0].effort +
+                    " " +
+                    k +
+                    ", " +
+                    n +
+                    " of " +
+                    m +
+                    ' passed" class="' +
+                    (n === m ? "pass" : n ? "partial" : "miss") +
+                    '">' +
+                    n +
+                    "/" +
+                    m +
+                    "</button></td>"
+                  );
+                })
+                .join("") +
+              "</tr>",
+          )
+          .join("") +
+        "</tbody>";
+      $("heat").onclick = (e) => {
+        if (e.target.dataset.key) {
+          selected = [e.target.dataset.cell, e.target.dataset.key];
+          details(rows);
+        }
+      };
+      details(rows);
+    }
+    $("setup").onclick = () => inspect("setup");
+    function replays() {
+      if (!data.replays.length) return;
+      const modes = {
+        suite: "Safe · Existing suite",
+        scoped: "Safe · Per-module checks",
+        raw: "Syntax only",
+      };
+      const input = data.rows.filter((r) => r.rep === 1 && ["luna-medium", "helium"].includes(r.cell));
+      const rows = input.flatMap((r) => [
+        { ...r, mode: "raw", tasks: 5 },
+        ...data.replays.filter((c) => c.cell === r.cell),
+      ]);
+      $("replays").innerHTML =
+        '<h2>Queue settings · Frozen patches</h2><p>Round 1 edits replayed with scripted workers. The scoped configuration uses known regression checks after grading. Its score measures filtering, not model ability.</p><div class="scroll"><table><thead><tr><th>Source</th><th>Configuration</th><th>Accepted groups</th><th>Existing suite</th><th>Correct</th></tr></thead><tbody>' +
+        rows
+          .map(
+            (r) =>
+              '<tr data-open="setup" data-rep=""><td><button class="plain">' +
+              name(r) +
+              " medium</button></td><td>" +
+              modes[r.mode] +
+              "</td><td>" +
+              (r.landed == null ? r.state : r.landed + "/" + r.tasks) +
+              "</td><td>" +
+              (r.correct ? verdict(r.gate) : "—") +
+              "</td><td>" +
+              (r.correct ? r.correct.length + "/20" : r.state) +
+              "</td></tr>",
+          )
+          .join("") +
+        "</tbody></table></div>";
+    }
+    let openCell = null,
+      openRep = null;
+    function inspect(cell, rep = null) {
+      openCell = cell;
+      openRep = rep;
+      showTrial();
+      if (!$("dialog").open) $("dialog").showModal();
+      $("reading").scrollTop = 0;
+    }
+    function showTrial() {
+      if (!openCell) return;
+      if (openCell === "setup") {
+        $("title").textContent = "Run settings";
+        $("reading").innerHTML =
+          "<h3>Head-to-head · 58 trials</h3><p>29 model and effort combinations, two rounds each. Antigravity Sonnet uses the same permissions with explicit Read and Edit instructions and absolute paths. Each trial has five workers in private checkouts. Each worker gets four issues. Separate trials can overlap.</p><h4>Assignment</h4>" +
+          data.groups
+            .map(
+              (g, i) =>
+                '<div class="line rule"><b>Worker ' +
+                (i + 1) +
+                "</b><span>" +
+                g.join(" · ") +
+                "</span></div>",
+            )
+            .join("") +
+          "<h4>Comparison settings</h4><p>Train integration, syntax check before landing, 360-second worker limit. Antigravity has a 350-second print deadline. Each CLI uses its own sandbox. Gate commands run with an OS wrapper. No automatic merging, memory, slots, build broker, governor or additional worker spawning.</p><h4>Independent grading</h4><p>340 existing tests must pass. Each issue also needs its public example and withheld regressions. A zero may reflect a suite failure or no submission. Open a trial to see both targeted scores.</p><h4>Queue controls</h4><p>Scripted workers replay the same frozen modules without model calls. Both controls use the safe profile and run the project suite before landing. One retains the original five groups. The other uses 14 file groups and adds per-group acceptance checks. Comparing these measures their combined effect.</p><p>Faker runs one Helium worker at a time in a disposable local repository. Its acceptance checks control each merge.</p>";
+        return;
+      }
+      if (openCell === "faker") {
+        const p = data.pilot;
+        $("title").textContent = "Faker · Helium medium";
+        $("reading").innerHTML =
+          "<p>Autopilot · " +
+          p.seconds +
+          " seconds · " +
+          p.correct +
+          "/9 correct</p><p>Eight groups ran in sequence. A failed acceptance check quarantines its group. Only passing groups merge into the disposable checkout.</p>" +
+          Object.keys(p.checks)
+            .filter((k) => /^F\d\d$/.test(k))
+            .map(
+              (k) =>
+                '<div class="line rule"><b>' +
+                k +
+                "</b><span>Public " +
+                verdict(p.checks[k]) +
+                "</span><span>Withheld " +
+                verdict(p.checks["private-" + k]) +
+                "</span></div>",
+            )
+            .join("");
+        return;
+      }
+      const runs = (openRep === 0 ? data.previous : data.rows).filter((r) => r.cell === openCell);
+      if (!runs.length) return;
+      $("title").textContent = name(runs[0]) + " · " + runs[0].effort;
+      const chosen = openRep == null ? runs : runs.filter((r) => r.rep === openRep);
+      const tabs =
+        openRep === 0
+          ? ""
+          : '<div class="tabs">' +
+            [null, 1, 2]
+              .map(
+                (i) =>
+                  '<button aria-pressed="' +
+                  (i === openRep) +
+                  '" data-run="' +
+                  (i ?? "") +
+                  '">' +
+                  (i ? "Round " + i : "Compare rounds") +
+                  "</button>",
+              )
+              .join("") +
+            "</div>";
+      $("reading").innerHTML = tabs + "<p>" + runs[0].model + "</p>" + chosen.map(trialDetails).join("");
+      for (const el of $("reading").querySelectorAll("[data-issue]"))
+        el.textContent = data.issues[el.dataset.issue];
+    }
+    const verdict = (pass) => (pass ? '<span class="ok">Passed</span>' : '<span class="bad">Failed</span>');
+    function trialDetails(r) {
+      let html = "<h3>" + (r.rep ? "Round " + r.rep : "Earlier build") + " · " + state(r) + "</h3>";
+      if (r.cell.startsWith("sonnet"))
+        html +=
+          "<p>Sonnet received absolute paths and explicit Read and Edit instructions. Shell permissions stayed restricted. Earlier prompt calibration runs are excluded.</p>";
+      if (r.state === "Queued") return html + "<p>Waiting for this model’s turn.</p>";
+      if (r.start || r.seconds)
+        html +=
+          "<p>" +
+          (r.start ? clock(r.start) + " · " : "") +
+          (r.seconds != null
+            ? r.seconds.toFixed(2) + " s · " + r.landed + "/5 submissions landed"
+            : "Workers active") +
+          (r.tip ? " · " + r.tip.slice(0, 10) : "") +
+          "</p>";
+      if (r.correct) {
+        const both = r.public.filter((k) => r.private.includes(k));
+        html += '<div class="line rule"><b>Existing suite</b>' + verdict(r.gate) + "</div>";
+        if (!r.gate)
+          html +=
+            '<p class="bad">The existing suite failed. This sets verified correctness to zero even though ' +
+            both.length +
+            " issues passed both targeted checks. " +
+            (r.failures.gate || []).join(", ") +
+            "</p>";
+        if (!r.landed)
+          html += '<p class="bad">No worker patch landed. The grader evaluated the unchanged base.</p>';
+        html +=
+          '<div class="line rule"><span>Public ' +
+          r.public.length +
+          "/20</span><span>Withheld " +
+          r.private.length +
+          "/20</span><span>Both " +
+          both.length +
+          "/20</span></div>";
+        const misses = Object.keys(data.issues).filter((k) => !both.includes(k));
+        if (misses.length)
+          html +=
+            "<h4>Missed issues</h4>" +
+            misses
+              .map(
+                (k) =>
+                  "<details><summary>" +
+                  k +
+                  " · " +
+                  (!r.public.includes(k) ? "Public" : "") +
+                  (!r.private.includes(k) ? (r.public.includes(k) ? "Withheld" : " and withheld") : "") +
+                  ' failed</summary><div class="desc" data-issue="' +
+                  k +
+                  '"></div><small>' +
+                  (r.failures["private-" + k] || []).join(", ") +
+                  "</small></details>",
+              )
+              .join("");
+      }
+      if (r.workers) {
+        html +=
+          "<h4>Worker activity</h4>" +
+          r.workers
+            .map((w, i) => {
+              const t = r.timings[i],
+                tokens = t?.tokens;
+              return (
+                '<div class="rule"><div class="line"><b>Worker ' +
+                (i + 1) +
+                "</b><span>" +
+                (t ? t.outcome.replaceAll("_", " ") + " · " + t.seconds.toFixed(1) + " s" : w) +
+                "</span></div><small>" +
+                (t?.command_denied ? "Shell request denied · " : "") +
+                data.groups[i].join(" · ") +
+                (tokens
+                  ? " · " + num(tokens.input_tokens) + " in / " + num(tokens.output_tokens) + " out"
+                  : "") +
+                "</small></div>"
+              );
+            })
+            .join("");
+      }
+      if (r.coverage != null) {
+        html += "<h4>Usage · " + r.coverage + "/5 reports</h4>";
+        if (r.tokens)
+          html += Object.entries(r.tokens)
+            .map(
+              ([k, v]) =>
+                '<div class="line rule"><span>' +
+                k.replaceAll("_", " ") +
+                "</span><b>" +
+                num(v) +
+                "</b></div>",
+            )
+            .join("");
+        html +=
+          "<p>" +
+          (r.estimate != null
+            ? "Reference estimate $" + r.estimate.toFixed(4) + " · Actual charges unknown"
+            : "No cost estimate available") +
+          "</p>";
+      }
+      return html;
+    }
+    function bind() {
+      for (const el of document.querySelectorAll("[data-open]")) {
+        el.onclick = (e) => {
+          e.stopPropagation();
+          inspect(el.dataset.open, el.dataset.rep === "" ? null : Number(el.dataset.rep));
+        };
+      }
+    }
+    $("reading").onclick = (e) => {
+      if (e.target.hasAttribute("data-run")) inspect(openCell, Number(e.target.dataset.run) || null);
+    };
+    $("dialog").onclose = () => {
+      openCell = null;
+    };
+    $("close").onclick = () => $("dialog").close();
+    $("dialog").onclick = (e) => {
+      if (e.target === $("dialog")) $("dialog").close();
+    };
+    function openAttrs(r, rep = r.rep) {
+      return 'data-open="' + r.cell + '" data-rep="' + (rep ?? "") + '"';
+    }
+    function drill(g) {
+      const r = g.a[0],
+        attrs = openAttrs(r, g.a.length > 1 ? null : r.rep);
+      const statusButton = (r) =>
+        r ? '<button class="plain" ' + openAttrs(r) + ">" + state(r) + "</button>" : "—";
+      return (
+        "<tr " +
+        attrs +
+        '><td><button class="plain" ' +
+        attrs +
+        ">" +
+        label(r) +
+        "</button></td><td>" +
+        (g.score == null ? "—" : bar(g.score * 5, g.score + "/20")) +
+        "</td><td>" +
+        (g.time == null ? "—" : bar((g.time / maxTime) * 100, g.time.toFixed(1) + " s", "clock")) +
+        "</td><td>" +
+        statusButton(g.a.find((r) => r.rep < 2)) +
+        "</td><td>" +
+        statusButton(g.a.find((r) => r.rep === 2)) +
+        "</td><td>" +
+        num(g.tokens("input_tokens")) +
+        "</td><td>" +
+        num(g.tokens("output_tokens")) +
+        "</td><td>" +
+        (g.usd == null ? "—" : "$" + g.usd.toFixed(3)) +
+        "</td></tr>"
+      );
+    }
+    let maxTime = 1;
+
+    const expandedPairs = new Set();
+    let pinnedIssue = null;
+    function updateElapsed() {
+      const el = $("labElapsed");
+      if (!el) return;
+      const seconds = Math.max(0, Math.floor(Date.now() / 1000 - Number(el.dataset.start)));
+      el.textContent = Math.floor(seconds / 60) + "m " + (seconds % 60) + "s elapsed · ";
+    }
+    function focusMap(parent, run, add) {
+      const map = add(parent, "div");
+      map.id = "issueMap";
+      const detail = add(parent, "p");
+      detail.id = "issueText";
+      const display = () => {
+        const key = pinnedIssue || run.current || (run.keys?.length === 1 ? run.keys[0] : null);
+        detail.replaceChildren();
+        for (const button of map.children) button.setAttribute("aria-pressed", key === button.textContent);
+        if (!key) {
+          detail.textContent = "Select an issue to read its requirement.";
+          return;
+        }
+        const title = data.issues[key].replace(/^# Boltons task B[0-9]+ — /, "").replaceAll("`", "");
+        detail.textContent = key + " · " + title + " ";
+        const original = data.rows.filter((row) => row.state === "Scored");
+        if (original.length) {
+          const passes = (field) => original.filter((row) => row[field]?.includes(key)).length;
+          add(
+            detail,
+            "small",
+            "Across " +
+              original.length +
+              " comparison trials, " +
+              passes("public") +
+              " passed the public example and " +
+              passes("correct") +
+              " earned credit.",
+          );
+        }
+        if (pinnedIssue) {
+          const item = run.issues.find((x) => x.key === key);
+          if (item) {
+            add(
+              detail,
+              "small",
+              "This team · " +
+                (item.suite ? "Suite passed" : "Suite failed") +
+                " · " +
+                (item.public ? "Example passed" : "Example failed") +
+                " · " +
+                (item.private ? "Withheld passed" : "Withheld failed"),
+            );
+          }
+          const reset = add(detail, "button", run.current ? "Follow current issue" : "Close", "plain");
+          reset.onclick = () => {
+            pinnedIssue = null;
+            display();
+          };
+        }
+      };
+      for (const key of run.keys || Object.keys(data.issues)) {
+        const item = run.issues.find((x) => x.key === key);
+        const passed = run.final ? run.final.correct.includes(key) : item?.kept && item?.private;
+        const status = item ? (passed ? "Passed" : "Missed") : run.current === key ? "Active" : "Waiting";
+        const button = add(map, "button", key);
+        button.dataset.status = status;
+        button.setAttribute("aria-label", key + " · " + status);
+        button.title = status + " · " + data.issues[key];
+        button.onclick = () => {
+          pinnedIssue = pinnedIssue === key ? null : key;
+          display();
+        };
+      }
+      display();
+    }
+    let comparisonHash = "";
+    $("labTab").onclick = () => {
+      if (location.hash !== "#lab") comparisonHash = location.hash;
+      location.hash = "lab";
+    };
+    $("comparisonTab").onclick = () => {
+      if (location.hash === "#lab") location.hash = comparisonHash;
+    };
+    const labNames = {
+      initial: "First attempt",
+      solo: "Repair only",
+      peer: "Peers + mail",
+      review: "Peers, no mail",
+      verify: "Verification",
+    };
+    let pendingLab = false,
+      lastLabId;
+    const activeLab = (r) => !["Complete", "Stopped"].includes(r.phase);
+    const cash = (n) => (n == null ? "—" : "$" + n.toFixed(5));
+    function setupLab() {
+      const authored = $("labMode").value === "authored";
+      const workshop = authored || $("labMode").value === "workshop";
+      if (!$("labIssue").options.length)
+        Object.keys(data.issues).forEach((key) =>
+          $("labIssue").add(new Option(key, Number(key.slice(1)), false, key === "B03")),
+        );
+      $("labIssue").parentElement.hidden = !workshop;
+      $("teamRepairs").parentElement.hidden = !authored;
+      const together = $("labMode").value === "together";
+      const focused = $("labMode").value !== "batch";
+      $("labStart").parentElement.hidden = !together;
+      for (const option of $("agents").options)
+        option.disabled = workshop ? Number(option.value) < 3 : !together && Number(option.value) > 5;
+      if ($("agents").selectedOptions[0]?.disabled) $("agents").value = "5";
+      $("agents").parentElement.hidden = !focused;
+      for (const key of ["verification", "feedback", "strategy", "passes", "rounds"])
+        $(key).parentElement.hidden = focused;
+      const off = $("verification").value === "off";
+      if (off) $("passes").value = "0";
+      $("passes").disabled = off;
+      const noFix = $("passes").value === "0";
+      $("feedback").disabled = $("strategy").disabled = noFix;
+      const busy = data.lab?.some(activeLab);
+      $("launch").disabled = pendingLab || !data.canLaunch || busy;
+      $("launch").textContent = busy ? "Experiment running" : "Run experiment";
+      if (focused) {
+        const n = Number($("agents").value);
+        if (authored && data.canLaunch) {
+          $("labHint").textContent =
+            n +
+            " concurrent agents per round, up to " +
+            n * (1 + Number($("teamRepairs").value)) +
+            " sessions. The team writes its own tests. Failed drafts return to the team with those same tests. No feedback from other experiments.";
+          return;
+        }
+        if (workshop && data.canLaunch) {
+          $("labHint").textContent =
+            "Uses " +
+            n +
+            " concurrent Luna sessions on one issue. Everyone shares notes. Investigators review each other and reply to the editor. The editor can run examples and repair before submitting.";
+          return;
+        }
+        $("labHint").textContent = !data.canLaunch
+          ? "Read-only view. Start the local dashboard with --lab to run experiments."
+          : "Uses Codex quota. " +
+            (together ? 5 : 20) * n +
+            (together
+              ? " sessions across five issues. All agents start together on each issue. "
+              : " sessions across 20 issues. ") +
+            (n === 1
+              ? "One editor per issue."
+              : n -
+                1 +
+                (n === 2 ? " investigator sends findings" : " investigators send findings") +
+                " to one editor using Swarmspace mail.");
+        return;
+      }
+      const mode = $("strategy").value;
+      const count = { all: 5, solo: 1, peer: 2, compare: 3, mail: 4 }[mode];
+      const limit = (5 + 14 * count * Number($("passes").value)) * Number($("rounds").value);
+      $("labHint").textContent = !data.canLaunch
+        ? "Read-only view. Use the local dashboard with --lab to start experiments."
+        : "Uses Codex quota. Up to " +
+          limit +
+          " worker sessions. " +
+          (noFix
+            ? "Only the initial patch is graded."
+            : "Each pass targets failing file groups and stops early when all selected checks pass.");
+    }
+    $("labForm").onchange = setupLab;
+    $("verification").onchange = () => {
+      if ($("verification").value !== "off" && $("passes").disabled) $("passes").value = "2";
+    };
+    $("labForm").onsubmit = async (event) => {
+      event.preventDefault();
+      if ($("launch").disabled) return;
+      const config = ["workshop", "authored"].includes($("labMode").value)
+        ? {
+            mode: $("labMode").value,
+            ...($("labMode").value === "authored" ? { repairs: Number($("teamRepairs").value) } : {}),
+            agents: Number($("agents").value),
+            effort: $("effort").value,
+            issue: Number($("labIssue").value),
+          }
+        : $("labMode").value === "together"
+          ? {
+              mode: "together",
+              agents: Number($("agents").value),
+              effort: $("effort").value,
+              start: Number($("labStart").value),
+            }
+          : $("labMode").value === "focus"
+            ? { mode: "focus", agents: Number($("agents").value), effort: $("effort").value }
+            : {
+                effort: $("effort").value,
+                verification: $("verification").value,
+                feedback: $("feedback").value,
+                strategy: $("strategy").value,
+                passes: Number($("passes").value),
+                rounds: Number($("rounds").value),
+              };
+      await startExperiment(config);
+    };
+    async function startExperiment(config) {
+      if (pendingLab || !data.canLaunch || data.lab?.some(activeLab)) return;
+      lastLabId = data.lab?.[0]?.id;
+      pendingLab = true;
+      setupLab();
+      $("labNotice").textContent = "Starting…";
+      try {
+        const response = await fetch("/lab", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Swarm-Lab": "launch" },
+          body: JSON.stringify(config),
+        });
+        if (!response.ok)
+          throw Error(
+            response.status === 409
+              ? "A study is already running."
+              : "Launch failed. Check the local server.",
+          );
+        $("labHistory").value = "";
+        $("labNotice").textContent = "Started. Waiting for the next update.";
+      } catch (error) {
+        pendingLab = false;
+        $("labNotice").textContent = error.message;
+        setupLab();
+      }
+    }
+    $("labHistory").onchange = () => {
+      pinnedIssue = null;
+      drawLab();
+    };
+    function resultRow(row, arm) {
+      const grade = row.grades?.[arm],
+        first = row.initial,
+        steps = row.arms[arm] || [];
+      const parts = [first, ...steps];
+      const time = parts.reduce(
+        (n, p) => n + p.seconds + (arm === "initial" ? 0 : p.verification?.seconds || 0),
+        0,
+      );
+      const cost = parts.every((p) => p.cost != null) ? parts.reduce((n, p) => n + p.cost, 0) : null;
+      const sum = (key) => parts.reduce((n, p) => n + p[key], 0);
+      return {
+        arm,
+        score: grade?.correct.length,
+        time,
+        cost,
+        calls: sum("calls"),
+        questions: sum("questions"),
+        replies: sum("replies"),
+        grade,
+      };
+    }
+    function drawLab() {
+      const open = location.hash === "#lab";
+      document.title = open ? "Swarmspace · Luna Lab" : "Swarmspace · Worker comparison";
+      $("labTab").setAttribute("aria-pressed", open);
+      $("comparisonTab").setAttribute("aria-pressed", !open);
+      $("lab").hidden = !open;
+      $("comparison").hidden = open;
+      if (!open) return;
+      const runs = data.lab || [],
+        history = $("labHistory");
+      const selected = runs[0]?.id !== history.options[0]?.value ? null : history.value;
+      if (pendingLab && runs.length && runs[0].id !== lastLabId) {
+        pendingLab = false;
+        $("labNotice").textContent = "";
+      }
+      setupLab();
+      history.replaceChildren(
+        ...runs.map(
+          (r) =>
+            new Option(
+              "Luna " +
+                (r.config.effort || "medium") +
+                (r.config.mode === "authored"
+                  ? " · " + r.keys[0] + (r.steps ? " iterative" : " agent tests")
+                  : r.config.mode === "workshop"
+                    ? " · " + r.keys[0] + (r.feedback_from ? " repair" : " review")
+                    : "") +
+                (r.config.agents ? " · " + r.config.agents + " per issue" : " · Batch") +
+                " · " +
+                new Date(r.started * 1000).toLocaleString(),
+              r.id,
+            ),
+        ),
+      );
+      history.hidden = !runs.length;
+      if (runs.some((r) => r.id === selected)) history.value = selected;
+      const run = runs.find((r) => r.id === history.value);
+      const panel = $("labLive"),
+        results = $("labResults");
+      panel.replaceChildren();
+      results.replaceChildren();
+      if (!run) {
+        $("configure").open = true;
+        return;
+      }
+      function add(parent, tag, text = "", cls = "") {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        el.className = cls;
+        parent.append(el);
+        return el;
+      }
+      const c = run.config,
+        authored = c.mode === "authored",
+        workshop = authored || c.mode === "workshop",
+        focused = workshop || c.mode === "focus" || c.mode === "together";
+      const keys = run.keys || Object.keys(data.issues);
+      $("labSubtitle").textContent = workshop
+        ? "Boltons · " + keys[0] + (authored ? " · Agent-written tests" : " · Peer review and repair")
+        : c.mode === "together"
+          ? "Boltons · " + keys[0] + "–" + keys.at(-1) + " · Five issues, one at a time"
+          : "Boltons · 20 issues · Target 19/20 from Helium Medium";
+      if (!selected) pinnedIssue = null;
+      $("batchNotes").hidden = focused;
+      add(
+        panel,
+        "div",
+        run.phase +
+          (run.probes == null ? "" : " · " + run.probes + "/" + (2 * keys.length + 1) + " checks started"),
+        "phase",
+      );
+      const modes = {
+        both: "Suite + examples",
+        suite: "Suite only",
+        public: "Examples only",
+        off: "Verification off",
+      };
+      if (focused) {
+        if (activeLab(run) && live) {
+          const elapsed = add(panel, "small");
+          elapsed.id = "labElapsed";
+          elapsed.dataset.start = run.started;
+          updateElapsed();
+        }
+        add(
+          panel,
+          "small",
+          "Luna " +
+            c.effort +
+            " · " +
+            c.agents +
+            (c.agents === 1 ? " editor" : " agents") +
+            (c.mode === "together" || workshop
+              ? " per issue · Concurrent"
+              : " per issue · Sequential handoff") +
+            (c.agents > 1 ? " · Task mail and shared notes on" : " · Mail off"),
+        );
+        focusMap(panel, run, add);
+        if (workshop) {
+          const item = run.issues[0],
+            notes = item?.notes || run.queue?.notes;
+          if (authored) {
+            add(
+              panel,
+              "p",
+              run.steps
+                ? "Each repair starts from the last draft. The team keeps its original tests. Only those test results guide repairs."
+                : "Fresh start · Original task and public example only · No prior feedback",
+            );
+            add(
+              panel,
+              "small",
+              (item?.tests?.length ?? run.queue?.submitted ?? 0) +
+                "/" +
+                (c.agents - 1) +
+                " authors submitted tests to the editor",
+            );
+          }
+          if (run.feedback_from)
+            add(
+              panel,
+              "small",
+              "Repair from the original base using prior reviews and a visible example failure.",
+            );
+          if (notes)
+            add(
+              panel,
+              "p",
+              notes.proposal +
+                " proposals · " +
+                notes.review +
+                " reviews · " +
+                (notes.decision ? "Editor decision recorded" : "No editor decision recorded"),
+            );
+          if (item)
+            add(
+              panel,
+              "p",
+              item.senders +
+                "/" +
+                (c.agents - 1) +
+                " investigators replied to the editor · " +
+                item.confirmed +
+                " acknowledged by editor · " +
+                item.peer_pairs +
+                " peer exchanges with a reply",
+            );
+          if (item)
+            add(
+              panel,
+              "small",
+              "Editor checks " +
+                item.preflight +
+                " · Integration check " +
+                (run.steps
+                  ? item.kept
+                    ? "passed"
+                    : "draft not accepted"
+                  : item.rejected
+                    ? "failed. The grade applies to the unchanged branch."
+                    : item.acceptance
+                      ? "passed"
+                      : "did not run"),
+            );
+          if (
+            !authored &&
+            data.canLaunch &&
+            !pendingLab &&
+            !runs.some(activeLab) &&
+            item?.rejected &&
+            notes?.review
+          ) {
+            const retry = add(
+              panel,
+              "button",
+              "Retry with reviews and failure details · " + c.agents + " sessions",
+            );
+            retry.onclick = () => {
+              retry.disabled = true;
+              startExperiment({ ...c, feedback_from: run.id });
+            };
+          }
+        }
+        if (c.mode === "together" && c.agents > 4)
+          add(
+            panel,
+            "p",
+            "The editor can have three unanswered questions at once. Further questions can be rejected until the editor replies.",
+          );
+      } else
+        add(
+          panel,
+          "small",
+          [
+            "Luna " + (c.effort || "medium"),
+            modes[c.verification],
+            c.passes ? c.passes + " pass limit" : "No repairs",
+            c.passes ? (c.feedback === "ids" ? "Check IDs" : "Failure details") : "",
+            c.passes
+              ? { all: "All three setups", compare: "Repair vs. peers", mail: "Mail on vs. off" }[
+                  c.strategy
+                ] || labNames[c.strategy]
+              : "",
+            c.rounds + (c.rounds === 1 ? " round" : " rounds"),
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        );
+      const q = run.queue;
+      if (run.phase === "Stopped")
+        add(
+          panel,
+          "p",
+          run.stop_reason ||
+            "Experiment interrupted. Inspect the local server log before starting a new run.",
+        );
+      if (run.followup) add(panel, "p", "The no-mail control ran separately on the same starting commits.");
+      if (q?.jobs?.length) {
+        const countText = (n, one, many) => (n || 0) + " " + (n === 1 ? one : many);
+        add(
+          panel,
+          "p",
+          q.name +
+            " · " +
+            countText(q.questions, "question", "questions") +
+            " · " +
+            countText(q.replies, "reply", "replies") +
+            " · Checks started " +
+            (q.checks || 0),
+        );
+        const queue = add(panel, "div");
+        queue.id = "labQueue";
+        for (const job of q.jobs) {
+          const roles = {
+            representation: "State",
+            minimal: "Minimal fix",
+            trace: "Input trace",
+            boundary: "Boundaries",
+            integration: "Integration",
+            diagnose: "Root cause",
+            challenge: "Edge cases",
+            compatibility: "Compatibility",
+            alternatives: "Alternatives",
+            editor: "Editor",
+          };
+          const line = add(queue, "div", roles[job.name] || job.name);
+          const analyst = focused && job.name !== "editor";
+          const phase = analyst
+            ? { Editing: "Investigating", "No edits": "Finished" }[job.state] || job.state
+            : job.state;
+          add(
+            line,
+            "span",
+            phase,
+            {
+              Landed: "ok",
+              Finished: "ok",
+              Investigating: "running",
+              Editing: "running",
+              Checking: "waiting",
+            }[phase] || "",
+          );
+        }
+      }
+      const table = (title, headers, rows, parent = results) => {
+        if (parent === results) add(results, "h2", title);
+        const scroll = add(parent, "div", "", "scroll");
+        scroll.tabIndex = 0;
+        const t = add(scroll, "table");
+        t.setAttribute("aria-label", title);
+        const h = add(add(t, "thead"), "tr");
+        headers.forEach((k) => add(h, "th", k));
+        const body = add(t, "tbody");
+        for (const cells of rows) {
+          const tr = add(body, "tr");
+          cells.forEach((x) => add(tr, "td", x));
+        }
+      };
+      if (focused) {
+        const items = run.issues,
+          done = items.length;
+        if (run.steps?.length) {
+          const total = (key) => run.steps.reduce((sum, x) => sum + x[key], 0);
+          add(results, "h2", "Team progress · " + keys[0]);
+          add(
+            results,
+            "p",
+            total("calls") +
+              " sessions · " +
+              total("seconds").toFixed(1) +
+              "s · " +
+              cash(run.steps.every((x) => x.cost != null) ? total("cost") : null) +
+              " estimated, including the first attempt",
+          );
+          table(
+            "Completed rounds",
+            ["Round", "Team tests", "Editor checks", "Time", "Est. USD", "All active", "Replies"],
+            run.steps.map((x) => [
+              x.number,
+              x.passed.length + "/" + (c.agents - 1),
+              x.preflight,
+              x.seconds.toFixed(1) + "s",
+              cash(x.cost),
+              (x.overlap_ms / 1000).toFixed(2) + "s",
+              x.replies,
+            ]),
+          );
+          if (run.final) {
+            const x = items[0];
+            add(
+              results,
+              "h2",
+              run.final.correct.length ? keys[0] + " passed all checks" : keys[0] + " did not pass",
+            );
+            add(
+              results,
+              "p",
+              "Last draft · Suite " +
+                (x.suite ? "passed" : "failed") +
+                " · Public " +
+                (x.public ? "passed" : "failed") +
+                " · Withheld " +
+                (x.private ? "passed" : "failed"),
+            );
+            const verdict = (ok) => (ok ? "Pass" : "Fail");
+            table(
+              "Locked tests",
+              [
+                "Author",
+                "Test ID",
+                ...run.steps.map((s) => "Round " + s.number),
+                ...(run.reference_audit ? ["Reference"] : []),
+              ],
+              x.tests.map((t) => [
+                t.author,
+                t.sha256.slice(0, 10),
+                ...run.steps.map((s) => verdict(s.passed.includes(t.author))),
+                ...(run.reference_audit ? [verdict(run.reference_audit[t.author] === "PASS")] : []),
+              ]),
+            );
+            if (run.reference_audit)
+              add(
+                results,
+                "p",
+                "Reference shows how each agent’s script scored the benchmark’s reference solution after the run. No agent received these results.",
+              );
+            if (run.draft_audit)
+              table(
+                "Independent draft scores",
+                ["Round", "Suite", "Public", "Withheld"],
+                run.draft_audit.map((row, index) => [
+                  index + 1,
+                  verdict(row.gate),
+                  verdict(row[keys[0]]),
+                  verdict(row["private-" + keys[0]]),
+                ]),
+              );
+          }
+          add(
+            results,
+            "footer",
+            "Each round uses fresh sessions in the same roles. The independent grader scores the final draft after the team finishes. A rejected draft earns no credit.",
+          );
+          return;
+        }
+        const sum = (key) => items.reduce((total, x) => total + x[key], 0);
+        const correct = items.filter((x) => x.kept && x.private).length;
+        const cost = items.every((x) => x.cost != null) ? sum("cost") : null;
+        const verdict =
+          workshop && run.final
+            ? keys[0] + (run.final.correct.includes(keys[0]) ? " passed all checks" : " did not pass")
+            : run.final
+              ? run.final.correct.length + "/" + keys.length + " on the combined branch"
+              : correct + " passed all checks · " + done + "/" + keys.length + " completed";
+        add(results, "h2", verdict);
+        if (done)
+          add(
+            results,
+            "p",
+            sum("seconds").toFixed(1) +
+              "s of work · " +
+              cash(cost) +
+              " estimated · " +
+              sum("questions") +
+              " questions · " +
+              sum("replies") +
+              " replies across completed issues",
+          );
+        if (workshop && done && run.feedback_from) {
+          const chain = new Set();
+          let current = run;
+          while (current && current.issues.length && !chain.has(current)) {
+            chain.add(current);
+            current = runs.find((r) => r.id === current.feedback_from);
+          }
+          const attempts = Array.from(chain, (r) => r.issues[0]);
+          const total = (key) => attempts.reduce((sum, x) => sum + x[key], 0);
+          add(
+            results,
+            "p",
+            "Including earlier attempts · " +
+              attempts.length +
+              " runs · " +
+              total("seconds").toFixed(1) +
+              "s · " +
+              cash(attempts.every((x) => x.cost != null) ? total("cost") : null) +
+              " estimated",
+          );
+        }
+        if (run.final && !workshop)
+          add(
+            results,
+            "div",
+            "Suite " +
+              (run.final.suite ? "passed" : "failed") +
+              " · Unsolved " +
+              (keys.filter((k) => !run.final.correct.includes(k)).join(", ") || "none"),
+          );
+        const yes = (value) => (value ? "Pass" : "Fail");
+        if (done)
+          table(
+            "Issue results",
+            [
+              "Issue",
+              "Suite",
+              "Public",
+              "Withheld",
+              "Kept",
+              "Time",
+              "Est. USD",
+              workshop ? "To editor" : "Sent",
+              workshop ? "Peer exchanges" : "Answered",
+              "All active",
+            ],
+            items
+              .slice()
+              .reverse()
+              .map((x) => [
+                x.key,
+                yes(x.suite),
+                yes(x.public),
+                yes(x.private),
+                x.kept ? "Yes" : "No",
+                x.seconds.toFixed(1) + "s",
+                cash(x.cost),
+                x.senders == null || c.agents === 1 ? "—" : x.senders + "/" + (c.agents - 1),
+                workshop ? x.peer_pairs : x.senders ? x.answered + "/" + x.senders : "—",
+                x.overlap_ms == null ? "—" : (x.overlap_ms / 1000).toFixed(2) + "s",
+              ]),
+          );
+        if (workshop) {
+          if (authored && items[0]?.tests)
+            table(
+              "Agent tests · Independent replay",
+              ["Author", "Original code", "Frozen branch", "Test ID"],
+              items[0].tests.map((t) => [t.author, t.before, t.after, t.sha256.slice(0, 10)]),
+            );
+          const rows = runs
+            .filter((r) => r.config.effort === c.effort && r.issues?.some((x) => x.key === keys[0]))
+            .map((r) => {
+              const x = r.issues.find((item) => item.key === keys[0]);
+              const mode = r.steps
+                ? "Agent tests · last round"
+                : r.feedback_from
+                  ? r.example_set === "frame-and-render"
+                    ? "Repair + field check"
+                    : "Repair + reviews"
+                  : {
+                      authored: "Agent tests",
+                      workshop: "Peer review + examples",
+                      together: "Concurrent",
+                      focus: "Handoff",
+                    }[r.config.mode];
+              return [
+                r.config.agents,
+                mode,
+                yes(x.public),
+                yes(x.private),
+                x.seconds.toFixed(1) + "s",
+                cash(x.cost),
+                x.questions,
+                x.replies,
+              ];
+            });
+          if (rows.length)
+            table(
+              keys[0] + " across Luna " + c.effort + " runs",
+              ["Agents", "Mode", "Public", "Withheld", "Time", "Est. USD", "Questions", "Replies"],
+              rows,
+            );
+          add(
+            results,
+            "footer",
+            "Agent tests start from the original code and use the first test each investigator submits. Earlier B03 peer reviews used extra examples. Only the editor edits. Withheld tests are used only for grading. Times exclude replay and independent grading. All active shows the overlap of every runner.",
+          );
+          return;
+        }
+        if (c.mode === "together") {
+          const teams = runs
+            .filter(
+              (r) =>
+                r.config.effort === c.effort &&
+                r.config.agents &&
+                keys.every((k) => r.issues.some((x) => x.key === k)),
+            )
+            .map((r) => {
+              const group = r.issues.filter((x) => keys.includes(x.key));
+              const total = (key) => group.reduce((s, x) => s + x[key], 0);
+              return [
+                r.config.agents,
+                r.config.mode === "together" ? "Concurrent" : "Handoff",
+                group.filter((x) => x.kept && x.private).length + "/" + keys.length,
+                total("seconds").toFixed(1) + "s",
+                cash(group.every((x) => x.cost != null) ? total("cost") : null),
+                group.every((x) => x.senders != null) && r.config.agents > 1
+                  ? total("senders") + "/" + keys.length * (r.config.agents - 1)
+                  : "—",
+                total("senders") ? total("answered") + "/" + total("senders") : "—",
+                new Date(r.started * 1000).toLocaleTimeString(),
+              ];
+            });
+          if (teams.length)
+            table(
+              "Same five issues · Luna " + c.effort,
+              ["Agents", "Mode", "Per-issue passes", "Time", "Est. USD", "Sent", "Answered", "Started"],
+              teams,
+            );
+        }
+        add(
+          results,
+          "footer",
+          "Each team works on one issue. With multiple agents, investigators send findings to the editor, who owns the patch. " +
+            "Sent counts investigators who messaged the editor per issue. Answered counts those who received a reply on their thread. " +
+            "The next team inherits changes only when the suite and public example pass. Withheld checks are for scoring only. " +
+            "Times exclude independent grading. The final grade rechecks the selected issues together. All active measures time with every runner on the same issue.",
+        );
+        return;
+      }
+      const arms = ["initial", "solo", "review", "peer", "verify"];
+      const complete = run.rounds.filter((row) => row.grades?.initial);
+      const delta = (n) => (n > 0 ? "+" : "") + Number(n.toFixed(2));
+      if (complete.length) {
+        const summary = arms
+          .filter((a) => complete.every((row) => row.grades[a]))
+          .map((a) => {
+            const all = complete.map((row) => resultRow(row, a));
+            const mean = (k) => avg(all.map((x) => x[k]));
+            const score = mean("score"),
+              sec = mean("time"),
+              cost = mean("cost");
+            const base = (k) => avg(complete.map((row) => resultRow(row, "initial")[k]));
+            return [
+              labNames[a],
+              score + "/20",
+              delta(score - base("score")),
+              delta(score - 19),
+              sec.toFixed(1) + "s",
+              delta(sec - base("time")) + "s",
+              cash(cost),
+              cost == null || base("cost") == null ? "—" : cash(cost - base("cost")),
+            ];
+          });
+        table(
+          "Mean across " + complete.length + (complete.length === 1 ? " graded round" : " graded rounds"),
+          ["Setup", "Correct", "Gain", "Vs. 19", "Time", "Added", "Est. USD", "Added USD"],
+          summary,
+        );
+      }
+      run.rounds.forEach((row, index) => {
+        const list = arms.filter((a) => a === "initial" || row.arms[a]).map((a) => resultRow(row, a));
+        table(
+          "Round " + (index + 1),
+          [
+            "Setup",
+            "Correct",
+            "Suite",
+            "Public",
+            "Withheld",
+            "Time",
+            "Est. USD",
+            "Tasks",
+            "Questions",
+            "Replies",
+          ],
+          list.map((x) => [
+            labNames[x.arm],
+            x.grade ? x.score + "/20" : "Pending",
+            x.grade ? (x.grade.suite ? "Pass" : "Fail") : "—",
+            x.grade?.public.length ?? "—",
+            x.grade?.private.length ?? "—",
+            x.time.toFixed(1) + "s",
+            cash(x.cost),
+            x.calls,
+            x.questions,
+            x.replies,
+          ]),
+        );
+        const steps = add(results, "div", "", "steps");
+        const failures = (step) =>
+          step.verification
+            ? step.verification.failed.join(", ") || "all selected checks passed"
+            : "checking";
+        add(
+          steps,
+          "div",
+          row.initial.landed +
+            "/5 initial patches landed" +
+            (c.verification === "off" ? "" : " · Initial verification · " + failures(row.initial)),
+        );
+        for (const [arm, passes] of Object.entries(row.arms)) {
+          passes.forEach((step, j) =>
+            add(
+              steps,
+              "div",
+              labNames[arm] +
+                " · Pass " +
+                (j + 1) +
+                " · " +
+                step.landed +
+                "/" +
+                step.calls +
+                " patches landed · " +
+                step.seconds.toFixed(1) +
+                "s + " +
+                step.verification.seconds.toFixed(1) +
+                "s verification · " +
+                failures(step),
+            ),
+          );
+          const g = row.grades?.[arm],
+            base = row.grades?.initial;
+          if (!g || !base) continue;
+          const diff = (x, y) => x.correct.filter((k) => !y.correct.includes(k)).join(", ") || "none";
+          add(steps, "div", labNames[arm] + " · Gained " + diff(g, base) + " · Lost " + diff(base, g));
+          add(
+            steps,
+            "div",
+            "Still unsolved · " +
+              (Object.keys(data.issues)
+                .filter((k) => !g.correct.includes(k))
+                .join(", ") || "none"),
+          );
+        }
+        const pairs = ["peer", "review"].flatMap((arm) =>
+          (row.arms[arm] || []).flatMap((step, j) =>
+            (step.pairs || []).map((p) => {
+              const outcome = (id, value) =>
+                id + " · " + (value === "accepted" ? "Edited" : value.replaceAll("_", " "));
+              return [
+                p.issues.join(", "),
+                arm === "peer" ? "On" : "Off",
+                j + 1,
+                outcome(p.fixer, p.fix),
+                outcome(p.reviewer, p.review),
+                p.questions,
+                p.replies,
+              ];
+            }),
+          ),
+        );
+        if (pairs.length) {
+          const key = "pairs-" + index;
+          const detail = add(results, "details");
+          detail.id = key;
+          detail.open = expandedPairs.has(key);
+          detail.ontoggle = () => {
+            if (!detail.isConnected) return;
+            if (detail.open) expandedPairs.add(key);
+            else expandedPairs.delete(key);
+          };
+          add(detail, "summary", "Inspect " + pairs.length + " fixer and reviewer pairs");
+          add(detail, "p", "Each reviewer starts after the fixer finishes. Agent numbers restart each pass.");
+          table(
+            "Peer activity",
+            ["Issues", "Mail", "Pass", "Fixer", "Reviewer", "Questions", "Replies"],
+            pairs,
+            detail,
+          );
+        }
+      });
+    }
+    function draw() {
+      drawLab();
+      if (location.hash === "#lab") return;
+      const v = $("view").value;
+      $("filter").disabled = v === "0";
+      const rows =
+        v === "0"
+          ? data.previous
+          : data.rows.filter((r) => (v === "all" || v === String(r.rep)) && family(r, $("filter").value));
+      activity(rows);
+      const groups = [...new Set(rows.map((r) => r.cell))].map((cell) => {
+        const a = rows.filter((r) => r.cell === cell),
+          done = a.filter((r) => r.correct),
+          timed = a.filter((r) => r.seconds != null);
+        return {
+          a,
+          done,
+          score: avg(done.map((r) => r.correct.length)),
+          time: avg(timed.map((r) => r.seconds)),
+          tokens: (k) => avg(timed.map((r) => r.tokens?.[k])),
+          usd: avg(timed.map((r) => r.estimate)),
+        };
+      });
+      const sort = $("sort").value;
+      if (sort === "time" || sort === "cost") {
+        const key = sort === "time" ? "time" : "usd";
+        groups.sort((a, b) => (a[key] ?? Infinity) - (b[key] ?? Infinity));
+      }
+      if (sort === "score")
+        groups.sort(
+          (a, b) => (b.score ?? -1) - (a.score ?? -1) || (a.time ?? Infinity) - (b.time ?? Infinity),
+        );
+      $("progress").textContent =
+        "Boltons · 20 issues · " +
+        rows.filter((r) => r.correct).length +
+        " of " +
+        rows.length +
+        " trials graded · " +
+        (v === "0" ? "Earlier debug build" : "Mean of available runs");
+      heat(groups, rows);
+      const history = rows
+        .filter((r) => r.start && r.seconds)
+        .sort((a, b) => b.start + b.seconds * 1000 - (a.start + a.seconds * 1000));
+      $("recent").innerHTML = history.length
+        ? '<h2>Trial timeline</h2><div class="log">' +
+          history
+            .map(
+              (r) =>
+                '<div><button class="plain" ' +
+                openAttrs(r) +
+                ">" +
+                label(r) +
+                " · R" +
+                r.rep +
+                "<small>" +
+                clock(r.start) +
+                " – " +
+                clock(r.start + r.seconds * 1000) +
+                " · " +
+                r.landed +
+                "/5 landed · " +
+                state(r) +
+                "</small></button></div>",
+            )
+            .join("") +
+          "</div>"
+        : "";
+      $("pilot").innerHTML = data.pilot
+        ? '<h2><button class="plain" data-open="faker" data-rep="">Faker · Helium medium · View details</button></h2><p>Separate Autopilot trial · ' +
+          Number(data.pilot.correct) +
+          "/9 correct in " +
+          Number(data.pilot.seconds) +
+          " s · Existing suite " +
+          (data.pilot.gate ? "passed" : "failed") +
+          "</p>"
+        : "";
+      maxTime = Math.max(...groups.map((g) => g.time), 1);
+      $("list").innerHTML = groups.map(drill).join("");
+      replays();
+      bind();
+    }
+    const controls = ["view", "filter", "sort"];
+    function restoreFilters() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      for (const id of controls) {
+        const select = $(id);
+        select.value = params.get(id) ?? "";
+        if (select.selectedIndex === -1) select.selectedIndex = 0;
+      }
+    }
+    restoreFilters();
+    window.addEventListener("hashchange", () => {
+      restoreFilters();
+      draw();
+    });
+    for (const id of controls) {
+      $(id).onchange = () => {
+        const params = new URLSearchParams();
+        for (const key of controls) {
+          if ($(key).selectedIndex > 0) params.set(key, $(key).value);
+        }
+        history.replaceState(null, "", "#" + params.toString());
+        draw();
+      };
+    }
+    let previous = "";
+    function update() {
+      const next = JSON.stringify(data);
+      if (previous !== next) {
+        const focus = document.activeElement.dataset;
+        draw();
+        previous = next;
+        if (openCell) {
+          const scroll = $("reading").scrollTop,
+            expanded = [...$("reading").querySelectorAll("details[open] .desc")].map(
+              (el) => el.dataset.issue,
+            );
+          showTrial();
+          for (const el of $("reading").querySelectorAll(".desc"))
+            if (expanded.includes(el.dataset.issue)) el.closest("details").open = true;
+          $("reading").scrollTop = scroll;
+        }
+        if (focus.key)
+          document
+            .querySelector('[data-cell="' + focus.cell + '"][data-key="' + focus.key + '"]')
+            ?.focus({ preventScroll: true });
+      } else if (location.hash !== "#lab" && $("view").value !== "0")
+        activity(
+          data.rows.filter(
+            (r) =>
+              ($("view").value === "all" || $("view").value === String(r.rep)) &&
+              family(r, $("filter").value),
+          ),
+        );
+      bind();
+      updateElapsed();
+      $("live").textContent = live
+        ? "Live · Every 5s · " + new Date().toLocaleTimeString()
+        : "Offline snapshot";
+    }
+    update();
+    if (live)
+      setInterval(async () => {
+        try {
+          const r = await fetch("/results.json", { cache: "no-store" });
+          if (!r.ok) throw Error();
+          const next = await r.json();
+          if (next.version !== data.version) {
+            location.reload();
+            return;
+          }
+          data = next;
+          update();
+        } catch {
+          $("live").textContent = "Disconnected · Retrying";
+        }
+      }, 5000);
+  </script>
+</html>

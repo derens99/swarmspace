@@ -1,0 +1,11 @@
+# base	caea1c201ca651873a5bee7c762a676fe568b816	test_s=0.030	status=true
+agent-7	accepted	0.117	1.483	0.000	0.365	0.028	967a4705884146bc2113d79781fefcfed5398d3b	land	0.000
+agent-2	accepted	0.117	3.268	0.000	0.219	4.397	0f9f7dfa02b5966b94090abf52bfd208aa53fc45	land	0.000
+agent-1	accepted	0.117	3.317	0.000	0.223	4.535	a0b28bddfdbd77f0f6c955cebf4994469a255f05	land	0.000
+agent-3	accepted	0.117	3.322	0.000	0.395	4.291	3fb9bc3c5605f96bdd41207d6567eb959015c400	land	0.000
+agent-6	accepted	0.122	3.319	0.000	0.513	3.859	cf24fc4dc49bf073cb0d580721648f79d2e07c73	land	0.000
+agent-8	accepted	0.107	3.334	0.000	0.222	1.989	13b57e40efde5a6e433653a2a06a28e15c313ecf	land	0.000
+agent-4	accepted	0.109	8.885	0.000	0.260	3.295	9b9a34483dba10608e4e6fa40a5c6e047450897d	land	0.000
+agent-5	accepted	0.117	9.507	0.000	0.199	3.106	f354afa30b06b8fc431e22df1da248a8e16542ed	land	0.000
+# published	refs/heads/heavy/session-1796929446194055000/warm-lanes-affected-cache-rep2-repeat	f354afa30b06b8fc431e22df1da248a8e16542ed	landed=8	submitted=8	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=8	land_calls=13	gates=7	wall_s=13.643	agent_s_total=36.436	queue_s_max=0.000	landed_per_hour=2111.0
+Run details in /private/tmp/swarm-heavy-bench/session-1796929446194055000/warm-lanes-affected-cache-rep2-repeat

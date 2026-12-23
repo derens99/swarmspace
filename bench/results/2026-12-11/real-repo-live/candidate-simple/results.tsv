@@ -1,0 +1,8 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	1d525271754ed7aea7f2347ed16ddbcedb1097a3	test_s=4.133	status=true
+agent-2	accepted	0.293	0.113	5.645	1.423	3.171	06415042a506f25c13d29d7477ec7139b48343f4	train	0.000
+agent-1	accepted	0.299	0.120	5.624	1.423	3.171	4043c18dee4a97af8d48d0036e54821983364ae0	train	0.000
+agent-4	accepted	0.236	0.178	5.623	1.423	3.171	e07f956f691f9759ad7d80eb14dcd3441fb0234c	train	0.000
+agent-5	accepted	0.296	0.116	5.618	1.423	3.171	7b2a5ba978aded5438a8700f15c7774583178f13	train	0.000
+agent-3	accepted	0.297	0.111	9.144	0.394	3.072	636944b7b03633d720a4fa3d6efb5eb925f9f02b	train	0.000
+# published	refs/heads/candidate-simple	636944b7b03633d720a4fa3d6efb5eb925f9f02b	landed=5	submitted=5	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=3	wall_s=14.477	verified_tip=636944b7b03633d720a4fa3d6efb5eb925f9f02b	fast_tip=636944b7b03633d720a4fa3d6efb5eb925f9f02b	reason=created new branch	agent_s_total=0.638	queue_s_max=9.144	landed_per_hour=1243.4

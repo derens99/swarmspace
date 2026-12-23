@@ -1,0 +1,11 @@
+pair,rep,arm,seconds,units,input,cached,output,calls,scope,claimed,passed,base,tip,anchored,roles,accepted,gate,example,hidden
+B01,1,one,22.78,491492,110771,70752,411,2,True,True,True,1d525271754ed7aea7f2347ed16ddbcedb1097a3,a5756273c1f10e69e2a0fea3af0165f5bde143df,1,worker worker,True,True,True,True
+B01,1,solo,13.38,123562,55125,49332,326,1,True,True,True,1d525271754ed7aea7f2347ed16ddbcedb1097a3,99956a124e2661df40218ecdabddf71c471ea207,0,solo,True,True,True,True
+B02,1,solo,16.22,137598,69846,63968,297,1,True,True,True,1d525271754ed7aea7f2347ed16ddbcedb1097a3,cfe704ef56a5426ff9d9eec36bca298f1534a495,0,solo,True,True,True,True
+B02,1,one,22.66,334813,74653,47713,354,2,True,True,True,1d525271754ed7aea7f2347ed16ddbcedb1097a3,8af296bae2f31bc1720cc7fa983540c5971aa7ca,1,worker worker,True,True,True,True
+B03,1,one,9.2,149354,21654,8704,223,1,True,True,True,1d525271754ed7aea7f2347ed16ddbcedb1097a3,f043e3bd752af25dd447c9f95904e7e6da146b80,1,worker,True,True,True,True
+B03,1,solo,22.39,181702,85135,78622,759,1,True,True,False,1d525271754ed7aea7f2347ed16ddbcedb1097a3,1c9c980a3cfe184608555e77040b71f7c83921e8,0,solo,False,True,True,False
+B04,1,solo,14.47,132828,66214,61068,406,1,True,True,True,1d525271754ed7aea7f2347ed16ddbcedb1097a3,68cf5da41416bb627d51b8bdf15590ee63ee15c4,0,solo,True,True,True,True
+B04,1,one,7.58,147954,21969,8704,132,1,True,True,True,1d525271754ed7aea7f2347ed16ddbcedb1097a3,a07273b19d7baa6b57d064151c6cb092bfe54167,1,worker,True,True,True,True
+B05,1,one,30.92,296208,80689,62248,991,2,True,False,False,1d525271754ed7aea7f2347ed16ddbcedb1097a3,c46a5c1d7355ed33e73244f5cd1f1989de78757b,1,worker repair,False,True,False,False
+B05,1,solo,21.5,162384,70224,63584,648,1,True,True,False,1d525271754ed7aea7f2347ed16ddbcedb1097a3,06c3db34df9c24f0bdae8214dd68b31a96ca361f,0,solo,False,True,True,False

@@ -1,0 +1,11 @@
+[package]
+name = "swarm-exec"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+swarm-core = { path = "../swarm-core" }
+swarm-workspace = { path = "../swarm-workspace" }

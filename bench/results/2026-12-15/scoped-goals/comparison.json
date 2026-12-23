@@ -1,0 +1,628 @@
+[
+  {
+    "pair": "S3",
+    "arm": "scoped",
+    "repo": "Swarmspace",
+    "category": "interruption",
+    "base": "2cd1622d625f2efc9de539eca0122fbae3a5ece1",
+    "tip": "7e374c307df8424a505426aa0836ed37fe1e38a2",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 50.43,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true,
+      "public": true,
+      "interruption": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "resume_pending",
+      "review_branch"
+    ],
+    "interrupted": true,
+    "input": 131785,
+    "cached": 92794,
+    "output": 1737,
+    "reasoning": 493,
+    "turns": 2,
+    "known": true,
+    "units": 569554,
+    "calls": 2,
+    "roles": [
+      "planner",
+      "worker"
+    ],
+    "replay": true,
+    "completed": true,
+    "usage": [
+      {
+        "input": 18052,
+        "cached": 0,
+        "output": 561,
+        "reasoning": 232,
+        "turns": 1,
+        "known": true,
+        "units": 208570,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 113733,
+        "cached": 92794,
+        "output": 1176,
+        "reasoning": 261,
+        "turns": 1,
+        "known": true,
+        "units": 360984,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "assignments": [
+      [
+        "crates/swarm-queue/src/dag.rs",
+        "crates/swarm-queue/src/run_results.rs"
+      ]
+    ]
+  },
+  {
+    "pair": "S3",
+    "arm": "legacy",
+    "repo": "Swarmspace",
+    "category": "interruption",
+    "base": "2cd1622d625f2efc9de539eca0122fbae3a5ece1",
+    "tip": "4db1a44dabd1bc649559fc74f5aefac57659c32d",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 103.05,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true,
+      "public": true,
+      "interruption": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "resume_pending",
+      "review_branch"
+    ],
+    "interrupted": true,
+    "input": 286732,
+    "cached": 210487,
+    "output": 4072,
+    "reasoning": 899,
+    "turns": 4,
+    "known": true,
+    "units": 1176537,
+    "calls": 4,
+    "roles": [
+      "planner",
+      "worker",
+      "worker",
+      "worker"
+    ],
+    "replay": false,
+    "completed": true,
+    "usage": [
+      {
+        "input": 17978,
+        "cached": 0,
+        "output": 827,
+        "reasoning": 403,
+        "turns": 1,
+        "known": true,
+        "units": 221130,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 66244,
+        "cached": 48237,
+        "output": 811,
+        "reasoning": 107,
+        "turns": 1,
+        "known": true,
+        "units": 268857,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 65966,
+        "cached": 48272,
+        "output": 758,
+        "reasoning": 116,
+        "turns": 1,
+        "known": true,
+        "units": 263112,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 136544,
+        "cached": 113978,
+        "output": 1676,
+        "reasoning": 273,
+        "turns": 1,
+        "known": true,
+        "units": 423438,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "assignments": []
+  },
+  {
+    "pair": "P3",
+    "arm": "legacy",
+    "repo": "Swift/Xcode app",
+    "category": "interruption",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "15949dd9684b0c4803e0920ebd598d928bebc058",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 106.94,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true,
+      "public": true,
+      "interruption": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "resume_pending",
+      "review_branch"
+    ],
+    "interrupted": true,
+    "input": 187766,
+    "cached": 132365,
+    "output": 4304,
+    "reasoning": 2238,
+    "turns": 4,
+    "known": true,
+    "units": 901575,
+    "calls": 4,
+    "roles": [
+      "planner",
+      "worker",
+      "worker",
+      "worker"
+    ],
+    "replay": false,
+    "completed": true,
+    "usage": [
+      {
+        "input": 19498,
+        "cached": 0,
+        "output": 672,
+        "reasoning": 188,
+        "turns": 1,
+        "known": true,
+        "units": 228580,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 51209,
+        "cached": 41310,
+        "output": 1523,
+        "reasoning": 986,
+        "turns": 1,
+        "known": true,
+        "units": 216450,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 68926,
+        "cached": 50638,
+        "output": 1613,
+        "reasoning": 949,
+        "turns": 1,
+        "known": true,
+        "units": 314168,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 48133,
+        "cached": 40417,
+        "output": 496,
+        "reasoning": 115,
+        "turns": 1,
+        "known": true,
+        "units": 142377,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "assignments": []
+  },
+  {
+    "pair": "P3",
+    "arm": "scoped",
+    "repo": "Swift/Xcode app",
+    "category": "interruption",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "d913f914f37374ad21ff3e13e03c8577d64014fe",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 121.37,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true,
+      "public": true,
+      "interruption": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "resume_pending",
+      "review_branch"
+    ],
+    "interrupted": true,
+    "input": 260221,
+    "cached": 212562,
+    "output": 4649,
+    "reasoning": 2052,
+    "turns": 4,
+    "known": true,
+    "units": 921602,
+    "calls": 4,
+    "roles": [
+      "planner",
+      "worker",
+      "worker",
+      "repair"
+    ],
+    "replay": true,
+    "completed": true,
+    "usage": [
+      {
+        "input": 19588,
+        "cached": 8576,
+        "output": 873,
+        "reasoning": 421,
+        "turns": 1,
+        "known": true,
+        "units": 162346,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 67900,
+        "cached": 58640,
+        "output": 1341,
+        "reasoning": 674,
+        "turns": 1,
+        "known": true,
+        "units": 218290,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 64066,
+        "cached": 56271,
+        "output": 481,
+        "reasoning": 43,
+        "turns": 1,
+        "known": true,
+        "units": 158271,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 108667,
+        "cached": 89075,
+        "output": 1954,
+        "reasoning": 914,
+        "turns": 1,
+        "known": true,
+        "units": 382695,
+        "role": "repair",
+        "code": 0
+      }
+    ],
+    "assignments": [
+      [
+        "ios/Packages/SampleApp/Sources/FootballDomain/LateGameClock.swift"
+      ],
+      [
+        "ios/Packages/SampleApp/Sources/FootballDomain/OvertimeFormat.swift"
+      ]
+    ]
+  },
+  {
+    "pair": "S2",
+    "arm": "scoped",
+    "repo": "Swarmspace",
+    "category": "interaction",
+    "base": "2cd1622d625f2efc9de539eca0122fbae3a5ece1",
+    "tip": "fb85b88e232b95a602afe8b202cf6d79aa8069b4",
+    "correct": false,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 51.71,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": false
+    },
+    "scope": true,
+    "changed": 1,
+    "actions": [
+      "review_branch"
+    ],
+    "interrupted": false,
+    "input": 95047,
+    "cached": 82171,
+    "output": 2243,
+    "reasoning": 991,
+    "turns": 1,
+    "known": true,
+    "units": 323081,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ],
+    "replay": false,
+    "completed": false,
+    "usage": [
+      {
+        "input": 95047,
+        "cached": 82171,
+        "output": 2243,
+        "reasoning": 991,
+        "turns": 1,
+        "known": true,
+        "units": 323081,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "assignments": [
+      [
+        "crates/swarm-queue/src/dag.rs"
+      ]
+    ]
+  },
+  {
+    "pair": "S2",
+    "arm": "legacy",
+    "repo": "Swarmspace",
+    "category": "interaction",
+    "base": "2cd1622d625f2efc9de539eca0122fbae3a5ece1",
+    "tip": "8d63c851b40ec5b231af063bbeca36ac441857dc",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 133.32,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 1,
+    "actions": [
+      "review_branch"
+    ],
+    "interrupted": false,
+    "input": 368799,
+    "cached": 315191,
+    "output": 5648,
+    "reasoning": 1467,
+    "turns": 3,
+    "known": true,
+    "units": 1133671,
+    "calls": 3,
+    "roles": [
+      "planner",
+      "worker",
+      "worker"
+    ],
+    "replay": false,
+    "completed": true,
+    "usage": [
+      {
+        "input": 18000,
+        "cached": 0,
+        "output": 949,
+        "reasoning": 362,
+        "turns": 1,
+        "known": true,
+        "units": 227450,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 244648,
+        "cached": 228794,
+        "output": 3588,
+        "reasoning": 754,
+        "turns": 1,
+        "known": true,
+        "units": 566734,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 106151,
+        "cached": 86397,
+        "output": 1111,
+        "reasoning": 351,
+        "turns": 1,
+        "known": true,
+        "units": 339487,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "assignments": []
+  },
+  {
+    "pair": "P4",
+    "arm": "legacy",
+    "repo": "Swift/Xcode app",
+    "category": "repair",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "fedc6bc73dff6d55dcf92a33d323a29e35250bd0",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 61.85,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true,
+      "public": true
+    },
+    "scope": true,
+    "changed": 1,
+    "actions": [
+      "review_branch"
+    ],
+    "interrupted": false,
+    "input": 118851,
+    "cached": 82073,
+    "output": 2250,
+    "reasoning": 828,
+    "turns": 3,
+    "known": true,
+    "units": 562353,
+    "calls": 3,
+    "roles": [
+      "planner",
+      "worker",
+      "worker"
+    ],
+    "replay": false,
+    "completed": true,
+    "usage": [
+      {
+        "input": 19451,
+        "cached": 8576,
+        "output": 909,
+        "reasoning": 404,
+        "turns": 1,
+        "known": true,
+        "units": 162776,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 67231,
+        "cached": 57871,
+        "output": 1024,
+        "reasoning": 256,
+        "turns": 1,
+        "known": true,
+        "units": 202671,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 32169,
+        "cached": 15626,
+        "output": 317,
+        "reasoning": 168,
+        "turns": 1,
+        "known": true,
+        "units": 196906,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "assignments": []
+  },
+  {
+    "pair": "P4",
+    "arm": "scoped",
+    "repo": "Swift/Xcode app",
+    "category": "repair",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "b0c76283d33affeb5111740fd4dd8d99b77ca3ad",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 29.07,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true,
+      "public": true
+    },
+    "scope": true,
+    "changed": 1,
+    "actions": [
+      "review_branch"
+    ],
+    "interrupted": false,
+    "input": 67165,
+    "cached": 49303,
+    "output": 1007,
+    "reasoning": 229,
+    "turns": 1,
+    "known": true,
+    "units": 278273,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ],
+    "replay": false,
+    "completed": true,
+    "usage": [
+      {
+        "input": 67165,
+        "cached": 49303,
+        "output": 1007,
+        "reasoning": 229,
+        "turns": 1,
+        "known": true,
+        "units": 278273,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "assignments": [
+      [
+        "ios/Packages/SampleApp/Sources/FootballDomain/PlayerStarRating.swift"
+      ]
+    ]
+  }
+]

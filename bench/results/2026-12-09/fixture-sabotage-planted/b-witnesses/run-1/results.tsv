@@ -1,0 +1,5 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	57b27eed7097613e2614a09c485ae81a4a61b90e	test_s=0.181	status=true
+agent-2	accepted	0.119	0.213	0.000	0.270	0.154	dc8b07745d0c904b3fad99820a3bda814d0dc9e2	land	0.000
+agent-1	accepted	0.119	1.008	0.000	0.359	0.161	667a2dadd262a724d45de96a7d50dd9afa59ab5f	land	0.000
+# published	refs/heads/planted/b-witnesses	667a2dadd262a724d45de96a7d50dd9afa59ab5f	landed=2	submitted=2	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=2	land_calls=3	gates=3	wall_s=2.353	agent_s_total=1.221	queue_s_max=0.000	landed_per_hour=3060.5

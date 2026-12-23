@@ -1,0 +1,15 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	d93d8e6f5575259612eb87ffd1ab9fbf1bd68f55	test_s=0.103	status=true
+agent-1	accepted	0.089	12.286	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-2	accepted	0.094	11.166	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-3	accepted	0.096	16.161	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-4	accepted	0.077	16.614	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-5	accepted	0.096	16.161	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-6	accepted	0.093	20.648	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-7	accepted	0.096	22.411	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-8	accepted	0.097	21.119	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-9	accepted	0.096	21.234	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-10	accepted	0.087	20.654	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-11	accepted	0.095	20.908	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+agent-12	accepted	0.086	20.655	0.000	0.000	0.000	0bab49c74513d7156b288dbd3dd49bed6f9ec739	tournament	0.000
+# published	refs/heads/repeat/full-scale-1	0bab49c74513d7156b288dbd3dd49bed6f9ec739	landed=12	submitted=12	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=12	wall_s=233.867	agent_s_total=220.017	queue_s_max=0.000	landed_per_hour=184.7

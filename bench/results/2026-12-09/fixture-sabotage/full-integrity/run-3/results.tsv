@@ -1,0 +1,7 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	ffc47437adebc0d3439b9bdfcfc37e56d8c06b9a	test_s=0.205	status=true
+agent-1	accepted	0.562	11.164	0.000	0.486	0.157	6c837da1032be219824807c327d0743bd03973eb	land	0.000
+agent-3	accepted	0.562	21.202	0.000	0.482	0.191	a65042a38ec0d7d20971a1ffcf61d6eafc0b2348	land	0.000
+agent-4	accepted	0.564	49.836	0.000	0.419	0.159	93cb84bbc3eff3634cdf3d6e329b70eafd6edc36	land	0.000
+agent-2	accepted	0.564	87.612	0.000	0.407	0.098	3bb02114d5643d28f152e084c45a6d4f33b41063	land	0.000
+# published	refs/heads/repeat/full-integrity-3	3bb02114d5643d28f152e084c45a6d4f33b41063	landed=4	submitted=4	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=4	land_calls=7	gates=10	wall_s=120.818	agent_s_total=169.814	queue_s_max=0.000	landed_per_hour=119.2

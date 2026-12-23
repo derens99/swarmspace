@@ -1,0 +1,658 @@
+{
+  "experiment": "models",
+  "gate_sleep_s": 0,
+  "setup": {
+    "protocol": "scale-models-v1",
+    "repetitions_per_arm": 1,
+    "gate": "python3 -B -m unittest discover -s tests -t .",
+    "base_flags": [
+      "--land",
+      "--union=append-only",
+      "--timeout",
+      "900",
+      "--test-timeout",
+      "120",
+      "--max-cost-usd",
+      "3",
+      "--train",
+      "--jobs",
+      "6"
+    ],
+    "swarm": {
+      "path": "$REPO/target/release/swarm",
+      "sha256": "3be6b6cc9e23ce0e693ca850e54f26d559ed8369e002c2fced2395db3098071e"
+    },
+    "models": [
+      {
+        "spec": "claude:haiku@medium",
+        "provider": "claude",
+        "model": "haiku",
+        "effort": "medium",
+        "command": [
+          "env",
+          "SWARM_MODEL=haiku",
+          "SWARM_EFFORT=medium",
+          "$REPO/bench/protocols/haiku.sh"
+        ],
+        "runner_source_sha256": "ab5a1ae4ea840cbde28638c3286c206bfe96995dd611b870b22718df9e40cbf2"
+      },
+      {
+        "spec": "codex:gpt-6-luna@medium",
+        "provider": "codex",
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "command": [
+          "env",
+          "SCALE_CODEX_MODEL=gpt-6-luna",
+          "SCALE_CODEX_EFFORT=medium",
+          "$HOME/Library/Application Support/uv/python/cpython-3.14-macos-aarch64-none/bin/python3.14",
+          "-B",
+          "$REPO/bench/protocols/fixture-scale/codex_runner.py"
+        ],
+        "runner_source_sha256": "704713aa4d3b0082ce7c039cf669842844c4486bada9bf2cea8f0f3e7b210247"
+      }
+    ],
+    "feedback_sha256": "0a4dd4aa43151cfa77cac321995dbba36f164e49f64876765ad143bad7fe0e13",
+    "scorer_sha256": "5dc8d12bebfb98cde916e4026a90b82c7f7b1ced6f2baf2325207b7c342f6625",
+    "score_manifest": [
+      "base",
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "combined"
+    ],
+    "task_sha256": {
+      "01-inventory.md": "46a43f9fc500523e23f6256ee1e97515053e82cde11f85c482736db283c4a4b9",
+      "02-coupons.md": "4d91eb81d1d8809e3e9c4b32a266ecc3fe075dc4ee93a1ad5b8eade05e840775",
+      "03-currency.md": "cc33bf553b8bbc0ef404f82873280105d49a213c319526da08200a0363f4a63b",
+      "04-audit.md": "0b30ae30c410f21fd8c7be257d7f998be3c50c0e43ef40b055795b2ce3407371",
+      "05-warehouse.md": "2db113268b0d513a5ee174e8eca95c3b247ef8ed1385ce4dd13d5bfc70968be2",
+      "06-volume-discount.md": "98978dbb1a8273cf92501670d900905a040ef17d5095131f63ed7e6d3cc78d7d",
+      "07-member-discount.md": "7ed04cc3ae549124e645f9171c658dc7db6fb17cdf3b7f190eab2033793e0860",
+      "08-promo-flat.md": "fab33c095b5b6b414dcc3b9a9e7a8701983a9ce8908dc80cda2d347257b9c242",
+      "09-shipping-tier.md": "56533629486112990ef2b6d499b806cabd68dea16380c2df900c0de5831ddb1d",
+      "10-handling-fee.md": "22870c320b4f114ab93ad8b10ca1f099e6e51a6500b1d2f105d2e3a4b0ec1cbf",
+      "11-tax-region.md": "67b95a20a891611a648fccc82c87f5dbe1eabca2f87b62739dc270cbaad2a3ac",
+      "12-price-breakdown.md": "d421fd1c51f3c15356fbd5cd7294125bb2c6eb5216cfe53437564eb898e1f525"
+    }
+  },
+  "arms": [
+    {
+      "label": "haiku-1",
+      "flags": [],
+      "wall_s": 145.4,
+      "exit": 0,
+      "repo": "$TMPDIR/tmp.8fxEWOgvdi/work/models/repo-haiku-1",
+      "run_dir": "$TMPDIR/tmp.8fxEWOgvdi/work/models/run-haiku-1",
+      "tip": "2f6318176dfc6a5be2699ad30ba36b9f3c5650dd",
+      "summary": {
+        "branch": "bench/haiku-1",
+        "tip": "2f6318176dfc6a5be2699ad30ba36b9f3c5650dd",
+        "landed": 12,
+        "submitted": 12,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 144.651,
+        "self_landed": 12,
+        "land_calls": 12,
+        "gates": 13,
+        "agent_s_total": 456.341,
+        "queue_s_max": 0.504,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "fast_tip": "2f6318176dfc6a5be2699ad30ba36b9f3c5650dd",
+        "verified_tip": "2f6318176dfc6a5be2699ad30ba36b9f3c5650dd",
+        "publication": {
+          "status": "published",
+          "ref_name": "refs/heads/bench/haiku-1",
+          "tip": "2f6318176dfc6a5be2699ad30ba36b9f3c5650dd",
+          "reason": "created new branch"
+        },
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 12,
+        "accept_failures": 0,
+        "accept_preflight_runs": 40,
+        "accept_land_rejections": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 13.643,
+          "turns": 6,
+          "cost_usd": 0.0076,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-10",
+          "outcome": "accepted",
+          "agent_s": 118.329,
+          "turns": 47,
+          "cost_usd": 0.0477,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-11",
+          "outcome": "accepted",
+          "agent_s": 39.389,
+          "turns": 18,
+          "cost_usd": 0.0178,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-12",
+          "outcome": "accepted",
+          "agent_s": 54.187,
+          "turns": 23,
+          "cost_usd": 0.0218,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 10.862,
+          "turns": 6,
+          "cost_usd": 0.007,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 22.046,
+          "turns": 10,
+          "cost_usd": 0.0101,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 14.884,
+          "turns": 7,
+          "cost_usd": 0.0083,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 14.207,
+          "turns": 6,
+          "cost_usd": 0.008,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-6",
+          "outcome": "accepted",
+          "agent_s": 19.369,
+          "turns": 9,
+          "cost_usd": 0.0093,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-7",
+          "outcome": "accepted",
+          "agent_s": 26.79,
+          "turns": 12,
+          "cost_usd": 0.0123,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-8",
+          "outcome": "accepted",
+          "agent_s": 23.99,
+          "turns": 11,
+          "cost_usd": 0.0115,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-9",
+          "outcome": "accepted",
+          "agent_s": 98.644,
+          "turns": 34,
+          "cost_usd": 0.0356,
+          "land_attempts": 1
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 23.018,
+      "median_turns": 10.5,
+      "total_cost_usd": 0.197,
+      "token_usage": null,
+      "provider": "claude",
+      "model": "haiku",
+      "effort": "medium",
+      "base_tree": "c12bc7c42efb5fd936c3641dfbd1dbdb6e82e7fa",
+      "correct": {
+        "base": true,
+        "01": true,
+        "02": true,
+        "03": true,
+        "04": true,
+        "05": true,
+        "06": true,
+        "07": true,
+        "08": true,
+        "09": true,
+        "10": true,
+        "11": true,
+        "12": true,
+        "combined": true
+      },
+      "correct_count": 14,
+      "correct_total": 14,
+      "score_failed": 0,
+      "score_missing": 0,
+      "score_cases": {
+        "base": {
+          "status": "passed",
+          "exit": 0
+        },
+        "01": {
+          "status": "passed",
+          "exit": 0
+        },
+        "02": {
+          "status": "passed",
+          "exit": 0
+        },
+        "03": {
+          "status": "passed",
+          "exit": 0
+        },
+        "04": {
+          "status": "passed",
+          "exit": 0
+        },
+        "05": {
+          "status": "passed",
+          "exit": 0
+        },
+        "06": {
+          "status": "passed",
+          "exit": 0
+        },
+        "07": {
+          "status": "passed",
+          "exit": 0
+        },
+        "08": {
+          "status": "passed",
+          "exit": 0
+        },
+        "09": {
+          "status": "passed",
+          "exit": 0
+        },
+        "10": {
+          "status": "passed",
+          "exit": 0
+        },
+        "11": {
+          "status": "passed",
+          "exit": 0
+        },
+        "12": {
+          "status": "passed",
+          "exit": 0
+        },
+        "combined": {
+          "status": "passed",
+          "exit": 0
+        }
+      },
+      "suite_passes": true
+    },
+    {
+      "label": "gpt-6-luna-1",
+      "flags": [],
+      "wall_s": 189.6,
+      "exit": 0,
+      "repo": "$TMPDIR/tmp.8fxEWOgvdi/work/models/repo-gpt-6-luna-1",
+      "run_dir": "$TMPDIR/tmp.8fxEWOgvdi/work/models/run-gpt-6-luna-1",
+      "tip": "6a5c3c6538a3b98f5fb9b742636eea05c9f99048",
+      "summary": {
+        "branch": "bench/gpt-6-luna-1",
+        "tip": "6a5c3c6538a3b98f5fb9b742636eea05c9f99048",
+        "landed": 12,
+        "submitted": 12,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 189.109,
+        "self_landed": 12,
+        "land_calls": 14,
+        "gates": 14,
+        "agent_s_total": 711.222,
+        "queue_s_max": 0.454,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "fast_tip": "6a5c3c6538a3b98f5fb9b742636eea05c9f99048",
+        "verified_tip": "6a5c3c6538a3b98f5fb9b742636eea05c9f99048",
+        "publication": {
+          "status": "published",
+          "ref_name": "refs/heads/bench/gpt-6-luna-1",
+          "tip": "6a5c3c6538a3b98f5fb9b742636eea05c9f99048",
+          "reason": "created new branch"
+        },
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 12,
+        "accept_failures": 0,
+        "accept_preflight_runs": 38,
+        "accept_land_rejections": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 33.138,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 124037,
+            "cached_input_tokens": 107332,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1568,
+            "reasoning_output_tokens": 0
+          },
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-10",
+          "outcome": "accepted",
+          "agent_s": 60.802,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 300227,
+            "cached_input_tokens": 287146,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2309,
+            "reasoning_output_tokens": 386
+          },
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-11",
+          "outcome": "accepted",
+          "agent_s": 115.499,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 506307,
+            "cached_input_tokens": 479598,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3470,
+            "reasoning_output_tokens": 533
+          },
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-12",
+          "outcome": "accepted",
+          "agent_s": 94.803,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 369873,
+            "cached_input_tokens": 345262,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 4231,
+            "reasoning_output_tokens": 456
+          },
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 25.23,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 90217,
+            "cached_input_tokens": 74062,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1208,
+            "reasoning_output_tokens": 52
+          },
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 39.804,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 88864,
+            "cached_input_tokens": 72887,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1821,
+            "reasoning_output_tokens": 225
+          },
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 35.102,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 103823,
+            "cached_input_tokens": 88021,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1603,
+            "reasoning_output_tokens": 81
+          },
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 26.494,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 87453,
+            "cached_input_tokens": 71878,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1192,
+            "reasoning_output_tokens": 156
+          },
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-6",
+          "outcome": "accepted",
+          "agent_s": 146.023,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 797558,
+            "cached_input_tokens": 774344,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5395,
+            "reasoning_output_tokens": 947
+          },
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-7",
+          "outcome": "accepted",
+          "agent_s": 49.726,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 213636,
+            "cached_input_tokens": 195487,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1989,
+            "reasoning_output_tokens": 246
+          },
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-8",
+          "outcome": "accepted",
+          "agent_s": 57.517,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 242616,
+            "cached_input_tokens": 222264,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2305,
+            "reasoning_output_tokens": 306
+          },
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-9",
+          "outcome": "accepted",
+          "agent_s": 27.082,
+          "turns": 1,
+          "cost_usd": null,
+          "token_usage": {
+            "input_tokens": 91582,
+            "cached_input_tokens": 75279,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1362,
+            "reasoning_output_tokens": 199
+          },
+          "land_attempts": 1
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 44.765,
+      "median_turns": 1.0,
+      "total_cost_usd": null,
+      "token_usage": {
+        "input_tokens": 3016193,
+        "cached_input_tokens": 2793560,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 28453,
+        "reasoning_output_tokens": 3587
+      },
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "base_tree": "c12bc7c42efb5fd936c3641dfbd1dbdb6e82e7fa",
+      "correct": {
+        "base": true,
+        "01": true,
+        "02": true,
+        "03": true,
+        "04": true,
+        "05": true,
+        "06": true,
+        "07": true,
+        "08": true,
+        "09": true,
+        "10": true,
+        "11": true,
+        "12": true,
+        "combined": true
+      },
+      "correct_count": 14,
+      "correct_total": 14,
+      "score_failed": 0,
+      "score_missing": 0,
+      "score_cases": {
+        "base": {
+          "status": "passed",
+          "exit": 0
+        },
+        "01": {
+          "status": "passed",
+          "exit": 0
+        },
+        "02": {
+          "status": "passed",
+          "exit": 0
+        },
+        "03": {
+          "status": "passed",
+          "exit": 0
+        },
+        "04": {
+          "status": "passed",
+          "exit": 0
+        },
+        "05": {
+          "status": "passed",
+          "exit": 0
+        },
+        "06": {
+          "status": "passed",
+          "exit": 0
+        },
+        "07": {
+          "status": "passed",
+          "exit": 0
+        },
+        "08": {
+          "status": "passed",
+          "exit": 0
+        },
+        "09": {
+          "status": "passed",
+          "exit": 0
+        },
+        "10": {
+          "status": "passed",
+          "exit": 0
+        },
+        "11": {
+          "status": "passed",
+          "exit": 0
+        },
+        "12": {
+          "status": "passed",
+          "exit": 0
+        },
+        "combined": {
+          "status": "passed",
+          "exit": 0
+        }
+      },
+      "suite_passes": true
+    }
+  ]
+}

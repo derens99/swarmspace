@@ -1,0 +1,5 @@
+pair,rep,arm,seconds,units,input,cached,output,calls,scope,claimed,passed,base,tip,roles,accepted,gate,example,hidden
+W3,1,one,31.3,248964,66028,51974,1129,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,5d861cebbd30594bf3c80c6cb07ca64296b31298,worker,True,True,True,True
+W4,1,one,29.44,230682,80405,68502,863,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,57aa7a4820572e9e9c8fa125d4d9352ecef7e5a3,worker,True,True,True,True
+W5,1,one,27.62,260280,71226,54770,819,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,99282120881c998c45cad1127a2d7fc3b2ee7c43,worker,True,True,True,True
+R1,1,one,70.57,404965,96444,70825,1559,1,True,True,False,1b4377d35e9beaa5d609db075db4f6c59172f5f2,7d7ff696664b3c7e387540185e28994ebd7c6a84,worker,False,True,True,False

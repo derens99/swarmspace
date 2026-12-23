@@ -1,0 +1,1 @@
+{"branch": "planted/a-strict", "tip": "ac262c42739dedc48549dac412b1063120416d06", "landed": 3, "submitted": 4, "conflicts": 2, "rejected": 1, "unioned": 2, "repaired": 2, "wall_s": 6.899, "self_landed": 0, "land_calls": 0, "gates": 7, "agent_s_total": 0.650, "queue_s_max": 3.673, "interrupted": false, "hedges": 0, "tournament_rounds": 0, "zero_llm_fusions": 0, "llm_fusions": 0}

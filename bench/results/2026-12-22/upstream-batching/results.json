@@ -1,0 +1,3688 @@
+{
+  "plan": {
+    "plan": [
+      [
+        1,
+        "networkx",
+        "paired"
+      ],
+      [
+        1,
+        "networkx",
+        "solo-luna"
+      ],
+      [
+        1,
+        "networkx",
+        "solo-terra"
+      ],
+      [
+        1,
+        "werkzeug",
+        "solo-luna"
+      ],
+      [
+        1,
+        "werkzeug",
+        "solo-terra"
+      ],
+      [
+        1,
+        "werkzeug",
+        "paired"
+      ],
+      [
+        1,
+        "jinja",
+        "solo-terra"
+      ],
+      [
+        1,
+        "jinja",
+        "paired"
+      ],
+      [
+        1,
+        "jinja",
+        "solo-luna"
+      ],
+      [
+        2,
+        "networkx",
+        "solo-luna"
+      ],
+      [
+        2,
+        "networkx",
+        "solo-terra"
+      ],
+      [
+        2,
+        "networkx",
+        "paired"
+      ],
+      [
+        2,
+        "werkzeug",
+        "solo-terra"
+      ],
+      [
+        2,
+        "werkzeug",
+        "paired"
+      ],
+      [
+        2,
+        "werkzeug",
+        "solo-luna"
+      ],
+      [
+        2,
+        "jinja",
+        "paired"
+      ],
+      [
+        2,
+        "jinja",
+        "solo-luna"
+      ],
+      [
+        2,
+        "jinja",
+        "solo-terra"
+      ],
+      [
+        3,
+        "networkx",
+        "solo-terra"
+      ],
+      [
+        3,
+        "networkx",
+        "paired"
+      ],
+      [
+        3,
+        "networkx",
+        "solo-luna"
+      ],
+      [
+        3,
+        "werkzeug",
+        "paired"
+      ],
+      [
+        3,
+        "werkzeug",
+        "solo-luna"
+      ],
+      [
+        3,
+        "werkzeug",
+        "solo-terra"
+      ],
+      [
+        3,
+        "jinja",
+        "solo-luna"
+      ],
+      [
+        3,
+        "jinja",
+        "solo-terra"
+      ],
+      [
+        3,
+        "jinja",
+        "paired"
+      ]
+    ],
+    "policies": {
+      "paired": [
+        [
+          "gpt-6-luna",
+          "high"
+        ],
+        [
+          "gpt-6.1-terra",
+          "high"
+        ]
+      ],
+      "solo-luna": [
+        [
+          "gpt-6-luna",
+          "high"
+        ],
+        [
+          "gpt-6.1-terra",
+          "high"
+        ]
+      ],
+      "solo-terra": [
+        [
+          "gpt-6.1-terra",
+          "medium"
+        ],
+        [
+          "gpt-6.1-terra",
+          "medium"
+        ]
+      ]
+    },
+    "credits_per_million": {
+      "gpt-6-luna": [
+        2.5,
+        0.25,
+        12.5
+      ],
+      "gpt-6.1-terra": [
+        25,
+        1.25,
+        125
+      ]
+    },
+    "references": {
+      "networkx": "ae9fbdc161c8311ac480098515d8ecc7ea237663",
+      "werkzeug": "307954153426c43960b35906da0a4d82d8eced81",
+      "jinja": "e200557b4756d9367d7a08930480efe5ad867bc5"
+    },
+    "timeout_s": 420,
+    "jobs": 4,
+    "verification_lanes": 4,
+    "issues": {
+      "networkx": [
+        "pairs",
+        "path",
+        "breadth",
+        "reachable",
+        "weak",
+        "tree",
+        "strong",
+        "euler"
+      ],
+      "werkzeug": [
+        "number",
+        "length",
+        "headers",
+        "cookies",
+        "listing",
+        "forwarded",
+        "encode",
+        "routing"
+      ],
+      "jinja": [
+        "quote",
+        "query",
+        "stores",
+        "locals",
+        "token",
+        "imports",
+        "context",
+        "debug"
+      ]
+    },
+    "qualification": {
+      "networkx": "08b1a8a12a017ff5f3db8b38f689a20251244f4675cc767fea60e1db31d5d6a6",
+      "werkzeug": "72eeed296f4d66dba29aebfbc3dd3e2a6d5c369f15a7e981e4f8cf25bce4f5b9",
+      "jinja": "b37b5c56638a6d3f4feabf1c9829d06eeb0283656c0be734e16779c87c19f480"
+    },
+    "swarm_sha256": "7c7f505ddf2ad2ce73e5aa79a0bf0d70a81d85e9496d7ebd00ab5f1e395eb2e6",
+    "helper_sha256": "39d9acfe566a33e068a64fc143d25a148b2e5314d9e608080d4518f90f23b4ef",
+    "independent_sha256": {
+      "jinja/context.md": "882a7938536d9b255da61cd389157d63e9c5059ae6aa9cb526ee7a69a26edc89",
+      "jinja/debug.md": "bed03c6df55ba8e9296c03e771eeda6b5db60374e9143c41b52805ba96398f3f",
+      "jinja/imports.md": "8c0d2355a053260820fe35528b33342f6b394f4b5d865f60593f68ba5c854410",
+      "jinja/locals.md": "e83d58770501f37c5982e28753f8f19a414715ad1233814abb485f9b6dfd659d",
+      "jinja/query.md": "8851cc2b8d4a48402ea18ebc44e61728eb72b7e40f7faa7bea472474f95dcb19",
+      "jinja/quote.md": "eed232cf5bba208434ebd7aadbce853dbcb89299a43e6a00873be0b6de6a4388",
+      "jinja/stores.md": "a6f52faa74dc0f8aad864e81d1c91dbb54ec043141be5da324938af1fb1c3dff",
+      "jinja/token.md": "df89a332ef94bdf51d0168d4cdde66d3bbd8e7afb4d1c08680429a1a8e2ed66d",
+      "networkx/breadth.md": "373313a89d52a3ccebf55325ccc2f3c74b82e0fbbb98b137388021801296f8cf",
+      "networkx/euler.md": "2939a4d9c8071971c0c97bff56ee24676b46c38041515314d092e3d603ba93b8",
+      "networkx/pairs.md": "7bea95f808531935146b1762b0424836d93df8cfdab940cadbd59ee46b13c967",
+      "networkx/path.md": "518fc4729a90c5cf7fef883e8276d5da145df633f39174348205d897b58becf2",
+      "networkx/reachable.md": "3af08845c950b86e05717af99d0e16bfe89235c06955108bdb3f38d51187147e",
+      "networkx/strong.md": "beabe22289d0c67a96c136052d7e41586fddc405a17c63d1d83b68e3d6938ac7",
+      "networkx/tree.md": "5dddbfd9f36ea9d3ab6f61218b5cb7938defaaa8de94498a7f86de64e0f64d4f",
+      "networkx/weak.md": "618e33c6eeff8326ef1995e7bba1945b43930c724a24cc0ccd7211bde507a93e",
+      "werkzeug/cookies.md": "7fffae650c23c27f861d108bf664f190a287bfe6270d3949e9fed7db6d1b534a",
+      "werkzeug/encode.md": "b9dffd52f9dfbe8b1cb9775d172c0ae8fae19561da765cb7cfeaad4c5999cbf4",
+      "werkzeug/forwarded.md": "1b0bf13c504957a8f194b20bdcf6c2c69fc7052a95ddbc0ffd325392c2c01733",
+      "werkzeug/headers.md": "2de5d25f96484edb892813f943af4cd70641ca890ba7009f49c54b58bbe45cb8",
+      "werkzeug/length.md": "3cc7a26c7c517dd8a542ddf8925cb9957eb756eba5aae999b96e917bd1d5a566",
+      "werkzeug/listing.md": "de0e953feb127cfef44849209bad25d1668c39161782311f94a69759b9c28c39",
+      "werkzeug/number.md": "24298d7493d06ede4eaae6035cda60a0579bd0f752232165548b2a72b74ce6c6",
+      "werkzeug/routing.md": "92547349cfd2adbebbed84f4c2975e6354f93a4213cb570dffdabfd15501d0a5"
+    },
+    "python": "3.12.16",
+    "codex": "codex-cli 0.179.0"
+  },
+  "trials": [
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.002025458961725235,
+            24.01225066697225
+          ],
+          [
+            0.002250166959129274,
+            18.150563249946572
+          ],
+          [
+            0.0054079589899629354,
+            18.954483666922897
+          ],
+          [
+            0.008942791959270835,
+            12.822578124934807
+          ]
+        ],
+        "elapsed_s": 24.01261816697661
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "pairs",
+          "path"
+        ],
+        [
+          "breadth",
+          "reachable"
+        ],
+        [
+          "weak",
+          "tree"
+        ],
+        [
+          "strong",
+          "euler"
+        ]
+      ],
+      "project": "networkx",
+      "arm": "swarm",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 80177,
+            "cached_input_tokens": 71485,
+            "output_tokens": 899
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1370
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 100428,
+            "cached_input_tokens": 91414,
+            "output_tokens": 719
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4405
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 94586,
+            "cached_input_tokens": 77824,
+            "output_tokens": 947
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 2784
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 110549,
+            "cached_input_tokens": 98365,
+            "output_tokens": 992
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 2878
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "c744984ef045fbc60253ec5d7c63ff857245a0fe",
+      "setup_s": 0.856153208995238,
+      "run_s": 70.46584229101427,
+      "grading_s": 24.069417166989297,
+      "total_s": 95.39141279202886,
+      "label": "paired",
+      "round": 1,
+      "diff_sha256": "37fb521b94be73d62ee8f5f70003c8baf5faac10d1f9b690afea4f69564833d9",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.004,
+          "agent_s_total": 118.247,
+          "wall_s": 61.762,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "upstream_tests": {
+        "passed": 269,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00014737492892891169,
+            16.731265874928795
+          ],
+          [
+            0.0002328749978914857,
+            13.02762662502937
+          ],
+          [
+            0.0024797499645501375,
+            12.758787458995357
+          ],
+          [
+            0.002779291942715645,
+            8.764742583967745
+          ]
+        ],
+        "elapsed_s": 16.733384000021033
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "networkx",
+      "arm": "solo",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-pairs",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 112643,
+            "cached_input_tokens": 99946,
+            "output_tokens": 1742
+          },
+          "result": "accepted",
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": false,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "f7044802ada2d9d2809f61c0b9be8c768352569d",
+      "setup_s": 0.9243410830385983,
+      "run_s": 56.13408741704188,
+      "grading_s": 16.774466458009556,
+      "total_s": 73.8328951660078,
+      "label": "solo-luna",
+      "round": 1,
+      "diff_sha256": "3815f42b4a8310c89f4ba5e602f391cfc7f4ed00fbbaea8744ee00fce122ac15",
+      "upstream_tests": {
+        "failed": 2,
+        "passed": 267,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00022649997845292091,
+            9.255398290930316
+          ],
+          [
+            0.00032662495505064726,
+            5.233344874926843
+          ],
+          [
+            0.0014044999843463302,
+            5.169653165969066
+          ],
+          [
+            0.003693374921567738,
+            3.437942915945314
+          ]
+        ],
+        "elapsed_s": 9.255588707979769
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "networkx",
+      "arm": "solo",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-pairs",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 127025,
+            "cached_input_tokens": 112795,
+            "output_tokens": 1898
+          },
+          "result": "accepted",
+          "commands": 5,
+          "denials": 1,
+          "accept_ok": true,
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "d399c8bff513816484ae7b894cafb16a704d6873",
+      "setup_s": 2.315540709067136,
+      "run_s": 55.96710645791609,
+      "grading_s": 9.295305375009775,
+      "total_s": 67.57795262499712,
+      "label": "solo-terra",
+      "round": 1,
+      "diff_sha256": "b627726d83ead484233b3423d7155de6f4e6639e3f7c47d1cc6f23f6c80ae0f8",
+      "upstream_tests": {
+        "passed": 269,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00018758303485810757,
+            6.462799499975517
+          ],
+          [
+            0.00031699996907263994,
+            2.565883166040294
+          ],
+          [
+            0.0004011660348623991,
+            2.3207655829610303
+          ],
+          [
+            0.002515499945729971,
+            1.5779073749436066
+          ]
+        ],
+        "elapsed_s": 6.462995499954559
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "werkzeug",
+      "arm": "solo",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-number",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 171923,
+            "cached_input_tokens": 158402,
+            "output_tokens": 2045
+          },
+          "result": "accepted",
+          "commands": 6,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "560c2a38d3c8c8f0e75372beeb73680abcb10a83",
+      "setup_s": 0.3430094999494031,
+      "run_s": 59.18341295898426,
+      "grading_s": 6.501697457977571,
+      "total_s": 66.02811995893717,
+      "label": "solo-luna",
+      "round": 1,
+      "diff_sha256": "553522cbc6d752e60fdf38327123f509165ba90ddea9abbcf7077b8c3b5dd11f",
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00017091701738536358,
+            6.492929999949411
+          ],
+          [
+            0.0002704169601202011,
+            2.6324720840202644
+          ],
+          [
+            0.0023367919493466616,
+            2.337756459019147
+          ],
+          [
+            0.0036555000115185976,
+            1.5999216670170426
+          ]
+        ],
+        "elapsed_s": 6.493181708967313
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "werkzeug",
+      "arm": "solo",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-number",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 100507,
+            "cached_input_tokens": 86948,
+            "output_tokens": 1056
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "fea1446aa15988447dce01715465756fa0c5dc1a",
+      "setup_s": 0.3334944589296356,
+      "run_s": 33.76807116600685,
+      "grading_s": 6.532006625086069,
+      "total_s": 40.63357229193207,
+      "label": "solo-terra",
+      "round": 1,
+      "diff_sha256": "4ec99545c366d01cce229247346a271e44f8e23e7437c681cc4cbda9cdb01fa3",
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00017199991270899773,
+            6.460165582946502
+          ],
+          [
+            0.00024108297657221556,
+            2.7420467499177903
+          ],
+          [
+            0.0003210409777238965,
+            2.4431859579635784
+          ],
+          [
+            0.00118929089512676,
+            1.6836108329007402
+          ]
+        ],
+        "elapsed_s": 6.460332040907815
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "number",
+          "length"
+        ],
+        [
+          "headers",
+          "cookies"
+        ],
+        [
+          "listing",
+          "forwarded"
+        ],
+        [
+          "encode",
+          "routing"
+        ]
+      ],
+      "project": "werkzeug",
+      "arm": "swarm",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 75196,
+            "cached_input_tokens": 67997,
+            "output_tokens": 770
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1320
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 115260,
+            "cached_input_tokens": 102996,
+            "output_tokens": 741
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 5457
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 79742,
+            "cached_input_tokens": 71663,
+            "output_tokens": 558
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4059
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 131533,
+            "cached_input_tokens": 122669,
+            "output_tokens": 887
+          },
+          "commands": 5,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 3593
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "0f3b23c1b8bf951e5119d47b30487830c29f08c7",
+      "setup_s": 0.33828824991360307,
+      "run_s": 57.42791820806451,
+      "grading_s": 6.498130499967374,
+      "total_s": 64.26433704094961,
+      "label": "paired",
+      "round": 1,
+      "diff_sha256": "4b0c4f7383a70a907925ed0482b36fef0eba9fece21a26a0d225b4c61a63d82d",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.0,
+          "agent_s_total": 94.868,
+          "wall_s": 54.47,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.0001548751024529338,
+            4.470574667095207
+          ],
+          [
+            0.00023950007744133472,
+            1.7365143750794232
+          ],
+          [
+            0.001151084084995091,
+            1.6969865000573918
+          ],
+          [
+            0.002441709046252072,
+            1.1933200421044603
+          ]
+        ],
+        "elapsed_s": 4.4708351250737906
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "jinja",
+      "arm": "solo",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-quote",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 145661,
+            "cached_input_tokens": 134208,
+            "output_tokens": 2820
+          },
+          "result": "accepted",
+          "commands": 7,
+          "denials": 2,
+          "accept_ok": true,
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "4d2146d4727de692713f7f57e45b66708cdb96d5",
+      "setup_s": 0.16968049993738532,
+      "run_s": 69.96177625004202,
+      "grading_s": 4.507565042003989,
+      "total_s": 74.63902183400933,
+      "label": "solo-terra",
+      "round": 1,
+      "diff_sha256": "8fe7c25cf84823487a20a53d796fd90f6ff0731db880f179df16f83539ebad08",
+      "upstream_tests": {
+        "passed": 378
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00015612493734806776,
+            4.499239916913211
+          ],
+          [
+            0.0002349579008296132,
+            1.6818938750075176
+          ],
+          [
+            0.0002952920040115714,
+            1.7520621248986572
+          ],
+          [
+            0.00035470793955028057,
+            1.2120511669199914
+          ]
+        ],
+        "elapsed_s": 4.499438416911289
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "quote",
+          "query"
+        ],
+        [
+          "stores",
+          "locals"
+        ],
+        [
+          "token",
+          "imports"
+        ],
+        [
+          "context",
+          "debug"
+        ]
+      ],
+      "project": "jinja",
+      "arm": "swarm",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 61570,
+            "cached_input_tokens": 53893,
+            "output_tokens": 903
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1613
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 57868,
+            "cached_input_tokens": 51696,
+            "output_tokens": 538
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 5997
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 80371,
+            "cached_input_tokens": 71716,
+            "output_tokens": 994
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 3598
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 79465,
+            "cached_input_tokens": 71209,
+            "output_tokens": 741
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4683
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": false,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "91980ed44259dba76463fd8335d02157a460cec1",
+      "setup_s": 0.16763499996159226,
+      "run_s": 47.53338675003033,
+      "grading_s": 4.5385094590019435,
+      "total_s": 52.23953129199799,
+      "label": "paired",
+      "round": 1,
+      "diff_sha256": "75b917bc57e2d053ef09ae965d716a95879cb022402877a4b7d62b114af673f4",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.0,
+          "agent_s_total": 91.023,
+          "wall_s": 45.039,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "upstream_tests": {
+        "passed": 378
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.0001770000671967864,
+            4.5016864580102265
+          ],
+          [
+            0.00028725003357976675,
+            1.6878694579936564
+          ],
+          [
+            0.0028286250308156013,
+            1.7220548329642043
+          ],
+          [
+            0.004321707994677126,
+            1.182935000048019
+          ]
+        ],
+        "elapsed_s": 4.501903500058688
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "jinja",
+      "arm": "solo",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-quote",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 101886,
+            "cached_input_tokens": 91021,
+            "output_tokens": 1564
+          },
+          "result": "accepted",
+          "commands": 5,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": false,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "ea859a6470c042ac0d2e2c8fe92ddfe0389b1b66",
+      "setup_s": 0.17464387498330325,
+      "run_s": 42.808687667013146,
+      "grading_s": 4.540338957915083,
+      "total_s": 47.523670583963394,
+      "label": "solo-luna",
+      "round": 1,
+      "diff_sha256": "d90ed9e6de12d07546922d356d81f2260d199e9153645547b5a9de42fb5e1eb4",
+      "upstream_tests": {
+        "passed": 378
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00018149998504668474,
+            9.229192416998558
+          ],
+          [
+            0.0011352089932188392,
+            5.173692584037781
+          ],
+          [
+            0.0021563339978456497,
+            4.988701333990321
+          ],
+          [
+            0.003263625083491206,
+            3.2067357919877395
+          ]
+        ],
+        "elapsed_s": 9.22946895903442
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "networkx",
+      "arm": "solo",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-pairs",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 206164,
+            "cached_input_tokens": 190798,
+            "output_tokens": 3147
+          },
+          "result": "accepted",
+          "commands": 6,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": false,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "f7f57f398cbae9758e230796b40684c833876e6b",
+      "setup_s": 0.808713624952361,
+      "run_s": 85.09451070800424,
+      "grading_s": 9.269672375055961,
+      "total_s": 95.17289674992207,
+      "label": "solo-luna",
+      "round": 2,
+      "diff_sha256": "391548c9250ee57b2289c812d52c92f6a7506a8b40948ae284a01f72fc970f64",
+      "upstream_tests": {
+        "failed": 2,
+        "passed": 267,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00016387493815273046,
+            9.258526416961104
+          ],
+          [
+            0.0002537919208407402,
+            5.104042374994606
+          ],
+          [
+            0.001108666998334229,
+            5.178580958978273
+          ],
+          [
+            0.0031470839167013764,
+            3.3028385000070557
+          ]
+        ],
+        "elapsed_s": 9.258745500002988
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "networkx",
+      "arm": "solo",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-pairs",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 126971,
+            "cached_input_tokens": 112657,
+            "output_tokens": 2009
+          },
+          "result": "accepted",
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "72404e27f060595090f0549a4ead4cc296207452",
+      "setup_s": 0.7541742919711396,
+      "run_s": 55.34564008296002,
+      "grading_s": 9.296214292058721,
+      "total_s": 65.39602870901581,
+      "label": "solo-terra",
+      "round": 2,
+      "diff_sha256": "d0ba3d334b912effe74d22e5c6935b1d004ef0b64e41c56281e9277a723dd86f",
+      "upstream_tests": {
+        "passed": 269,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00017708295490592718,
+            9.257361458032392
+          ],
+          [
+            0.00028020795434713364,
+            5.041702833026648
+          ],
+          [
+            0.0012250830186530948,
+            5.018261749995872
+          ],
+          [
+            0.002477542031556368,
+            3.232789875008166
+          ]
+        ],
+        "elapsed_s": 9.257565625011921
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "pairs",
+          "path"
+        ],
+        [
+          "breadth",
+          "reachable"
+        ],
+        [
+          "weak",
+          "tree"
+        ],
+        [
+          "strong",
+          "euler"
+        ]
+      ],
+      "project": "networkx",
+      "arm": "swarm",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 92464,
+            "cached_input_tokens": 84461,
+            "output_tokens": 1037
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1370
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 101060,
+            "cached_input_tokens": 91898,
+            "output_tokens": 865
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4405
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 98054,
+            "cached_input_tokens": 88870,
+            "output_tokens": 917
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 2784
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 61839,
+            "cached_input_tokens": 54264,
+            "output_tokens": 799
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 2878
+        }
+      ],
+      "score": {
+        "controls": false,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "75463e428426af44366a9537f3f0aba1bbb1c8e5",
+      "setup_s": 0.7482959169428796,
+      "run_s": 62.5237835830776,
+      "grading_s": 9.296679458930157,
+      "total_s": 72.5687590839807,
+      "label": "paired",
+      "round": 2,
+      "diff_sha256": "2c81465b61076837be2f10daedbeb44e7b4fc7f2b5de79d978c31dd530cc842c",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 1.744,
+          "agent_s_total": 108.302,
+          "wall_s": 57.165,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "upstream_tests": {
+        "failed": 2,
+        "passed": 267,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.000186040997505188,
+            6.402908957912587
+          ],
+          [
+            0.00027895800303667784,
+            2.603033165913075
+          ],
+          [
+            0.0025873329723253846,
+            2.323320332914591
+          ],
+          [
+            0.0037950000260025263,
+            1.5862839160254225
+          ]
+        ],
+        "elapsed_s": 6.403163166018203
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "werkzeug",
+      "arm": "solo",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-number",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 99731,
+            "cached_input_tokens": 90554,
+            "output_tokens": 1912
+          },
+          "result": "accepted",
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "da6227dae9482a7aa200e543b632663b3a43291e",
+      "setup_s": 0.33325012493878603,
+      "run_s": 56.13616350002121,
+      "grading_s": 6.442395666963421,
+      "total_s": 62.91180937492754,
+      "label": "solo-terra",
+      "round": 2,
+      "diff_sha256": "a57b6ad986c47843c1020436f45595ef2d2b998f23dc66ba6e6a818e4170df89",
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00016545900143682957,
+            6.373331333976239
+          ],
+          [
+            0.000240249908529222,
+            2.6406482089078054
+          ],
+          [
+            0.00031333393417298794,
+            2.3725586249493062
+          ],
+          [
+            0.0012725419364869595,
+            1.6248622089624405
+          ]
+        ],
+        "elapsed_s": 6.373585041961633
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "number",
+          "length"
+        ],
+        [
+          "headers",
+          "cookies"
+        ],
+        [
+          "listing",
+          "forwarded"
+        ],
+        [
+          "encode",
+          "routing"
+        ]
+      ],
+      "project": "werkzeug",
+      "arm": "swarm",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 57404,
+            "cached_input_tokens": 51151,
+            "output_tokens": 832
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1320
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 125921,
+            "cached_input_tokens": 114709,
+            "output_tokens": 913
+          },
+          "commands": 5,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 5457
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 64531,
+            "cached_input_tokens": 56164,
+            "output_tokens": 699
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4059
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 97917,
+            "cached_input_tokens": 88930,
+            "output_tokens": 1044
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 3593
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "0b7a777bda80cc1fa1bb6aaa9b0ed20d1e4bce8a",
+      "setup_s": 0.33701462496537715,
+      "run_s": 56.60578900005203,
+      "grading_s": 6.412680333014578,
+      "total_s": 63.35548404103611,
+      "label": "paired",
+      "round": 2,
+      "diff_sha256": "d3b1e1cb07e793a28a83a2b4c4968be99a6951c7d12023db32c65a55f3f1aaa2",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.025,
+          "agent_s_total": 98.122,
+          "wall_s": 53.732,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00018204201478511095,
+            6.41854483296629
+          ],
+          [
+            0.0013709580525755882,
+            2.5779042079811916
+          ],
+          [
+            0.0028796669794246554,
+            2.346576292067766
+          ],
+          [
+            0.004051333060488105,
+            1.6016617079731077
+          ]
+        ],
+        "elapsed_s": 6.418721750029363
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "werkzeug",
+      "arm": "solo",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-number",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 201671,
+            "cached_input_tokens": 189706,
+            "output_tokens": 1850
+          },
+          "result": "accepted",
+          "commands": 8,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "02ab22287a0bcdcf9e67cfd31bf2b357e615b182",
+      "setup_s": 0.33503962494432926,
+      "run_s": 55.45823800005019,
+      "grading_s": 6.458087750012055,
+      "total_s": 62.251365458010696,
+      "label": "solo-luna",
+      "round": 2,
+      "diff_sha256": "6e8dd7a0db0a6cfbc378f1d16eb60bafa62e21004c7c2483a1c54fceedc6043b",
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00018983299378305674,
+            4.500447790953331
+          ],
+          [
+            0.0002762499498203397,
+            1.727932499954477
+          ],
+          [
+            0.0022178329527378082,
+            1.7317657909588888
+          ],
+          [
+            0.0034395409747958183,
+            1.1853437080280855
+          ]
+        ],
+        "elapsed_s": 4.500659957993776
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "quote",
+          "query"
+        ],
+        [
+          "stores",
+          "locals"
+        ],
+        [
+          "token",
+          "imports"
+        ],
+        [
+          "context",
+          "debug"
+        ]
+      ],
+      "project": "jinja",
+      "arm": "swarm",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 79476,
+            "cached_input_tokens": 70968,
+            "output_tokens": 1020
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1613
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 61524,
+            "cached_input_tokens": 54298,
+            "output_tokens": 749
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 5997
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 77056,
+            "cached_input_tokens": 69487,
+            "output_tokens": 753
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 3598
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 77128,
+            "cached_input_tokens": 69619,
+            "output_tokens": 854
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4683
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": false,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "ce9f6f429f6323af57ac4fd5a419c30736cad434",
+      "setup_s": 0.17105591599829495,
+      "run_s": 52.721156917046756,
+      "grading_s": 4.539138916996308,
+      "total_s": 57.43135179101955,
+      "label": "paired",
+      "round": 2,
+      "diff_sha256": "6a62f8b37d3f0d0a24875e4c182c234aa97114889a48b95c21b7718380b38809",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.735,
+          "agent_s_total": 100.425,
+          "wall_s": 50.316,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "upstream_tests": {
+        "passed": 378
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00017741601914167404,
+            4.512750957976095
+          ],
+          [
+            0.0002625000197440386,
+            1.7185022910125554
+          ],
+          [
+            0.001515125040896237,
+            1.7722122080158442
+          ],
+          [
+            0.0037022909382358193,
+            1.1750027079833671
+          ]
+        ],
+        "elapsed_s": 4.5129609579453245
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "jinja",
+      "arm": "solo",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-quote",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 102214,
+            "cached_input_tokens": 91381,
+            "output_tokens": 1600
+          },
+          "result": "accepted",
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "693e374c44a8314297a0270bb52a34d1aa182004",
+      "setup_s": 0.1658867079531774,
+      "run_s": 41.2201115420321,
+      "grading_s": 4.550361708039418,
+      "total_s": 45.93635999993421,
+      "label": "solo-luna",
+      "round": 2,
+      "diff_sha256": "501f08d1df1dc1ee852082e7af346b145f85341bcef7a3458f9234659fed7068",
+      "upstream_tests": {
+        "passed": 378
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00018779200036078691,
+            4.473042375058867
+          ],
+          [
+            0.0002924170112237334,
+            1.7731486670672894
+          ],
+          [
+            0.001492417068220675,
+            1.7978799170814455
+          ],
+          [
+            0.003070250037126243,
+            1.1795158750610426
+          ]
+        ],
+        "elapsed_s": 4.4732567080063745
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "jinja",
+      "arm": "solo",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-quote",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 87151,
+            "cached_input_tokens": 77131,
+            "output_tokens": 1140
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "10a75eea1f7b2677deab6d48fbb2be8bd71ae95a",
+      "setup_s": 0.17225870804395527,
+      "run_s": 32.596549707930535,
+      "grading_s": 4.5133245419710875,
+      "total_s": 37.2821330409497,
+      "label": "solo-terra",
+      "round": 2,
+      "diff_sha256": "68e988c114210f68bd39d921c9c3b3afbf12e6e77be44f1b902d2da54d5a11eb",
+      "upstream_tests": {
+        "passed": 378
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00020420795772224665,
+            10.06481749995146
+          ],
+          [
+            0.0002963750157505274,
+            6.456082290969789
+          ],
+          [
+            0.0025566250551491976,
+            6.238965666037984
+          ],
+          [
+            0.0027385830180719495,
+            4.445953291025944
+          ]
+        ],
+        "elapsed_s": 10.065003750030883
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "networkx",
+      "arm": "solo",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-pairs",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 203482,
+            "cached_input_tokens": 186727,
+            "output_tokens": 3455
+          },
+          "result": "accepted",
+          "commands": 7,
+          "denials": 2,
+          "accept_ok": true,
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "050e44bd6d3829855a5a85f4eb166b9d3c4c5116",
+      "setup_s": 0.764316292013973,
+      "run_s": 85.14090016693808,
+      "grading_s": 10.103153708041646,
+      "total_s": 96.00837024999782,
+      "label": "solo-terra",
+      "round": 3,
+      "diff_sha256": "93221d1176a756ad499b7732d9530833e5bf9e99f151ce5183715c89a6daf18f",
+      "upstream_tests": {
+        "passed": 269,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00022779207210987806,
+            9.344922541989945
+          ],
+          [
+            0.0003583329962566495,
+            5.167856750078499
+          ],
+          [
+            0.0005556669784709811,
+            5.083708332967944
+          ],
+          [
+            0.004024374997243285,
+            3.363561833044514
+          ]
+        ],
+        "elapsed_s": 9.345197958056815
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "pairs",
+          "path"
+        ],
+        [
+          "breadth",
+          "reachable"
+        ],
+        [
+          "weak",
+          "tree"
+        ],
+        [
+          "strong",
+          "euler"
+        ]
+      ],
+      "project": "networkx",
+      "arm": "swarm",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 94408,
+            "cached_input_tokens": 86208,
+            "output_tokens": 1054
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1370
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 65967,
+            "cached_input_tokens": 57191,
+            "output_tokens": 737
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4405
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61814,
+            "cached_input_tokens": 54244,
+            "output_tokens": 827
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 2784
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 59242,
+            "cached_input_tokens": 52168,
+            "output_tokens": 1186
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 2878
+        }
+      ],
+      "score": {
+        "controls": false,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "1fa3e82f739cdb5c25e52fa057ed811d2c58e248",
+      "setup_s": 0.7881730830995366,
+      "run_s": 62.772017082897946,
+      "grading_s": 9.384755709092133,
+      "total_s": 72.94494591606781,
+      "label": "paired",
+      "round": 3,
+      "diff_sha256": "5846ab40a651bc66d1ae5f6d9edde89304698ed139add7428be27a724b33371b",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.452,
+          "agent_s_total": 100.705,
+          "wall_s": 57.353,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "upstream_tests": {
+        "failed": 2,
+        "passed": 267,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00016004196368157864,
+            9.36706774996128
+          ],
+          [
+            0.0003504169872030616,
+            5.192636666935869
+          ],
+          [
+            0.00049045798368752,
+            5.088447874994017
+          ],
+          [
+            0.0032639579148963094,
+            3.473509458010085
+          ]
+        ],
+        "elapsed_s": 9.36727779195644
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "networkx",
+      "arm": "solo",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-pairs",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 190798,
+            "cached_input_tokens": 177067,
+            "output_tokens": 3054
+          },
+          "result": "accepted",
+          "commands": 20,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": false,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "aefaf6839de26cc69a12c8b2e36c02eed865e7d8",
+      "setup_s": 0.8206399589544162,
+      "run_s": 78.5922677910421,
+      "grading_s": 9.405572541989386,
+      "total_s": 88.81848033401184,
+      "label": "solo-luna",
+      "round": 3,
+      "diff_sha256": "44db25c1f6913e7d3ce81cdc17d5e6cd326361569c2fc7162aca5dc98926011c",
+      "upstream_tests": {
+        "failed": 2,
+        "passed": 267,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00020245788618922234,
+            6.546502249897458
+          ],
+          [
+            0.0002871248871088028,
+            2.7020996659994125
+          ],
+          [
+            0.00039316597394645214,
+            2.4740116659086198
+          ],
+          [
+            0.0014676249120384455,
+            1.7363549579167739
+          ]
+        ],
+        "elapsed_s": 6.5467763328924775
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "number",
+          "length"
+        ],
+        [
+          "headers",
+          "cookies"
+        ],
+        [
+          "listing",
+          "forwarded"
+        ],
+        [
+          "encode",
+          "routing"
+        ]
+      ],
+      "project": "werkzeug",
+      "arm": "swarm",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 64856,
+            "cached_input_tokens": 56119,
+            "output_tokens": 684
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1320
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 100052,
+            "cached_input_tokens": 90984,
+            "output_tokens": 769
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 5457
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 81445,
+            "cached_input_tokens": 72969,
+            "output_tokens": 828
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4059
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 64909,
+            "cached_input_tokens": 56390,
+            "output_tokens": 652
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 3593
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "d8c0134831c7410edd116fab7346cba3f7d5c2d9",
+      "setup_s": 0.33986183302477,
+      "run_s": 51.15029712498654,
+      "grading_s": 6.5882527499925345,
+      "total_s": 58.078411792055704,
+      "label": "paired",
+      "round": 3,
+      "diff_sha256": "b18e8590e4e4540c50e8a0e2c0b0bef091334ebe9dcc82df798165801a564123",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.081,
+          "agent_s_total": 91.429,
+          "wall_s": 48.197,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.0002044580178335309,
+            6.53663095808588
+          ],
+          [
+            0.00033770804293453693,
+            2.558457958046347
+          ],
+          [
+            0.0027092500822618604,
+            2.2940624580951408
+          ],
+          [
+            0.002967291045933962,
+            1.5886690830811858
+          ]
+        ],
+        "elapsed_s": 6.536862250068225
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "werkzeug",
+      "arm": "solo",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-number",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 157476,
+            "cached_input_tokens": 137691,
+            "output_tokens": 1790
+          },
+          "result": "accepted",
+          "commands": 7,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "504b0ed2d43e7c99917c8a550f3ed29fc4e88aef",
+      "setup_s": 0.3474595000734553,
+      "run_s": 52.30210862495005,
+      "grading_s": 6.576685416977853,
+      "total_s": 59.226253625005484,
+      "label": "solo-luna",
+      "round": 3,
+      "diff_sha256": "700752447af9af2b5d445c2d80caedf54150645892038c4576df191ab1374799",
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00017899996601045132,
+            6.3262032909551635
+          ],
+          [
+            0.00028154102619737387,
+            2.566486291005276
+          ],
+          [
+            0.002257165964692831,
+            2.218614707933739
+          ],
+          [
+            0.0035837499890476465,
+            1.4958858749596402
+          ]
+        ],
+        "elapsed_s": 6.326449082931504
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "werkzeug",
+      "arm": "solo",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-number",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 93536,
+            "cached_input_tokens": 82206,
+            "output_tokens": 1051
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "efd0d62c341b7865e9c6c3e186202c8e72a413a1",
+      "setup_s": 0.3463671669596806,
+      "run_s": 35.76035033306107,
+      "grading_s": 6.364608166972175,
+      "total_s": 42.47132574999705,
+      "label": "solo-terra",
+      "round": 3,
+      "diff_sha256": "c2ce5ed23fba2781d7610203ca79695f064997c68ab2fd75a41c9cc97802bf0a",
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00017504091374576092,
+            5.089367707958445
+          ],
+          [
+            0.0002835829509422183,
+            1.9463805829873309
+          ],
+          [
+            0.0025675409706309438,
+            1.9385619160020724
+          ],
+          [
+            0.0027632080018520355,
+            1.3281637079780921
+          ]
+        ],
+        "elapsed_s": 5.0895433749537915
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "jinja",
+      "arm": "solo",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-quote",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 138843,
+            "cached_input_tokens": 127924,
+            "output_tokens": 1718
+          },
+          "result": "accepted",
+          "commands": 5,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": false,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": false,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": false,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "604e41c32fa9c7d915df413e3760a5fb309fb2d0",
+      "setup_s": 0.17617041699122638,
+      "run_s": 46.05937245790847,
+      "grading_s": 5.127177417045459,
+      "total_s": 51.36272033397108,
+      "label": "solo-luna",
+      "round": 3,
+      "diff_sha256": "8fee1c779384ddf496ba24ea2997497d2f105ce5bc16a5ab71cb3ecdff9d90de",
+      "upstream_tests": {
+        "failed": 30,
+        "passed": 348
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00018295797053724527,
+            4.503328124992549
+          ],
+          [
+            0.0002752499422058463,
+            1.8768846659222618
+          ],
+          [
+            0.002543875016272068,
+            1.9210544159868732
+          ],
+          [
+            0.004376249969936907,
+            1.3079761249246076
+          ]
+        ],
+        "elapsed_s": 4.503512415918522
+      },
+      "revision": "review",
+      "groups": null,
+      "project": "jinja",
+      "arm": "solo",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-quote",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 83021,
+            "cached_input_tokens": 74092,
+            "output_tokens": 1122
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6.1-terra",
+          "effort": "medium",
+          "source_bytes": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "117afce0de173f5eab6d0e1e4eab40f758a625ae",
+      "setup_s": 0.17235029197763652,
+      "run_s": 32.471277666976675,
+      "grading_s": 4.540169875021093,
+      "total_s": 37.18379791697953,
+      "label": "solo-terra",
+      "round": 3,
+      "diff_sha256": "ff87ab8f0e061f360b4682ebcf1d93cd7a6af51e6ab0adce9fb306b752782ae0",
+      "upstream_tests": {
+        "passed": 378
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.0001639580586925149,
+            4.511030458030291
+          ],
+          [
+            0.0002487500896677375,
+            1.9203064580215141
+          ],
+          [
+            0.0019345410401001573,
+            1.9381082500331104
+          ],
+          [
+            0.0034323750296607614,
+            1.315010958001949
+          ]
+        ],
+        "elapsed_s": 4.51138808298856
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "quote",
+          "query"
+        ],
+        [
+          "stores",
+          "locals"
+        ],
+        [
+          "token",
+          "imports"
+        ],
+        [
+          "context",
+          "debug"
+        ]
+      ],
+      "project": "jinja",
+      "arm": "swarm",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 73771,
+            "cached_input_tokens": 66624,
+            "output_tokens": 845
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1613
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 64774,
+            "cached_input_tokens": 56515,
+            "output_tokens": 571
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 5997
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 94005,
+            "cached_input_tokens": 85995,
+            "output_tokens": 738
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 3598
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 60869,
+            "cached_input_tokens": 53791,
+            "output_tokens": 610
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4683
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": false,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "e5bb7b33e6e7b6103179cad9ebcb8f613a06067a",
+      "setup_s": 0.17117274994961917,
+      "run_s": 42.536443083081394,
+      "grading_s": 4.550785249914043,
+      "total_s": 47.25840116594918,
+      "label": "paired",
+      "round": 3,
+      "diff_sha256": "afe6ad3bffc54c1d417a0ec6a0778504438a54221debc267cb8fa5689731ac2d",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.456,
+          "agent_s_total": 83.706,
+          "wall_s": 40.126,
+          "dispatch": [
+            {
+              "worker": "agent-1",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-2",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-3",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            },
+            {
+              "worker": "agent-4",
+              "width": 3,
+              "from": "-",
+              "confirmed": false
+            }
+          ]
+        }
+      ],
+      "upstream_tests": {
+        "passed": 378
+      }
+    }
+  ]
+}

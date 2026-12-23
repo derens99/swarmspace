@@ -1,0 +1,11 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	caea1c201ca651873a5bee7c762a676fe568b816	test_s=8.174	status=true
+agent-7	accepted	0.221	1.577	0.000	0.271	8.133	2d91f576089d2bde0a13379a801b66368cdc0ac3	-	0.000
+agent-5	accepted	0.221	3.553	6.674	0.118	7.171	4a528363462bc27fc856e0bb0473b7ee108457cf	-	0.000
+agent-2	accepted	0.220	3.609	14.103	0.116	7.220	a0b581e31cbb0cb6849e65299cd11180ca835078	-	0.000
+agent-8	accepted	0.234	3.650	21.649	0.123	7.161	f0828ad5b1858df7e027872291bc6f9584e20af3	-	0.000
+agent-3	accepted	0.232	3.648	29.164	0.118	7.174	76b50c83b31fc8484d70c5b3bcbc77904a0d3d35	-	0.000
+agent-1	accepted	0.231	3.713	36.637	0.125	7.215	c7e91fbba49df0ccf93aa0dff3f97e290d157c7d	-	0.000
+agent-6	accepted	0.232	3.811	44.181	0.117	7.223	b8af8efdb1ee5aeb886b5038551f1afdab11fd0d	-	0.000
+agent-4	accepted	0.228	3.901	51.676	0.122	7.150	396577f943d4a94708e459b6b25bcbee0c2a5cc9	-	0.000
+# published	refs/heads/heavy/session-1796929446194055000/cold-serial-rep1-first	396577f943d4a94708e459b6b25bcbee0c2a5cc9	landed=8	submitted=8	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=9	wall_s=71.814	agent_s_total=27.463	queue_s_max=51.676	landed_per_hour=401.0

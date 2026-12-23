@@ -1,0 +1,666 @@
+[
+  {
+    "cycle": 1,
+    "base": "666722318444a38c73e335dba821c1df945855ca",
+    "result": "348797dc56042d7d6d9ae84d1b12af64ec98867e",
+    "areas": [
+      "syntax",
+      "checks",
+      "execution"
+    ],
+    "cost_usd": {
+      "scouts": 0.183704,
+      "rank": 0.04411,
+      "repairs": 0.085089
+    },
+    "invalid": {
+      "syntax": "unsupported token #["
+    },
+    "triage": [
+      {
+        "accept": true,
+        "id": "checks",
+        "reason": "In test_manifest.rs, parse_python_output drops IDs containing spaces. The other passing test keeps the baseline nonempty, so verify_candidate misses the deletion under GateScope::Full. The hyphenated control produces MissingTest."
+      },
+      {
+        "accept": true,
+        "id": "execution",
+        "reason": "process.rs passes the wrapper to sh, which removes the line continuation. util.rs split_shell_words retains the newline, so gate_wrapper_fingerprint skips the real file and leaves the cache key in run/mod.rs unchanged. The unsplit control hashes the changed file."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "checks",
+      "execution"
+    ],
+    "rounds": 1,
+    "duration_s": 168.34
+  },
+  {
+    "cycle": 2,
+    "base": "348797dc56042d7d6d9ae84d1b12af64ec98867e",
+    "result": "93bf98c45acf205be9877f0444061ecca8e57d66",
+    "areas": [
+      "scheduling",
+      "sessions",
+      "autonomy"
+    ],
+    "cost_usd": {
+      "scouts": 0.308294,
+      "rank": 0.052873,
+      "repairs": 0.145904
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "scheduling",
+        "reason": "assist.rs:231-251 misses pytest ERROR lines without a colon, and run/gate.rs:785-799 skips undecorated summaries. A passing retry of the lone FAILED test can clear the gate at gate.rs:990 while the setup error persists."
+      },
+      {
+        "accept": true,
+        "id": "sessions",
+        "reason": "goal_session/challenge.rs:255 and 624-639 compare only A and B when counting disagreements and resolutions. A winning synthesis can contradict both on an unknown input and still pass, contrary to docs/challenge.md:117-126."
+      },
+      {
+        "accept": true,
+        "id": "autonomy",
+        "reason": "proof_bench.py:1178-1190 scores each branch separately, but _summary_cells at 1662-1668 always labels both SSI branches green. The table at 1730-1734 therefore reports passing branches even when both suites fail."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "scheduling",
+      "sessions",
+      "autonomy"
+    ],
+    "rounds": 1,
+    "duration_s": 264.81
+  },
+  {
+    "cycle": 3,
+    "base": "93bf98c45acf205be9877f0444061ecca8e57d66",
+    "result": "eb30c2137688c944aac85fab58bbb73a6e47be73",
+    "areas": [
+      "reports",
+      "planning",
+      "matrix"
+    ],
+    "cost_usd": {
+      "scouts": 0.244,
+      "rank": 0.051276,
+      "repairs": 0.14618
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "planning",
+        "reason": "intent.rs:539-561 cancels matching signatures across all hunks in a file. Swapping the two set parameter types hides both edits, so symbol_order_from_diffs groups the breaking change with its caller in run/batch.rs:521-545. The u16 control leaves a detectable mutation."
+      },
+      {
+        "accept": true,
+        "id": "reports",
+        "reason": "lifecycle.rs:418-464 writes one result per checked task. Despite its damaged-record contract, run_record.rs:707-743 overwrites a failure with a duplicate pass. inspection/verdict.rs:320-365 can then credit that task as passed on the final commit."
+      },
+      {
+        "accept": true,
+        "id": "matrix",
+        "reason": "run.py:1406-1448 and 1570-1585 pair metered agents with usage summaries lacking token counts. pricing.py:123-155 returns None before pricing those agents at $0.05, causing report.py:494-497 to switch the entire oracle comparison to units."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "planning",
+      "reports",
+      "matrix"
+    ],
+    "rounds": 1,
+    "duration_s": 260.74
+  },
+  {
+    "cycle": 4,
+    "base": "eb30c2137688c944aac85fab58bbb73a6e47be73",
+    "result": "dc05e663d38869a87e4f654fff5a3f37ca6ee396",
+    "areas": [
+      "messages",
+      "gates",
+      "protocols"
+    ],
+    "cost_usd": {
+      "scouts": 0.262415,
+      "rank": 0.041384,
+      "repairs": 0.092186
+    },
+    "invalid": {
+      "gates": "unsupported token #["
+    },
+    "triage": [
+      {
+        "accept": true,
+        "id": "messages",
+        "reason": "interaction.rs:821-850 treats the entire prefix before .min as its receiver. This hides a missing joint guard at line 939 when only outlet is capped, so daemon.rs:880 can admit an over-budget sum. The parenthesized control caps both terms."
+      },
+      {
+        "accept": true,
+        "id": "protocols",
+        "reason": "run/scheduler.rs:2794-2813 requeues a task under the same agent ID. provider_focus.py:163-176 overwrites that agent's earlier window, reporting zero overlap despite 5 ms together from 3 to 8 ms. The later solo run should preserve that overlap."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "messages",
+      "protocols"
+    ],
+    "rounds": 1,
+    "duration_s": 214.69
+  },
+  {
+    "cycle": 5,
+    "base": "dc05e663d38869a87e4f654fff5a3f37ca6ee396",
+    "result": "blocked",
+    "areas": [
+      "publishing",
+      "tools",
+      "web"
+    ],
+    "cost_usd": {
+      "scouts": 0.324195,
+      "rank": 0.052479,
+      "repairs": 0.181696
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "publishing",
+        "reason": "union.rs:1240-1261 treats the inline beta member as part of alpha's value. try_merge_kv keeps that line and appends the other beta, silently resolving a conflict that the split-line case at 2380-2397 preserves."
+      },
+      {
+        "accept": true,
+        "id": "tools",
+        "reason": "config.rs:1642-1664 reuses the existing document. At 1241-1243 only Some overwrites fast_cmd, so clearing it at 1820 leaves the old command available on reload. run/config.rs:518-537 can then enable trains with that command."
+      },
+      {
+        "accept": true,
+        "id": "web",
+        "reason": "blocks.rs:290-324 takes maxima across all verdicts when the summary is absent. run/integrity.rs:767-779 sums task counts, while run/report.rs:647-659 takes maxima for the overlapping run audit. The two-task snapshot therefore loses four kills and one survivor."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "publishing",
+      "tools",
+      "web"
+    ],
+    "rounds": 1,
+    "duration_s": 340.53,
+    "block_reason": "Conflict markers in Rust test fixture flagged by git diff --check.",
+    "repair_tip": "759971036c7afbad62a59ab2c332d09fe79135b4"
+  },
+  {
+    "cycle": 6,
+    "base": "dc05e663d38869a87e4f654fff5a3f37ca6ee396",
+    "result": "3c7021ef5affe6a6f453301522ece054c9b3f3a5",
+    "areas": [
+      "autopilot",
+      "commands",
+      "lab"
+    ],
+    "cost_usd": {
+      "scouts": 0.279452,
+      "rank": 0.054898,
+      "repairs": 0.118593
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "autopilot",
+        "reason": "assist.rs:246-249 splits the pytest ID at the first ' - ', yielding the sibling test_expr[small]. With one reported failure, run/gate.rs:674-683 and 941-1009 can accept a passing rerun of that sibling without retrying the failing case."
+      },
+      {
+        "accept": true,
+        "id": "commands",
+        "reason": "main.rs:813-819 guards only the memory subcommand. At line 3017 run consumes --no-auto-merge as the directory, leaving the switch absent at line 3256 and allowing configured automatic merging despite the documented override."
+      },
+      {
+        "accept": true,
+        "id": "lab",
+        "reason": "provider_dashboard.py:188-192 intersects report keys, dropping four million known cached tokens when one worker omits the count. provider_lab.py:167-169 defaults each missing count to zero. At pricing.py:11 Sol rates, the dashboard charges $6.30 instead of $1.80."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "autopilot",
+      "commands",
+      "lab"
+    ],
+    "rounds": 1,
+    "duration_s": 226.11
+  },
+  {
+    "cycle": 7,
+    "base": "3c7021ef5affe6a6f453301522ece054c9b3f3a5",
+    "result": "dd6193f059767f3bcf01863ec6593d7b590d82b3",
+    "areas": [
+      "plugins",
+      "scripts",
+      "benchmarks"
+    ],
+    "cost_usd": {
+      "scouts": 0.282091,
+      "rank": 0.044072,
+      "repairs": 0.101171
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "plugins",
+        "reason": "plugins/common.md:15 uses -m for Codex. swarm-core/src/dag.rs:743-769 replaces --model but leaves -m and inserts a second model before stdin. swarm-queue/src/effort.rs:250 then infers the old model from the first flag."
+      },
+      {
+        "accept": true,
+        "id": "benchmarks",
+        "reason": "bench/selfhost/compare.py:256-263 sums only agent.log even though live trials enable repairs and report that sum as cost_usd. swarm-queue/src/run/integrate.rs:969 writes repair.log, which config.rs:1090-1104 counts. The example reports $0.25 of $0.75 spent."
+      },
+      {
+        "accept": true,
+        "id": "scripts",
+        "reason": "swarm-queue/src/run/preflight.rs:28-80 preserves the status path but splits the command on whitespace before stripping quotes. Neither fragment matches the changed script, so stale_gate_warnings misses the warning that the gate runs the committed version."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "plugins",
+      "benchmarks",
+      "scripts"
+    ],
+    "rounds": 1,
+    "duration_s": 225.34
+  },
+  {
+    "cycle": 8,
+    "base": "dd6193f059767f3bcf01863ec6593d7b590d82b3",
+    "result": "d9d0ef58da032026863e699cd916cac07dc47b28",
+    "areas": [
+      "core",
+      "coord",
+      "workspace"
+    ],
+    "cost_usd": {
+      "scouts": 0.203201,
+      "rank": 0.050022,
+      "repairs": 0.129319
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "core",
+        "reason": "dag.rs:642-666,678-699 leaves a running child untouched on rollback, then requeue validates only the new dependency. The failed original prerequisite permanently prevents readiness, so is_finished stays false. scheduler.rs:2835 handles rejection before saving the new edge."
+      },
+      {
+        "accept": true,
+        "id": "coord",
+        "reason": "governor.rs:369-385 resets the dwell timer when Emergency returns to Red. At 8%, 4%, 8% available memory, every sample breaches the 12% Red threshold (lines 571 and 629), yet repeated dips can indefinitely prevent the concurrency cuts at lines 426-430."
+      },
+      {
+        "accept": true,
+        "id": "workspace",
+        "reason": "rebase.rs:273-278 selects new_raw whenever the old root needs no escaping, even for JSON. A quote in the destination terminates the string, and rebase_slice writes the malformed metadata at lines 256-260."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "core",
+      "coord",
+      "workspace"
+    ],
+    "rounds": 1,
+    "duration_s": 196.13
+  },
+  {
+    "cycle": 9,
+    "base": "d9d0ef58da032026863e699cd916cac07dc47b28",
+    "result": "d9a8f6bf4a9bb98ad05fa6eba7191ccff1483c53",
+    "areas": [
+      "syntax",
+      "checks",
+      "execution"
+    ],
+    "cost_usd": {
+      "scouts": 0.156752,
+      "rank": 0.045176,
+      "repairs": 0.067302
+    },
+    "invalid": {
+      "syntax": "unsupported token #["
+    },
+    "triage": [
+      {
+        "accept": true,
+        "id": "checks",
+        "reason": "In test_manifest.rs, parse_js_tap_output finds 'ms' in 'items' and reduces both names to 'renders'. TestManifest::insert overwrites that key, so verify_candidate misses the deletion at full scope. A trailing (3 ms) preserves both IDs."
+      },
+      {
+        "accept": true,
+        "id": "execution",
+        "reason": "worker_git.rs read_worker_head excludes '+' but allows '-' in loose ref names. This rejects the valid release+fix branch before reading its commit, causing daemon.rs snapshot to abort with an invalid or missing HEAD error."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "checks",
+      "execution"
+    ],
+    "rounds": 1,
+    "duration_s": 187.24
+  },
+  {
+    "cycle": 10,
+    "base": "d9a8f6bf4a9bb98ad05fa6eba7191ccff1483c53",
+    "result": "cda70ddddf46a771b881e0cee1029d23da0205a4",
+    "areas": [
+      "scheduling",
+      "sessions",
+      "autonomy"
+    ],
+    "cost_usd": {
+      "scouts": 0.352277,
+      "rank": 0.049656,
+      "repairs": 0.115399
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "sessions",
+        "reason": "goal.rs split_sections checks task_header before the inner fence and resets inner on a match. A fenced example becomes a separate task that counts toward the plan limit or gets written by save_plan. The control moves the header outside the fence."
+      },
+      {
+        "accept": true,
+        "id": "scheduling",
+        "reason": "main.rs accepts usize::MAX for --max-train-size. In train.rs AdaptiveCoalescer starts at that ceiling and record_clean_pass adds one before capping, causing a panic or a wrap to zero that lets try_depart drain no riders. The adjacent ceiling safely saturates."
+      },
+      {
+        "accept": true,
+        "id": "autonomy",
+        "reason": "proof_bench.py run_exp1 requires zero weak landings for rejection, but _summary_cells always prints 'Weak rejected' in the report, even beside landed=1. The control checks the same claim for an actual rejection."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "sessions",
+      "scheduling",
+      "autonomy"
+    ],
+    "rounds": 1,
+    "duration_s": 261.89
+  },
+  {
+    "cycle": 11,
+    "base": "cda70ddddf46a771b881e0cee1029d23da0205a4",
+    "result": "6ae840bbe2d9ca11936a55c66a97cb98e2350854",
+    "areas": [
+      "reports",
+      "planning",
+      "matrix"
+    ],
+    "cost_usd": {
+      "scouts": 0.30786,
+      "rank": 0.063581,
+      "repairs": 0.152223
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "reports",
+        "reason": "run_record.rs:145 replaces newlines with spaces and parse_manifest reads the flattened command unchanged. A shell comment can then swallow later checks during merge (lifecycle.rs:266) or resume (main.rs:4037). The space-only control round-trips."
+      },
+      {
+        "accept": true,
+        "id": "matrix",
+        "reason": "run.py:1059-1080 omits cache creation from input despite collaboration.py:379-385 counting those tokens separately from reads. Under meter.py:_units, 50,000 writes add 500,000 units, moving the control's 2,006,000 above the 2,500,000 pass limit in vv.py:audit_row."
+      },
+      {
+        "accept": true,
+        "id": "planning",
+        "reason": "intent.rs:window_signature stops at the callback arrow inside Array, so match_signatures cancels both versions before reaching the changed type. The plain Array control retains the change. This leaves the edit grouped with its caller in run/batch.rs:426."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "reports",
+      "matrix",
+      "planning"
+    ],
+    "rounds": 1,
+    "duration_s": 305.15
+  },
+  {
+    "cycle": 12,
+    "base": "6ae840bbe2d9ca11936a55c66a97cb98e2350854",
+    "result": "323978df56a15b6fdb9a9c1c669106fa282a9467",
+    "areas": [
+      "messages",
+      "gates",
+      "protocols"
+    ],
+    "cost_usd": {
+      "scouts": 0.340317,
+      "rank": 0.065674,
+      "repairs": 0.087472
+    },
+    "invalid": {
+      "gates": "unsupported token #["
+    },
+    "triage": [
+      {
+        "accept": true,
+        "id": "messages",
+        "reason": "interaction.rs:449-455 classifies += 3 * 4 as scaling even though it adds the same constant as += 12. Lines 675-678 then skip the order-dependent pair with *= 2, so run/integrity.rs:740-755 cannot enforce this hazard."
+      },
+      {
+        "accept": true,
+        "id": "protocols",
+        "reason": "provider_lab.py:86-101 matches test filenames throughout the gate log. A setutils warning triggers the B09/B16 repair group alongside the dictutils failure just as a second failure would. Lines 112-137 create extra worker tasks despite the failure-based routing documented in bench/protocols/README.md:873-884."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "messages",
+      "protocols"
+    ],
+    "rounds": 1,
+    "duration_s": 229.98
+  },
+  {
+    "cycle": 13,
+    "base": "323978df56a15b6fdb9a9c1c669106fa282a9467",
+    "result": "blocked",
+    "areas": [
+      "publishing",
+      "tools",
+      "web"
+    ],
+    "cost_usd": {
+      "scouts": 0.23719,
+      "rank": 0.052738,
+      "repairs": 0.134115
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "publishing",
+        "reason": "union.rs:440-443 bypasses key comparison for empty bases. Lines 676-696 retain both divergent timeout entries and 1571-1585 stage the result, violating the same-key conflict requirement at 2380. Distinct keys merge correctly."
+      },
+      {
+        "accept": true,
+        "id": "tools",
+        "reason": "config.rs:782-785 accepts positive finite caps. runner.rs:161-171 rounds $0.006 up to $0.01 while preserving $0.01, and claude_runner_with_budget passes the higher limit to Claude."
+      },
+      {
+        "accept": true,
+        "id": "web",
+        "reason": "Without a summary, blocks.rs:291-320 takes maxima across all verdicts, reporting 18 kills and 2 survivors instead of 27 and 3. run/integrity.rs:767-780 sums task counts and run/report.rs:647-659 applies maxima only to the run audit."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "publishing",
+      "tools",
+      "web"
+    ],
+    "rounds": 1,
+    "duration_s": 293.06,
+    "block_reason": "Conflict markers in Rust test fixture flagged by git diff --check.",
+    "repair_tip": "211cd36a1dc5c69355cc73f4ee84c7cd29108335"
+  },
+  {
+    "cycle": 14,
+    "base": "323978df56a15b6fdb9a9c1c669106fa282a9467",
+    "result": "7437bb586602ce674a9e4ad5246368c41d8a827f",
+    "areas": [
+      "autopilot",
+      "commands",
+      "lab"
+    ],
+    "cost_usd": {
+      "scouts": 0.367542,
+      "rank": 0.05242,
+      "repairs": 0.115674
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "autopilot",
+        "reason": "effort.rs:250-263 recognizes quoted model assignments, but cost.rs:167-200 falls back to codex for -c model=\"premium\". With no model in the event, cost.rs:415-447 uses that hint and charges $1 instead of $10. The budget monitor in run/config.rs:805-834 can miss a $5 cap."
+      },
+      {
+        "accept": true,
+        "id": "commands",
+        "reason": "main.rs:798-833 guards only --memory-dir against consuming a known run option. At lines 2988 and 3023, --max-cost-usd=5 therefore becomes the cache path and leaves the cap unset. The directory parsing test at line 4820 establishes the expected error and inline escape."
+      },
+      {
+        "accept": true,
+        "id": "lab",
+        "reason": "provider_backlog.py:202 and provider_dashboard.py:174-181 require a passing gate for credit. replay_rows at provider_dashboard.py:209-225 trusts a stale complete list even when the gate fails, so provider_dashboard.html:1013-1015 can display 20/20 alongside a failed gate."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "autopilot",
+      "commands",
+      "lab"
+    ],
+    "rounds": 1,
+    "duration_s": 290.9
+  },
+  {
+    "cycle": 15,
+    "base": "7437bb586602ce674a9e4ad5246368c41d8a827f",
+    "result": "72f8fe232af01d885e2b4a04266a71b0b131701f",
+    "areas": [
+      "plugins",
+      "scripts",
+      "benchmarks"
+    ],
+    "cost_usd": {
+      "scouts": 0.272206,
+      "rank": 0.035544,
+      "repairs": 0.134031
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "plugins",
+        "reason": "mcp.rs:858–864,930–934 collects only JSON dependencies, so a prompt-only reference leaves the second task unnamed. dag.rs:496–524 then resolves agent-1 by position to docs, allowing API work before schema."
+      },
+      {
+        "accept": true,
+        "id": "scripts",
+        "reason": "run/preflight.rs:53–95 keeps the backslash before an escaped space but strips surrounding quotes. Only the quoted path matches the changed file, so the escaped form misses the warning that the gate runs the committed script."
+      },
+      {
+        "accept": true,
+        "id": "benchmarks",
+        "reason": "bench/selfhost/compare.py:272–275 captures only digits and dots, reading 7.5e-2 as 7.5 while parsing 0.075 correctly. Line 334 records the inflated trial cost."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "plugins",
+      "scripts",
+      "benchmarks"
+    ],
+    "rounds": 1,
+    "duration_s": 242.06
+  },
+  {
+    "cycle": 16,
+    "base": "72f8fe232af01d885e2b4a04266a71b0b131701f",
+    "result": "0009b2efca4a8bca37a465d01cb8d4f883312055",
+    "areas": [
+      "core",
+      "coord",
+      "workspace"
+    ],
+    "cost_usd": {
+      "scouts": 0.158256,
+      "rank": 0.048541,
+      "repairs": 0.143354
+    },
+    "invalid": {},
+    "triage": [
+      {
+        "accept": true,
+        "id": "coord",
+        "reason": "run/scheduler.rs:960 reuses agent names across runs. broker_queue.rs:524-535 matches queued checks by worker alone, so a different run cancels a valid check despite spare queue space. The control verifies same-run replacement."
+      },
+      {
+        "accept": true,
+        "id": "core",
+        "reason": "dag.rs:771-778 inserts --model immediately before stdin, placing it after the -- option terminator that apply_effort_override respects. Codex then sees positional arguments instead of a model option. The control isolates the terminator."
+      },
+      {
+        "accept": true,
+        "id": "workspace",
+        "reason": "rebase.rs:268-286 and 313-347 treat a space as a path boundary even inside JSON strings. This redirects a sibling build input in copied Cargo metadata. The hyphen control matches the sibling preservation tested in swarm-workspace/src/lib.rs."
+      }
+    ],
+    "quarantined": [],
+    "selected": [
+      "coord",
+      "core",
+      "workspace"
+    ],
+    "rounds": 1,
+    "duration_s": 198.51
+  },
+  {
+    "cycle": 17,
+    "base": "0009b2efca4a8bca37a465d01cb8d4f883312055",
+    "result": "blocked",
+    "areas": [
+      "syntax",
+      "checks",
+      "execution"
+    ],
+    "cost_usd": {
+      "scouts": 0.181957
+    },
+    "invalid": {},
+    "triage": [],
+    "quarantined": [],
+    "selected": [],
+    "rounds": null,
+    "duration_s": 49.41,
+    "block_reason": "Invalid JSON in syntax report. Collection stopped before triage."
+  }
+]

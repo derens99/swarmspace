@@ -1,0 +1,31 @@
+{
+  "workers": "live",
+  "arm": "serial",
+  "code": 0,
+  "requested": 9,
+  "landed": 9,
+  "verified": 9,
+  "verified_by_task": {
+    "test-linux-platform-option": true,
+    "broker-tests-ignore-ambient-lease": true,
+    "viz-http-resume-route": true,
+    "plan-flags-tasks-without-accept": true,
+    "gate-sandbox-wrapper-script": true,
+    "self-hosting-guide": true,
+    "self-host-disk-preflight": true,
+    "calibrate-disk-floor-option": true,
+    "process-table-without-ps-on-macos": true
+  },
+  "audit_gate": true,
+  "gates": 10,
+  "conflicts": 3,
+  "rejected": 0,
+  "unioned": 3,
+  "repaired": 0,
+  "wall_s": 2039.2,
+  "audit_s": 199.3,
+  "agent_s_total": 1311.199,
+  "queue_s_max": 453.608,
+  "cost_usd": 0.704,
+  "tip": "6d6b618661c83c33c13292f70e5c78f211b5f754"
+}

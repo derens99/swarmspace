@@ -1,0 +1,163 @@
+{
+  "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+  "jobs": 3,
+  "model": "codex:gpt-6-luna@medium",
+  "order": [
+    [
+      "A",
+      1,
+      "solo"
+    ],
+    [
+      "A",
+      1,
+      "team"
+    ],
+    [
+      "B",
+      1,
+      "team"
+    ],
+    [
+      "B",
+      1,
+      "solo"
+    ],
+    [
+      "C",
+      1,
+      "solo"
+    ],
+    [
+      "C",
+      1,
+      "team"
+    ],
+    [
+      "A",
+      2,
+      "team"
+    ],
+    [
+      "A",
+      2,
+      "solo"
+    ],
+    [
+      "B",
+      2,
+      "solo"
+    ],
+    [
+      "B",
+      2,
+      "team"
+    ],
+    [
+      "C",
+      2,
+      "team"
+    ],
+    [
+      "C",
+      2,
+      "solo"
+    ]
+  ],
+  "hashes": {
+    "project.py": "ca7efc1070a951d6e6e0c3ff2a1dac0a0f6749927a3922993c949af2cf2309f6",
+    "requests_public.py": "160143f2f54b79fb2e826a3e156a2e02a59bbe7db09dcf6ffe56190812f3bfe2",
+    "protocol.md": "f28e167ca0743fc8acd04a5ee2dab13153d8010c5082791ed9922b68822e671e",
+    "upstream.py": "f77a1cb71eb68c869114fd3b7c0d436010a65a21d790d737328a7d1f908ead99",
+    "race.py": "0b5683db1aab050b59cfb0818a2b43ebc7c0ba4e110213c0e54a99d2bc1b6927",
+    "run.py": "c82f43636264599be1f0e2891e5a7f3a732ec66725df28d948a9f5771f67e4e5",
+    "boltons.json": "eb12d425137ca5e5a7b1c2b281e749bef5a1ebc620315397be75fd6dbdad5b87",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "controls.json": "d0b4e58e8c5fff1abc4ea41b9441f9da83df99fb98c4dd4888263d7b3c7cbc8b",
+    "swarm": "2856299da9e509be64b7e2ea3af098d924bac79e638f2d80497e6a57350a431a"
+  },
+  "limit_s": 360,
+  "limit_units": 2500000,
+  "public": {
+    "1": [
+      "# Boltons task B01 \u2014 Constant backoff without an explicit count Update `boltons/iterutils.py` so `backoff_iter` and its list-returning wrapper handle `factor=1.0` consistently. An explicit count still produces that many copies of the start value. With an inferred count, yield one value when start equals stop and raise ValueError when a constant factor cannot reach the greater stop. Preserve behavior for growing factors.",
+      "from boltons.iterutils import backoff\nassert backoff(3, 3, factor=1.0) == [3]"
+    ],
+    "2": [
+      "# Boltons task B02 \u2014 Pluralize regular words ending in x Update `boltons/strutils.py` so `pluralize` adds `es` to regular words ending in x, including box, fox, and tax. Keep the irregular forms resolved by the existing irregular-word rules and preserve the existing count-sensitive behavior.",
+      "from boltons.strutils import pluralize\nassert pluralize(\"box\") == \"boxes\""
+    ],
+    "3": [
+      "# Boltons task B03 \u2014 Round-trip traceback anchors Update `ParsedException` in `boltons/tbutils.py` to preserve Python traceback anchor lines containing carets and tildes beneath source lines. Store an anchor, when present, in the parsed frame's `source_line_anchor` field with its alignment relative to the normalized traceback. Render it in `to_string()` and preserve coverage for frames without source or anchors. Keep anchors aligned when the complete pasted traceback is indented.",
+      "from boltons.tbutils import ParsedException\ns = 'Traceback (most recent call last):\\n  File \"p.py\", line 3, in f\\n    x / y\\n    ~~^~~\\nValueError: fail'\nassert ParsedException.from_string(s).to_string() == s"
+    ],
+    "4": [
+      "# Boltons task B04 \u2014 Complete Pearson type classification Update `Stats.pearson_type` in `boltons/statsutils.py` to classify samples whose Pearson criterion kappa falls in the remaining positive cases. Classify values between zero and one as Type IV, values equal to one to the configured precision as Type V, and values greater than one as Type VI. Preserve the existing Normal, Gamma, and negative-kappa branches.",
+      "\nfrom boltons.statsutils import Stats\ns = Stats([1])\ns._pearson_precision = 4\ns.skewness, s.kurtosis = 1, 10\nassert s.pearson_type == 4"
+    ],
+    "5": [
+      "# Boltons task B05 \u2014 Honor US timezone folds Update the US timezone implementation in `boltons/timeutils.py` so ambiguous fall-back wall times honor `datetime.fold` in DST, offset, and name calculations. Converting UTC instants during the repeated hour via `astimezone` must set the fold appropriately. Preserve standard behavior away from transitions and handle the spring-forward gap using the standard fold convention.",
+      "from datetime import datetime\nfrom boltons.timeutils import Eastern\na = datetime(2024, 11, 3, 1, 30, tzinfo=Eastern)\nassert a.utcoffset() != a.replace(fold=1).utcoffset()"
+    ],
+    "6": [
+      "Make Table.to_text robust for zero columns, missing, short, or non-string headers. Omit the separator without a header, pad short rows and format header cells like other cells.",
+      "from boltons.tableutils import Table\nassert Table([[], [42]]).to_text().strip() == '42'"
+    ],
+    "7": [
+      "Make xfrange count-based like frange. Keep both consistent for descending, fractional, zero and wrong-direction steps. Reject a zero step and avoid cumulative drift.",
+      "from boltons.iterutils import xfrange\nassert list(xfrange(3, 1, -1)) == [3., 2.]"
+    ],
+    "8": [
+      "Fix the Bits length bound. Reject any integer that does not fit in the requested width.",
+      "from boltons.mathutils import Bits\nimport pytest\nwith pytest.raises(ValueError): Bits(16, 4)"
+    ],
+    "9": [
+      "Fix subset and superset comparisons between complement sets.",
+      "from boltons.setutils import complement\nassert complement('xy') <= complement('x')"
+    ],
+    "10": [
+      "Make BarrelList slicing match built-in lists, including negative strides, clipped bounds and invalid steps.",
+      "from boltons.listutils import BarrelList\nassert list(BarrelList([2,3,5])[::-1]) == [5,3,2]"
+    ],
+    "11": [
+      "Decode both keys and values using the supplied parse_qsl encoding, retaining default behavior.",
+      "from boltons.urlutils import parse_qsl\nassert parse_qsl('a=%FC', encoding='latin1') == [('a','\u00fc')]"
+    ],
+    "12": [
+      "Preserve one-shot iterables in OrderedMultiDict.addlist, including its embedded urlutils version. Keep values, iteration order and empty inputs consistent.",
+      "from boltons.dictutils import OrderedMultiDict\nx=OrderedMultiDict()\nx.addlist('k', iter('hi'))\nassert x.getlist('k') == ['h','i']"
+    ],
+    "13": [
+      "Reject empty type or field names with ValueError for both namedtuple and namedlist. Preserve valid inputs and existing validation.",
+      "from boltons.namedutils import namedlist\nimport pytest\nwith pytest.raises(ValueError): namedlist('', ['x'])"
+    ],
+    "14": [
+      "Fix GUIDerator validation errors to state the actual inclusive range as 20 <= size <= 36.",
+      "from boltons.iterutils import GUIDerator\nimport pytest\nwith pytest.raises(ValueError, match='20 <= size <= 36'): GUIDerator(size=12)"
+    ],
+    "15": [
+      "Make negative Bits indices work like sequence indexing, raising IndexError if out of range.",
+      "from boltons.mathutils import Bits\nassert Bits('001')[-1]"
+    ],
+    "16": [
+      "Let IndexedSet.update consume multiple iterables in order. Deduplicate without unpacking individual tuple elements.",
+      "from boltons.setutils import IndexedSet\ns=IndexedSet()\ns.update([7], [8])\nassert list(s)==[7,8]"
+    ],
+    "17": [
+      "When the interquartile range is zero, histogram counts should have one bin at the minimum containing all observations. Keep histogram rendering usable.",
+      "from boltons.statsutils import Stats\nassert Stats([3]*20).get_histogram_counts()==[(3.,20)]"
+    ],
+    "18": [
+      "Make spooled streams report write counts in bytes for binary and characters for text before and after rollover. Support BufferedWriter. Handle relative backward text seeks by character, rejecting seeks before the beginning without changing position.",
+      "from boltons.ioutils import SpooledBytesIO\nwith SpooledBytesIO() as stream: assert stream.write(b'xyzzy') == 5"
+    ],
+    "19": [
+      "Make ExceptionCauseMixin render the wrapped exception even outside an active exception handler.",
+      "from boltons.excutils import ExceptionCauseMixin\nclass E(ExceptionCauseMixin, Exception): pass\nassert 'KeyError' in str(E(KeyError('k')))"
+    ],
+    "20": [
+      "Make rotate_file retain exactly the requested number of previous generations with or without extensions.",
+      "from boltons.fileutils import rotate_file\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as d:\n p=Path(d)/'input'\n p.write_text('sample')\n rotate_file(p, keep=1)\n assert (p.parent/'input.1').read_text()=='sample'"
+    ]
+  }
+}

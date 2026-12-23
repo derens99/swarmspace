@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "literal": 96,
+    "quoted": 64,
+    "reviewed": 15
+  },
+  "failures": {
+    "legacy": {},
+    "scoped": {
+      "reviewed": 1,
+      "literal": 20,
+      "quoted": 16
+    },
+    "correction": {
+      "literal": 8
+    },
+    "fresh": {}
+  }
+}

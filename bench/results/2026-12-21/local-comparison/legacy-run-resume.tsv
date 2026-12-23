@@ -1,0 +1,20 @@
+repo	$LAB/repo
+branch	integration/docs-resume
+base	e3e14a4dfbb5c2cf53ea7bfe4c57ff31fe4daeb4
+test	cargo check --locked --offline -q
+runner	sh	$LAB/worker.sh
+tasks	3
+task	$LAB/intro.md
+task	$LAB/guide.md
+task	$LAB/index.md
+extra	resumed_from	$LAB/run
+extra	task_snapshots	0,1,2
+extra	start_branch	codex/simplify-local-work
+extra	task_dependencies	2:0,2:1
+extra	completed_tasks	agent-1
+extra	run_flags	union_mode=off	repair=false	land=false	batch=false	gate_lanes=1	warm_workers=false	eager_workers=false	cold_gate=false	protect_mode=lines	hedge=false	hedge_stall_s=30	affected_tests=false	port_stride=100	jobs=2	gate_cache=false	reuse_landed_baseline=false	exclusive_gate=false	use_slots=false	use_broker=false	use_governor=false	train=false	preserve_tmpdir=true	assist=	assist_flake_retries=0	assist_notes=false	assist_collaboration=off	assist_max_spawn=0	assist_no_accept_preflight=false	ssi_mode=off	mutation_mode=off	mutation_budget=8	mutation_min_kill=80	mutation_timeout_s=30	interaction_guard=off	shard_queue=off	sandbox_mode=auto	restore_failed_edits=false
+extra	run_flags	union_mode=off	repair=false	land=false	batch=false	gate_lanes=1	warm_workers=false	eager_workers=false	cold_gate=false	protect_mode=lines	hedge=false	hedge_stall_s=30	affected_tests=false	port_stride=100	jobs=2	gate_cache=false	reuse_landed_baseline=false	exclusive_gate=false	use_slots=false	use_broker=false	use_governor=false	train=false	preserve_tmpdir=true	assist=	assist_flake_retries=0	assist_notes=false	assist_collaboration=off	assist_max_spawn=0	assist_no_accept_preflight=false	ssi_mode=off	mutation_mode=off	mutation_budget=8	mutation_min_kill=80	mutation_timeout_s=30	interaction_guard=off	shard_queue=off	sandbox_mode=auto	restore_failed_edits=false
+extra	branch_final_check	checking
+extra	branch_final_candidate	4c22db71618ccc65d95c27b228f619e750702b86
+extra	branch_check_error	false
+extra	branch_final_check	passed

@@ -1,0 +1,15 @@
+swarm: no separate outcome check configured. Use --final-check to test a shared goal on the combined commit.
+# base	a48c63477f3caaf0daedafed03213fb77f7ddc0b	test_s=192.199	status=true
+agent-1	accepted	0.444	40.608	0.000	0.162	186.280	56b1f953ea998361c848300d8d35f3a092db4f44	-	0.000
+agent-2	accepted	0.842	88.123	138.524	0.149	184.886	dd4f011ebdbabe2051db086d074368d96b9cf201	-	0.000
+agent-4	accepted	0.768	145.584	266.522	0.155	189.079	7af6a64959b7bb6807172f75762e40d49a5de190	-	0.000
+agent-3	accepted	0.574	148.369	453.608	0.993	220.978	28abfbe266234db744c7c2ed8a86b3360271d17f	union	0.000
+agent-5	accepted	0.133	178.886	417.827	0.947	176.203	1a117749a6b8bdd593dd989bbcbe8f4f2757c8ba	union	0.000
+agent-6	accepted	0.139	113.001	63.940	0.140	172.207	773e9cf5ac5c46b5786763ac0748ff8001d6bded	-	0.000
+agent-8	accepted	0.175	213.216	22.925	0.936	182.277	a56c79edc75e8db295b435d756d1d1394de04459	union	0.000
+agent-9	accepted	0.238	301.343	0.000	0.199	190.001	57afb1c72f0c65192e9b2eaeceee4b1ec531619b	-	0.000
+agent-7	accepted	0.158	82.071	108.186	0.143	169.003	6d6b618661c83c33c13292f70e5c78f211b5f754	-	0.000
+# published	refs/heads/selfhost-compare	6d6b618661c83c33c13292f70e5c78f211b5f754	landed=9	submitted=9	conflicts=3	conflict_rate=0.3333	rejected=0	unioned=3	repaired=0	self_landed=0	land_calls=0	gates=10	wall_s=2006.405	verified_tip=6d6b618661c83c33c13292f70e5c78f211b5f754	fast_tip=6d6b618661c83c33c13292f70e5c78f211b5f754	reason=created new branch	agent_s_total=1311.199	queue_s_max=453.608	landed_per_hour=16.1
+Run details in $HOME/.cache/swarmspace-selfhost-live/live-serial/run
+swarm: checking the combined result at 6d6b618661c83c33c13292f70e5c78f211b5f754 (see $HOME/.cache/swarmspace-selfhost-live/live-serial/run/branch-final-check.log)
+swarm: acceptance checks passed at 6d6b618661c83c33c13292f70e5c78f211b5f754

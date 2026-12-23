@@ -1,0 +1,237 @@
+{
+  "references": {
+    "click": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+    "marshmallow": "7240ff4b476c59f89475dabd92b5ba6d7ed74f10",
+    "packaging": "1869612f6ee7c1a6c04be78ac66e9341390687a7",
+    "platformdirs": "e14feb17b19750987a9a90f3ed84c34e05c4f80a",
+    "sqlparse": "a3a63b53873f3a3058a6955db694049cfcc187bf"
+  },
+  "trials": [
+    {
+      "project": "click",
+      "policy": "issue",
+      "groups": [
+        [
+          "echo"
+        ],
+        [
+          "deprecated"
+        ],
+        [
+          "metavar"
+        ],
+        [
+          "sentinel"
+        ]
+      ],
+      "first_calls": 4,
+      "retry_calls": 1,
+      "gates": 6,
+      "total_s": 15.739328833995387,
+      "correct": 4,
+      "tree": "8256e6eb03bc3d142bdb437234cbb4754194f5a7"
+    },
+    {
+      "project": "click",
+      "policy": "file",
+      "groups": [
+        [
+          "echo"
+        ],
+        [
+          "deprecated",
+          "metavar"
+        ],
+        [
+          "sentinel"
+        ]
+      ],
+      "first_calls": 3,
+      "retry_calls": 1,
+      "gates": 5,
+      "total_s": 13.748480333015323,
+      "correct": 4,
+      "tree": "8256e6eb03bc3d142bdb437234cbb4754194f5a7"
+    },
+    {
+      "project": "marshmallow",
+      "policy": "file",
+      "groups": [
+        [
+          "nullable",
+          "required",
+          "enum"
+        ],
+        [
+          "labels"
+        ]
+      ],
+      "first_calls": 2,
+      "retry_calls": 1,
+      "gates": 4,
+      "total_s": 9.096895041991957,
+      "correct": 4,
+      "tree": "7240ff4b476c59f89475dabd92b5ba6d7ed74f10"
+    },
+    {
+      "project": "marshmallow",
+      "policy": "issue",
+      "groups": [
+        [
+          "nullable"
+        ],
+        [
+          "required"
+        ],
+        [
+          "labels"
+        ],
+        [
+          "enum"
+        ]
+      ],
+      "first_calls": 3,
+      "retry_calls": 2,
+      "gates": 6,
+      "total_s": 12.21322366700042,
+      "correct": 4,
+      "tree": "7240ff4b476c59f89475dabd92b5ba6d7ed74f10"
+    },
+    {
+      "project": "packaging",
+      "policy": "issue",
+      "groups": [
+        [
+          "build"
+        ],
+        [
+          "license"
+        ],
+        [
+          "separator"
+        ],
+        [
+          "lock"
+        ]
+      ],
+      "first_calls": 4,
+      "retry_calls": 1,
+      "gates": 6,
+      "total_s": 9.638113833963871,
+      "correct": 4,
+      "tree": "1869612f6ee7c1a6c04be78ac66e9341390687a7"
+    },
+    {
+      "project": "packaging",
+      "policy": "file",
+      "groups": [
+        [
+          "build"
+        ],
+        [
+          "license"
+        ],
+        [
+          "separator",
+          "lock"
+        ]
+      ],
+      "first_calls": 3,
+      "retry_calls": 1,
+      "gates": 5,
+      "total_s": 8.632618375006132,
+      "correct": 4,
+      "tree": "1869612f6ee7c1a6c04be78ac66e9341390687a7"
+    },
+    {
+      "project": "platformdirs",
+      "policy": "file",
+      "groups": [
+        [
+          "drive"
+        ],
+        [
+          "bare",
+          "carriage",
+          "linebreak"
+        ]
+      ],
+      "first_calls": 2,
+      "retry_calls": 1,
+      "gates": 4,
+      "total_s": 8.466187292011455,
+      "correct": 4,
+      "tree": "e14feb17b19750987a9a90f3ed84c34e05c4f80a"
+    },
+    {
+      "project": "platformdirs",
+      "policy": "issue",
+      "groups": [
+        [
+          "drive"
+        ],
+        [
+          "bare"
+        ],
+        [
+          "carriage"
+        ],
+        [
+          "linebreak"
+        ]
+      ],
+      "first_calls": 4,
+      "retry_calls": 1,
+      "gates": 6,
+      "total_s": 11.217868332983926,
+      "correct": 4,
+      "tree": "e14feb17b19750987a9a90f3ed84c34e05c4f80a"
+    },
+    {
+      "project": "sqlparse",
+      "policy": "issue",
+      "groups": [
+        [
+          "trigger"
+        ],
+        [
+          "spaces"
+        ],
+        [
+          "ordering"
+        ],
+        [
+          "extension"
+        ]
+      ],
+      "first_calls": 4,
+      "retry_calls": 1,
+      "gates": 6,
+      "total_s": 9.770734749967232,
+      "correct": 4,
+      "tree": "a3a63b53873f3a3058a6955db694049cfcc187bf"
+    },
+    {
+      "project": "sqlparse",
+      "policy": "file",
+      "groups": [
+        [
+          "trigger"
+        ],
+        [
+          "spaces"
+        ],
+        [
+          "ordering",
+          "extension"
+        ]
+      ],
+      "first_calls": 3,
+      "retry_calls": 1,
+      "gates": 5,
+      "total_s": 8.524597999989055,
+      "correct": 4,
+      "tree": "a3a63b53873f3a3058a6955db694049cfcc187bf"
+    }
+  ]
+}

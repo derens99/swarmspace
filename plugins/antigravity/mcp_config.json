@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "swarmspace": {
+      "command": "sh",
+      "args": [
+        "${PLUGIN_ROOT}/bin/swarm-mcp",
+        "--data-dir",
+        "${PLUGIN_DATA}",
+        "--app-html",
+        "${PLUGIN_ROOT}/app/dist/blocks-app.html"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3755 @@
+{
+  "plan": {
+    "model": "gpt-6.1-terra",
+    "effort": "medium",
+    "version": "swarm 0.4.0-dev (3b02e52a7774)",
+    "swarm_sha256": "2ad7b45184cd45d071e1220fceb0f752f3dc026cb4542f4199ac1f54f7273694",
+    "plan": [
+      [
+        1,
+        "click",
+        "solo"
+      ],
+      [
+        1,
+        "click",
+        "script"
+      ],
+      [
+        1,
+        "click",
+        "swarm"
+      ],
+      [
+        1,
+        "marshmallow",
+        "script"
+      ],
+      [
+        1,
+        "marshmallow",
+        "swarm"
+      ],
+      [
+        1,
+        "marshmallow",
+        "solo"
+      ],
+      [
+        1,
+        "packaging",
+        "swarm"
+      ],
+      [
+        1,
+        "packaging",
+        "solo"
+      ],
+      [
+        1,
+        "packaging",
+        "script"
+      ],
+      [
+        1,
+        "platformdirs",
+        "solo"
+      ],
+      [
+        1,
+        "platformdirs",
+        "script"
+      ],
+      [
+        1,
+        "platformdirs",
+        "swarm"
+      ],
+      [
+        1,
+        "sqlparse",
+        "script"
+      ],
+      [
+        1,
+        "sqlparse",
+        "swarm"
+      ],
+      [
+        1,
+        "sqlparse",
+        "solo"
+      ],
+      [
+        2,
+        "click",
+        "script"
+      ],
+      [
+        2,
+        "click",
+        "swarm"
+      ],
+      [
+        2,
+        "click",
+        "solo"
+      ],
+      [
+        2,
+        "marshmallow",
+        "swarm"
+      ],
+      [
+        2,
+        "marshmallow",
+        "solo"
+      ],
+      [
+        2,
+        "marshmallow",
+        "script"
+      ],
+      [
+        2,
+        "packaging",
+        "solo"
+      ],
+      [
+        2,
+        "packaging",
+        "script"
+      ],
+      [
+        2,
+        "packaging",
+        "swarm"
+      ],
+      [
+        2,
+        "platformdirs",
+        "script"
+      ],
+      [
+        2,
+        "platformdirs",
+        "swarm"
+      ],
+      [
+        2,
+        "platformdirs",
+        "solo"
+      ],
+      [
+        2,
+        "sqlparse",
+        "swarm"
+      ],
+      [
+        2,
+        "sqlparse",
+        "solo"
+      ],
+      [
+        2,
+        "sqlparse",
+        "script"
+      ],
+      [
+        3,
+        "click",
+        "swarm"
+      ],
+      [
+        3,
+        "click",
+        "solo"
+      ],
+      [
+        3,
+        "click",
+        "script"
+      ],
+      [
+        3,
+        "marshmallow",
+        "solo"
+      ],
+      [
+        3,
+        "marshmallow",
+        "script"
+      ],
+      [
+        3,
+        "marshmallow",
+        "swarm"
+      ],
+      [
+        3,
+        "packaging",
+        "script"
+      ],
+      [
+        3,
+        "packaging",
+        "swarm"
+      ],
+      [
+        3,
+        "packaging",
+        "solo"
+      ],
+      [
+        3,
+        "platformdirs",
+        "swarm"
+      ],
+      [
+        3,
+        "platformdirs",
+        "solo"
+      ],
+      [
+        3,
+        "platformdirs",
+        "script"
+      ],
+      [
+        3,
+        "sqlparse",
+        "solo"
+      ],
+      [
+        3,
+        "sqlparse",
+        "script"
+      ],
+      [
+        3,
+        "sqlparse",
+        "swarm"
+      ]
+    ],
+    "helper_sha256": "dfbc11d7a1ab892de8ab02d301ac0b54d1f67795c48c0336ce8dd15b543764c8",
+    "timeout_s": 180,
+    "references": {
+      "click": "8256e6eb03bc3d142bdb437234cbb4754194f5a7",
+      "marshmallow": "7240ff4b476c59f89475dabd92b5ba6d7ed74f10",
+      "packaging": "1869612f6ee7c1a6c04be78ac66e9341390687a7",
+      "platformdirs": "e14feb17b19750987a9a90f3ed84c34e05c4f80a",
+      "sqlparse": "a3a63b53873f3a3058a6955db694049cfcc187bf"
+    },
+    "python": "3.12.16",
+    "usd_per_million": [
+      0.5,
+      0.05,
+      3.0
+    ],
+    "codex": "0.179.0",
+    "platform": "macOS arm64",
+    "macos_runner": "Codex checkout permissions, separate gate sandbox",
+    "source_commit": "3b02e52a7774757b9250f2c4ef54c53c3367a98c"
+  },
+  "trials": [
+    {
+      "project": "click",
+      "arm": "solo",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 100060,
+            "cached_input_tokens": 81601,
+            "output_tokens": 1038
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "44e9712570411f45df72283d367c549717a3fb3c",
+      "setup_s": 0.25669025001116097,
+      "run_s": 40.843999416101724,
+      "grading_s": 2.845783874974586,
+      "total_s": 43.94647362502292,
+      "diff_sha256": "1691a41b183a4d8d255cba319c2c0ea92e8197232492d94dfb4da2188245e6be",
+      "round": 1,
+      "n_add": 16,
+      "n_remove": 5,
+      "estimated_usd": 0.01642355
+    },
+    {
+      "project": "click",
+      "arm": "script",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42172,
+            "cached_input_tokens": 27667,
+            "output_tokens": 245
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-sentinel",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 40916,
+            "cached_input_tokens": 36346,
+            "output_tokens": 332
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-deprecated",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 47784,
+            "cached_input_tokens": 39742,
+            "output_tokens": 403
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-metavar",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 71254,
+            "cached_input_tokens": 56202,
+            "output_tokens": 534
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "f5c30e1ba181444e4672caf20979f4dbf5ef20e0",
+      "setup_s": 0.22521466703619808,
+      "run_s": 22.327379166032188,
+      "grading_s": 2.897637916961685,
+      "total_s": 25.450231833034195,
+      "diff_sha256": "00468bfb97bbb4c3226d6f64e4f6e50bab5549d0f1e37319994530349fe7b41b",
+      "round": 1,
+      "n_add": 15,
+      "n_remove": 4,
+      "estimated_usd": 0.03362435
+    },
+    {
+      "project": "click",
+      "arm": "swarm",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 78433,
+            "cached_input_tokens": 71469,
+            "output_tokens": 597
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 96582,
+            "cached_input_tokens": 88753,
+            "output_tokens": 867
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 109272,
+            "cached_input_tokens": 102164,
+            "output_tokens": 590
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 75906,
+            "cached_input_tokens": 60062,
+            "output_tokens": 844
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "357dce3f840dd1de4678b535a2004d3a8f24eed1",
+      "setup_s": 0.24810541595797986,
+      "run_s": 32.19475549994968,
+      "grading_s": 2.8550091250799596,
+      "total_s": 35.29787020792719,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 1.118,
+          "agent_s_total": 91.166,
+          "wall_s": 30.316
+        }
+      ],
+      "diff_sha256": "fe35937f94c0e3a99592c8b962e03d9881ff9bcdf04e7ecb3131a2f4d107a6c4",
+      "round": 1,
+      "n_add": 17,
+      "n_remove": 4,
+      "estimated_usd": 0.0436889
+    },
+    {
+      "project": "marshmallow",
+      "arm": "script",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-enum",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 43005,
+            "cached_input_tokens": 28099,
+            "output_tokens": 282
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-labels",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 54914,
+            "cached_input_tokens": 49994,
+            "output_tokens": 372
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-nullable",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 54986,
+            "cached_input_tokens": 50179,
+            "output_tokens": 419
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-required",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 71620,
+            "cached_input_tokens": 65770,
+            "output_tokens": 696
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": false,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "f784c3f7e2d3efe0a5a90855ccee9a526029520a",
+      "setup_s": 0.18080637499224395,
+      "run_s": 38.56555699999444,
+      "grading_s": 2.2011636670213193,
+      "total_s": 40.94752712501213,
+      "diff_sha256": "8a53846560955a853d12c1efc2a36c4de2a6e6b8430ee0876852910d23e0b064",
+      "round": 1,
+      "n_add": 11,
+      "n_remove": 5,
+      "estimated_usd": 0.0302506
+    },
+    {
+      "project": "marshmallow",
+      "arm": "swarm",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 77584,
+            "cached_input_tokens": 70933,
+            "output_tokens": 501
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 63960,
+            "cached_input_tokens": 56727,
+            "output_tokens": 543
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 79087,
+            "cached_input_tokens": 62767,
+            "output_tokens": 468
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 63494,
+            "cached_input_tokens": 56466,
+            "output_tokens": 406
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "3bec39e14a2de33b8075d328055d019d6d724aa3",
+      "setup_s": 0.17976874997839332,
+      "run_s": 38.38894987502135,
+      "grading_s": 2.195977041963488,
+      "total_s": 40.76469574996736,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.544,
+          "agent_s_total": 63.166,
+          "wall_s": 36.666
+        }
+      ],
+      "diff_sha256": "63ca1d74eb18fffd3307857e1b08bb46186055b9bee615958681fd1821f00a7b",
+      "round": 1,
+      "n_add": 10,
+      "n_remove": 4,
+      "estimated_usd": 0.03671465
+    },
+    {
+      "project": "marshmallow",
+      "arm": "solo",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-nullable",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 97754,
+            "cached_input_tokens": 89372,
+            "output_tokens": 860
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "7599761dab9368a5fa95e7d6854495e12ffa458b",
+      "setup_s": 0.17299108300358057,
+      "run_s": 27.09272566693835,
+      "grading_s": 2.221648000064306,
+      "total_s": 29.48736483301036,
+      "diff_sha256": "b2f5dd8e746747865e302c0e1954696847c73fd5d496ea581018648cd1ea95cf",
+      "round": 1,
+      "n_add": 10,
+      "n_remove": 4,
+      "estimated_usd": 0.0112396
+    },
+    {
+      "project": "packaging",
+      "arm": "swarm",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 93746,
+            "cached_input_tokens": 86747,
+            "output_tokens": 861
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 64995,
+            "cached_input_tokens": 57424,
+            "output_tokens": 461
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 90136,
+            "cached_input_tokens": 83911,
+            "output_tokens": 571
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 64934,
+            "cached_input_tokens": 57460,
+            "output_tokens": 423
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "65dac19fe89dfc4895f489f92bc3a67dc7242d24",
+      "setup_s": 0.20802783290855587,
+      "run_s": 29.281231625005603,
+      "grading_s": 1.8494655420072377,
+      "total_s": 31.33872508292552,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.669,
+          "agent_s_total": 74.334,
+          "wall_s": 27.571
+        }
+      ],
+      "diff_sha256": "cfe2a838a4f95c23b7c451ebf95f5b7fc89a83a3054c4ce4334aba56ab5f3dc4",
+      "round": 1,
+      "n_add": 10,
+      "n_remove": 15,
+      "estimated_usd": 0.0353596
+    },
+    {
+      "project": "packaging",
+      "arm": "solo",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-build",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63039,
+            "cached_input_tokens": 55261,
+            "output_tokens": 680
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "c6a608bc73516ed9f73e2e135d2a9db00bec17d4",
+      "setup_s": 0.2106982918921858,
+      "run_s": 20.705239625065587,
+      "grading_s": 1.8751573329791427,
+      "total_s": 22.79109533294104,
+      "diff_sha256": "0170d07e1f58c306c6824256b48373ea5b491e7ebade376269871049db2fa468",
+      "round": 1,
+      "n_add": 9,
+      "n_remove": 13,
+      "estimated_usd": 0.00869205
+    },
+    {
+      "project": "packaging",
+      "arm": "script",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-build",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42526,
+            "cached_input_tokens": 37201,
+            "output_tokens": 251
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-lock",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 41432,
+            "cached_input_tokens": 36626,
+            "output_tokens": 295
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-license",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 43488,
+            "cached_input_tokens": 37624,
+            "output_tokens": 342
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-separator",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 55570,
+            "cached_input_tokens": 50541,
+            "output_tokens": 373
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "043a755b05fc1b68581832d2b3990cd915f5ed02",
+      "setup_s": 0.21977425005752593,
+      "run_s": 15.015951290959492,
+      "grading_s": 1.895112834055908,
+      "total_s": 17.13083841605112,
+      "diff_sha256": "360e6e0dfa847e2c3863bd20d0ca4c20e04bcdedc405edee97773104184c5b81",
+      "round": 1,
+      "n_add": 9,
+      "n_remove": 13,
+      "estimated_usd": 0.022394599999999997
+    },
+    {
+      "project": "platformdirs",
+      "arm": "solo",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-drive",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 98888,
+            "cached_input_tokens": 86392,
+            "output_tokens": 854
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "2-drive",
+          "attempt": 2,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42222,
+            "cached_input_tokens": 36957,
+            "output_tokens": 444
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "70d58ef4300d98368605825b4224c799d57571b4",
+      "setup_s": 0.15059433307033032,
+      "run_s": 44.27927745797206,
+      "grading_s": 2.18380908400286,
+      "total_s": 46.61368091602344,
+      "diff_sha256": "3dba2e1afb3a13c2e5e219ff6d12fd22366f76e83da67449014b9f03beda6ee2",
+      "round": 1,
+      "n_add": 16,
+      "n_remove": 4,
+      "estimated_usd": 0.01894195
+    },
+    {
+      "project": "platformdirs",
+      "arm": "script",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-drive",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42051,
+            "cached_input_tokens": 36909,
+            "output_tokens": 348
+          },
+          "result": "rejected",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-carriage",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 74603,
+            "cached_input_tokens": 68217,
+            "output_tokens": 505
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-bare",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 81520,
+            "cached_input_tokens": 73267,
+            "output_tokens": 790
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-linebreak",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 57854,
+            "cached_input_tokens": 52083,
+            "output_tokens": 628
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "2-drive",
+          "attempt": 2,
+          "code": 0,
+          "usage": {
+            "input_tokens": 41176,
+            "cached_input_tokens": 36441,
+            "output_tokens": 412
+          },
+          "result": "rejected",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "853353f3d6ffd160b7b7463248b742e53fcabe36",
+      "setup_s": 0.14868545799981803,
+      "run_s": 59.30474637506995,
+      "grading_s": 2.052774958894588,
+      "total_s": 61.50620683305897,
+      "diff_sha256": "f92ed522ecb7b294735d848af0ccd55d0dd9b834b9a2f4b81678dea3332e281a",
+      "round": 1,
+      "n_add": 11,
+      "n_remove": 4,
+      "estimated_usd": 0.03653835
+    },
+    {
+      "project": "platformdirs",
+      "arm": "swarm",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 100703,
+            "cached_input_tokens": 92424,
+            "output_tokens": 914
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 103430,
+            "cached_input_tokens": 94484,
+            "output_tokens": 1068
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 107374,
+            "cached_input_tokens": 97763,
+            "output_tokens": 876
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 84342,
+            "cached_input_tokens": 66634,
+            "output_tokens": 841
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "5975b6e9e670f5b7f26bbdcf72ce4fd28f91a94a",
+      "setup_s": 0.14817287505138665,
+      "run_s": 59.817168499925174,
+      "grading_s": 1.987142457976006,
+      "total_s": 61.95248391700443,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.846,
+          "agent_s_total": 106.263,
+          "wall_s": 58.306
+        }
+      ],
+      "diff_sha256": "a9fcfba6d3402dbbc5e0533e3fb5ba5cc2b0351f15d4809d0bb0f3338984109e",
+      "round": 1,
+      "n_add": 14,
+      "n_remove": 4,
+      "estimated_usd": 0.05093425
+    },
+    {
+      "project": "sqlparse",
+      "arm": "script",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-ordering",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 55815,
+            "cached_input_tokens": 50618,
+            "output_tokens": 332
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-extension",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 69831,
+            "cached_input_tokens": 64669,
+            "output_tokens": 401
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-trigger",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42533,
+            "cached_input_tokens": 37037,
+            "output_tokens": 674
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-spaces",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 104476,
+            "cached_input_tokens": 98201,
+            "output_tokens": 849
+          },
+          "result": "accepted",
+          "sandbox_denials": 2,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "51cc32b75e7cc7c6d2d3a80f28d40e304f2cc6e5",
+      "setup_s": 0.15158316597808152,
+      "run_s": 27.773444584105164,
+      "grading_s": 1.9773074999684468,
+      "total_s": 29.902335333055817,
+      "diff_sha256": "b3e042e1b53eecefde9404a1b7dd7d7a088863948d2f6d40b8d7ef68d16f3197",
+      "round": 1,
+      "n_add": 12,
+      "n_remove": 5,
+      "estimated_usd": 0.03035925
+    },
+    {
+      "project": "sqlparse",
+      "arm": "swarm",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 79141,
+            "cached_input_tokens": 71746,
+            "output_tokens": 1132
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 95487,
+            "cached_input_tokens": 88246,
+            "output_tokens": 664
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 76625,
+            "cached_input_tokens": 69813,
+            "output_tokens": 648
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 88731,
+            "cached_input_tokens": 82748,
+            "output_tokens": 639
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "d029a63088c14b955848e8f1da3603d5c022380a",
+      "setup_s": 0.15250741597265005,
+      "run_s": 34.022155167069286,
+      "grading_s": 1.849476124974899,
+      "total_s": 36.02413879102096,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.104,
+          "agent_s_total": 92.613,
+          "wall_s": 32.44
+        }
+      ],
+      "diff_sha256": "d99c178066bfdcc9e520b6e990fb92fc3f6a4079f25bd260a064f04ab63cdc4a",
+      "round": 1,
+      "n_add": 16,
+      "n_remove": 7,
+      "estimated_usd": 0.03859215
+    },
+    {
+      "project": "sqlparse",
+      "arm": "solo",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-trigger",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 84780,
+            "cached_input_tokens": 74873,
+            "output_tokens": 993
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "e1e240700241776073ac4bcb5fc022e7861b766d",
+      "setup_s": 0.155531041091308,
+      "run_s": 29.00270700000692,
+      "grading_s": 1.8974455419229344,
+      "total_s": 31.055683625047095,
+      "diff_sha256": "44b588980cf000f4c6bd92485db6d1df05a079692c55f822692fe4773b10e14c",
+      "round": 1,
+      "n_add": 12,
+      "n_remove": 5,
+      "estimated_usd": 0.01167615
+    },
+    {
+      "project": "click",
+      "arm": "script",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42405,
+            "cached_input_tokens": 37116,
+            "output_tokens": 273
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-sentinel",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 54734,
+            "cached_input_tokens": 50042,
+            "output_tokens": 343
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-deprecated",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 47813,
+            "cached_input_tokens": 39745,
+            "output_tokens": 439
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-metavar",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 72928,
+            "cached_input_tokens": 66742,
+            "output_tokens": 612
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "ff71ebe6400dcc2a2909217a549435027bef8d9c",
+      "setup_s": 0.2463374170474708,
+      "run_s": 22.44469858298544,
+      "grading_s": 2.8430985419545323,
+      "total_s": 25.53413454198744,
+      "diff_sha256": "e285239b3e3209b4f779f6b1c856ca45a6bb4952b03a80807480c234fbf6d0c0",
+      "round": 2,
+      "n_add": 16,
+      "n_remove": 4,
+      "estimated_usd": 0.02680075
+    },
+    {
+      "project": "click",
+      "arm": "swarm",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 127003,
+            "cached_input_tokens": 119832,
+            "output_tokens": 713
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 77390,
+            "cached_input_tokens": 70540,
+            "output_tokens": 910
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 130292,
+            "cached_input_tokens": 122013,
+            "output_tokens": 991
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 76128,
+            "cached_input_tokens": 69466,
+            "output_tokens": 925
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "af643c7a67f9f65e5e3bc79c397e83360f99db13",
+      "setup_s": 0.23897679196670651,
+      "run_s": 36.446784000028856,
+      "grading_s": 2.7372562079690397,
+      "total_s": 39.42301704199053,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 2.208,
+          "agent_s_total": 106.458,
+          "wall_s": 34.638
+        }
+      ],
+      "diff_sha256": "1e931e52ccf0b6a354c3f15f46b48e728645822b5475c911d7b31175b94b332b",
+      "round": 2,
+      "n_add": 11,
+      "n_remove": 4,
+      "estimated_usd": 0.04419055
+    },
+    {
+      "project": "click",
+      "arm": "solo",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 121604,
+            "cached_input_tokens": 107103,
+            "output_tokens": 1086
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "e60488803d4499b2b34d78c62a6de34da8c76f5c",
+      "setup_s": 0.22485358291305602,
+      "run_s": 32.52391049999278,
+      "grading_s": 2.7246579580241814,
+      "total_s": 35.47342208295595,
+      "diff_sha256": "4955dd1f71175030aaea09fb49fc57da4c32c82bfa6ea1aeb83758d32e3c5e1b",
+      "round": 2,
+      "n_add": 17,
+      "n_remove": 4,
+      "estimated_usd": 0.01586365
+    },
+    {
+      "project": "marshmallow",
+      "arm": "swarm",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 63243,
+            "cached_input_tokens": 56270,
+            "output_tokens": 475
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 81608,
+            "cached_input_tokens": 73846,
+            "output_tokens": 829
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 95632,
+            "cached_input_tokens": 88397,
+            "output_tokens": 649
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 63500,
+            "cached_input_tokens": 56470,
+            "output_tokens": 426
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "c84092f4e06c54bc9f20386844ad35efbb2d98ef",
+      "setup_s": 0.18449204100761563,
+      "run_s": 42.97488783404697,
+      "grading_s": 2.0592239579418674,
+      "total_s": 45.218603916000575,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.994,
+          "agent_s_total": 71.116,
+          "wall_s": 41.489
+        }
+      ],
+      "diff_sha256": "064a1a8683842f07e80b1838fce540e32b1880ebf4008d4fbb9943bd57279790",
+      "round": 2,
+      "n_add": 10,
+      "n_remove": 4,
+      "estimated_usd": 0.03538615
+    },
+    {
+      "project": "marshmallow",
+      "arm": "solo",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-nullable",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 98765,
+            "cached_input_tokens": 90232,
+            "output_tokens": 758
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "5a7df715ea1cec3fbec4be9535b4b01d6f048447",
+      "setup_s": 0.1713702919660136,
+      "run_s": 24.292039957945235,
+      "grading_s": 2.057552625075914,
+      "total_s": 26.520962917013094,
+      "diff_sha256": "dec74357488780158c780733536464ba82279b02df35ac5b6a74b8f137e10773",
+      "round": 2,
+      "n_add": 10,
+      "n_remove": 6,
+      "estimated_usd": 0.0110521
+    },
+    {
+      "project": "marshmallow",
+      "arm": "script",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-enum",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 56889,
+            "cached_input_tokens": 51353,
+            "output_tokens": 321
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-labels",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 57109,
+            "cached_input_tokens": 51714,
+            "output_tokens": 340
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-nullable",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 54950,
+            "cached_input_tokens": 50173,
+            "output_tokens": 389
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-required",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 53814,
+            "cached_input_tokens": 48746,
+            "output_tokens": 607
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "8a4f60d92e3beb95bb6abd2dd8c2a331e26f5772",
+      "setup_s": 0.1651921250158921,
+      "run_s": 34.93391220795456,
+      "grading_s": 2.0757232080213726,
+      "total_s": 37.174827624927275,
+      "diff_sha256": "a3acfb35533f1ec7f420728a939a0945b0b2466c9ecad851337898b6d0aebeb8",
+      "round": 2,
+      "n_add": 13,
+      "n_remove": 4,
+      "estimated_usd": 0.025458300000000003
+    },
+    {
+      "project": "packaging",
+      "arm": "solo",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-build",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 64504,
+            "cached_input_tokens": 56087,
+            "output_tokens": 650
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "c6a608bc73516ed9f73e2e135d2a9db00bec17d4",
+      "setup_s": 0.20504649996291846,
+      "run_s": 21.42242650000844,
+      "grading_s": 1.7114139579935,
+      "total_s": 23.33888699999079,
+      "diff_sha256": "0170d07e1f58c306c6824256b48373ea5b491e7ebade376269871049db2fa468",
+      "round": 2,
+      "n_add": 9,
+      "n_remove": 13,
+      "estimated_usd": 0.00896285
+    },
+    {
+      "project": "packaging",
+      "arm": "script",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-lock",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 41344,
+            "cached_input_tokens": 36584,
+            "output_tokens": 267
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-build",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42526,
+            "cached_input_tokens": 37202,
+            "output_tokens": 247
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-license",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 43470,
+            "cached_input_tokens": 37614,
+            "output_tokens": 336
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-separator",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 55990,
+            "cached_input_tokens": 50757,
+            "output_tokens": 371
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "18f2159b257101db51886c10c7ae6d83e9a398ce",
+      "setup_s": 0.19497604109346867,
+      "run_s": 18.33912891696673,
+      "grading_s": 1.6984376249602064,
+      "total_s": 20.232542625046335,
+      "diff_sha256": "605ac99863041b9f086864c46ad3e6e20d69572c0d181b7b69c6898c5c9d0e6d",
+      "round": 2,
+      "n_add": 9,
+      "n_remove": 13,
+      "estimated_usd": 0.022357349999999998
+    },
+    {
+      "project": "packaging",
+      "arm": "swarm",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 61423,
+            "cached_input_tokens": 55153,
+            "output_tokens": 376
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 64964,
+            "cached_input_tokens": 57411,
+            "output_tokens": 491
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 81507,
+            "cached_input_tokens": 73915,
+            "output_tokens": 505
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 77609,
+            "cached_input_tokens": 70959,
+            "output_tokens": 607
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "18f2159b257101db51886c10c7ae6d83e9a398ce",
+      "setup_s": 0.20788420899771154,
+      "run_s": 22.373405250022188,
+      "grading_s": 1.7159754160093144,
+      "total_s": 24.297264959081076,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.0,
+          "agent_s_total": 64.306,
+          "wall_s": 20.723
+        }
+      ],
+      "diff_sha256": "605ac99863041b9f086864c46ad3e6e20d69572c0d181b7b69c6898c5c9d0e6d",
+      "round": 2,
+      "n_add": 9,
+      "n_remove": 13,
+      "estimated_usd": 0.0328414
+    },
+    {
+      "project": "platformdirs",
+      "arm": "script",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-drive",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42123,
+            "cached_input_tokens": 36911,
+            "output_tokens": 414
+          },
+          "result": "rejected",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-carriage",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 74341,
+            "cached_input_tokens": 67979,
+            "output_tokens": 540
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-bare",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 74732,
+            "cached_input_tokens": 68205,
+            "output_tokens": 635
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-linebreak",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 58876,
+            "cached_input_tokens": 52648,
+            "output_tokens": 612
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "2-drive",
+          "attempt": 2,
+          "code": 0,
+          "usage": {
+            "input_tokens": 41068,
+            "cached_input_tokens": 36416,
+            "output_tokens": 325
+          },
+          "result": "rejected",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "0da9c3ba15a9ec8ce94a5a72a0bda73eee2b8cae",
+      "setup_s": 0.13334699999541044,
+      "run_s": 54.56110487494152,
+      "grading_s": 1.875101084006019,
+      "total_s": 56.56955299992114,
+      "diff_sha256": "dd61c38ab3c61f13407ae45e41f25554a4136558826f5983c8f38f25d28ff02d",
+      "round": 2,
+      "n_add": 11,
+      "n_remove": 2,
+      "estimated_usd": 0.03517645
+    },
+    {
+      "project": "platformdirs",
+      "arm": "swarm",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 64358,
+            "cached_input_tokens": 57147,
+            "output_tokens": 457
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 84034,
+            "cached_input_tokens": 75782,
+            "output_tokens": 480
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 119939,
+            "cached_input_tokens": 111429,
+            "output_tokens": 699
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 2
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 69844,
+            "cached_input_tokens": 60586,
+            "output_tokens": 681
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 99209,
+            "cached_input_tokens": 91235,
+            "output_tokens": 841
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "42b33047ba95a51447efa9d7089838c346731904",
+      "setup_s": 0.12661345803644508,
+      "run_s": 72.91422466700897,
+      "grading_s": 1.862703749909997,
+      "total_s": 74.90354191605002,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 3,
+          "conflicts": 0,
+          "rejected": 1,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 1,
+          "queue_s_max": 0.0,
+          "agent_s_total": 71.45,
+          "wall_s": 45.456
+        },
+        {
+          "submitted": 1,
+          "landed": 0,
+          "conflicts": 0,
+          "rejected": 1,
+          "gates": 2,
+          "accept_runs": 1,
+          "accept_failures": 1,
+          "queue_s_max": 0.0,
+          "agent_s_total": 24.683,
+          "wall_s": 26.95
+        }
+      ],
+      "diff_sha256": "6c7b98b8713651e9632d1662e5be91a23686f63215920f8f1fa4f7446ec57541",
+      "round": 2,
+      "n_add": 12,
+      "n_remove": 3,
+      "estimated_usd": 0.04988545
+    },
+    {
+      "project": "platformdirs",
+      "arm": "solo",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-drive",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 114837,
+            "cached_input_tokens": 106387,
+            "output_tokens": 1038
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "2-drive",
+          "attempt": 2,
+          "code": 0,
+          "usage": {
+            "input_tokens": 43127,
+            "cached_input_tokens": 37418,
+            "output_tokens": 397
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "e1f2e8331efa9cebdbbb7cf3f8b6ffd33aa78e13",
+      "setup_s": 0.18427095806691796,
+      "run_s": 47.12103383394424,
+      "grading_s": 1.817871000035666,
+      "total_s": 49.12317587505095,
+      "diff_sha256": "73fce9f50d7893edaded7bcae016d3eb7a63fdb4d6037d7c2ef6c16354a93c54",
+      "round": 2,
+      "n_add": 14,
+      "n_remove": 4,
+      "estimated_usd": 0.01857475
+    },
+    {
+      "project": "sqlparse",
+      "arm": "swarm",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 95488,
+            "cached_input_tokens": 88029,
+            "output_tokens": 1073
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 149097,
+            "cached_input_tokens": 140746,
+            "output_tokens": 1145
+          },
+          "sandbox_denials": 4,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 75807,
+            "cached_input_tokens": 69165,
+            "output_tokens": 755
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 73823,
+            "cached_input_tokens": 67858,
+            "output_tokens": 568
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "fb05487271baace9d6f3be848e320fe040e88b7e",
+      "setup_s": 0.13841291598509997,
+      "run_s": 37.01583816704806,
+      "grading_s": 1.8434150419197977,
+      "total_s": 38.99766616593115,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.552,
+          "agent_s_total": 105.952,
+          "wall_s": 35.554
+        }
+      ],
+      "diff_sha256": "f42fe2aec252ef64f869f1e0c4e2cf90f025640737cc5f5335c7c1fb74662a8c",
+      "round": 2,
+      "n_add": 15,
+      "n_remove": 6,
+      "estimated_usd": 0.043121400000000004
+    },
+    {
+      "project": "sqlparse",
+      "arm": "solo",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-trigger",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 80863,
+            "cached_input_tokens": 72406,
+            "output_tokens": 865
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "e474fa1a905588623dd6988f2ea56108b5eef016",
+      "setup_s": 0.15621991700027138,
+      "run_s": 28.639050165889785,
+      "grading_s": 1.8403764170361683,
+      "total_s": 30.635646541952156,
+      "diff_sha256": "9cdb417334cd783fedddabc8ae618646b3c333f596027c861f43518c752a6400",
+      "round": 2,
+      "n_add": 12,
+      "n_remove": 6,
+      "estimated_usd": 0.0104438
+    },
+    {
+      "project": "sqlparse",
+      "arm": "script",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-spaces",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42879,
+            "cached_input_tokens": 37328,
+            "output_tokens": 349
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-extension",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 69320,
+            "cached_input_tokens": 64327,
+            "output_tokens": 320
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-ordering",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 57118,
+            "cached_input_tokens": 51258,
+            "output_tokens": 402
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-trigger",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 72733,
+            "cached_input_tokens": 66855,
+            "output_tokens": 937
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "37cf9530966d6f4caabc5997221118ca16595c2b",
+      "setup_s": 0.14598904096055776,
+      "run_s": 30.033340000081807,
+      "grading_s": 2.0424474589526653,
+      "total_s": 32.221776540973224,
+      "diff_sha256": "41fe957c6ad195fb7a4634ad341b4ce6383b5f22ffa82070d767969389177f5f",
+      "round": 2,
+      "n_add": 16,
+      "n_remove": 7,
+      "estimated_usd": 0.028153400000000002
+    },
+    {
+      "project": "click",
+      "arm": "swarm",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 78825,
+            "cached_input_tokens": 71744,
+            "output_tokens": 623
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 93249,
+            "cached_input_tokens": 86452,
+            "output_tokens": 863
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 95016,
+            "cached_input_tokens": 87495,
+            "output_tokens": 716
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 107418,
+            "cached_input_tokens": 100656,
+            "output_tokens": 973
+          },
+          "sandbox_denials": 4,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "815b92c4fa54888aac72dee7acd474aac90ca98a",
+      "setup_s": 0.28496270801406354,
+      "run_s": 38.47885449999012,
+      "grading_s": 2.8249197500990704,
+      "total_s": 41.5887370420387,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.332,
+          "agent_s_total": 98.698,
+          "wall_s": 36.645
+        }
+      ],
+      "diff_sha256": "77b88b301ba553c75f2dc5f60ca3d4c12cf0dd9642e4870889f8f4265f8021e8",
+      "round": 3,
+      "n_add": 13,
+      "n_remove": 4,
+      "estimated_usd": 0.040922850000000004
+    },
+    {
+      "project": "click",
+      "arm": "solo",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 121356,
+            "cached_input_tokens": 111457,
+            "output_tokens": 1037
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "815b92c4fa54888aac72dee7acd474aac90ca98a",
+      "setup_s": 0.2354827910894528,
+      "run_s": 31.94096674991306,
+      "grading_s": 2.792557792039588,
+      "total_s": 34.96900737506803,
+      "diff_sha256": "77b88b301ba553c75f2dc5f60ca3d4c12cf0dd9642e4870889f8f4265f8021e8",
+      "round": 3,
+      "n_add": 13,
+      "n_remove": 4,
+      "estimated_usd": 0.01363335
+    },
+    {
+      "project": "click",
+      "arm": "script",
+      "base": "d42f15b71757de791a5781fb179fd972da9169f5",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-sentinel",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 55008,
+            "cached_input_tokens": 50222,
+            "output_tokens": 388
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-deprecated",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 65339,
+            "cached_input_tokens": 57103,
+            "output_tokens": 564
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-echo",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 57455,
+            "cached_input_tokens": 51860,
+            "output_tokens": 562
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-metavar",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 87317,
+            "cached_input_tokens": 81152,
+            "output_tokens": 638
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        },
+        "hidden": {
+          "echo": true,
+          "deprecated": true,
+          "metavar": true,
+          "sentinel": true
+        }
+      },
+      "scope": true,
+      "tree": "68045d4234df222060fdeddd0b751b77a289c2c9",
+      "setup_s": 0.24852450005710125,
+      "run_s": 25.24892808299046,
+      "grading_s": 2.8771232499275357,
+      "total_s": 28.37457591597922,
+      "diff_sha256": "7c5a0099781785d4bcc81e6975b6ee41811d9625d1e2d37ab2893afd631a7667",
+      "round": 3,
+      "n_add": 22,
+      "n_remove": 5,
+      "estimated_usd": 0.030863849999999998
+    },
+    {
+      "project": "marshmallow",
+      "arm": "solo",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-nullable",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 65792,
+            "cached_input_tokens": 57044,
+            "output_tokens": 676
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "5d28bdbbd3eaa82a64f7459e1209000f24dc548b",
+      "setup_s": 0.18522687500808388,
+      "run_s": 21.90482137503568,
+      "grading_s": 2.344488792004995,
+      "total_s": 24.434537083026953,
+      "diff_sha256": "2b458464c705fe7259bdf11d696a620e7f3f924047f8fb58ab63ad1ad8559eae",
+      "round": 3,
+      "n_add": 10,
+      "n_remove": 4,
+      "estimated_usd": 0.0092542
+    },
+    {
+      "project": "marshmallow",
+      "arm": "script",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-enum",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42838,
+            "cached_input_tokens": 37359,
+            "output_tokens": 270
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-labels",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 57345,
+            "cached_input_tokens": 51856,
+            "output_tokens": 408
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-nullable",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 57259,
+            "cached_input_tokens": 51465,
+            "output_tokens": 377
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-required",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 56818,
+            "cached_input_tokens": 50974,
+            "output_tokens": 615
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "66d86741f91f939c4dc4a134d821d34d3bcf294b",
+      "setup_s": 0.20403841708321124,
+      "run_s": 39.55685808300041,
+      "grading_s": 2.246082832920365,
+      "total_s": 42.006979417055845,
+      "diff_sha256": "a76601e8cdf337808b7350a195ac670d23b61f8af841a6cd1c975e2f50775cfa",
+      "round": 3,
+      "n_add": 11,
+      "n_remove": 4,
+      "estimated_usd": 0.0258957
+    },
+    {
+      "project": "marshmallow",
+      "arm": "swarm",
+      "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 89719,
+            "cached_input_tokens": 79982,
+            "output_tokens": 701
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 97508,
+            "cached_input_tokens": 89444,
+            "output_tokens": 1020
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 79091,
+            "cached_input_tokens": 72116,
+            "output_tokens": 464
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 63508,
+            "cached_input_tokens": 56475,
+            "output_tokens": 397
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        },
+        "hidden": {
+          "nullable": true,
+          "required": true,
+          "labels": true,
+          "enum": true
+        }
+      },
+      "scope": true,
+      "tree": "d1514f316736500faa2c7261c1458c6d22bae3e1",
+      "setup_s": 0.19119949999731034,
+      "run_s": 56.20434762502555,
+      "grading_s": 2.2734930410515517,
+      "total_s": 58.669040207983926,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.0,
+          "agent_s_total": 79.428,
+          "wall_s": 54.445
+        }
+      ],
+      "diff_sha256": "62c5b53b86da6f719f23a67cc27d4e1730ce16b74928937ca2a5e1019e54aa69",
+      "round": 3,
+      "n_add": 11,
+      "n_remove": 4,
+      "estimated_usd": 0.03855135
+    },
+    {
+      "project": "packaging",
+      "arm": "script",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-build",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 41699,
+            "cached_input_tokens": 36786,
+            "output_tokens": 260
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-lock",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 40371,
+            "cached_input_tokens": 36091,
+            "output_tokens": 298
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-license",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 43472,
+            "cached_input_tokens": 37616,
+            "output_tokens": 335
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-separator",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 69994,
+            "cached_input_tokens": 64823,
+            "output_tokens": 423
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "18f2159b257101db51886c10c7ae6d83e9a398ce",
+      "setup_s": 0.21280483296141028,
+      "run_s": 19.02859833301045,
+      "grading_s": 1.8479411250445992,
+      "total_s": 21.08934433304239,
+      "diff_sha256": "605ac99863041b9f086864c46ad3e6e20d69572c0d181b7b69c6898c5c9d0e6d",
+      "round": 3,
+      "n_add": 9,
+      "n_remove": 13,
+      "estimated_usd": 0.0228238
+    },
+    {
+      "project": "packaging",
+      "arm": "swarm",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 115748,
+            "cached_input_tokens": 107790,
+            "output_tokens": 951
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 64976,
+            "cached_input_tokens": 57419,
+            "output_tokens": 471
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 95463,
+            "cached_input_tokens": 88187,
+            "output_tokens": 564
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 61612,
+            "cached_input_tokens": 55251,
+            "output_tokens": 406
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "42d2600e3a42110c336e4ef01d46ac6e5141c898",
+      "setup_s": 0.21693491691257805,
+      "run_s": 31.81525695801247,
+      "grading_s": 1.8547115420224145,
+      "total_s": 33.886903457925655,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.379,
+          "agent_s_total": 78.703,
+          "wall_s": 30.041
+        }
+      ],
+      "diff_sha256": "801f35e87bf4dc1b83ef820ddebade1781915faedf83585d502dcff07c6adbb2",
+      "round": 3,
+      "n_add": 10,
+      "n_remove": 15,
+      "estimated_usd": 0.03718435
+    },
+    {
+      "project": "packaging",
+      "arm": "solo",
+      "base": "959bb79c06cb883bf1ecd1ddc94a079294907e0f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-build",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 80819,
+            "cached_input_tokens": 72648,
+            "output_tokens": 678
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        },
+        "hidden": {
+          "build": true,
+          "license": true,
+          "separator": true,
+          "lock": true
+        }
+      },
+      "scope": true,
+      "tree": "32201649b1560f860caa0ea1e2fe573e645688ac",
+      "setup_s": 0.21429012506268919,
+      "run_s": 21.668628750019707,
+      "grading_s": 1.847791749984026,
+      "total_s": 23.730710667092353,
+      "diff_sha256": "84e72427bae8c570a073184526bf3ebf59a7f59fed682d309d31fc6b91be9217",
+      "round": 3,
+      "n_add": 9,
+      "n_remove": 13,
+      "estimated_usd": 0.009751899999999999
+    },
+    {
+      "project": "platformdirs",
+      "arm": "swarm",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 64057,
+            "cached_input_tokens": 56968,
+            "output_tokens": 430
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 71821,
+            "cached_input_tokens": 62240,
+            "output_tokens": 457
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 84942,
+            "cached_input_tokens": 76613,
+            "output_tokens": 503
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 83603,
+            "cached_input_tokens": 75530,
+            "output_tokens": 675
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 95542,
+            "cached_input_tokens": 88297,
+            "output_tokens": 812
+          },
+          "sandbox_denials": 3,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "f446a0fe0e2ebaf8939818f9b8aed7126138f9bf",
+      "setup_s": 0.15155975008383393,
+      "run_s": 71.80829429195728,
+      "grading_s": 2.04673299996648,
+      "total_s": 74.00658712501172,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 3,
+          "conflicts": 0,
+          "rejected": 1,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 1,
+          "queue_s_max": 0.192,
+          "agent_s_total": 72.124,
+          "wall_s": 45.189
+        },
+        {
+          "submitted": 1,
+          "landed": 0,
+          "conflicts": 0,
+          "rejected": 1,
+          "gates": 2,
+          "accept_runs": 1,
+          "accept_failures": 1,
+          "queue_s_max": 0.0,
+          "agent_s_total": 23.653,
+          "wall_s": 26.114
+        }
+      ],
+      "diff_sha256": "32c51cba29f0fceaed573aef1870d21ee21139d63e337ff85954cab62a37bc7e",
+      "round": 3,
+      "n_add": 13,
+      "n_remove": 2,
+      "estimated_usd": 0.0467719
+    },
+    {
+      "project": "platformdirs",
+      "arm": "solo",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-drive",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 78549,
+            "cached_input_tokens": 65705,
+            "output_tokens": 751
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "2-drive",
+          "attempt": 2,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42476,
+            "cached_input_tokens": 37096,
+            "output_tokens": 416
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": true,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "37f387b893859eefbfcfec1ad075d1090b440457",
+      "setup_s": 0.14459500007797033,
+      "run_s": 37.33885916694999,
+      "grading_s": 2.0211960000451654,
+      "total_s": 39.50465025007725,
+      "diff_sha256": "d2c70281b93e703eabebf5b599a031f1ea29a71b63cdf68a0d141864bc9d7177",
+      "round": 3,
+      "n_add": 11,
+      "n_remove": 4,
+      "estimated_usd": 0.01775305
+    },
+    {
+      "project": "platformdirs",
+      "arm": "script",
+      "base": "e8c70dddfaf61190c2352e097efe9a1e25905883",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-drive",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 41073,
+            "cached_input_tokens": 36398,
+            "output_tokens": 358
+          },
+          "result": "rejected",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-carriage",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 88157,
+            "cached_input_tokens": 81932,
+            "output_tokens": 523
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-bare",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 85885,
+            "cached_input_tokens": 79945,
+            "output_tokens": 459
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-linebreak",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 58884,
+            "cached_input_tokens": 52651,
+            "output_tokens": 566
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "2-drive",
+          "attempt": 2,
+          "code": 0,
+          "usage": {
+            "input_tokens": 41109,
+            "cached_input_tokens": 36416,
+            "output_tokens": 377
+          },
+          "result": "rejected",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        },
+        "hidden": {
+          "drive": false,
+          "bare": true,
+          "carriage": true,
+          "linebreak": true
+        }
+      },
+      "scope": true,
+      "tree": "9c3a55b089c24b3e84075087aaed5941db813776",
+      "setup_s": 0.14351020904723555,
+      "run_s": 53.899157290929,
+      "grading_s": 1.9461242500692606,
+      "total_s": 55.98879183398094,
+      "diff_sha256": "7db7c30df3d7db367281cee5c68768a350a9f71ed0a86ca5c06b67164c50962a",
+      "round": 3,
+      "n_add": 12,
+      "n_remove": 3,
+      "estimated_usd": 0.0350991
+    },
+    {
+      "project": "sqlparse",
+      "arm": "solo",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-trigger",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 197493,
+            "cached_input_tokens": 187085,
+            "output_tokens": 2544
+          },
+          "result": "accepted",
+          "sandbox_denials": 2,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "c411a6f814a43f60973db07110ee78e135a12e37",
+      "setup_s": 0.15351179195567966,
+      "run_s": 63.85618562507443,
+      "grading_s": 1.8696789579698816,
+      "total_s": 65.87937641702592,
+      "diff_sha256": "965bb9936cd20acf3f6c5c150bd165ce288c8e00c9c920efe851c1b2bfbce3eb",
+      "round": 3,
+      "n_add": 15,
+      "n_remove": 6,
+      "estimated_usd": 0.02219025
+    },
+    {
+      "project": "sqlparse",
+      "arm": "script",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-ordering",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 55922,
+            "cached_input_tokens": 50640,
+            "output_tokens": 340
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-extension",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 69325,
+            "cached_input_tokens": 64335,
+            "output_tokens": 312
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-trigger",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 42415,
+            "cached_input_tokens": 37037,
+            "output_tokens": 524
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        },
+        {
+          "worker": "1-spaces",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 73806,
+            "cached_input_tokens": 67561,
+            "output_tokens": 467
+          },
+          "result": "accepted",
+          "sandbox_denials": 0,
+          "denied_accept_commands": 0
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "1d1f1b5a807524eb33432e476bf1ce4ca90a2a95",
+      "setup_s": 0.1496975829359144,
+      "run_s": 20.243019417044707,
+      "grading_s": 1.8283553749788553,
+      "total_s": 22.22107241593767,
+      "diff_sha256": "aa8dae43e5e9342540b534eb7a6d7c05bad08791d3307d4487bfd99ee4edbef2",
+      "round": 3,
+      "n_add": 13,
+      "n_remove": 6,
+      "estimated_usd": 0.02685515
+    },
+    {
+      "project": "sqlparse",
+      "arm": "swarm",
+      "base": "073099d963e904ca45817e85d10bd81bf2b4373a",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 95638,
+            "cached_input_tokens": 88088,
+            "output_tokens": 1147
+          },
+          "sandbox_denials": 4,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 147936,
+            "cached_input_tokens": 139617,
+            "output_tokens": 954
+          },
+          "sandbox_denials": 4,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 75720,
+            "cached_input_tokens": 69322,
+            "output_tokens": 483
+          },
+          "sandbox_denials": 1,
+          "denied_accept_commands": 1
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 89246,
+            "cached_input_tokens": 83106,
+            "output_tokens": 684
+          },
+          "sandbox_denials": 2,
+          "denied_accept_commands": 1
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        },
+        "hidden": {
+          "trigger": true,
+          "spaces": true,
+          "ordering": true,
+          "extension": true
+        }
+      },
+      "scope": true,
+      "tree": "ad9ccbddcf5e9f788143b5fafbeffcfc651d407d",
+      "setup_s": 0.14758045808412135,
+      "run_s": 34.393820708966814,
+      "grading_s": 1.8434214999433607,
+      "total_s": 36.384822833002545,
+      "queue_passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.567,
+          "agent_s_total": 96.401,
+          "wall_s": 32.827
+        }
+      ],
+      "diff_sha256": "7a9a02d5e6c7a497d993ec0309f0f355df0274498befc575f5f7a949086662aa",
+      "round": 3,
+      "n_add": 13,
+      "n_remove": 6,
+      "estimated_usd": 0.04301415
+    }
+  ]
+}

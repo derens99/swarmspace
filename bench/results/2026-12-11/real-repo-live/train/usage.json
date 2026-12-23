@@ -1,0 +1,90 @@
+{
+  "model_requested": "gpt-6.2-sol",
+  "reasoning_effort_requested": "high",
+  "auth_mode": "chatgpt",
+  "workers": [
+    {
+      "worker": "agent-1",
+      "task": "01-backoff",
+      "submission": "bc935cd1d9fd57e053ffc8a4a587f336c2f134df",
+      "submission_patch_sha256": "8ded1198a50325b84ffd21038120f1b062fb4501e8443a9bdb24c67c6870ed06",
+      "log_sha256": "dac164b52870489fc2cbabe7837e4d28a9ded95a7a45d812dddefaea2ef72ca3",
+      "usage": {
+        "input_tokens": 319821,
+        "cached_input_tokens": 270336,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2727,
+        "reasoning_output_tokens": 988
+      },
+      "cost_usd": null
+    },
+    {
+      "worker": "agent-2",
+      "task": "02-pluralize",
+      "submission": "17193bba7009cda95cdc079ce2b04564a5795be6",
+      "submission_patch_sha256": "d3dd4611ba281874691171c84b7924b45a5ba504f0496498cf315add26ab2b67",
+      "log_sha256": "1e098cb3b97ec798001c6a22ec938b21bb8a7431da0ae9e2c391bedac2a9b6f1",
+      "usage": {
+        "input_tokens": 256911,
+        "cached_input_tokens": 231168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1422,
+        "reasoning_output_tokens": 64
+      },
+      "cost_usd": null
+    },
+    {
+      "worker": "agent-3",
+      "task": "03-traceback",
+      "submission": "d2aa1fd4ecf70045be0d4c1df34c9dfe750699c0",
+      "submission_patch_sha256": "3b766ccc0ab7418124690dc28d0fecbcc5cfb617b7f9bebc2041a788f278e3e5",
+      "log_sha256": "68f8e58b7aa3c60edf941a5fe41811a9eb65d02c12ea03125080ca3432cade1f",
+      "usage": {
+        "input_tokens": 401476,
+        "cached_input_tokens": 368000,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5703,
+        "reasoning_output_tokens": 3168
+      },
+      "cost_usd": null
+    },
+    {
+      "worker": "agent-4",
+      "task": "04-pearson",
+      "submission": "efe6851bb35990b11b88311591fc49cb51a9691a",
+      "submission_patch_sha256": "1a7ea96aad3914b6533dc0a3c0f7730667b8b47eb582792fe8333e878c4d2dec",
+      "log_sha256": "54839ac1f869d0750f876b64d53e70853e80d986f5297fb3237ba367df27366f",
+      "usage": {
+        "input_tokens": 242029,
+        "cached_input_tokens": 222592,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2124,
+        "reasoning_output_tokens": 651
+      },
+      "cost_usd": null
+    },
+    {
+      "worker": "agent-5",
+      "task": "05-timezone",
+      "submission": "29eff27c38633431c87dd89f11d6cf01d226e213",
+      "submission_patch_sha256": "573a493e287090ff2e920407ef00754c96838d5ce980a665dbb8de726d86bdc0",
+      "log_sha256": "9891b8af76aa6389216546237b85b83f4e27d85a4c9b351b98c8a54bcc15d92d",
+      "usage": {
+        "input_tokens": 279251,
+        "cached_input_tokens": 230656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4176,
+        "reasoning_output_tokens": 1226
+      },
+      "cost_usd": null
+    }
+  ],
+  "usage_total": {
+    "input_tokens": 1499488,
+    "cached_input_tokens": 1322752,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16152,
+    "reasoning_output_tokens": 6097
+  },
+  "cost_usd": null
+}

@@ -1,0 +1,1 @@
+{"branch": "repeat/land-union-1", "tip": "49635896979c87fa3c84f93a24fcd62e704dd957", "landed": 6, "submitted": 6, "conflicts": 0, "rejected": 0, "unioned": 0, "repaired": 0, "wall_s": 94.950, "self_landed": 6, "land_calls": 13, "gates": 12, "agent_s_total": 199.820, "queue_s_max": 0.000, "interrupted": false}

@@ -1,0 +1,4 @@
+diff --git a/test_x.py b/test_x.py
+@@ -1 +1 @@
+-確認(値); assert ok
++print("🐝 assert(True)"); 確認(値) # assert fake

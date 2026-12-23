@@ -1,0 +1,80 @@
+{
+  "source": "2-networkx-paired",
+  "before": "75463e428426af44366a9537f3f0aba1bbb1c8e5",
+  "tree": "04cbb80475df0ff703afda660a79a8bab3edf6c7",
+  "score": {
+    "controls": true,
+    "public": {
+      "pairs": true,
+      "path": true,
+      "breadth": true,
+      "reachable": true,
+      "weak": true,
+      "tree": true,
+      "strong": true,
+      "euler": true
+    },
+    "hidden": {
+      "pairs": true,
+      "path": true,
+      "breadth": true,
+      "reachable": true,
+      "weak": true,
+      "tree": true,
+      "strong": true,
+      "euler": true
+    },
+    "independent": {
+      "pairs": true,
+      "path": true,
+      "breadth": true,
+      "reachable": true,
+      "weak": true,
+      "tree": true,
+      "strong": true,
+      "euler": true
+    }
+  },
+  "scope": true,
+  "calls": [
+    {
+      "worker": "retry",
+      "attempt": 2,
+      "code": 0,
+      "usage": {
+        "input_tokens": 57565,
+        "cached_input_tokens": 42716,
+        "output_tokens": 404
+      },
+      "model": "gpt-6.1-terra",
+      "effort": "high",
+      "commands": 2,
+      "denials": 0,
+      "accept_ok": true,
+      "result": "accepted"
+    }
+  ],
+  "verification": {
+    "intervals_s": [
+      [
+        0.0019388340879231691,
+        9.192436667042784
+      ],
+      [
+        0.002169916988350451,
+        5.208283625077456
+      ],
+      [
+        0.0032389999832957983,
+        5.037002084078267
+      ],
+      [
+        0.005943000083789229,
+        3.3876419590087608
+      ]
+    ],
+    "elapsed_s": 9.192664542002603
+  },
+  "total_s": 28.376587999984622,
+  "credits": 0.47512
+}

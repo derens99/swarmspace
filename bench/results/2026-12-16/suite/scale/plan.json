@@ -1,0 +1,40 @@
+{
+  "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+  "jobs": 5,
+  "model": "codex:gpt-6-luna@medium",
+  "order": [
+    [
+      "L",
+      1,
+      "solo"
+    ],
+    [
+      "L",
+      1,
+      "team"
+    ],
+    [
+      "L",
+      2,
+      "team"
+    ],
+    [
+      "L",
+      2,
+      "solo"
+    ]
+  ],
+  "hashes": {
+    "scale.py": "4302b7ab73b0fe6a97a84da1540f4608ef907ae4a81c2cfa787cd1c26cdd8ac4",
+    "protocol.md": "90c4d4692dd70328da6e52cf9544d85f5627a57dd568495c7b7cf98827d871dd",
+    "run.py": "a9873c17894c394bc103c5a8c27109307544ce495b5f08b4beaaef74b0befc6a",
+    "compare.py": "248856a77076e0ffa27717913d6ebe7f864157f8ba0758ddc7feb1f8db99927b",
+    "suite_replay.py": "966e5d9a31921b0ac957fcf01a62321465173e55145332379a32e9690dbf39b0",
+    "plan.json": "998451ba6e77d5da3803a1b97ad60746a4736826a64eea9ac1dce8e419f3b79c",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "controls.json": "00391e212c7b9c133b1151365c214682ef8dde65a42cda7a8be90270da8f08e2",
+    "swarm": "8f35a168ab54e01b970e9ea1bfd11e7f0c861352a4bc217daf1d359f8c268af8"
+  },
+  "limit_s": 360,
+  "limit_units": 2500000
+}

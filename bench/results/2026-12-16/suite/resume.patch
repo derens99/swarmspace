@@ -1,0 +1,30 @@
+--- a/compare.py
++++ b/compare.py
+@@ -7,6 +7,7 @@
+ import time
+ 
+ from suite_replay import BACKLOG, HERE, configure, project, run, transfer
++sys.path.insert(0, str(BACKLOG))
+ import report
+ 
+ 
+@@ -65,7 +66,7 @@
+ def main(folder, boltons, faker, b_controls, f_controls, b_python, f_python, binary):
+     os.umask(0o077)
+     folder = run.ensure_private_folder(folder)
+-    folder.mkdir(mode=0o700)
++    folder.mkdir(mode=0o700, exist_ok=True)
+     harness, wrapper = run.snapshot_harness(folder)
+     records = {}
+     hashes = {"swarm":run.digest(binary)}
+@@ -90,8 +91,8 @@
+                 limit_s=run.AUTONOMY_LIMIT, limit_units=run.AUTONOMY_UNITS, hashes=hashes)
+     run.check_frozen_plan(folder, plan)
+     run.save_json(folder/"controls.json", records)
+-    rows = []
+-    for group, rep, arm in order:
++    rows = report.load(folder, allow_partial=True) if (folder / "results.json").exists() else []
++    for group, rep, arm in order[len(rows):]:
+         assert run.digest(binary) == hashes["swarm"]
+         m, source, control, python = ((transfer, faker, f_controls, f_python) if group == "F"
+                                        else (project, boltons, b_controls, b_python))

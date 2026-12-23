@@ -1,0 +1,670 @@
+{
+  "experiment": "scale",
+  "gate_sleep_s": 20,
+  "arms": [
+    {
+      "label": "off-1",
+      "flags": [
+        "--no-accept-preflight"
+      ],
+      "wall_s": 241.6,
+      "exit": 1,
+      "repo": "/private/tmp/claude-502/s/356607468118/scratchpad/live-scale/scale/repo-off-1",
+      "run_dir": "/private/tmp/claude-502/s/356607468118/scratchpad/live-scale/scale/run-off-1",
+      "tip": "1e87a4257af087fc67cd5662e49a72f9abc28f06",
+      "summary": {
+        "branch": "bench/off-1",
+        "tip": "1e87a4257af087fc67cd5662e49a72f9abc28f06",
+        "landed": 10,
+        "submitted": 12,
+        "conflicts": 2,
+        "rejected": 2,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 241.27,
+        "self_landed": 7,
+        "land_calls": 17,
+        "gates": 7,
+        "agent_s_total": 558.498,
+        "queue_s_max": 40.047,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 10,
+        "accept_failures": 0,
+        "accept_preflight_runs": 0,
+        "accept_land_rejections": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 17.195,
+          "turns": 8,
+          "cost_usd": 0.0079,
+          "land_attempts": 0
+        },
+        {
+          "agent": "agent-10",
+          "outcome": "accepted",
+          "agent_s": 36.772,
+          "turns": 19,
+          "cost_usd": 0.0171,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-11",
+          "outcome": "accepted",
+          "agent_s": 56.814,
+          "turns": 21,
+          "cost_usd": 0.0168,
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-12",
+          "outcome": "accepted",
+          "agent_s": 126.71,
+          "turns": 53,
+          "cost_usd": 0.0353,
+          "land_attempts": 5
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 16.665,
+          "turns": 9,
+          "cost_usd": 0.0081,
+          "land_attempts": 0
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 19.138,
+          "turns": 9,
+          "cost_usd": 0.01,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 18.857,
+          "turns": 9,
+          "cost_usd": 0.0101,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 16.264,
+          "turns": 11,
+          "cost_usd": 0.0087,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-6",
+          "outcome": "accepted",
+          "agent_s": 20.653,
+          "turns": 10,
+          "cost_usd": 0.0092,
+          "land_attempts": 0
+        },
+        {
+          "agent": "agent-7",
+          "outcome": "conflict",
+          "agent_s": 30.248,
+          "turns": 14,
+          "cost_usd": 0.0124,
+          "land_attempts": 0
+        },
+        {
+          "agent": "agent-8",
+          "outcome": "conflict",
+          "agent_s": 21.335,
+          "turns": 10,
+          "cost_usd": 0.0093,
+          "land_attempts": 0
+        },
+        {
+          "agent": "agent-9",
+          "outcome": "accepted",
+          "agent_s": 177.849,
+          "turns": 46,
+          "cost_usd": 0.0415,
+          "land_attempts": 6
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 20.994,
+      "median_turns": 10.5,
+      "total_cost_usd": 0.1864,
+      "correct": {
+        "Base": true,
+        "Combined": false,
+        "Task01Inventory": true,
+        "Task02Coupons": true,
+        "Task03Currency": true,
+        "Task04Audit": true,
+        "Task05Warehouse": true,
+        "Task06VolumeDiscount": true,
+        "Task07MemberDiscount": false,
+        "Task08PromoFlat": false,
+        "Task09ShippingTier": true,
+        "Task10HandlingFee": true,
+        "Task11TaxRegion": true,
+        "Task12PriceBreakdown": true
+      },
+      "correct_count": 11,
+      "suite_passes": true
+    },
+    {
+      "label": "on-1",
+      "flags": [],
+      "wall_s": 262.5,
+      "exit": 0,
+      "repo": "/private/tmp/claude-502/s/356607468118/scratchpad/live-scale/scale/repo-on-1",
+      "run_dir": "/private/tmp/claude-502/s/356607468118/scratchpad/live-scale/scale/run-on-1",
+      "tip": "22c11ed96bb026a1833690547f12ffe793cf1d73",
+      "summary": {
+        "branch": "bench/on-1",
+        "tip": "22c11ed96bb026a1833690547f12ffe793cf1d73",
+        "landed": 12,
+        "submitted": 12,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 262.161,
+        "self_landed": 12,
+        "land_calls": 23,
+        "gates": 9,
+        "agent_s_total": 554.322,
+        "queue_s_max": 22.498,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 12,
+        "accept_failures": 0,
+        "accept_preflight_runs": 54,
+        "accept_land_rejections": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 9.943,
+          "turns": 6,
+          "cost_usd": 0.0068,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-10",
+          "outcome": "accepted",
+          "agent_s": 51.852,
+          "turns": 25,
+          "cost_usd": 0.0204,
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-11",
+          "outcome": "accepted",
+          "agent_s": 102.667,
+          "turns": 33,
+          "cost_usd": 0.0274,
+          "land_attempts": 4
+        },
+        {
+          "agent": "agent-12",
+          "outcome": "accepted",
+          "agent_s": 158.913,
+          "turns": 46,
+          "cost_usd": 0.0691,
+          "land_attempts": 4
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 8.385,
+          "turns": 6,
+          "cost_usd": 0.0063,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 20.185,
+          "turns": 9,
+          "cost_usd": 0.0099,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 10.974,
+          "turns": 6,
+          "cost_usd": 0.0069,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 12.412,
+          "turns": 7,
+          "cost_usd": 0.0077,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-6",
+          "outcome": "accepted",
+          "agent_s": 13.5,
+          "turns": 8,
+          "cost_usd": 0.0079,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-7",
+          "outcome": "accepted",
+          "agent_s": 78.955,
+          "turns": 24,
+          "cost_usd": 0.0209,
+          "land_attempts": 3
+        },
+        {
+          "agent": "agent-8",
+          "outcome": "accepted",
+          "agent_s": 49.303,
+          "turns": 27,
+          "cost_usd": 0.0193,
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-9",
+          "outcome": "accepted",
+          "agent_s": 37.234,
+          "turns": 15,
+          "cost_usd": 0.0151,
+          "land_attempts": 2
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 28.7095,
+      "median_turns": 12.0,
+      "total_cost_usd": 0.2177,
+      "correct": {
+        "Base": true,
+        "Combined": true,
+        "Task01Inventory": true,
+        "Task02Coupons": true,
+        "Task03Currency": true,
+        "Task04Audit": true,
+        "Task05Warehouse": true,
+        "Task06VolumeDiscount": true,
+        "Task07MemberDiscount": true,
+        "Task08PromoFlat": true,
+        "Task09ShippingTier": true,
+        "Task10HandlingFee": true,
+        "Task11TaxRegion": true,
+        "Task12PriceBreakdown": true
+      },
+      "correct_count": 14,
+      "suite_passes": true
+    },
+    {
+      "label": "off-2",
+      "flags": [
+        "--no-accept-preflight"
+      ],
+      "wall_s": 304.0,
+      "exit": 0,
+      "repo": "/private/tmp/claude-502/s/356607468118/scratchpad/live-scale/scale/repo-off-2",
+      "run_dir": "/private/tmp/claude-502/s/356607468118/scratchpad/live-scale/scale/run-off-2",
+      "tip": "ddcaedcc0674d9e92e471bffd66478b61fd36ac7",
+      "summary": {
+        "branch": "bench/off-2",
+        "tip": "ddcaedcc0674d9e92e471bffd66478b61fd36ac7",
+        "landed": 12,
+        "submitted": 12,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 303.765,
+        "self_landed": 11,
+        "land_calls": 28,
+        "gates": 9,
+        "agent_s_total": 726.79,
+        "queue_s_max": 33.317,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 12,
+        "accept_failures": 0,
+        "accept_preflight_runs": 0,
+        "accept_land_rejections": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 12.479,
+          "turns": 8,
+          "cost_usd": 0.0073,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-10",
+          "outcome": "accepted",
+          "agent_s": 39.447,
+          "turns": 24,
+          "cost_usd": 0.0194,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-11",
+          "outcome": "accepted",
+          "agent_s": 68.531,
+          "turns": 20,
+          "cost_usd": 0.0174,
+          "land_attempts": 4
+        },
+        {
+          "agent": "agent-12",
+          "outcome": "accepted",
+          "agent_s": 219.517,
+          "turns": 66,
+          "cost_usd": 0.103,
+          "land_attempts": 7
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 14.809,
+          "turns": 10,
+          "cost_usd": 0.0085,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 26.43,
+          "turns": 13,
+          "cost_usd": 0.0122,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 16.213,
+          "turns": 9,
+          "cost_usd": 0.0088,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 23.483,
+          "turns": 9,
+          "cost_usd": 0.01,
+          "land_attempts": 0
+        },
+        {
+          "agent": "agent-6",
+          "outcome": "accepted",
+          "agent_s": 20.72,
+          "turns": 11,
+          "cost_usd": 0.0099,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-7",
+          "outcome": "accepted",
+          "agent_s": 47.81,
+          "turns": 19,
+          "cost_usd": 0.0157,
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-8",
+          "outcome": "accepted",
+          "agent_s": 100.693,
+          "turns": 27,
+          "cost_usd": 0.0236,
+          "land_attempts": 5
+        },
+        {
+          "agent": "agent-9",
+          "outcome": "accepted",
+          "agent_s": 136.658,
+          "turns": 49,
+          "cost_usd": 0.0443,
+          "land_attempts": 4
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 32.938500000000005,
+      "median_turns": 16.0,
+      "total_cost_usd": 0.2801,
+      "correct": {
+        "Base": true,
+        "Combined": true,
+        "Task01Inventory": true,
+        "Task02Coupons": true,
+        "Task03Currency": true,
+        "Task04Audit": true,
+        "Task05Warehouse": true,
+        "Task06VolumeDiscount": true,
+        "Task07MemberDiscount": true,
+        "Task08PromoFlat": true,
+        "Task09ShippingTier": true,
+        "Task10HandlingFee": true,
+        "Task11TaxRegion": true,
+        "Task12PriceBreakdown": true
+      },
+      "correct_count": 14,
+      "suite_passes": true
+    },
+    {
+      "label": "on-2",
+      "flags": [],
+      "wall_s": 320.6,
+      "exit": 0,
+      "repo": "/private/tmp/claude-502/s/356607468118/scratchpad/live-scale/scale/repo-on-2",
+      "run_dir": "/private/tmp/claude-502/s/356607468118/scratchpad/live-scale/scale/run-on-2",
+      "tip": "9396134cb9d06ef50ed18afcea16512f69c66460",
+      "summary": {
+        "branch": "bench/on-2",
+        "tip": "9396134cb9d06ef50ed18afcea16512f69c66460",
+        "landed": 12,
+        "submitted": 12,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 320.284,
+        "self_landed": 12,
+        "land_calls": 31,
+        "gates": 11,
+        "agent_s_total": 753.738,
+        "queue_s_max": 22.086,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 12,
+        "accept_failures": 0,
+        "accept_preflight_runs": 65,
+        "accept_land_rejections": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 10.251,
+          "turns": 6,
+          "cost_usd": 0.0067,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-10",
+          "outcome": "accepted",
+          "agent_s": 38.686,
+          "turns": 18,
+          "cost_usd": 0.0177,
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-11",
+          "outcome": "accepted",
+          "agent_s": 69.0,
+          "turns": 23,
+          "cost_usd": 0.0208,
+          "land_attempts": 3
+        },
+        {
+          "agent": "agent-12",
+          "outcome": "accepted",
+          "agent_s": 239.821,
+          "turns": 51,
+          "cost_usd": 0.0775,
+          "land_attempts": 7
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 10.263,
+          "turns": 6,
+          "cost_usd": 0.0065,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 13.412,
+          "turns": 6,
+          "cost_usd": 0.007,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 17.983,
+          "turns": 8,
+          "cost_usd": 0.0093,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-5",
+          "outcome": "accepted",
+          "agent_s": 11.33,
+          "turns": 7,
+          "cost_usd": 0.0072,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-6",
+          "outcome": "accepted",
+          "agent_s": 13.284,
+          "turns": 8,
+          "cost_usd": 0.0078,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-7",
+          "outcome": "accepted",
+          "agent_s": 123.236,
+          "turns": 25,
+          "cost_usd": 0.0232,
+          "land_attempts": 5
+        },
+        {
+          "agent": "agent-8",
+          "outcome": "accepted",
+          "agent_s": 30.632,
+          "turns": 12,
+          "cost_usd": 0.0118,
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-9",
+          "outcome": "accepted",
+          "agent_s": 175.842,
+          "turns": 38,
+          "cost_usd": 0.0384,
+          "land_attempts": 6
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 24.3075,
+      "median_turns": 10.0,
+      "total_cost_usd": 0.2339,
+      "correct": {
+        "Base": true,
+        "Combined": true,
+        "Task01Inventory": true,
+        "Task02Coupons": true,
+        "Task03Currency": true,
+        "Task04Audit": true,
+        "Task05Warehouse": true,
+        "Task06VolumeDiscount": true,
+        "Task07MemberDiscount": true,
+        "Task08PromoFlat": true,
+        "Task09ShippingTier": true,
+        "Task10HandlingFee": true,
+        "Task11TaxRegion": true,
+        "Task12PriceBreakdown": true
+      },
+      "correct_count": 14,
+      "suite_passes": true
+    }
+  ]
+}

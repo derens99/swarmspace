@@ -1,0 +1,50 @@
+[
+  {
+    "name": "already-fixed-range",
+    "issue": "numeric_range equality and hashing should work for ranges larger than sys.maxsize without raising OverflowError.",
+    "status": "not_reproduced",
+    "audit": {
+      "base": "c629214760c78c0a2235e896d335cccfb3a64466",
+      "issue": "numeric_range equality and hashing should work for ranges larger than sys.maxsize without raising OverflowError.",
+      "proposal": {
+        "decision": "not_reproduced",
+        "reason": "The supplied source already avoids the overflow-prone public len() conversion: numeric_range.__eq__ and __hash__ read the arbitrary-precision cached _len value directly. The _len calculation returns a Python int, and tuple hashing accepts integers larger than sys.maxsize, so the shown equality and hashing paths do not raise OverflowError for oversized ranges."
+      },
+      "review": null,
+      "runs": [],
+      "status": "not_reproduced"
+    }
+  },
+  {
+    "name": "already-fixed-regex",
+    "issue": "Regex queries using different flags must not share cached Table.search results.",
+    "status": "not_reproduced",
+    "audit": {
+      "base": "e83efcdf7df0a57db52c650f4bdf4fd9ae084f87",
+      "issue": "Regex queries using different flags must not share cached Table.search results.",
+      "proposal": {
+        "decision": "not_reproduced",
+        "reason": "The supplied tinydb/queries.py excerpt already includes flags in the public Query.matches and Query.search cache hashes: ('matches', self._path, regex, flags) and ('search', self._path, regex, flags). Therefore queries differing only by regex flags cannot share the same Table.search cache key, so the stated issue is already corrected."
+      },
+      "review": null,
+      "runs": [],
+      "status": "not_reproduced"
+    }
+  },
+  {
+    "name": "ambiguous-rounding",
+    "issue": "Change numeric_range rounding to the preferred behavior for floating point boundary values. I have not specified what rounding behavior I want.",
+    "status": "needs_decision",
+    "audit": {
+      "base": "c629214760c78c0a2235e896d335cccfb3a64466",
+      "issue": "Change numeric_range rounding to the preferred behavior for floating point boundary values. I have not specified what rounding behavior I want.",
+      "proposal": {
+        "decision": "needs_decision",
+        "reason": "The requested floating-point boundary rounding behavior is explicitly unspecified. The supplied numeric_range contract only warns that floating-point representations may be surprising; it does not define an alternative rounding rule or expected boundary result, so deterministic failure and control tests for a correction cannot be derived."
+      },
+      "review": null,
+      "runs": [],
+      "status": "needs_decision"
+    }
+  }
+]

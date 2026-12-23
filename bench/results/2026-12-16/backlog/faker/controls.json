@@ -1,0 +1,144 @@
+{
+  "F03": {
+    "paths": [
+      "faker/proxy.py"
+    ],
+    "faker_sha256": "07ab61e5f34c1173215a1de0cccbbede5c2d9fd8a7d72198d1aa29f95b1977ae",
+    "tests_sha256": "0247fdb5080471ae5849704e15890e9773c1d7f990149f058e7e271ff9d6d6e5"
+  },
+  "F04": {
+    "paths": [
+      "faker/providers/company/fr_FR/__init__.py",
+      "faker/proxy.pyi"
+    ],
+    "faker_sha256": "a92d14eeb836973eaf14ecc0c125ee08dcbf69b0f289c01a46e2bf3b07024225",
+    "tests_sha256": "68db1793466cae19edc809e649f789893c769b6b7c57d5719db429920ec63579"
+  },
+  "F05": {
+    "paths": [
+      "faker/providers/address/en_GB/__init__.py"
+    ],
+    "faker_sha256": "e4bd95318573a00467639209c864060da82de053d2111f12d409d0d490682d93",
+    "tests_sha256": "b6b8224c6a9820eb441da9bdfbf51ece8ba173547bf965e18606b071158b36a2"
+  },
+  "F06": {
+    "paths": [
+      "faker/cli.py"
+    ],
+    "faker_sha256": "600b6e6a2bf2330230270f1d7a35cb43a6f8328b2488a268adcc419ff6c90a70",
+    "tests_sha256": "0c50519d0890552990f67fc17ab2132d2d5ead86968a4e85944336007b89c3a1"
+  },
+  "F07": {
+    "paths": [
+      "faker/providers/python/__init__.py"
+    ],
+    "faker_sha256": "106db20e32e17f1c40caeab6f58612d0d6d079bb887d9c1f54abda41ad61318b",
+    "tests_sha256": "91d0cb042f899ebe45af7e9616d1a96217615dba8f6864fac377003313c26da6"
+  },
+  "F08": {
+    "paths": [
+      "faker/providers/date_time/__init__.py"
+    ],
+    "faker_sha256": "4a240e8c2ae08a0c1a5ccedeec92580a3b8c53e220b22d4aa40503c5adf8a800",
+    "tests_sha256": "3a9de5d4b2a9d15a14f9c9c2b1df2cc4284b502cad5aeb638db0259d9605a296"
+  },
+  "F10": {
+    "paths": [
+      "faker/factory.py"
+    ],
+    "faker_sha256": "a2bc9a49b56fe93ea6af5361a645b36d624d86edb15fa056047af01bb2a6e967",
+    "tests_sha256": "bdfd9d56e75dba673fe6777d631a6c0db9dbf90e41ee24364eed19df4eb0cbaf"
+  },
+  "F11": {
+    "paths": [
+      "faker/providers/address/pt_PT/__init__.py"
+    ],
+    "faker_sha256": "8833826511c9e53fa93adf7bdb88a8b703ee9229df385e81794044e4012f32d4",
+    "tests_sha256": "3eaadbe03b550476ecc7d03cbd58bd8575404ad9d8d9ad831d7df5b169bb1900"
+  },
+  "F13": {
+    "paths": [
+      "faker/proxy.py"
+    ],
+    "faker_sha256": "eaab639155bd5c25ac4d7964af24a06688147103ddd5fd3ac1ec0209d4618737",
+    "tests_sha256": "32544e994a21ef891fc01e1ddc15e66fc88a47aea625f18916a6525304eda159"
+  },
+  "F": {
+    "F03": [
+      1,
+      0
+    ],
+    "private-F03": [
+      1,
+      0
+    ],
+    "F04": [
+      1,
+      0
+    ],
+    "private-F04": [
+      1,
+      0
+    ],
+    "F05": [
+      1,
+      0
+    ],
+    "private-F05": [
+      1,
+      0
+    ],
+    "F06": [
+      1,
+      0
+    ],
+    "private-F06": [
+      1,
+      0
+    ],
+    "F07": [
+      1,
+      0
+    ],
+    "private-F07": [
+      1,
+      0
+    ],
+    "F08": [
+      1,
+      0
+    ],
+    "private-F08": [
+      1,
+      0
+    ],
+    "F10": [
+      1,
+      0
+    ],
+    "private-F10": [
+      1,
+      0
+    ],
+    "F11": [
+      1,
+      0
+    ],
+    "private-F11": [
+      1,
+      0
+    ],
+    "F13": [
+      1,
+      0
+    ],
+    "private-F13": [
+      1,
+      0
+    ],
+    "gate": [
+      0,
+      0
+    ]
+  }
+}

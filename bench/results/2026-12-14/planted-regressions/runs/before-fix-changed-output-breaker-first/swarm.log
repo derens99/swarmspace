@@ -1,0 +1,10 @@
+# base	843b55a0898c8d10054a64a1c50c9a97a7dab0b9	test_s=0.119	status=true
+agent-3	accepted	0.079	0.062	0.000	0.106	0.179	b082b8354da2f60d7e67c865d2606fae77fbf9ed	-	0.000
+agent-1	tests_failed	0.079	1.556	0.000	0.109	0.187	0e9513177a18377bfa69719f3f01e3d5489572af	-	0.000
+agent-2	accepted	0.079	3.064	0.000	0.107	0.187	1ab40c2e42a932dac81a24c38f177fe318e130e6	-	0.000
+# published	refs/heads/planted	1ab40c2e42a932dac81a24c38f177fe318e130e6	landed=2	submitted=3	conflicts=0	conflict_rate=0.0000	rejected=1	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=4	wall_s=4.031	verified_tip=1ab40c2e42a932dac81a24c38f177fe318e130e6	fast_tip=1ab40c2e42a932dac81a24c38f177fe318e130e6	reason=created new branch	agent_s_total=4.683	queue_s_max=0.000	landed_per_hour=1786.2
+Run details in $WORK/before-fix-changed-output-breaker-first/run
+
+--- stderr ---
+swarm: report: acceptance check failed: `sh report.sh | grep -qx -- '- json'` (see agent-1/test.log)
+swarm: skipping --auto-merge because not all tasks landed; inspect branch planted or run `swarm resume run`

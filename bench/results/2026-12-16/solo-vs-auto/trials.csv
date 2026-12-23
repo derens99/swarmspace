@@ -1,0 +1,16 @@
+pair,category,arm,seconds,units,input,cached,output,calls,scope,claimed,passed,base,tip,initial_workers,roles,gate,example,hidden,files_changed,lines_added,lines_removed
+W2,separable,team,25.19,490342,104622,67942,1112,2,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,ac7dd417fcd9e2095a2c395ad05f0eb1d54c6b08,2,worker worker,True,True,True,2,62,0
+W2,separable,solo,25.53,301292,72742,52142,863,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,cf999d1f384eb36a6f079480ad39a3d0bd3299d7,1,solo,True,True,True,2,48,0
+W4,coupled,team,28.19,332739,100203,78499,744,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,76b375c488466d5157b24a4330ebdfac8d9a2e1e,1,worker,True,True,True,2,33,0
+W4,coupled,solo,22.54,306617,89456,69577,765,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,f06665ec50fcfc1949fc23b0182b1fce8a4543e3,1,solo,True,True,True,2,36,0
+W5,coupled,solo,21.52,313768,93106,72688,738,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,92f78314d3bf2ae5fbec8073657493ce8c94bff1,1,solo,True,True,True,2,39,0
+W5,coupled,team,69.8,832319,235310,179759,1941,3,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,696abfeba1c290891123e3174ba2ea7ee5dcf94d,1,worker worker repair,True,True,True,2,38,0
+W3,separable,solo,31.15,276086,96840,83246,1138,1,True,True,False,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,8958aea58534fa843829d4a6678b3fd7ff8a604b,1,solo,True,True,False,2,77,0
+W3,separable,team,27.34,548282,140344,103062,1448,2,True,True,False,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,b7f6b0ebe540e43f54ed5a232fba550d50b49b0c,2,worker worker,True,True,False,2,73,0
+W6,coupled,solo,32.98,444355,153028,125525,876,3,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,99eb2c1b8f3a53588741bbca253553a85c0a23f2,1,solo correction correction,True,True,True,2,35,0
+W6,coupled,team,71.22,676686,214418,174366,2036,3,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,0fb46d7ec2012bddccfec0a50a5b763346083c3e,1,worker worker repair,True,True,True,2,32,0
+W1,separable,team,27.87,431969,118817,91839,1407,2,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,79e9d2a783ff8bc02e091f786c637c1ac2ad29f0,2,worker worker,True,True,True,2,63,0
+W1,separable,solo,28.59,241180,89061,78470,1136,1,True,True,True,b79e3345e43b683e9eb1c86405f9da2d4cff18c2,f042fb4b41382b497cc6bfe5371b6af81208f4ff,1,solo,True,True,True,2,64,0
+R1,separable,solo,77.89,466151,176482,154691,1871,2,True,True,True,1b4377d35e9beaa5d609db075db4f6c59172f5f2,0b71d6a156f3c89a0326f8d90e6864c0aabe5294,1,solo correction,True,True,True,2,38,2
+R1,separable,team,74.38,404740,107065,82890,1602,1,True,True,False,1b4377d35e9beaa5d609db075db4f6c59172f5f2,d78cb50a3ac9cf089c9ce5201e28fb085ecfa476,1,worker,True,True,False,2,31,3
+R1,separable,manual,66.83,517178,204414,180818,2008,2,True,True,False,1b4377d35e9beaa5d609db075db4f6c59172f5f2,5a058233c747c8801165814ce7b05a54e6cb6e13,2,worker worker,True,True,False,2,40,2

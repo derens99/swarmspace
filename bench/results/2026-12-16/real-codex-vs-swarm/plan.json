@@ -1,0 +1,32 @@
+{
+  "base": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+  "jobs": 5,
+  "model": "codex:gpt-6-luna@medium",
+  "order": [
+    [
+      1,
+      "solo"
+    ],
+    [
+      1,
+      "team"
+    ],
+    [
+      2,
+      "team"
+    ],
+    [
+      2,
+      "solo"
+    ]
+  ],
+  "limit_s": 360,
+  "limit_units": 4000000,
+  "hashes": {
+    "compare.py": "d0a16400ccca487be1d5eac2c3f5ebfe9ae54f48a1fc88575ceaaee2448900cc",
+    "protocol.md": "e961dd93cb65d9f21eb16fc30e07be4ff5a46ddd1b1cbf03ba244f0900f135ab",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "controls.json": "00391e212c7b9c133b1151365c214682ef8dde65a42cda7a8be90270da8f08e2",
+    "swarm": "122c7951d9be4321cbce684662c28520b40d2cc6dc8ba86f4a7c83c3fcc388e2"
+  }
+}

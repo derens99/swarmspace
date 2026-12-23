@@ -1,0 +1,1 @@
+{"branch": "planted/b-semantic", "tip": "54925b1b6fe4ba9638aaa12ea1a170d335ecd401", "landed": 2, "submitted": 2, "conflicts": 1, "rejected": 0, "unioned": 1, "repaired": 1, "wall_s": 8.680, "self_landed": 0, "land_calls": 0, "gates": 4, "agent_s_total": 0.328, "queue_s_max": 2.240, "interrupted": false, "hedges": 0, "tournament_rounds": 0, "zero_llm_fusions": 0, "llm_fusions": 0}

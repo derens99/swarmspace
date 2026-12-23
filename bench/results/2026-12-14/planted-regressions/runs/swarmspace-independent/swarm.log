@@ -1,0 +1,8 @@
+# base	6b4a056913a6ebb2c75068ced1a11f6d906eb52c	test_s=0.123	status=true
+agent-1	accepted	0.073	0.062	0.000	0.107	0.183	78fc17765cbdd399dd250a258d6883a2898acdec	-	0.000
+agent-2	accepted	0.073	1.555	0.000	0.108	0.188	4cbf93923d3b727656b6d97d6cdb735450348c9b	-	0.000
+# published	refs/heads/planted	4cbf93923d3b727656b6d97d6cdb735450348c9b	landed=2	submitted=2	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=3	wall_s=2.512	verified_tip=4cbf93923d3b727656b6d97d6cdb735450348c9b	fast_tip=4cbf93923d3b727656b6d97d6cdb735450348c9b	reason=created new branch	agent_s_total=1.617	queue_s_max=0.000	landed_per_hour=2866.7
+Run details in $WORK/swarmspace-independent/run
+# merged	main	4cbf93923d3b727656b6d97d6cdb735450348c9b	rollback=refs/swarm/pre-merge/planted	ff=true
+
+--- stderr ---

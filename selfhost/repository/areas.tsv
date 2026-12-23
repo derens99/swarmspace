@@ -1,0 +1,24 @@
+core	crates/swarm-core/src except hashing
+coord	crates/swarm-coord/src
+workspace	crates/swarm-workspace/src
+syntax	crates/swarm-syntax/src
+checks	crates/swarm-checks/src
+execution	crates/swarm-exec/src
+scheduling	crates/swarm-queue/src/run, train, sharded and scheduler
+sessions	crates/swarm-queue/src/goal_session, goal, review and goal_guard
+autonomy	bench/autonomy and bench/breakthrough
+reports	crates/swarm-queue/src/inspection, run_record, run_results, telemetry, events, pr and progress
+planning	crates/swarm-queue/src/plan, contract, intent, context_pack, adaptive and cochange
+matrix	bench/model_matrix and bench/head_to_head
+messages	crates/swarm-queue/src/communication, interaction, control, sidecar and daemon
+gates	crates/swarm-queue/src/affected, gate_cache, gate_pool, semantic, mutation, protect, test_trace and test_service
+protocols	bench/protocols Python modules about scoring, grouping and worker scheduling
+publishing	crates/swarm-queue/src/publish, repository, rollback, lifecycle, trunk, watermark, union and replan
+tools	crates/swarm-queue/src/mcp, tools.json, config, init, runner, broker and calibrate
+web	crates/swarm-queue/src dashboard and blocks UI assets, viz, blocks and dashboard modules
+autopilot	crates/swarm-queue/src/autopilot, assist, effort, hedge, cost and run_registry
+commands	crates/swarm-cli/src and examples
+lab	bench/protocols provider modules, dashboard and experiment reports
+plugins	plugins and cross-plugin consistency with the implementation
+scripts	scripts, local development helpers and documented usage
+benchmarks	other live benchmark and tooling code including bench/real-repo, bench/selfhost, bench/pilot, bench/replay and bench/probes

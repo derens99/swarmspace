@@ -1,0 +1,649 @@
+{
+  "plan": {
+    "plan": [
+      [
+        1,
+        "networkx",
+        "paired"
+      ],
+      [
+        1,
+        "werkzeug",
+        "paired"
+      ],
+      [
+        1,
+        "jinja",
+        "paired"
+      ]
+    ],
+    "policies": {
+      "paired": [
+        [
+          "gpt-6-luna",
+          "high"
+        ],
+        [
+          "gpt-6.1-terra",
+          "high"
+        ]
+      ],
+      "solo-luna": [
+        [
+          "gpt-6-luna",
+          "high"
+        ],
+        [
+          "gpt-6.1-terra",
+          "high"
+        ]
+      ],
+      "solo-terra": [
+        [
+          "gpt-6.1-terra",
+          "medium"
+        ],
+        [
+          "gpt-6.1-terra",
+          "medium"
+        ]
+      ]
+    },
+    "credits_per_million": {
+      "gpt-6-luna": [
+        2.5,
+        0.25,
+        12.5
+      ],
+      "gpt-6.1-terra": [
+        25,
+        1.25,
+        125
+      ]
+    },
+    "dynamic_jobs": false,
+    "references": {
+      "networkx": "ae9fbdc161c8311ac480098515d8ecc7ea237663",
+      "werkzeug": "307954153426c43960b35906da0a4d82d8eced81",
+      "jinja": "e200557b4756d9367d7a08930480efe5ad867bc5"
+    },
+    "timeout_s": 420,
+    "jobs": 4,
+    "verification_lanes": 4,
+    "issues": {
+      "networkx": [
+        "pairs",
+        "path",
+        "breadth",
+        "reachable",
+        "weak",
+        "tree",
+        "strong",
+        "euler"
+      ],
+      "werkzeug": [
+        "number",
+        "length",
+        "headers",
+        "cookies",
+        "listing",
+        "forwarded",
+        "encode",
+        "routing"
+      ],
+      "jinja": [
+        "quote",
+        "query",
+        "stores",
+        "locals",
+        "token",
+        "imports",
+        "context",
+        "debug"
+      ]
+    },
+    "qualification": {
+      "networkx": "08b1a8a12a017ff5f3db8b38f689a20251244f4675cc767fea60e1db31d5d6a6",
+      "werkzeug": "72eeed296f4d66dba29aebfbc3dd3e2a6d5c369f15a7e981e4f8cf25bce4f5b9",
+      "jinja": "b37b5c56638a6d3f4feabf1c9829d06eeb0283656c0be734e16779c87c19f480"
+    },
+    "swarm_sha256": "7c7f505ddf2ad2ce73e5aa79a0bf0d70a81d85e9496d7ebd00ab5f1e395eb2e6",
+    "helper_sha256": "39d9acfe566a33e068a64fc143d25a148b2e5314d9e608080d4518f90f23b4ef",
+    "independent_sha256": {
+      "jinja/context.md": "882a7938536d9b255da61cd389157d63e9c5059ae6aa9cb526ee7a69a26edc89",
+      "jinja/debug.md": "bed03c6df55ba8e9296c03e771eeda6b5db60374e9143c41b52805ba96398f3f",
+      "jinja/imports.md": "8c0d2355a053260820fe35528b33342f6b394f4b5d865f60593f68ba5c854410",
+      "jinja/locals.md": "e83d58770501f37c5982e28753f8f19a414715ad1233814abb485f9b6dfd659d",
+      "jinja/query.md": "8851cc2b8d4a48402ea18ebc44e61728eb72b7e40f7faa7bea472474f95dcb19",
+      "jinja/quote.md": "eed232cf5bba208434ebd7aadbce853dbcb89299a43e6a00873be0b6de6a4388",
+      "jinja/stores.md": "a6f52faa74dc0f8aad864e81d1c91dbb54ec043141be5da324938af1fb1c3dff",
+      "jinja/token.md": "df89a332ef94bdf51d0168d4cdde66d3bbd8e7afb4d1c08680429a1a8e2ed66d",
+      "networkx/breadth.md": "373313a89d52a3ccebf55325ccc2f3c74b82e0fbbb98b137388021801296f8cf",
+      "networkx/euler.md": "2939a4d9c8071971c0c97bff56ee24676b46c38041515314d092e3d603ba93b8",
+      "networkx/pairs.md": "7bea95f808531935146b1762b0424836d93df8cfdab940cadbd59ee46b13c967",
+      "networkx/path.md": "518fc4729a90c5cf7fef883e8276d5da145df633f39174348205d897b58becf2",
+      "networkx/reachable.md": "3af08845c950b86e05717af99d0e16bfe89235c06955108bdb3f38d51187147e",
+      "networkx/strong.md": "beabe22289d0c67a96c136052d7e41586fddc405a17c63d1d83b68e3d6938ac7",
+      "networkx/tree.md": "5dddbfd9f36ea9d3ab6f61218b5cb7938defaaa8de94498a7f86de64e0f64d4f",
+      "networkx/weak.md": "618e33c6eeff8326ef1995e7bba1945b43930c724a24cc0ccd7211bde507a93e",
+      "werkzeug/cookies.md": "7fffae650c23c27f861d108bf664f190a287bfe6270d3949e9fed7db6d1b534a",
+      "werkzeug/encode.md": "b9dffd52f9dfbe8b1cb9775d172c0ae8fae19561da765cb7cfeaad4c5999cbf4",
+      "werkzeug/forwarded.md": "1b0bf13c504957a8f194b20bdcf6c2c69fc7052a95ddbc0ffd325392c2c01733",
+      "werkzeug/headers.md": "2de5d25f96484edb892813f943af4cd70641ca890ba7009f49c54b58bbe45cb8",
+      "werkzeug/length.md": "3cc7a26c7c517dd8a542ddf8925cb9957eb756eba5aae999b96e917bd1d5a566",
+      "werkzeug/listing.md": "de0e953feb127cfef44849209bad25d1668c39161782311f94a69759b9c28c39",
+      "werkzeug/number.md": "24298d7493d06ede4eaae6035cda60a0579bd0f752232165548b2a72b74ce6c6",
+      "werkzeug/routing.md": "92547349cfd2adbebbed84f4c2975e6354f93a4213cb570dffdabfd15501d0a5"
+    },
+    "python": "3.12.16",
+    "codex": "codex-cli 0.179.0"
+  },
+  "trials": [
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.004348832997493446,
+            10.934543915907852
+          ],
+          [
+            0.00443912495393306,
+            8.008463457925245
+          ],
+          [
+            0.005409040953963995,
+            7.64520345791243
+          ],
+          [
+            0.006509582977741957,
+            6.296844290918671
+          ]
+        ],
+        "elapsed_s": 10.934801040915772
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "pairs",
+          "path"
+        ],
+        [
+          "breadth",
+          "reachable"
+        ],
+        [
+          "weak",
+          "tree"
+        ],
+        [
+          "strong",
+          "euler"
+        ]
+      ],
+      "project": "networkx",
+      "arm": "swarm",
+      "base": "2acf1590f82757c01a57b81b8c5dfb79e60aa416",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 120773,
+            "cached_input_tokens": 110942,
+            "output_tokens": 900
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1370
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 102857,
+            "cached_input_tokens": 93420,
+            "output_tokens": 1012
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4405
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 97116,
+            "cached_input_tokens": 88725,
+            "output_tokens": 782
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 2784
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 67169,
+            "cached_input_tokens": 57746,
+            "output_tokens": 1008
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 2878
+        }
+      ],
+      "score": {
+        "controls": false,
+        "public": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "hidden": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        },
+        "independent": {
+          "pairs": true,
+          "path": true,
+          "breadth": true,
+          "reachable": true,
+          "weak": true,
+          "tree": true,
+          "strong": true,
+          "euler": true
+        }
+      },
+      "scope": true,
+      "tree": "969c8274e1359855ec72e24e4abf45d829a328a2",
+      "setup_s": 0.8432677920209244,
+      "run_s": 40.10907816607505,
+      "grading_s": 10.973326499923132,
+      "total_s": 51.92567250004504,
+      "label": "paired",
+      "round": 1,
+      "diff_sha256": "d29b9750bd683bf1cdb68b6df32cc8ec494ec6e6625c1f4cef10c2e353885393",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.257,
+          "agent_s_total": 108.073,
+          "wall_s": 34.349,
+          "dispatch": []
+        }
+      ],
+      "upstream_tests": {
+        "failed": 2,
+        "passed": 267,
+        "skipped": 9
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00020941602997481823,
+            6.496470750076696
+          ],
+          [
+            0.00028433301486074924,
+            2.633740875055082
+          ],
+          [
+            0.000392416026443243,
+            2.2649668330559507
+          ],
+          [
+            0.00046633300371468067,
+            1.5221395830158144
+          ]
+        ],
+        "elapsed_s": 6.496652666013688
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "number",
+          "length"
+        ],
+        [
+          "headers",
+          "cookies"
+        ],
+        [
+          "listing",
+          "forwarded"
+        ],
+        [
+          "encode",
+          "routing"
+        ]
+      ],
+      "project": "werkzeug",
+      "arm": "swarm",
+      "base": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 79503,
+            "cached_input_tokens": 71246,
+            "output_tokens": 747
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1320
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 101733,
+            "cached_input_tokens": 92163,
+            "output_tokens": 902
+          },
+          "commands": 4,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 5457
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 64029,
+            "cached_input_tokens": 55876,
+            "output_tokens": 607
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4059
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 101536,
+            "cached_input_tokens": 92285,
+            "output_tokens": 879
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 3593
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "hidden": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        },
+        "independent": {
+          "number": true,
+          "length": true,
+          "headers": true,
+          "cookies": true,
+          "listing": true,
+          "forwarded": true,
+          "encode": true,
+          "routing": true
+        }
+      },
+      "scope": true,
+      "tree": "20208619892f9db7da470e5bb62ee07e3606b128",
+      "setup_s": 0.33712999999988824,
+      "run_s": 33.21770241705235,
+      "grading_s": 6.534485082956962,
+      "total_s": 40.089317584061064,
+      "label": "paired",
+      "round": 1,
+      "diff_sha256": "102cd87a9b33bd274cb09954819b7f1585f2cbafa4d1311606ce23b1f92a19e5",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.437,
+          "agent_s_total": 92.916,
+          "wall_s": 30.176,
+          "dispatch": []
+        }
+      ],
+      "upstream_tests": {
+        "passed": 416
+      }
+    },
+    {
+      "verification": {
+        "intervals_s": [
+          [
+            0.00016950001008808613,
+            4.4982572079170495
+          ],
+          [
+            0.00025716691743582487,
+            1.7502407499123365
+          ],
+          [
+            0.002264083013869822,
+            1.7195519999368116
+          ],
+          [
+            0.0037291250191628933,
+            1.157436916953884
+          ]
+        ],
+        "elapsed_s": 4.498513582977466
+      },
+      "revision": "review",
+      "groups": [
+        [
+          "quote",
+          "query"
+        ],
+        [
+          "stores",
+          "locals"
+        ],
+        [
+          "token",
+          "imports"
+        ],
+        [
+          "context",
+          "debug"
+        ]
+      ],
+      "project": "jinja",
+      "arm": "swarm",
+      "base": "15206881c006c79667fe5154fe80c01c65410679",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 61112,
+            "cached_input_tokens": 53673,
+            "output_tokens": 797
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 1613
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 61153,
+            "cached_input_tokens": 54023,
+            "output_tokens": 870
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 5997
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 59706,
+            "cached_input_tokens": 52895,
+            "output_tokens": 696
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 3598
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": {
+            "input_tokens": 64241,
+            "cached_input_tokens": 56086,
+            "output_tokens": 616
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true,
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "source_bytes": 4683
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "hidden": {
+          "quote": true,
+          "query": false,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        },
+        "independent": {
+          "quote": true,
+          "query": true,
+          "stores": true,
+          "locals": true,
+          "token": true,
+          "imports": true,
+          "context": true,
+          "debug": true
+        }
+      },
+      "scope": true,
+      "tree": "e9d774860dfaa7566c114948704f4f41661cefc5",
+      "setup_s": 0.18704674998298287,
+      "run_s": 28.0486632080283,
+      "grading_s": 4.535879250033759,
+      "total_s": 32.77158924995456,
+      "label": "paired",
+      "round": 1,
+      "diff_sha256": "21b26cb7229764f00252b2ca403bbc593ad98be97b3324a7f7dc8d9326c145fd",
+      "passes": [
+        {
+          "submitted": 4,
+          "landed": 4,
+          "conflicts": 0,
+          "rejected": 0,
+          "gates": 5,
+          "accept_runs": 4,
+          "accept_failures": 0,
+          "queue_s_max": 0.566,
+          "agent_s_total": 84.327,
+          "wall_s": 25.574,
+          "dispatch": []
+        }
+      ],
+      "upstream_tests": {
+        "passed": 378
+      }
+    }
+  ]
+}

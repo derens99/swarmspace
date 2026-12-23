@@ -1,0 +1,1577 @@
+{
+  "plan": {
+    "model": "reference",
+    "effort": "medium",
+    "version": "swarm 0.4.0-dev (bfb83b3937b4)",
+    "platform": "darwin",
+    "usd_per_million": null,
+    "jobs": 4,
+    "attempts": 2,
+    "node": "v25.6.1",
+    "qualification": {
+      "pydash": "0fbef6076ada000fc5e1aaa9619592767fe9c0c5f717c89bb9bb0a63fbed558e",
+      "underscore": "bb737ff5f72b37eb0559ecac7493af53f5de6f57f550a209fa2e4b52b7480121"
+    },
+    "swarm_sha256": "893423e26d8ec35c9e2746db3293da4be5fb3473b80f8a64d64eb6d91b8ed2af",
+    "plan": [
+      [
+        1,
+        "pydash",
+        "solo"
+      ],
+      [
+        1,
+        "pydash",
+        "script"
+      ],
+      [
+        1,
+        "pydash",
+        "swarm"
+      ],
+      [
+        1,
+        "underscore",
+        "script"
+      ],
+      [
+        1,
+        "underscore",
+        "swarm"
+      ],
+      [
+        1,
+        "underscore",
+        "solo"
+      ]
+    ],
+    "arms": [
+      "solo",
+      "script",
+      "swarm"
+    ],
+    "issues": {
+      "pydash": [
+        "chunk",
+        "drop",
+        "dropright",
+        "take",
+        "takeright",
+        "compact",
+        "ceil",
+        "floor",
+        "clamp",
+        "multiply",
+        "subtract",
+        "countby",
+        "every",
+        "some",
+        "findlast",
+        "reject",
+        "camelcase",
+        "kebabcase",
+        "repeat",
+        "padstart",
+        "padend",
+        "isnegative",
+        "ispositive",
+        "isincreasing",
+        "isdecreasing",
+        "isodd",
+        "keys",
+        "values",
+        "invert",
+        "times"
+      ],
+      "underscore": [
+        "initial",
+        "first",
+        "rest",
+        "last",
+        "chunk",
+        "compact",
+        "range",
+        "object",
+        "difference",
+        "without",
+        "negate",
+        "reject",
+        "every",
+        "some",
+        "partition",
+        "pluck",
+        "min",
+        "max",
+        "size",
+        "pairs",
+        "invert",
+        "isempty",
+        "isnull",
+        "isboolean",
+        "isundefined",
+        "times",
+        "mapobject",
+        "countby",
+        "groupby",
+        "findkey"
+      ]
+    },
+    "baseline_sha256": null,
+    "helper_sha256": "ebaf6f5a892ec7e03ab14f52654eb15e3e74e2fa4d508e71d452f8d30bc42119",
+    "timeout_s": 180,
+    "independent": true,
+    "sessions_dynamic": false,
+    "shared_baseline_planner": false,
+    "independent_sha256": {
+      "pydash/camelcase.md": "9f179d95d6325a411fd383d0f06397bd22a630699a608466bff53dc4ae1d81ce",
+      "pydash/ceil.md": "06b4e361cfcfc0f7b7d303c740b00dda5a54a751038169a5b59be0c0f98c2008",
+      "pydash/chunk.md": "4d1bc5172e554492d4a7e0217e5503e7529e1ff32f1fff883d356d5220c5c263",
+      "pydash/clamp.md": "989404b0e9385b25620d4beb6c1bf08042b48974258cb1ccf8c8cfec4507cff7",
+      "pydash/compact.md": "36147ad86ead68a77bccb0f8d9b10b4b72759befdbc2a92b2ee0a12f8b3a573f",
+      "pydash/countby.md": "fa264e9428f4d1076312889570228d7f111c76e3a2a20c3f52cd936f5b83c54d",
+      "pydash/drop.md": "bc4d84672e2016ba1d85ff579fd97990ac27cc5e418fafe5e8c9346e2030c5cc",
+      "pydash/dropright.md": "8676b28b5779211d89f6e61fd65957ebaa9c0f382b57e6e53db2e80561470696",
+      "pydash/every.md": "1a04dd3f11f9b71492d00d2a682b60cdcacbd5b3f611d0b94d0ab3512491b6d8",
+      "pydash/findlast.md": "8b58babd936797cc1583243a5374e3e63ac3fce25b8b9a1ce8a522d6829b5899",
+      "pydash/floor.md": "bba043c5c4e91dc3ed322ae90ef4352c2012452636ab95cf6d9ae5209c2f388f",
+      "pydash/invert.md": "2fdeb49fc8017cb5677d9019da54b391dd3bf899742258c088007ff33f76e044",
+      "pydash/isdecreasing.md": "82e0c9087297a20e6f26ad604730e00926f990f166c4f5ad863a4beda056e44e",
+      "pydash/isincreasing.md": "fdc94df8010152ff50fcdb06dc5efa9ce53d7df271da04c96f2d82b09de171c9",
+      "pydash/isnegative.md": "1b12dc1da59c93dd2260afe4c504bd58473c7cc0335df678b9768fedc31eb33d",
+      "pydash/isodd.md": "6f763a8b345172267021487c639b12b2162cd285570bc9415e720c7c08742b1d",
+      "pydash/ispositive.md": "ad91dbbe7b8d1e38e8251a070354de4c1bc2610fb3ca4b051e673827c9b39a2c",
+      "pydash/kebabcase.md": "946528e3ca081c5d94461496b4b7df394ba88796b784f7818f357a3a0f399895",
+      "pydash/keys.md": "a19b04630e05f55b4cd705d858d9d8a0803a47b5abafdac6a34d40bf9334d825",
+      "pydash/multiply.md": "599450812cd55e62201479d2e4932ff71f043d45e105e2603a59c63c69a4739c",
+      "pydash/padend.md": "7f179b55c812e447e7a3f8426cd0226b6368f4efc2364665635bac59fad8a191",
+      "pydash/padstart.md": "ed7ffaf3f888218d6c24eba833ad023ee8d150fa3dc26fb98c942fdd6d18c3aa",
+      "pydash/reject.md": "2c9fcb489e3eaf52bd00ea7dfdc36ffd76aeb4d9abd4de046c2c2a4cf061999c",
+      "pydash/repeat.md": "a7606d13ad2d4e8faae233341254e69095a2db72342424f9b98fa20c93a2d20e",
+      "pydash/some.md": "4a5fd4eecd3527e89c09db9b2c5068971962db4319d80ef6a7a3991aa2d23ec2",
+      "pydash/subtract.md": "4311c3a5c220493ae36b5027695e3b3f4b605bcb313d00747eb1ae381622212f",
+      "pydash/take.md": "03ce26c720ab4728265a25e5d0bb6752002cebe3e86d458a3924a12535c49de3",
+      "pydash/takeright.md": "ca2a97d03c9d196a3ea037e5fc146a74a687efa22cf6b1722992ec5042d222f9",
+      "pydash/times.md": "ab34631e5f59b76039b730d96c0a71fa4fe15e81b8a14c2067cc064da78ac1ed",
+      "pydash/values.md": "e57f711656f37883df265f0a2bf63024c44004143b2c4c67099aaac22a7c25e4",
+      "underscore/chunk.md": "204ca20b809ed6366e0f5e4c35f9092e29cd63d5aba1fb9dc1772edc9007d0d8",
+      "underscore/compact.md": "cdd624d4dc12a215fc6e1dbccb9853c818f33747d1e1e87855ef6343207242dc",
+      "underscore/countby.md": "efe99ab1d66f10dfef17dd4bf2b1d794f86c225a4aeed091f380cee8f2b7ed60",
+      "underscore/difference.md": "435d5a22d072a8ecd19681d6534dd98fcdd919a9a3bd2792a234303817736eec",
+      "underscore/every.md": "dc8b45f1b6e81aa49a456dd88c1430ac824cf65680116f5b43a880763839cd45",
+      "underscore/findkey.md": "8e615c120a3307361cbfbe0b2e6064dd66647a19edba9f308fc84e409af67f23",
+      "underscore/first.md": "a0f2fb89f05c067468a56dc8ba5dd3d70513f7fc88bb613df6a9fccb05adf8f8",
+      "underscore/groupby.md": "9a35dbd8388426e25a5293538591b331d76c6c1a862b2d2d1359dc6797763b14",
+      "underscore/initial.md": "7a55d2e2bc08266e88a78a3e3643a5f65f70088878abf63a2979d8969a962f5e",
+      "underscore/invert.md": "930dcf186294e3246c0cee3c3cc0a1ad66a268884a715680d9f782b7fec49080",
+      "underscore/isboolean.md": "26c67fb327dd4145943daadc13af38b578a195a67341d51efe5ff133fd1b5978",
+      "underscore/isempty.md": "9102b90d14f9a306d214f7d9b4accfdfafe699388a19dd3f918425bf1bdb0890",
+      "underscore/isnull.md": "d41cc9f888f543cd612442b9ad8bd75cbf16126a4d1ffeef7904945f52bf2b4d",
+      "underscore/isundefined.md": "31017c6d079382e60c5942be5a9e1333786568abb17d164b15014bada8e30058",
+      "underscore/last.md": "94302c43e569c94a943f46c310a10158fa4d1b025f13af7b24b7f5a427d27290",
+      "underscore/mapobject.md": "b97e474070e14e8ff47b7dc92e4b2e631ec9d71af0f37e1668cd3c06f8cd05f7",
+      "underscore/max.md": "e4d7d2dbdab650572b235aa5071a93cb82953e21d41b2a5baa8112ea79c7c669",
+      "underscore/min.md": "15d038492c6239984abd8b341c64ff6aab7e6338f150d017a79cd2f8935ab3a6",
+      "underscore/negate.md": "0d4976e0bfc5366f157ea0d87d81e40bc8df5a34c7f5c1f91e99594d31758a5f",
+      "underscore/object.md": "46f4b83d6fcdc911c9708b90344c34e3bb42b08241002e3fc2a46595c824a277",
+      "underscore/pairs.md": "0e50c68a0d7001f23cf893a47b4228e5d2a1dc4082ee73ce91351fd83728495d",
+      "underscore/partition.md": "a39be86617b6aa0f3faeac16e01795f3bbacf5b67fddbea9a0ed733534bce619",
+      "underscore/pluck.md": "9f37e3d556e3f834bd3b84aa85a0c98c9f5c897ce2ba95d6f4509d9690af63b8",
+      "underscore/range.md": "eb12895aab7d5b5b2baf26bbc6a05d35d5051fa7603e8cc90f754a9de7467ba4",
+      "underscore/reject.md": "d12adadd8e79deb5629d1f1c72dd03615fdab067790f5a642d51a8b2dcf34514",
+      "underscore/rest.md": "c7c3f8eddcd66af301e00e16cccab905a27a7ea7015974266f265867f9ef33a6",
+      "underscore/size.md": "b16cfbe46e543ef4855174ab9e563b762361fa571fc66d00e2be17b568c7167e",
+      "underscore/some.md": "1d70e2d0cf21d12299b796efa157c8c26f3e82a9524762509cdf010a142075f7",
+      "underscore/times.md": "4cf324bbb92e7801dcdbed3bcb737f7abd2c77aa65723874c2ddb2742fbf5e8b",
+      "underscore/without.md": "3c50f33e274cf9db4f55ffdf73b23f103ed7847c83d0a40016e96693248207ad"
+    },
+    "policy": "group-checked, split unresolved on retry",
+    "references": {
+      "pydash": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "underscore": "e26f2a8062ccb895340d80faead1eaf7a019865f"
+    },
+    "python": "3.12.16"
+  },
+  "trials": [
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "solo",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-chunk",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "drop": true,
+          "dropright": true,
+          "take": true,
+          "takeright": true,
+          "compact": true,
+          "ceil": true,
+          "floor": true,
+          "clamp": true,
+          "multiply": true,
+          "subtract": true,
+          "countby": true,
+          "every": true,
+          "some": true,
+          "findlast": true,
+          "reject": true,
+          "camelcase": true,
+          "kebabcase": true,
+          "repeat": true,
+          "padstart": true,
+          "padend": true,
+          "isnegative": true,
+          "ispositive": true,
+          "isincreasing": true,
+          "isdecreasing": true,
+          "isodd": true,
+          "keys": true,
+          "values": true,
+          "invert": true,
+          "times": true
+        },
+        "hidden": {
+          "chunk": true,
+          "drop": true,
+          "dropright": true,
+          "take": true,
+          "takeright": true,
+          "compact": true,
+          "ceil": true,
+          "floor": true,
+          "clamp": true,
+          "multiply": true,
+          "subtract": true,
+          "countby": true,
+          "every": true,
+          "some": true,
+          "findlast": true,
+          "reject": true,
+          "camelcase": true,
+          "kebabcase": true,
+          "repeat": true,
+          "padstart": true,
+          "padend": true,
+          "isnegative": true,
+          "ispositive": true,
+          "isincreasing": true,
+          "isdecreasing": true,
+          "isodd": true,
+          "keys": true,
+          "values": true,
+          "invert": true,
+          "times": true
+        },
+        "independent": {
+          "chunk": true,
+          "drop": true,
+          "dropright": true,
+          "take": true,
+          "takeright": true,
+          "compact": true,
+          "ceil": true,
+          "floor": true,
+          "clamp": true,
+          "multiply": true,
+          "subtract": true,
+          "countby": true,
+          "every": true,
+          "some": true,
+          "findlast": true,
+          "reject": true,
+          "camelcase": true,
+          "kebabcase": true,
+          "repeat": true,
+          "padstart": true,
+          "padend": true,
+          "isnegative": true,
+          "ispositive": true,
+          "isincreasing": true,
+          "isdecreasing": true,
+          "isodd": true,
+          "keys": true,
+          "values": true,
+          "invert": true,
+          "times": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.15205958299338818,
+      "run_s": 44.839132874971256,
+      "grading_s": 44.808963459101506,
+      "total_s": 89.80015604197979
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "script",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "1-drop",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-take",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-dropright",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-takeright",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-ceil",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-compact",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-floor",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-clamp",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-countby",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-subtract",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-multiply",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-every",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-some",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-reject",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-findlast",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-camelcase",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-kebabcase",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-repeat",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-padstart",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-padend",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-isnegative",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-ispositive",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-isincreasing",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-isdecreasing",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-isodd",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-values",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-keys",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-invert",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-times",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-chunk",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "drop": true,
+          "dropright": true,
+          "take": true,
+          "takeright": true,
+          "compact": true,
+          "ceil": true,
+          "floor": true,
+          "clamp": true,
+          "multiply": true,
+          "subtract": true,
+          "countby": true,
+          "every": true,
+          "some": true,
+          "findlast": true,
+          "reject": true,
+          "camelcase": true,
+          "kebabcase": true,
+          "repeat": true,
+          "padstart": true,
+          "padend": true,
+          "isnegative": true,
+          "ispositive": true,
+          "isincreasing": true,
+          "isdecreasing": true,
+          "isodd": true,
+          "keys": true,
+          "values": true,
+          "invert": true,
+          "times": true
+        },
+        "hidden": {
+          "chunk": true,
+          "drop": true,
+          "dropright": true,
+          "take": true,
+          "takeright": true,
+          "compact": true,
+          "ceil": true,
+          "floor": true,
+          "clamp": true,
+          "multiply": true,
+          "subtract": true,
+          "countby": true,
+          "every": true,
+          "some": true,
+          "findlast": true,
+          "reject": true,
+          "camelcase": true,
+          "kebabcase": true,
+          "repeat": true,
+          "padstart": true,
+          "padend": true,
+          "isnegative": true,
+          "ispositive": true,
+          "isincreasing": true,
+          "isdecreasing": true,
+          "isodd": true,
+          "keys": true,
+          "values": true,
+          "invert": true,
+          "times": true
+        },
+        "independent": {
+          "chunk": true,
+          "drop": true,
+          "dropright": true,
+          "take": true,
+          "takeright": true,
+          "compact": true,
+          "ceil": true,
+          "floor": true,
+          "clamp": true,
+          "multiply": true,
+          "subtract": true,
+          "countby": true,
+          "every": true,
+          "some": true,
+          "findlast": true,
+          "reject": true,
+          "camelcase": true,
+          "kebabcase": true,
+          "repeat": true,
+          "padstart": true,
+          "padend": true,
+          "isnegative": true,
+          "ispositive": true,
+          "isincreasing": true,
+          "isdecreasing": true,
+          "isodd": true,
+          "keys": true,
+          "values": true,
+          "invert": true,
+          "times": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.14978954195976257,
+      "run_s": 85.85660300008021,
+      "grading_s": 44.83968237496447,
+      "total_s": 130.84607500000857
+    },
+    {
+      "groups": [
+        [
+          "chunk",
+          "drop",
+          "dropright",
+          "take",
+          "takeright",
+          "compact"
+        ],
+        [
+          "ceil",
+          "floor",
+          "clamp",
+          "multiply",
+          "subtract"
+        ],
+        [
+          "countby",
+          "every",
+          "some",
+          "findlast",
+          "reject"
+        ],
+        [
+          "camelcase",
+          "kebabcase",
+          "repeat",
+          "padstart",
+          "padend"
+        ],
+        [
+          "isnegative",
+          "ispositive",
+          "isincreasing",
+          "isdecreasing",
+          "isodd"
+        ],
+        [
+          "keys",
+          "values",
+          "invert",
+          "times"
+        ]
+      ],
+      "project": "pydash",
+      "arm": "swarm",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "replay",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-6",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-2",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-3",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-4",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-5",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-6",
+          "usage": null
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "drop": true,
+          "dropright": true,
+          "take": true,
+          "takeright": true,
+          "compact": true,
+          "ceil": true,
+          "floor": true,
+          "clamp": true,
+          "multiply": true,
+          "subtract": true,
+          "countby": true,
+          "every": true,
+          "some": true,
+          "findlast": true,
+          "reject": true,
+          "camelcase": true,
+          "kebabcase": true,
+          "repeat": true,
+          "padstart": true,
+          "padend": true,
+          "isnegative": true,
+          "ispositive": true,
+          "isincreasing": true,
+          "isdecreasing": true,
+          "isodd": true,
+          "keys": true,
+          "values": true,
+          "invert": true,
+          "times": true
+        },
+        "hidden": {
+          "chunk": true,
+          "drop": true,
+          "dropright": true,
+          "take": true,
+          "takeright": true,
+          "compact": true,
+          "ceil": true,
+          "floor": true,
+          "clamp": true,
+          "multiply": true,
+          "subtract": true,
+          "countby": true,
+          "every": true,
+          "some": true,
+          "findlast": true,
+          "reject": true,
+          "camelcase": true,
+          "kebabcase": true,
+          "repeat": true,
+          "padstart": true,
+          "padend": true,
+          "isnegative": true,
+          "ispositive": true,
+          "isincreasing": true,
+          "isdecreasing": true,
+          "isodd": true,
+          "keys": true,
+          "values": true,
+          "invert": true,
+          "times": true
+        },
+        "independent": {
+          "chunk": true,
+          "drop": true,
+          "dropright": true,
+          "take": true,
+          "takeright": true,
+          "compact": true,
+          "ceil": true,
+          "floor": true,
+          "clamp": true,
+          "multiply": true,
+          "subtract": true,
+          "countby": true,
+          "every": true,
+          "some": true,
+          "findlast": true,
+          "reject": true,
+          "camelcase": true,
+          "kebabcase": true,
+          "repeat": true,
+          "padstart": true,
+          "padend": true,
+          "isnegative": true,
+          "ispositive": true,
+          "isincreasing": true,
+          "isdecreasing": true,
+          "isodd": true,
+          "keys": true,
+          "values": true,
+          "invert": true,
+          "times": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.16090154193807393,
+      "run_s": 57.11124241701327,
+      "grading_s": 45.355847500031814,
+      "total_s": 102.62799154198729
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "script",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-initial",
+          "attempt": 1,
+          "code": 1,
+          "usage": null,
+          "result": "failed"
+        },
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-compact",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-rest",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-difference",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-negate",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-object",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "rejected"
+        },
+        {
+          "worker": "1-every",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-partition",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-some",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-pluck",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-min",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-max",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-size",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-pairs",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-invert",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-isnull",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-isboolean",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-isempty",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-isundefined",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-times",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-mapobject",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-countby",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-groupby",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-findkey",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-last",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-reject",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "1-without",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-initial",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-object",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-first",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "initial": true,
+          "first": true,
+          "rest": true,
+          "last": true,
+          "chunk": true,
+          "compact": true,
+          "range": true,
+          "object": true,
+          "difference": true,
+          "without": true,
+          "negate": true,
+          "reject": true,
+          "every": true,
+          "some": true,
+          "partition": true,
+          "pluck": true,
+          "min": true,
+          "max": true,
+          "size": true,
+          "pairs": true,
+          "invert": true,
+          "isempty": true,
+          "isnull": true,
+          "isboolean": true,
+          "isundefined": true,
+          "times": true,
+          "mapobject": true,
+          "countby": true,
+          "groupby": true,
+          "findkey": true
+        },
+        "hidden": {
+          "initial": true,
+          "first": true,
+          "rest": true,
+          "last": true,
+          "chunk": true,
+          "compact": true,
+          "range": true,
+          "object": true,
+          "difference": true,
+          "without": true,
+          "negate": true,
+          "reject": true,
+          "every": true,
+          "some": true,
+          "partition": true,
+          "pluck": true,
+          "min": true,
+          "max": true,
+          "size": true,
+          "pairs": true,
+          "invert": true,
+          "isempty": true,
+          "isnull": true,
+          "isboolean": true,
+          "isundefined": true,
+          "times": true,
+          "mapobject": true,
+          "countby": true,
+          "groupby": true,
+          "findkey": true
+        },
+        "independent": {
+          "initial": true,
+          "first": true,
+          "rest": true,
+          "last": true,
+          "chunk": true,
+          "compact": true,
+          "range": true,
+          "object": true,
+          "difference": true,
+          "without": true,
+          "negate": true,
+          "reject": true,
+          "every": true,
+          "some": true,
+          "partition": true,
+          "pluck": true,
+          "min": true,
+          "max": true,
+          "size": true,
+          "pairs": true,
+          "invert": true,
+          "isempty": true,
+          "isnull": true,
+          "isboolean": true,
+          "isundefined": true,
+          "times": true,
+          "mapobject": true,
+          "countby": true,
+          "groupby": true,
+          "findkey": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.4265454579144716,
+      "run_s": 34.3146158750169,
+      "grading_s": 27.231747750076465,
+      "total_s": 61.97290916601196
+    },
+    {
+      "groups": [
+        [
+          "initial",
+          "first"
+        ],
+        [
+          "rest",
+          "last"
+        ],
+        [
+          "chunk",
+          "pluck",
+          "isnull"
+        ],
+        [
+          "compact",
+          "min",
+          "isboolean"
+        ],
+        [
+          "range",
+          "max",
+          "isundefined"
+        ],
+        [
+          "object",
+          "size",
+          "times"
+        ],
+        [
+          "difference",
+          "without"
+        ],
+        [
+          "negate",
+          "reject"
+        ],
+        [
+          "every",
+          "pairs",
+          "mapobject"
+        ],
+        [
+          "some",
+          "invert",
+          "countby"
+        ],
+        [
+          "partition",
+          "isempty",
+          "groupby"
+        ],
+        [
+          "findkey"
+        ]
+      ],
+      "project": "underscore",
+      "arm": "swarm",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "replay",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-10",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-11",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-12",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-4",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-5",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-6",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-7",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-8",
+          "usage": null
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-9",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-1",
+          "usage": null
+        },
+        {
+          "attempt": 2,
+          "worker": "agent-2",
+          "usage": null
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "initial": true,
+          "first": true,
+          "rest": true,
+          "last": true,
+          "chunk": true,
+          "compact": true,
+          "range": true,
+          "object": true,
+          "difference": true,
+          "without": true,
+          "negate": true,
+          "reject": true,
+          "every": true,
+          "some": true,
+          "partition": true,
+          "pluck": true,
+          "min": true,
+          "max": true,
+          "size": true,
+          "pairs": true,
+          "invert": true,
+          "isempty": true,
+          "isnull": true,
+          "isboolean": true,
+          "isundefined": true,
+          "times": true,
+          "mapobject": true,
+          "countby": true,
+          "groupby": true,
+          "findkey": true
+        },
+        "hidden": {
+          "initial": true,
+          "first": true,
+          "rest": true,
+          "last": true,
+          "chunk": true,
+          "compact": true,
+          "range": true,
+          "object": true,
+          "difference": true,
+          "without": true,
+          "negate": true,
+          "reject": true,
+          "every": true,
+          "some": true,
+          "partition": true,
+          "pluck": true,
+          "min": true,
+          "max": true,
+          "size": true,
+          "pairs": true,
+          "invert": true,
+          "isempty": true,
+          "isnull": true,
+          "isboolean": true,
+          "isundefined": true,
+          "times": true,
+          "mapobject": true,
+          "countby": true,
+          "groupby": true,
+          "findkey": true
+        },
+        "independent": {
+          "initial": true,
+          "first": true,
+          "rest": true,
+          "last": true,
+          "chunk": true,
+          "compact": true,
+          "range": true,
+          "object": true,
+          "difference": true,
+          "without": true,
+          "negate": true,
+          "reject": true,
+          "every": true,
+          "some": true,
+          "partition": true,
+          "pluck": true,
+          "min": true,
+          "max": true,
+          "size": true,
+          "pairs": true,
+          "invert": true,
+          "isempty": true,
+          "isnull": true,
+          "isboolean": true,
+          "isundefined": true,
+          "times": true,
+          "mapobject": true,
+          "countby": true,
+          "groupby": true,
+          "findkey": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.41512666596099734,
+      "run_s": 25.399055000045337,
+      "grading_s": 27.581284584011883,
+      "total_s": 53.39546629099641
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "solo",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "replay",
+      "calls": [
+        {
+          "worker": "1-initial",
+          "attempt": 1,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        },
+        {
+          "worker": "2-initial",
+          "attempt": 2,
+          "code": 0,
+          "usage": null,
+          "result": "accepted"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "initial": true,
+          "first": true,
+          "rest": true,
+          "last": true,
+          "chunk": true,
+          "compact": true,
+          "range": true,
+          "object": true,
+          "difference": true,
+          "without": true,
+          "negate": true,
+          "reject": true,
+          "every": true,
+          "some": true,
+          "partition": true,
+          "pluck": true,
+          "min": true,
+          "max": true,
+          "size": true,
+          "pairs": true,
+          "invert": true,
+          "isempty": true,
+          "isnull": true,
+          "isboolean": true,
+          "isundefined": true,
+          "times": true,
+          "mapobject": true,
+          "countby": true,
+          "groupby": true,
+          "findkey": true
+        },
+        "hidden": {
+          "initial": true,
+          "first": true,
+          "rest": true,
+          "last": true,
+          "chunk": true,
+          "compact": true,
+          "range": true,
+          "object": true,
+          "difference": true,
+          "without": true,
+          "negate": true,
+          "reject": true,
+          "every": true,
+          "some": true,
+          "partition": true,
+          "pluck": true,
+          "min": true,
+          "max": true,
+          "size": true,
+          "pairs": true,
+          "invert": true,
+          "isempty": true,
+          "isnull": true,
+          "isboolean": true,
+          "isundefined": true,
+          "times": true,
+          "mapobject": true,
+          "countby": true,
+          "groupby": true,
+          "findkey": true
+        },
+        "independent": {
+          "initial": true,
+          "first": true,
+          "rest": true,
+          "last": true,
+          "chunk": true,
+          "compact": true,
+          "range": true,
+          "object": true,
+          "difference": true,
+          "without": true,
+          "negate": true,
+          "reject": true,
+          "every": true,
+          "some": true,
+          "partition": true,
+          "pluck": true,
+          "min": true,
+          "max": true,
+          "size": true,
+          "pairs": true,
+          "invert": true,
+          "isempty": true,
+          "isnull": true,
+          "isboolean": true,
+          "isundefined": true,
+          "times": true,
+          "mapobject": true,
+          "countby": true,
+          "groupby": true,
+          "findkey": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.40055466594640166,
+      "run_s": 15.803687375038862,
+      "grading_s": 27.186301584006287,
+      "total_s": 43.390543665969744
+    }
+  ]
+}

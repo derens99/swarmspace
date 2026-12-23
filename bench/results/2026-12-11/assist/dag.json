@@ -1,0 +1,187 @@
+{
+  "experiment": "dag",
+  "arms": [
+    {
+      "label": "off",
+      "flags": [],
+      "wall_s": 54.5,
+      "exit": 0,
+      "repo": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/dag/repo-off",
+      "run_dir": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/dag/run-off",
+      "tip": "e90f09d171f00d8e621238bd7f7adf0256e6a304",
+      "summary": {
+        "branch": "bench/off",
+        "tip": "e90f09d171f00d8e621238bd7f7adf0256e6a304",
+        "landed": 4,
+        "submitted": 4,
+        "conflicts": 1,
+        "rejected": 0,
+        "unioned": 1,
+        "repaired": 0,
+        "wall_s": 54.391,
+        "self_landed": 3,
+        "land_calls": 3,
+        "gates": 5,
+        "agent_s_total": 94.73,
+        "queue_s_max": 0.0,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 0,
+        "accept_failures": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 0,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 9.915,
+          "turns": 8,
+          "cost_usd": 0.0066,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 48.494,
+          "turns": 14,
+          "cost_usd": 0.0171,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 15.416,
+          "turns": 10,
+          "cost_usd": 0.0087,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 20.904,
+          "turns": 7,
+          "cost_usd": 0.0086,
+          "land_attempts": 0
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 18.16,
+      "median_turns": 9.0,
+      "total_cost_usd": 0.041,
+      "correct": {
+        "rates": true,
+        "convert": false,
+        "discount": true,
+        "invoice": true
+      },
+      "correct_count": 3,
+      "suite_passes": true
+    },
+    {
+      "label": "on",
+      "flags": [
+        "--max-spawn",
+        "2"
+      ],
+      "wall_s": 71.0,
+      "exit": 0,
+      "repo": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/dag/repo-on",
+      "run_dir": "/private/tmp/claude-502/s/765864986225/scratchpad/live1/dag/run-on",
+      "tip": "e1de27557164ee8c27b892ded17067755c95aca0",
+      "summary": {
+        "branch": "bench/on",
+        "tip": "e1de27557164ee8c27b892ded17067755c95aca0",
+        "landed": 4,
+        "submitted": 4,
+        "conflicts": 0,
+        "rejected": 0,
+        "unioned": 0,
+        "repaired": 0,
+        "wall_s": 70.811,
+        "self_landed": 4,
+        "land_calls": 5,
+        "gates": 5,
+        "agent_s_total": 132.227,
+        "queue_s_max": 0.0,
+        "interrupted": false,
+        "hedges": 0,
+        "tournament_rounds": 0,
+        "zero_llm_fusions": 0,
+        "llm_fusions": 0,
+        "budget_exceeded": false,
+        "check_runs": 0,
+        "check_failures": 0,
+        "check_land_rejections": 0,
+        "flake_reruns": 0,
+        "flakes_caught": 0,
+        "accept_runs": 0,
+        "accept_failures": 0,
+        "notes": 0,
+        "spawned": 0,
+        "requeued": 2,
+        "gate_cache_hits": 0,
+        "gate_cache_saved_s": 0.0
+      },
+      "agents": [
+        {
+          "agent": "agent-1",
+          "outcome": "accepted",
+          "agent_s": 12.666,
+          "turns": 9,
+          "cost_usd": 0.0079,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-2",
+          "outcome": "accepted",
+          "agent_s": 24.806,
+          "turns": 9,
+          "cost_usd": 0.0106,
+          "land_attempts": 1
+        },
+        {
+          "agent": "agent-3",
+          "outcome": "accepted",
+          "agent_s": 13.435,
+          "turns": 9,
+          "cost_usd": 0.0075,
+          "land_attempts": 2
+        },
+        {
+          "agent": "agent-4",
+          "outcome": "accepted",
+          "agent_s": 14.054,
+          "turns": 10,
+          "cost_usd": 0.0084,
+          "land_attempts": 1
+        }
+      ],
+      "notes": [],
+      "median_agent_s": 13.7445,
+      "median_turns": 9.0,
+      "total_cost_usd": 0.0344,
+      "correct": {
+        "rates": true,
+        "convert": true,
+        "discount": true,
+        "invoice": true
+      },
+      "correct_count": 4,
+      "suite_passes": true
+    }
+  ],
+  "note": "convert check corrected after the run (JPY has no minor unit: 100000 JPY is 67000 US cents); arms re-scored on the saved branch tips."
+}

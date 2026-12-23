@@ -1,0 +1,410 @@
+{
+  "base": "cf025afd0835eec341a8ba2f89d93053a2382ce0",
+  "tip": "23dc4fadcee0ed3e919b756e4c28959b68e8350b",
+  "investigators": {
+    "interface-1": {
+      "control": {
+        "absent": [
+          "usage: swarm memory"
+        ],
+        "args": [
+          "memory",
+          "repo",
+          "--memory-dir=archive"
+        ],
+        "contains": [
+          "Memory directory: archive"
+        ],
+        "exit": 0
+      },
+      "failure": {
+        "absent": [
+          "Memory directory:",
+          "No run memory recorded"
+        ],
+        "args": [
+          "memory",
+          "repo",
+          "--memory-dir",
+          "--memory-dir=archive"
+        ],
+        "contains": [
+          "--memory-dir",
+          "usage: swarm memory"
+        ],
+        "exit": 2
+      },
+      "impact": "high",
+      "paths": [
+        "crates/swarm-cli/src/main.rs"
+      ],
+      "reason": "When a directory argument is omitted before a second override, memory prints Memory directory: --memory-dir=archive and reports no run memory with status 0. A caller can mistake this for an empty history. The memory usage requires a directory and memory dispatch uses once to reject repeated overrides. In main.rs next_arg consumes the second option before that check. The analogous repeatable --run directory in review.rs rejects a following long option as a missing value.",
+      "title": "Memory silently reads an option token as the history directory"
+    },
+    "interface-2": {
+      "control": {
+        "absent": [
+          "usage: swarm plan"
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "--json",
+          "task.md"
+        ],
+        "contains": [
+          "\"name\":\"clarify\"",
+          "\"waves\":"
+        ],
+        "exit": 0,
+        "files": {
+          "task.md": "---\nname: clarify\n---\nClarify README.md.\n"
+        }
+      },
+      "failure": {
+        "absent": [
+          "\"waves\":"
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "--json",
+          "task.md",
+          "--json"
+        ],
+        "contains": [
+          "--json given more than once",
+          "usage: swarm plan"
+        ],
+        "exit": 2,
+        "files": {
+          "task.md": "---\nname: clarify\n---\nClarify README.md.\n"
+        }
+      },
+      "impact": "low",
+      "paths": [
+        "crates/swarm-cli/src/main.rs"
+      ],
+      "reason": "A wrapper and caller can both supply --json without the usual duplicate option diagnostic. The CLI help tests require status 2 and --json given more than once for inspect. In main.rs init, calibrate, goal and verify likewise use once_switch for --json. Plan documents the same single switch but assigns true unconditionally on every occurrence. Even with no task inputs the binary proceeds to report no task files given instead of detecting the duplicate during parsing.",
+      "title": "Plan silently accepts duplicate --json switches"
+    },
+    "planning-1": {
+      "control": {
+        "absent": [],
+        "args": [
+          "plan",
+          "repo",
+          "a.md",
+          "b.md",
+          "--json"
+        ],
+        "contains": [
+          "\"waves\":[[\"billing\",\"checkout\"]]",
+          "\"writer_task\":\"billing\",\"reader_tasks\":[\"checkout\"],\"symbols\":[\"BillingClient\"]",
+          "\"strategy\":\"contract-first\""
+        ],
+        "exit": 0,
+        "files": {
+          "a.md": "---\nname: billing\n---\nDefine new interface `BillingClient`.",
+          "b.md": "---\nname: checkout\n---\nWire checkout to `BillingClient`."
+        }
+      },
+      "failure": {
+        "absent": [
+          "\"strategy\":\"contract-first\""
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "a.md",
+          "b.md",
+          "--json"
+        ],
+        "contains": [
+          "\"waves\":[[\"billing\"],[\"checkout\"]]",
+          "\"interface_hazards\":[]"
+        ],
+        "exit": 0,
+        "files": {
+          "a.md": "---\nname: billing\n---\nDefine new interface `BillingClient`.",
+          "b.md": "---\nname: checkout\ndepends_on: [a]\n---\nWire checkout to `BillingClient`."
+        }
+      },
+      "impact": "high",
+      "paths": [
+        "crates/swarm-queue/src/plan.rs",
+        "crates/swarm-queue/src/contract.rs"
+      ],
+      "reason": "PlanReport.interface_hazards in plan.rs limits hazards to unordered concurrent tasks. TaskDag resolves a to the task named billing in a.md, and plan correctly places checkout in a later wave. Yet contract.rs compute_ancestors looks up only task names, so the same report recommends a contract-first split and parallel implementation despite the prerequisite. Removing that prerequisite should retain the warning.",
+      "title": "Plan reports a concurrent interface hazard across a filename-stem dependency"
+    },
+    "planning-2": {
+      "control": {
+        "absent": [
+          "unknown dependency"
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "a.md",
+          "base.md",
+          "b.md",
+          "--json"
+        ],
+        "contains": [
+          "\"depends_on\":[\"a\",\"base\"]",
+          "\"waves\":[[\"a\",\"base\"],[\"client\"]]"
+        ],
+        "exit": 0,
+        "files": {
+          "a.md": "Define schema.",
+          "b.md": "---\nname: client\ndepends_on: [\"a\", \"base\"]\n---\nUpdate the client.",
+          "base.md": "Define base."
+        }
+      },
+      "failure": {
+        "absent": [
+          "unknown dependency"
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "a.md",
+          "b.md",
+          "--json"
+        ],
+        "contains": [
+          "\"depends_on\":[\"Schema, phase one\"]",
+          "\"waves\":[[\"Schema, phase one\"],[\"client\"]]"
+        ],
+        "exit": 0,
+        "files": {
+          "a.md": "---\nname: \"Schema, phase one\"\n---\nDefine the schema.",
+          "b.md": "---\nname: client\ndepends_on: [\"Schema, phase one\"]\n---\nUpdate the client."
+        }
+      },
+      "impact": "medium",
+      "paths": [
+        "crates/swarm-core/src/dag.rs"
+      ],
+      "reason": "The parses_dependency_formats test in dag.rs treats quoted inline entries and block list entries as equivalent. The block list form resolves Schema, phase one as one prerequisite and produces two waves. The inline form exits 1 with an unknown dependency beginning with a double quote followed by Schema. parse_block splits on every comma before scalar handles quotes, blocking a plan for the same named task.",
+      "title": "Inline dependencies split a quoted task name at its internal comma"
+    },
+    "review-1": {
+      "control": {
+        "absent": [
+          "isolated friction"
+        ],
+        "args": [
+          "next",
+          "repo",
+          "--observation",
+          "note.json",
+          "--observation",
+          "one.json",
+          "--observation",
+          "two.json"
+        ],
+        "contains": [
+          "Next · Missing destination",
+          "Highest priority · blocker",
+          "Alternative · Missing duration"
+        ],
+        "exit": 0,
+        "files": {
+          "note.json": "{\"goal\":\"run-clarity\",\"id\":\"destination\",\"impact\":\"blocker\",\"problem\":\"Missing destination\",\"paths\":[\"README.md\"],\"evidence\":\"Target omitted\",\"improvement\":\"Show the target\",\"check\":\"Destination is visible\"}",
+          "one.json": "{\"goal\":\"run-clarity\",\"id\":\"duration\",\"impact\":\"friction\",\"problem\":\"Missing duration\",\"paths\":[\"README.md\"],\"evidence\":\"First lookup\",\"improvement\":\"Show duration\",\"check\":\"Duration is visible\"}",
+          "two.json": "{\"goal\":\"run-clarity\",\"id\":\"duration\",\"impact\":\"friction\",\"problem\":\"Missing duration\",\"paths\":[\"README.md\"],\"evidence\":\"Second lookup\",\"improvement\":\"Show duration\",\"check\":\"Duration is visible\"}"
+        }
+      },
+      "failure": {
+        "absent": [
+          "Next ·",
+          "isolated friction"
+        ],
+        "args": [
+          "next",
+          "repo",
+          "--observation",
+          "note.json",
+          "--observation",
+          "one.json",
+          "--observation",
+          "two.json"
+        ],
+        "contains": [
+          "note.json",
+          "impact"
+        ],
+        "exit": 1,
+        "files": {
+          "note.json": "{\"goal\":\"run-clarity\",\"id\":\"destination\",\"impact\":[\"blocker\"],\"problem\":\"Missing destination\",\"paths\":[\"README.md\"],\"evidence\":\"Target omitted\",\"improvement\":\"Show the target\",\"check\":\"Destination is visible\"}",
+          "one.json": "{\"goal\":\"run-clarity\",\"id\":\"duration\",\"impact\":\"friction\",\"problem\":\"Missing duration\",\"paths\":[\"README.md\"],\"evidence\":\"First lookup\",\"improvement\":\"Show duration\",\"check\":\"Duration is visible\"}",
+          "two.json": "{\"goal\":\"run-clarity\",\"id\":\"duration\",\"impact\":\"friction\",\"problem\":\"Missing duration\",\"paths\":[\"README.md\"],\"evidence\":\"Second lookup\",\"improvement\":\"Show duration\",\"check\":\"Duration is visible\"}"
+        }
+      },
+      "impact": "high",
+      "paths": [
+        "crates/swarm-queue/src/review.rs"
+      ],
+      "reason": "The parse_observation diagnostic requires impact to be blocker or friction. The local review guide ranks blockers above repeated friction. An array containing blocker falls through the string accessor to the empty default. The CLI exits 0 and recommends Missing duration, labeling Missing destination isolated friction. With the scalar blocker it recommends Missing destination first. Invalid impact types should stop ranking just as unknown strings do.",
+      "title": "Non-string observation impact silently demotes a blocker"
+    },
+    "review-2": {
+      "control": {
+        "absent": [
+          "another checkout"
+        ],
+        "args": [
+          "next",
+          "repo",
+          "--observation",
+          "note.json"
+        ],
+        "contains": [
+          "Next · Missing destination",
+          "Highest priority · blocker"
+        ],
+        "exit": 0,
+        "files": {
+          "note.json": "{\"goal\":\"run-clarity\",\"id\":\"destination\",\"impact\":\"blocker\",\"problem\":\"Missing destination\",\"paths\":[\"README.md\"],\"evidence\":\"Target omitted\",\"improvement\":\"Show the target\",\"check\":\"Destination is visible\"}"
+        }
+      },
+      "failure": {
+        "absent": [
+          "Next · Missing destination"
+        ],
+        "args": [
+          "next",
+          "repo",
+          "--observation",
+          "note.json"
+        ],
+        "contains": [
+          "note.json"
+        ],
+        "exit": 1,
+        "files": {
+          "note.json": "{\"goal\":\"run-clarity\",\"id\":\"destination\",\"impact\":\"blocker\",\"problem\":\"Missing destination\",\"paths\":[\"README.md\"],\"evidence\":\"Target omitted\",\"improvement\":\"Show the target\",\"check\":\"Destination is visible\",\"repository\":\"repo\"}"
+        }
+      },
+      "impact": "medium",
+      "paths": [
+        "crates/swarm-queue/src/review.rs"
+      ],
+      "reason": "The local review guide in docs/local-review.md states that repository binds an observation to an absolute checkout path. In parse_observation the supplied path is canonicalized against the current directory without checking that it is absolute. A note bound to repo is accepted with exit 0 and the same recommendation as an unbound note. Moving between parent directories can therefore apply that evidence to unrelated checkouts named repo.",
+      "title": "Relative observation bindings can follow the wrong checkout"
+    }
+  },
+  "reproduced": [
+    "interface-1",
+    "interface-2",
+    "planning-1",
+    "planning-2",
+    "review-1",
+    "review-2"
+  ],
+  "triage": [
+    {
+      "accept": true,
+      "id": "review-1",
+      "reason": "review.rs:258 treats a non-string impact as empty and defaults it to friction. This lets repeated friction displace a malformed blocker without warning, reversing the priority tested in swarm-cli/tests/cli.rs:2331."
+    },
+    {
+      "accept": true,
+      "id": "review-2",
+      "reason": "docs/local-review.md:106 requires an absolute checkout binding. review.rs:245 canonicalizes relative paths against the caller's working directory, so the same note can match different checkouts."
+    },
+    {
+      "accept": true,
+      "id": "planning-1",
+      "reason": "dag.rs:490 resolves a prerequisite by file stem, but contract.rs:620 indexes only task names. This makes plan.rs:157 recommend parallel work for tasks the DAG already orders, contrary to the unordered-only hazard contract."
+    },
+    {
+      "accept": true,
+      "id": "interface-1",
+      "reason": "main.rs:814 consumes the second --memory-dir option as a path before the duplicate check at line 4461. An omitted directory therefore produces a successful empty history. swarm-cli/src/review.rs:67 already guards against this missing-value case."
+    },
+    {
+      "accept": true,
+      "id": "planning-2",
+      "reason": "dag.rs::parses_dependency_formats supports quoted inline and block entries. Splitting before unquoting at dag.rs:230 breaks a valid comma-containing name into two unknown prerequisites and prevents planning."
+    },
+    {
+      "accept": false,
+      "id": "interface-2",
+      "reason": "main.rs:1837 sets the same output mode twice without losing a value or changing the plan. swarm-cli/tests/help.rs:185 requires duplicate rejection for inspect, but establishes no such requirement for plan."
+    }
+  ],
+  "selected": [
+    "review-1",
+    "review-2",
+    "planning-1",
+    "interface-1",
+    "planning-2"
+  ],
+  "repairs": [
+    {
+      "after": [
+        "interface-1",
+        "planning-2"
+      ],
+      "before": [
+        "review-1",
+        "review-2",
+        "planning-1",
+        "interface-1",
+        "planning-2"
+      ],
+      "errors": [],
+      "paths": [
+        [
+          "crates/swarm-queue/src/review.rs"
+        ],
+        [
+          "crates/swarm-queue/src/contract.rs",
+          "crates/swarm-queue/src/plan.rs"
+        ]
+      ],
+      "round": 1,
+      "tip": "250fc5829e2e05f6274df160932bdc2bb6997043"
+    },
+    {
+      "after": [],
+      "before": [
+        "interface-1",
+        "planning-2"
+      ],
+      "errors": [],
+      "paths": [
+        [
+          "crates/swarm-core/src/dag.rs"
+        ],
+        [
+          "crates/swarm-cli/src/main.rs"
+        ]
+      ],
+      "round": 2,
+      "tip": "23dc4fadcee0ed3e919b756e4c28959b68e8350b"
+    }
+  ],
+  "status": "verified",
+  "checks": [
+    "review-1",
+    "review-1-control",
+    "review-2",
+    "review-2-control",
+    "planning-1",
+    "planning-1-control",
+    "interface-1",
+    "interface-1-control",
+    "planning-2",
+    "planning-2-control"
+  ],
+  "policy_hash": "2e7361d7358c4b6e3a7bcbe50f98143252c1fda3246508f57c98de9b68e7259c",
+  "estimated_usd": {
+    "discovery": 0.35392,
+    "triage": 0.06707,
+    "repairs": 0.162394
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "high",
+  "base": "fb85b88e232b95a602afe8b202cf6d79aa8069b4",
+  "tip": "3fb4b8c79824defb6e8ec17ed6dd9607bddf4a9b",
+  "seconds": 56.47,
+  "usage": {
+    "input": 140565,
+    "cached": 129349,
+    "output": 2244,
+    "reasoning": 939,
+    "turns": 1,
+    "known": true,
+    "units": 353709,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  "exit_code": 0,
+  "checks": {
+    "gate": true,
+    "example": true,
+    "hidden": false
+  },
+  "remaining": [],
+  "patch_sha256": "844e9114770b92b1cc3d606f89a8495135d6c75c2140eb0fec2e5f13dbf293e2"
+}

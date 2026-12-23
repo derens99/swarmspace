@@ -1,0 +1,1512 @@
+[
+  {
+    "arm": "swarm",
+    "size": 2,
+    "rep": 1,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "01": "7bbdf9b2bffa8fec6e28b10c654c0331edadfbd86c311ce009a5c8abb73c33a4",
+      "02": "c423a25ca0e1b357291c964ea6736fdc778fc395c78be1bacff6635257819183"
+    },
+    "phases": [
+      {
+        "tip": "b3afc9df3f473e751fa6d1f75899151c52633641",
+        "tree": "72efa4b5bb250802f223b03e5cc43d1b7852283e",
+        "wall_s": 62.703,
+        "scoring_s": 1.251,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "01": true,
+          "02": true
+        },
+        "workers": [
+          {
+            "task": "02",
+            "status": "accepted",
+            "worker_s": 22.165,
+            "input_tokens": 51722,
+            "cached_input_tokens": 38066,
+            "output_tokens": 824,
+            "log_sha256": "fae43e22edfe3efd8f6c930412dce1d5bb4c8597e0e23ce1b7bdae9aa6aa5f94"
+          },
+          {
+            "task": "01",
+            "status": "accepted",
+            "worker_s": 61.443,
+            "input_tokens": 69006,
+            "cached_input_tokens": 54103,
+            "output_tokens": 1399,
+            "log_sha256": "a0a1ac15ef834a9fed6cb7f8ef66f7616d89b0defc2eb45727704df7bc90b5b3"
+          }
+        ],
+        "estimated_usd": 0.00488909
+      }
+    ]
+  },
+  {
+    "arm": "worktrees",
+    "size": 2,
+    "rep": 1,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "01": "7bbdf9b2bffa8fec6e28b10c654c0331edadfbd86c311ce009a5c8abb73c33a4",
+      "02": "c423a25ca0e1b357291c964ea6736fdc778fc395c78be1bacff6635257819183"
+    },
+    "phases": [
+      {
+        "tip": "9ba69a8ac6fb4bb0bd786eb1d6188b1b3ba74418",
+        "tree": "0cb362cb8415cdc9d1b84c338022e57db42d0944",
+        "wall_s": 49.218,
+        "scoring_s": 1.185,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "01": true,
+          "02": true
+        },
+        "workers": [
+          {
+            "task": "01",
+            "worker_s": 31.783,
+            "input_tokens": 54858,
+            "cached_input_tokens": 48652,
+            "output_tokens": 1337,
+            "log_sha256": "b27913b7b210af6b553e4f38936f2223db0360c36b8a780eea7a33d59346e699",
+            "status": "accepted"
+          },
+          {
+            "task": "02",
+            "worker_s": 48.489,
+            "input_tokens": 54380,
+            "cached_input_tokens": 48533,
+            "output_tokens": 900,
+            "log_sha256": "0709ed21e5d0bcac6e3a11b1645673643b50d19acdd7b542dc6797b811a789c7",
+            "status": "accepted"
+          }
+        ],
+        "estimated_usd": 0.00329565
+      }
+    ],
+    "workspace_setup_s": 0.059
+  },
+  {
+    "arm": "gastown",
+    "size": 2,
+    "rep": 1,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "01": "7bbdf9b2bffa8fec6e28b10c654c0331edadfbd86c311ce009a5c8abb73c33a4",
+      "02": "c423a25ca0e1b357291c964ea6736fdc778fc395c78be1bacff6635257819183"
+    },
+    "phases": [
+      {
+        "tip": "babcfd631306713e688fd2834302097b0e73d964",
+        "tree": "44ed62081fd9b2e47a630c00e1d29a329ed151dc",
+        "wall_s": 54.174,
+        "scoring_s": 1.243,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "01": true,
+          "02": true
+        },
+        "workers": [
+          {
+            "task": "02",
+            "worker_s": 25.927,
+            "input_tokens": 53973,
+            "cached_input_tokens": 39727,
+            "output_tokens": 853,
+            "log_sha256": "b5ef0d87465bf502f0cd4cd0485d4bb7507946e774cd791f19df89aea69f28b2",
+            "status": "accepted",
+            "mr": "hq-wisp-2vb"
+          },
+          {
+            "task": "01",
+            "worker_s": 48.16,
+            "input_tokens": 54401,
+            "cached_input_tokens": 48324,
+            "output_tokens": 1233,
+            "log_sha256": "a3653ca0d6e085f050e34d8f436e452d2ec0b1e821a3b39c6d4a8a479f9ff2a1",
+            "status": "accepted",
+            "mr": "hq-wisp-jro"
+          }
+        ],
+        "estimated_usd": 0.00395581
+      }
+    ],
+    "workspace_setup_s": 6.13
+  },
+  {
+    "arm": "gastown",
+    "size": 5,
+    "rep": 1,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "03": "e0d687dc94e25097dc2f374138ad57a0ae907b284f6c8d35fe2b110148aaea03",
+      "04": "11dea462dd8d149f94e4d70ef1871f145627aad4529b8a94a89c4988bdaeed4f",
+      "05": "e13c181a694d544cabf58687740726a55559d11bdc37d0cbb6dbc2dd90f953dd",
+      "06": "8bed2d85b3b136f7b7c2d4208d7cfb3dad68d8c587fd9972ad8410a8fa43a9d7",
+      "07": "f83166bc0e82e13bc1e922eeeb4f08ad48cc7141c3b0482101ce1ae6388cc645"
+    },
+    "phases": [
+      {
+        "tip": "f48058823bf0b9ab54114216068f57f9abfba0e7",
+        "tree": "411adc70b33b7d9ffdda3b0b266e250a5c306125",
+        "wall_s": 55.749,
+        "scoring_s": 2.757,
+        "gates": 6,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": false,
+          "07": true,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "05",
+            "worker_s": 21.652,
+            "input_tokens": 53844,
+            "cached_input_tokens": 39630,
+            "output_tokens": 867,
+            "log_sha256": "edf4f351e41b75190516bf29749adcc763bb7ff4c93019e8259b70f6adafa0ba",
+            "status": "accepted",
+            "mr": "hq-wisp-cea"
+          },
+          {
+            "task": "06",
+            "worker_s": 25.108,
+            "input_tokens": 42392,
+            "cached_input_tokens": 27287,
+            "output_tokens": 970,
+            "log_sha256": "3362f864ee09ef657609292c2df8cd407c557d272fb9c64a03f2479c26f52abc",
+            "status": "tests_failed",
+            "mr": "hq-wisp-pkm"
+          },
+          {
+            "task": "07",
+            "worker_s": 25.479,
+            "input_tokens": 41895,
+            "cached_input_tokens": 27051,
+            "output_tokens": 946,
+            "log_sha256": "e28aade0041ea6b29f96a28a3f86acead6c3c0b6f6df00ae1ca91736e5101877",
+            "status": "accepted",
+            "mr": "hq-wisp-ule"
+          },
+          {
+            "task": "04",
+            "worker_s": 40.602,
+            "input_tokens": 83578,
+            "cached_input_tokens": 77038,
+            "output_tokens": 1690,
+            "log_sha256": "9bf37bba8e5a98e1e59588c166c5df03003c3a6d4a2286fc78c76b9d4a6e2549",
+            "status": "accepted",
+            "mr": "hq-wisp-ugj"
+          },
+          {
+            "task": "03",
+            "worker_s": 49.749,
+            "input_tokens": 54543,
+            "cached_input_tokens": 48391,
+            "output_tokens": 1371,
+            "log_sha256": "c3609b2895b765e304fd40b6873cd487a16389a9916765126b6735fd919f4d3c",
+            "status": "accepted",
+            "mr": "hq-wisp-bgi"
+          }
+        ],
+        "estimated_usd": 0.01080147
+      },
+      {
+        "tip": "f48058823bf0b9ab54114216068f57f9abfba0e7",
+        "tree": "411adc70b33b7d9ffdda3b0b266e250a5c306125",
+        "wall_s": 10.079,
+        "scoring_s": 2.723,
+        "gates": 1,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": false,
+          "07": true,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "06",
+            "worker_s": 9.626,
+            "input_tokens": 27238,
+            "cached_input_tokens": 21447,
+            "output_tokens": 279,
+            "log_sha256": "8e7d82601c6119cbdf48073154e46f75bb0946f50d71cb5f7c04467835e90444",
+            "status": "no_changes"
+          }
+        ],
+        "estimated_usd": 0.00093307
+      }
+    ],
+    "workspace_setup_s": 7.924
+  },
+  {
+    "arm": "worktrees",
+    "size": 5,
+    "rep": 1,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "03": "e0d687dc94e25097dc2f374138ad57a0ae907b284f6c8d35fe2b110148aaea03",
+      "04": "11dea462dd8d149f94e4d70ef1871f145627aad4529b8a94a89c4988bdaeed4f",
+      "05": "e13c181a694d544cabf58687740726a55559d11bdc37d0cbb6dbc2dd90f953dd",
+      "06": "8bed2d85b3b136f7b7c2d4208d7cfb3dad68d8c587fd9972ad8410a8fa43a9d7",
+      "07": "f83166bc0e82e13bc1e922eeeb4f08ad48cc7141c3b0482101ce1ae6388cc645"
+    },
+    "phases": [
+      {
+        "tip": "23c9e6899da277b993cc584e1607b820423b9e96",
+        "tree": "05113372f3528bd71fa5464a35caf6d0cc6700bc",
+        "wall_s": 38.291,
+        "scoring_s": 2.703,
+        "gates": 5,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": false,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "06",
+            "worker_s": 24.078,
+            "input_tokens": 41961,
+            "cached_input_tokens": 35693,
+            "output_tokens": 860,
+            "log_sha256": "440ee6cf95f5b9299eafa167a7615c120ef53310382c0d8c335689f0a0c582bb",
+            "status": "accepted"
+          },
+          {
+            "task": "07",
+            "worker_s": 27.495,
+            "input_tokens": 55183,
+            "cached_input_tokens": 40260,
+            "output_tokens": 938,
+            "log_sha256": "a0e10edf6c39459d29b2ead1ab5bf6b9758157f7d48e0a762436838acd6a962d",
+            "status": "conflict"
+          },
+          {
+            "task": "03",
+            "worker_s": 30.986,
+            "input_tokens": 55097,
+            "cached_input_tokens": 48778,
+            "output_tokens": 1315,
+            "log_sha256": "3f304301aeada9e91b7f8bafde72c91d240a7c3e83fd1f00b842ba2f646ca655",
+            "status": "accepted"
+          },
+          {
+            "task": "05",
+            "worker_s": 33.324,
+            "input_tokens": 81374,
+            "cached_input_tokens": 75532,
+            "output_tokens": 1034,
+            "log_sha256": "faa2f9ebce984efe006e1cb12555e25b47591ecfe97f0580a230230d0fe05e23",
+            "status": "accepted"
+          },
+          {
+            "task": "04",
+            "worker_s": 37.595,
+            "input_tokens": 83065,
+            "cached_input_tokens": 67911,
+            "output_tokens": 1536,
+            "log_sha256": "8d9e8e2d7b3c149f93fe9c7c9bd89521eb5cec283ee1c49cea757b0dfa9ac6fb",
+            "status": "accepted"
+          }
+        ],
+        "estimated_usd": 0.01037384
+      },
+      {
+        "tip": "c3fbcf44454b62bf682973b754fa31b057aef7a2",
+        "tree": "e61dbb730eb454ed5f2b840d36d9efdaeb1db9c8",
+        "wall_s": 20.415,
+        "scoring_s": 2.595,
+        "gates": 2,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": true,
+          "joint": true
+        },
+        "workers": [
+          {
+            "task": "07",
+            "worker_s": 19.506,
+            "input_tokens": 41099,
+            "cached_input_tokens": 35019,
+            "output_tokens": 818,
+            "log_sha256": "95189ca782de4c6f2fc0bce4867eb4a71db9dd6ab05eb4d240d9ce9953fdece5",
+            "status": "accepted"
+          }
+        ],
+        "estimated_usd": 0.00136719
+      }
+    ],
+    "workspace_setup_s": 0.129
+  },
+  {
+    "arm": "swarm",
+    "size": 5,
+    "rep": 1,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "03": "e0d687dc94e25097dc2f374138ad57a0ae907b284f6c8d35fe2b110148aaea03",
+      "04": "11dea462dd8d149f94e4d70ef1871f145627aad4529b8a94a89c4988bdaeed4f",
+      "05": "e13c181a694d544cabf58687740726a55559d11bdc37d0cbb6dbc2dd90f953dd",
+      "06": "8bed2d85b3b136f7b7c2d4208d7cfb3dad68d8c587fd9972ad8410a8fa43a9d7",
+      "07": "f83166bc0e82e13bc1e922eeeb4f08ad48cc7141c3b0482101ce1ae6388cc645"
+    },
+    "phases": [
+      {
+        "tip": "c8b00927099165bc52ff5f7957643234b5de16b9",
+        "tree": "2ba33dfe1108d65c63fa1f5405f8f249df177451",
+        "wall_s": 34.487,
+        "scoring_s": 2.394,
+        "gates": 6,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": false,
+          "04": true,
+          "05": true,
+          "06": false,
+          "07": true,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "06",
+            "status": "tests_failed",
+            "worker_s": 18.872,
+            "input_tokens": 41723,
+            "cached_input_tokens": 27033,
+            "output_tokens": 740,
+            "log_sha256": "408854297f2390b0531a3114b2c376d8dcacfaf0c1bf4551aadde9bba2988aef"
+          },
+          {
+            "task": "07",
+            "status": "accepted",
+            "worker_s": 24.598,
+            "input_tokens": 57484,
+            "cached_input_tokens": 50254,
+            "output_tokens": 910,
+            "log_sha256": "4458a8f5ea8dc913515a59c40da7081a352bec71a38ef8cafa0ce63caf196b7f"
+          },
+          {
+            "task": "05",
+            "status": "accepted",
+            "worker_s": 24.608,
+            "input_tokens": 54186,
+            "cached_input_tokens": 48413,
+            "output_tokens": 953,
+            "log_sha256": "7e4895e09c16288e22f69da8398459aa0f6b1eae3499f8dc1efe8faf4fb4195c"
+          },
+          {
+            "task": "04",
+            "status": "accepted",
+            "worker_s": 33.008,
+            "input_tokens": 68920,
+            "cached_input_tokens": 53976,
+            "output_tokens": 1479,
+            "log_sha256": "85c73e7a6a3fa2c1d33ea3d0f32a251a59fb99bddfdd1a0c90d4d9ec640fd42d"
+          },
+          {
+            "task": "03",
+            "status": "tests_failed",
+            "worker_s": 33.395,
+            "input_tokens": 70450,
+            "cached_input_tokens": 54623,
+            "output_tokens": 1433,
+            "log_sha256": "eb4fc220b424e1445bdda62c5669659b0376f704fc36e24f948f9a8cbf6ddc66"
+          }
+        ],
+        "estimated_usd": 0.01094689
+      },
+      {
+        "tip": "acbbcf149c55824e7af4c5c5569dd1d0940d145d",
+        "tree": "8f6f7c83c665a76d62b6c6c4aacea5891e27f668",
+        "wall_s": 32.919,
+        "scoring_s": 2.641,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": true,
+          "joint": true
+        },
+        "workers": [
+          {
+            "task": "03",
+            "status": "accepted",
+            "worker_s": 31.07,
+            "input_tokens": 69700,
+            "cached_input_tokens": 63263,
+            "output_tokens": 1330,
+            "log_sha256": "bb8b2d35291f3e2a03502597875dcaed6cf6bb06ba923da10d100e330d9d9b2b"
+          },
+          {
+            "task": "06",
+            "status": "accepted",
+            "worker_s": 31.779,
+            "input_tokens": 42182,
+            "cached_input_tokens": 35839,
+            "output_tokens": 797,
+            "log_sha256": "3db00330bcf110a37a9cb5a807aad5952ced968ca7e62c3f3a1aeb318d4a71fb"
+          }
+        ],
+        "estimated_usd": 0.00333252
+      }
+    ]
+  },
+  {
+    "arm": "worktrees",
+    "size": 2,
+    "rep": 2,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "01": "7bbdf9b2bffa8fec6e28b10c654c0331edadfbd86c311ce009a5c8abb73c33a4",
+      "02": "c423a25ca0e1b357291c964ea6736fdc778fc395c78be1bacff6635257819183"
+    },
+    "phases": [
+      {
+        "tip": "0ae0e3c043b55db0ad64250699c5094c0127e1e1",
+        "tree": "c13f70257c8a0d8f555f3dd46d0b804cc21b6af6",
+        "wall_s": 37.672,
+        "scoring_s": 1.189,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "01": true,
+          "02": true
+        },
+        "workers": [
+          {
+            "task": "02",
+            "worker_s": 22.618,
+            "input_tokens": 54199,
+            "cached_input_tokens": 39830,
+            "output_tokens": 956,
+            "log_sha256": "8f948372c437dc396372ad0bb270a8445d6d4a15dae911b88328e158790baf07",
+            "status": "accepted"
+          },
+          {
+            "task": "01",
+            "worker_s": 36.976,
+            "input_tokens": 67602,
+            "cached_input_tokens": 52191,
+            "output_tokens": 1709,
+            "log_sha256": "588e6c1e7be12ace977e0edb7187d5875b83b98ddf2846387910f92e4fdaefd1",
+            "status": "accepted"
+          }
+        ],
+        "estimated_usd": 0.00523071
+      }
+    ],
+    "workspace_setup_s": 0.054
+  },
+  {
+    "arm": "gastown",
+    "size": 2,
+    "rep": 2,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "01": "7bbdf9b2bffa8fec6e28b10c654c0331edadfbd86c311ce009a5c8abb73c33a4",
+      "02": "c423a25ca0e1b357291c964ea6736fdc778fc395c78be1bacff6635257819183"
+    },
+    "phases": [
+      {
+        "tip": "c32de0df774f8d9b02f310f0fcae374e4afebf98",
+        "tree": "c4e5f90e55620a4492c2ea06fa40b719d73360e3",
+        "wall_s": 58.251,
+        "scoring_s": 1.225,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "01": true,
+          "02": true
+        },
+        "workers": [
+          {
+            "task": "02",
+            "worker_s": 31.228,
+            "input_tokens": 68012,
+            "cached_input_tokens": 62000,
+            "output_tokens": 1191,
+            "log_sha256": "6655f3d5beb5782d4113d6415982a147521c5cf9d38128a3dfb10b9fb5ae12e5",
+            "status": "accepted",
+            "mr": "hq-wisp-c2b"
+          },
+          {
+            "task": "01",
+            "worker_s": 52.311,
+            "input_tokens": 54786,
+            "cached_input_tokens": 48497,
+            "output_tokens": 1473,
+            "log_sha256": "0ae2d326a36e67b4522cf0c55f78f0e00a8f4bd4d5fd1024dffa6c0844d0205f",
+            "status": "accepted",
+            "mr": "hq-wisp-tki"
+          }
+        ],
+        "estimated_usd": 0.00366707
+      }
+    ],
+    "workspace_setup_s": 6.136
+  },
+  {
+    "arm": "swarm",
+    "size": 2,
+    "rep": 2,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "01": "7bbdf9b2bffa8fec6e28b10c654c0331edadfbd86c311ce009a5c8abb73c33a4",
+      "02": "c423a25ca0e1b357291c964ea6736fdc778fc395c78be1bacff6635257819183"
+    },
+    "phases": [
+      {
+        "tip": "f4a151d7846aa6cb5e80211f4c8dfed28458ebe8",
+        "tree": "0b2373f747ea9fbe53c9630d21e54b51bc6c29ec",
+        "wall_s": 37.565,
+        "scoring_s": 1.188,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "01": true,
+          "02": true
+        },
+        "workers": [
+          {
+            "task": "01",
+            "status": "accepted",
+            "worker_s": 35.054,
+            "input_tokens": 85221,
+            "cached_input_tokens": 69434,
+            "output_tokens": 1398,
+            "log_sha256": "3f1cce69c8d8c855572f4253883f61e31d8fb9150f1456931ed18c73bf42fe5c"
+          },
+          {
+            "task": "02",
+            "status": "accepted",
+            "worker_s": 36.445,
+            "input_tokens": 68136,
+            "cached_input_tokens": 62173,
+            "output_tokens": 962,
+            "log_sha256": "53f80b0f73fa6a01b53b178336c33dc989cad63176283eac40560b60c2635780"
+          }
+        ],
+        "estimated_usd": 0.00467107
+      }
+    ]
+  },
+  {
+    "arm": "swarm",
+    "size": 5,
+    "rep": 2,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "03": "e0d687dc94e25097dc2f374138ad57a0ae907b284f6c8d35fe2b110148aaea03",
+      "04": "11dea462dd8d149f94e4d70ef1871f145627aad4529b8a94a89c4988bdaeed4f",
+      "05": "e13c181a694d544cabf58687740726a55559d11bdc37d0cbb6dbc2dd90f953dd",
+      "06": "8bed2d85b3b136f7b7c2d4208d7cfb3dad68d8c587fd9972ad8410a8fa43a9d7",
+      "07": "f83166bc0e82e13bc1e922eeeb4f08ad48cc7141c3b0482101ce1ae6388cc645"
+    },
+    "phases": [
+      {
+        "tip": "3690f06bf5a1a479f2f0e1590a100e97b73b5f78",
+        "tree": "a8b90d1b557f08e3cddad228fd952bf0fb3f9774",
+        "wall_s": 39.153,
+        "scoring_s": 2.609,
+        "gates": 5,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": false,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "06",
+            "status": "accepted",
+            "worker_s": 18.787,
+            "input_tokens": 41636,
+            "cached_input_tokens": 26999,
+            "output_tokens": 771,
+            "log_sha256": "973ec8f78382b93c08e8ce5075f4ba0139f3c48b062c0ec33c9bc0b20192563c"
+          },
+          {
+            "task": "05",
+            "status": "accepted",
+            "worker_s": 21.836,
+            "input_tokens": 54031,
+            "cached_input_tokens": 48306,
+            "output_tokens": 919,
+            "log_sha256": "65d57dadaf897240a67f34826159c5080dd879a5e108a1296ba07e046bdf047e"
+          },
+          {
+            "task": "07",
+            "status": "conflict",
+            "worker_s": 23.249,
+            "input_tokens": 73880,
+            "cached_input_tokens": 66029,
+            "output_tokens": 954,
+            "log_sha256": "0059a8d51c599c7a371f8183ea339b483e027511095967c1cc13983e3e0c9378"
+          },
+          {
+            "task": "03",
+            "status": "accepted",
+            "worker_s": 30.676,
+            "input_tokens": 54596,
+            "cached_input_tokens": 39898,
+            "output_tokens": 1308,
+            "log_sha256": "8ac38f3078d3c8d241adda7b418b12ed2f5b5347f5059ce8c4a41f1a8776c5ff"
+          },
+          {
+            "task": "04",
+            "status": "accepted",
+            "worker_s": 37.993,
+            "input_tokens": 69475,
+            "cached_input_tokens": 54388,
+            "output_tokens": 1517,
+            "log_sha256": "ef5609eb592d2a95d5523634e7a79aa6942f40ea9e18515c19100057f277e1bd"
+          }
+        ],
+        "estimated_usd": 0.0108905
+      },
+      {
+        "tip": "db5a7754814a7e079283bc15609f697a39c2c5a0",
+        "tree": "3d9b6416e3fb7f3bd5d0a7daf594feb869d9b1e4",
+        "wall_s": 31.089,
+        "scoring_s": 2.611,
+        "gates": 2,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": true,
+          "joint": true
+        },
+        "workers": [
+          {
+            "task": "07",
+            "status": "accepted",
+            "worker_s": 30.144,
+            "input_tokens": 56764,
+            "cached_input_tokens": 50335,
+            "output_tokens": 689,
+            "log_sha256": "f5bb9a793a26529f4ae9d7f51c6be128261ba5b453483885c90e0c4039833138"
+          }
+        ],
+        "estimated_usd": 0.00149075
+      }
+    ]
+  },
+  {
+    "arm": "gastown",
+    "size": 5,
+    "rep": 2,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "03": "e0d687dc94e25097dc2f374138ad57a0ae907b284f6c8d35fe2b110148aaea03",
+      "04": "11dea462dd8d149f94e4d70ef1871f145627aad4529b8a94a89c4988bdaeed4f",
+      "05": "e13c181a694d544cabf58687740726a55559d11bdc37d0cbb6dbc2dd90f953dd",
+      "06": "8bed2d85b3b136f7b7c2d4208d7cfb3dad68d8c587fd9972ad8410a8fa43a9d7",
+      "07": "f83166bc0e82e13bc1e922eeeb4f08ad48cc7141c3b0482101ce1ae6388cc645"
+    },
+    "phases": [
+      {
+        "tip": "e39f4942cffc2ea21374016ffb7d554135c73d4e",
+        "tree": "091345f1c02c6a911f60ffe04dd9d5db5ba80a09",
+        "wall_s": 42.245,
+        "scoring_s": 2.459,
+        "gates": 5,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": false,
+          "05": true,
+          "06": false,
+          "07": true,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "04",
+            "worker_s": 11.769,
+            "input_tokens": 39699,
+            "cached_input_tokens": 34742,
+            "output_tokens": 158,
+            "log_sha256": "3dfeb9c0d00b2d1d018a9a791343354af434da7a85255b28e4837dd57a439431",
+            "status": "no_changes"
+          },
+          {
+            "task": "06",
+            "worker_s": 18.594,
+            "input_tokens": 39917,
+            "cached_input_tokens": 25842,
+            "output_tokens": 683,
+            "log_sha256": "675094f2109af4e28372afb37d416403754764ff583d58e4170693a1014a72d2",
+            "status": "tests_failed",
+            "mr": "hq-wisp-yqh"
+          },
+          {
+            "task": "07",
+            "worker_s": 22.534,
+            "input_tokens": 41628,
+            "cached_input_tokens": 35511,
+            "output_tokens": 779,
+            "log_sha256": "39a3d5b87acfd3ee928af7d5088b89dab8a4454010b2c1181e6f3904d13fcf76",
+            "status": "accepted",
+            "mr": "hq-wisp-ex5"
+          },
+          {
+            "task": "05",
+            "worker_s": 30.209,
+            "input_tokens": 67521,
+            "cached_input_tokens": 53048,
+            "output_tokens": 1168,
+            "log_sha256": "d8734230711872d92ace88552cc9df30fceaf764ac26661c080c02311a603080",
+            "status": "accepted",
+            "mr": "hq-wisp-3qz"
+          },
+          {
+            "task": "03",
+            "worker_s": 36.266,
+            "input_tokens": 54771,
+            "cached_input_tokens": 48570,
+            "output_tokens": 1397,
+            "log_sha256": "92aa872d38010ae82a8224fb8f4084911021ead0ab1734605dea65d56f8fc70e",
+            "status": "accepted",
+            "mr": "hq-wisp-si2"
+          }
+        ],
+        "estimated_usd": 0.00865193
+      },
+      {
+        "tip": "8dd66f334034b5f312f854dbc88603b1bb2f18f5",
+        "tree": "08160b20f4f8e0259df9aeff856894744a1eaa37",
+        "wall_s": 45.137,
+        "scoring_s": 2.671,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": true,
+          "joint": true
+        },
+        "workers": [
+          {
+            "task": "06",
+            "worker_s": 33.151,
+            "input_tokens": 71296,
+            "cached_input_tokens": 64306,
+            "output_tokens": 1385,
+            "log_sha256": "fecaed8a61297647a218c866fcf02f6236f6197a27db01b67a0bb90aa80e3a9d",
+            "status": "accepted",
+            "mr": "hq-wisp-394"
+          },
+          {
+            "task": "04",
+            "worker_s": 34.505,
+            "input_tokens": 69556,
+            "cached_input_tokens": 62955,
+            "output_tokens": 1580,
+            "log_sha256": "c3b70b1f900028cd18566b351c88fc68ebe31eb1ca3087df47b671bae1d0a259",
+            "status": "accepted",
+            "mr": "hq-wisp-nji"
+          }
+        ],
+        "estimated_usd": 0.00411421
+      }
+    ],
+    "workspace_setup_s": 7.853
+  },
+  {
+    "arm": "worktrees",
+    "size": 5,
+    "rep": 2,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "03": "e0d687dc94e25097dc2f374138ad57a0ae907b284f6c8d35fe2b110148aaea03",
+      "04": "11dea462dd8d149f94e4d70ef1871f145627aad4529b8a94a89c4988bdaeed4f",
+      "05": "e13c181a694d544cabf58687740726a55559d11bdc37d0cbb6dbc2dd90f953dd",
+      "06": "8bed2d85b3b136f7b7c2d4208d7cfb3dad68d8c587fd9972ad8410a8fa43a9d7",
+      "07": "f83166bc0e82e13bc1e922eeeb4f08ad48cc7141c3b0482101ce1ae6388cc645"
+    },
+    "phases": [
+      {
+        "tip": "a8748e1e0811f43eac837936c3a91e7ee912313c",
+        "tree": "8d23ada26ec2a99a28bd93f10e4c7be2f93aa93f",
+        "wall_s": 41.599,
+        "scoring_s": 2.489,
+        "gates": 5,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": false,
+          "04": true,
+          "05": true,
+          "06": false,
+          "07": true,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "06",
+            "worker_s": 8.32,
+            "input_tokens": 27034,
+            "cached_input_tokens": 21491,
+            "output_tokens": 254,
+            "log_sha256": "9eebb8f69ca62ffe96627fda9e6d72e609ada3bf1c88967fb53bba7d3da57279",
+            "status": "no_changes"
+          },
+          {
+            "task": "05",
+            "worker_s": 28.937,
+            "input_tokens": 69561,
+            "cached_input_tokens": 62687,
+            "output_tokens": 1239,
+            "log_sha256": "e872d4111598b62dace42090e4d22ea24c77bdb5bed9df79a704bbf3fa98d190",
+            "status": "accepted"
+          },
+          {
+            "task": "07",
+            "worker_s": 31.103,
+            "input_tokens": 41743,
+            "cached_input_tokens": 35597,
+            "output_tokens": 825,
+            "log_sha256": "db0bcddb485dcd4d87927070a5ba63722eeefa76f4695e5d014e1e67c2f19b9d",
+            "status": "accepted"
+          },
+          {
+            "task": "04",
+            "worker_s": 36.722,
+            "input_tokens": 69291,
+            "cached_input_tokens": 62821,
+            "output_tokens": 1590,
+            "log_sha256": "2674aaa56f3b5af319662c5db1e718a937e7a81e6a4870e19c72890421a85eb3",
+            "status": "accepted"
+          },
+          {
+            "task": "03",
+            "worker_s": 40.877,
+            "input_tokens": 97176,
+            "cached_input_tokens": 82123,
+            "output_tokens": 1569,
+            "log_sha256": "afff531e434389a4b415402ecd86188b6380c25fdb76844eb938a087e8d448cd",
+            "status": "tests_failed"
+          }
+        ],
+        "estimated_usd": 0.00939429
+      },
+      {
+        "tip": "9f53d0bb34ac07c707321a01c70b1afc74889cbb",
+        "tree": "804a30409ecadc3c111c4706564a37e080d14614",
+        "wall_s": 30.739,
+        "scoring_s": 2.617,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": true,
+          "joint": true
+        },
+        "workers": [
+          {
+            "task": "06",
+            "worker_s": 21.117,
+            "input_tokens": 55665,
+            "cached_input_tokens": 49072,
+            "output_tokens": 847,
+            "log_sha256": "928026a8eb7e1b8c1fce9e05ca224d0274e68cf6e9a99e4143a8fe236d316fa6",
+            "status": "accepted"
+          },
+          {
+            "task": "03",
+            "worker_s": 29.818,
+            "input_tokens": 55289,
+            "cached_input_tokens": 48929,
+            "output_tokens": 1256,
+            "log_sha256": "57f8860d920e3790d78c64f908503f0474c525c82b1a0d76ebdca2fe458bd069",
+            "status": "accepted"
+          }
+        ],
+        "estimated_usd": 0.00332681
+      }
+    ],
+    "workspace_setup_s": 0.153
+  },
+  {
+    "arm": "gastown",
+    "size": 2,
+    "rep": 3,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "01": "7bbdf9b2bffa8fec6e28b10c654c0331edadfbd86c311ce009a5c8abb73c33a4",
+      "02": "c423a25ca0e1b357291c964ea6736fdc778fc395c78be1bacff6635257819183"
+    },
+    "phases": [
+      {
+        "tip": "6b5b962037c4fc2e1405c0207776b9e0beb01b84",
+        "tree": "3cabf2890b85324a55319ec9ebcb8b48f1327189",
+        "wall_s": 41.332,
+        "scoring_s": 1.337,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "01": true,
+          "02": true
+        },
+        "workers": [
+          {
+            "task": "02",
+            "worker_s": 29.691,
+            "input_tokens": 53755,
+            "cached_input_tokens": 48114,
+            "output_tokens": 960,
+            "log_sha256": "226592d4d9878a6282b8bfd2e6dac25dbc8090040fcd6c0600668bf43ac5989a",
+            "status": "accepted",
+            "mr": "hq-wisp-5b5"
+          },
+          {
+            "task": "01",
+            "worker_s": 30.835,
+            "input_tokens": 54568,
+            "cached_input_tokens": 48375,
+            "output_tokens": 1342,
+            "log_sha256": "d8573b6d63ebd8fe4b576b12e548c164653a8c4bae5c2651590fd1320226b78a",
+            "status": "accepted",
+            "mr": "hq-wisp-n43"
+          }
+        ],
+        "estimated_usd": 0.00329929
+      }
+    ],
+    "workspace_setup_s": 6.144
+  },
+  {
+    "arm": "swarm",
+    "size": 2,
+    "rep": 3,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "01": "7bbdf9b2bffa8fec6e28b10c654c0331edadfbd86c311ce009a5c8abb73c33a4",
+      "02": "c423a25ca0e1b357291c964ea6736fdc778fc395c78be1bacff6635257819183"
+    },
+    "phases": [
+      {
+        "tip": "2c49f5ce1249a250ae491315b81b5707d2f72f0d",
+        "tree": "acd085f37fc5f34f21b6eb7a0f50cbed4f079726",
+        "wall_s": 33.713,
+        "scoring_s": 1.203,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "01": true,
+          "02": true
+        },
+        "workers": [
+          {
+            "task": "02",
+            "status": "accepted",
+            "worker_s": 24.378,
+            "input_tokens": 54203,
+            "cached_input_tokens": 39833,
+            "output_tokens": 969,
+            "log_sha256": "480db9869ebd4c53cd7004497939a5e467f14be500cd74333b91b6b42a626a0f"
+          },
+          {
+            "task": "01",
+            "status": "accepted",
+            "worker_s": 32.683,
+            "input_tokens": 68847,
+            "cached_input_tokens": 53981,
+            "output_tokens": 1418,
+            "log_sha256": "190d40426d8edd9abe10163fd9b4ad264e8bd52f9511d13f70f29bd75878c1c6"
+          }
+        ],
+        "estimated_usd": 0.00505524
+      }
+    ]
+  },
+  {
+    "arm": "worktrees",
+    "size": 2,
+    "rep": 3,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "01": "7bbdf9b2bffa8fec6e28b10c654c0331edadfbd86c311ce009a5c8abb73c33a4",
+      "02": "c423a25ca0e1b357291c964ea6736fdc778fc395c78be1bacff6635257819183"
+    },
+    "phases": [
+      {
+        "tip": "5694c9767446ef9670155cb2cbc2a41804bacfe7",
+        "tree": "38ec9318c5a4cc85f3cdb4c69dd2050741360138",
+        "wall_s": 29.268,
+        "scoring_s": 1.186,
+        "gates": 3,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "01": true,
+          "02": true
+        },
+        "workers": [
+          {
+            "task": "02",
+            "worker_s": 24.932,
+            "input_tokens": 54196,
+            "cached_input_tokens": 48482,
+            "output_tokens": 951,
+            "log_sha256": "3d60ffd88a38f7cb1b52db928e29e6e7e1de4792ce7ab1a92037aadd9600211c",
+            "status": "accepted"
+          },
+          {
+            "task": "01",
+            "worker_s": 28.591,
+            "input_tokens": 54583,
+            "cached_input_tokens": 48444,
+            "output_tokens": 1257,
+            "log_sha256": "e22db80b8845daf66e6e9472c114abdbf6bf6adc9eda08a30dc7b8063148c6b9",
+            "status": "accepted"
+          }
+        ],
+        "estimated_usd": 0.00325856
+      }
+    ],
+    "workspace_setup_s": 0.056
+  },
+  {
+    "arm": "worktrees",
+    "size": 5,
+    "rep": 3,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "03": "e0d687dc94e25097dc2f374138ad57a0ae907b284f6c8d35fe2b110148aaea03",
+      "04": "11dea462dd8d149f94e4d70ef1871f145627aad4529b8a94a89c4988bdaeed4f",
+      "05": "e13c181a694d544cabf58687740726a55559d11bdc37d0cbb6dbc2dd90f953dd",
+      "06": "8bed2d85b3b136f7b7c2d4208d7cfb3dad68d8c587fd9972ad8410a8fa43a9d7",
+      "07": "f83166bc0e82e13bc1e922eeeb4f08ad48cc7141c3b0482101ce1ae6388cc645"
+    },
+    "phases": [
+      {
+        "tip": "f87e34c7d51f88799ba485a3fb12f56e7aa609db",
+        "tree": "4eee2cb133bced3928a145419cafaa908c814d78",
+        "wall_s": 52.789,
+        "scoring_s": 2.693,
+        "gates": 5,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": false,
+          "07": true,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "06",
+            "worker_s": 8.25,
+            "input_tokens": 27053,
+            "cached_input_tokens": 12915,
+            "output_tokens": 245,
+            "log_sha256": "d11a0087db42fb2c3bbdd442b03ef84ab0e5816c14651cfd7275e129e5f9e6e8",
+            "status": "no_changes"
+          },
+          {
+            "task": "05",
+            "worker_s": 23.756,
+            "input_tokens": 67428,
+            "cached_input_tokens": 53033,
+            "output_tokens": 987,
+            "log_sha256": "07169b6983df33b63c22828a46c744de998a87ad03f21162da8ae06abd5c0f14",
+            "status": "accepted"
+          },
+          {
+            "task": "07",
+            "worker_s": 24.169,
+            "input_tokens": 41742,
+            "cached_input_tokens": 35598,
+            "output_tokens": 821,
+            "log_sha256": "dce0d451affaef5094f69f83d6279afc5b785c466d041322b07bc59ef75bf764",
+            "status": "accepted"
+          },
+          {
+            "task": "03",
+            "worker_s": 29.329,
+            "input_tokens": 54515,
+            "cached_input_tokens": 51426,
+            "output_tokens": 1191,
+            "log_sha256": "30f4dd7dcad12b3fc135089e6feba17a92f5deb33b5f974ae38f4df2ddc876bd",
+            "status": "accepted"
+          },
+          {
+            "task": "04",
+            "worker_s": 52.059,
+            "input_tokens": 68989,
+            "cached_input_tokens": 65588,
+            "output_tokens": 1553,
+            "log_sha256": "b40872fce56a6bb0a5414131881d66d24e3ad95f149ae5a60e9a1daeaa4c2532",
+            "status": "accepted"
+          }
+        ],
+        "estimated_usd": 0.0087008
+      },
+      {
+        "tip": "d8019e74cceadc669641b2767c34c8c1cbc061eb",
+        "tree": "1a9848e3dface70d03b6f15d8151401172e55913",
+        "wall_s": 20.691,
+        "scoring_s": 2.655,
+        "gates": 2,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": true,
+          "joint": true
+        },
+        "workers": [
+          {
+            "task": "06",
+            "worker_s": 19.801,
+            "input_tokens": 42149,
+            "cached_input_tokens": 27230,
+            "output_tokens": 814,
+            "log_sha256": "a593ad069ebc111f2288e6e70ec61ca60ea3f7f0fb6b62c4826cc3459dc08a31",
+            "status": "accepted"
+          }
+        ],
+        "estimated_usd": 0.0021712
+      }
+    ],
+    "workspace_setup_s": 0.142
+  },
+  {
+    "arm": "swarm",
+    "size": 5,
+    "rep": 3,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "03": "e0d687dc94e25097dc2f374138ad57a0ae907b284f6c8d35fe2b110148aaea03",
+      "04": "11dea462dd8d149f94e4d70ef1871f145627aad4529b8a94a89c4988bdaeed4f",
+      "05": "e13c181a694d544cabf58687740726a55559d11bdc37d0cbb6dbc2dd90f953dd",
+      "06": "8bed2d85b3b136f7b7c2d4208d7cfb3dad68d8c587fd9972ad8410a8fa43a9d7",
+      "07": "f83166bc0e82e13bc1e922eeeb4f08ad48cc7141c3b0482101ce1ae6388cc645"
+    },
+    "phases": [
+      {
+        "tip": "1acbb05eb4d6c30f540d0b3c6504fc35415ea65b",
+        "tree": "3966fdf0305c4d83488fd492ca425809336e2aab",
+        "wall_s": 35.779,
+        "scoring_s": 2.616,
+        "gates": 5,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": false,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "06",
+            "status": "accepted",
+            "worker_s": 22.132,
+            "input_tokens": 55540,
+            "cached_input_tokens": 49039,
+            "output_tokens": 846,
+            "log_sha256": "aa770555a207c2323f6d9124a497485b436cf32da3acdbc09ef5999160640e0e"
+          },
+          {
+            "task": "07",
+            "status": "conflict",
+            "worker_s": 24.275,
+            "input_tokens": 55677,
+            "cached_input_tokens": 49062,
+            "output_tokens": 978,
+            "log_sha256": "f4747bfdb9ac09103cef57a7fab2fc71328a1dfd8383f077d1a977802427bd24"
+          },
+          {
+            "task": "05",
+            "status": "accepted",
+            "worker_s": 24.424,
+            "input_tokens": 53970,
+            "cached_input_tokens": 48281,
+            "output_tokens": 881,
+            "log_sha256": "416e78edf900fb28b011aa72c4ff8ed0156d279c8871ed971bf0ce2225498875"
+          },
+          {
+            "task": "03",
+            "status": "accepted",
+            "worker_s": 27.105,
+            "input_tokens": 82769,
+            "cached_input_tokens": 76548,
+            "output_tokens": 1171,
+            "log_sha256": "8ef2c8a51075a42481d0e05350aee9415e4dd9b66f2bc3cfac124f72f8af91ac"
+          },
+          {
+            "task": "04",
+            "status": "accepted",
+            "worker_s": 34.566,
+            "input_tokens": 68767,
+            "cached_input_tokens": 62452,
+            "output_tokens": 1472,
+            "log_sha256": "f9775d5cc1b998270be028fe126189f216c7ea5de853f995fa2eee4af103d5aa"
+          }
+        ],
+        "estimated_usd": 0.00866192
+      },
+      {
+        "tip": "cd42f0ed3882918899f7eff8ba5eb9169531af7f",
+        "tree": "909e28063ca856e46e67da2ed116dea6fa2410b6",
+        "wall_s": 19.306,
+        "scoring_s": 2.657,
+        "gates": 2,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": true,
+          "07": true,
+          "joint": true
+        },
+        "workers": [
+          {
+            "task": "07",
+            "status": "accepted",
+            "worker_s": 18.273,
+            "input_tokens": 42163,
+            "cached_input_tokens": 35837,
+            "output_tokens": 718,
+            "log_sha256": "676b550f3d5ad8ff010c2cad356fde42468d411845b2f296722f02d98f96cb62"
+          }
+        ],
+        "estimated_usd": 0.00134997
+      }
+    ]
+  },
+  {
+    "arm": "gastown",
+    "size": 5,
+    "rep": 3,
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "version": "codex-cli 0.177.4",
+    "base": "8f33abdbb4fe7ca13f1a8d49e1a1acea166e63a9",
+    "prompts": {
+      "03": "e0d687dc94e25097dc2f374138ad57a0ae907b284f6c8d35fe2b110148aaea03",
+      "04": "11dea462dd8d149f94e4d70ef1871f145627aad4529b8a94a89c4988bdaeed4f",
+      "05": "e13c181a694d544cabf58687740726a55559d11bdc37d0cbb6dbc2dd90f953dd",
+      "06": "8bed2d85b3b136f7b7c2d4208d7cfb3dad68d8c587fd9972ad8410a8fa43a9d7",
+      "07": "f83166bc0e82e13bc1e922eeeb4f08ad48cc7141c3b0482101ce1ae6388cc645"
+    },
+    "phases": [
+      {
+        "tip": "ec0859cdeb5150ff92d1ee52a955c728063207b2",
+        "tree": "f670855d07df7ce3f86f882ebbebb0c3278d0d71",
+        "wall_s": 46.943,
+        "scoring_s": 2.748,
+        "gates": 5,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": false,
+          "07": true,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "07",
+            "worker_s": 18.632,
+            "input_tokens": 41639,
+            "cached_input_tokens": 35520,
+            "output_tokens": 720,
+            "log_sha256": "8271ab75393f3c02f9a823097baa07447cd530c48056de849d40c382920d5ec8",
+            "status": "accepted",
+            "mr": "hq-wisp-4i0"
+          },
+          {
+            "task": "05",
+            "worker_s": 21.534,
+            "input_tokens": 53875,
+            "cached_input_tokens": 48227,
+            "output_tokens": 879,
+            "log_sha256": "447372421f665dfc323bc40da8c043f183d3a432edc5228d801a1d09968400a7",
+            "status": "accepted",
+            "mr": "hq-wisp-ftm"
+          },
+          {
+            "task": "06",
+            "worker_s": 21.82,
+            "input_tokens": 55019,
+            "cached_input_tokens": 40143,
+            "output_tokens": 925,
+            "log_sha256": "975a0e2c03353f5e8cdc9b1a2476d9d8b646d6370a9b3e439740e58bb4b7e37d",
+            "status": "conflict",
+            "mr": "hq-wisp-2vc"
+          },
+          {
+            "task": "03",
+            "worker_s": 32.772,
+            "input_tokens": 68643,
+            "cached_input_tokens": 53921,
+            "output_tokens": 1317,
+            "log_sha256": "afa965a844c2220fbef9021f86377b67d3aaaa48e26ef73b3320333ba33aa14b",
+            "status": "accepted",
+            "mr": "hq-wisp-hdq"
+          },
+          {
+            "task": "04",
+            "worker_s": 40.91,
+            "input_tokens": 83345,
+            "cached_input_tokens": 76888,
+            "output_tokens": 1628,
+            "log_sha256": "f44f2c295de4dc50779ed3ad506735a3ade39aae5399972e50c91ada2398da85",
+            "status": "accepted",
+            "mr": "hq-wisp-yzb"
+          }
+        ],
+        "estimated_usd": 0.01006369
+      },
+      {
+        "tip": "ec0859cdeb5150ff92d1ee52a955c728063207b2",
+        "tree": "f670855d07df7ce3f86f882ebbebb0c3278d0d71",
+        "wall_s": 7.041,
+        "scoring_s": 2.667,
+        "gates": 1,
+        "visible": true,
+        "held_out": {
+          "base": true,
+          "03": true,
+          "04": true,
+          "05": true,
+          "06": false,
+          "07": true,
+          "joint": false
+        },
+        "workers": [
+          {
+            "task": "06",
+            "worker_s": 6.567,
+            "input_tokens": 27182,
+            "cached_input_tokens": 21447,
+            "output_tokens": 147,
+            "log_sha256": "ecc29f4bf92798d4ac35b784f21a15ffa92387828e27cb1cf32d1bf8c13f6e1b",
+            "status": "no_changes"
+          }
+        ],
+        "estimated_usd": 0.00086147
+      }
+    ],
+    "workspace_setup_s": 7.933
+  }
+]

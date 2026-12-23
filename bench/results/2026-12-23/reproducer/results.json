@@ -1,0 +1,1003 @@
+[
+  {
+    "id": 1,
+    "project": "more-itertools/more-itertools",
+    "base": "08dca284ba5446a026afdc34067b658f9da989eb",
+    "fix": "c629214760c78c0a2235e896d335cccfb3a64466",
+    "issue": "numeric_range equality and hashing should work for ranges larger than sys.maxsize without raising OverflowError.",
+    "source": "https://github.com/more-itertools/more-itertools/commit/c629214760c78c0a2235e896d335cccfb3a64466",
+    "status": "reproduced",
+    "audit": {
+      "base": "08dca284ba5446a026afdc34067b658f9da989eb",
+      "issue": "numeric_range equality and hashing should work for ranges larger than sys.maxsize without raising OverflowError.",
+      "proposal": {
+        "control": "from more_itertools import numeric_range\n\nleft = numeric_range(0, 10, 2)\nright = numeric_range(0, 9, 2)\nerror = None\ntry:\n    equal = left == right\n    left_hash = hash(left)\n    right_hash = hash(right)\nexcept Exception as exc:\n    error = exc\nassert error is None, f\"equality or hashing raised {type(error).__name__}: {error}\"\nassert equal is True\nassert left_hash == right_hash",
+        "decision": "probe",
+        "failure": "import sys\nfrom more_itertools import numeric_range\n\nstop = sys.maxsize + 2\nleft = numeric_range(0, stop)\nright = numeric_range(0, stop)\nerror = None\ntry:\n    equal = left == right\n    left_hash = hash(left)\n    right_hash = hash(right)\nexcept Exception as exc:\n    error = exc\nassert error is None, f\"equality or hashing raised {type(error).__name__}: {error}\"\nassert equal is True\nassert left_hash == right_hash",
+        "kind": "python",
+        "reason": "At more_itertools/more.py:2256, numeric_range.__eq__ and __hash__ explicitly intend to mirror built-in range equality and hashing, but both call len(self); numeric_range.__len__ returns an arbitrarily large Python integer, causing len() to raise OverflowError when the range length exceeds sys.maxsize."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The failure directly exercises equality and hashing for a numeric_range whose length is sys.maxsize + 2, matching the issue that these operations must not raise OverflowError for oversized ranges; identical ranges must compare equal and have equal hashes. The control uses two differently stopped numeric_range instances representing the same finite sequence (0, 2, 4, 6, 8), consistent with the source's stated built-in-range equality and hashing contract."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "08dca284ba5446a026afdc34067b658f9da989eb",
+      "head": "c629214760c78c0a2235e896d335cccfb3a64466",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 22.57
+  },
+  {
+    "id": 2,
+    "project": "more-itertools/more-itertools",
+    "base": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+    "fix": "fbd55137fe47b44f55190c3714c75f1b21bf834d",
+    "issue": "chunked_even should reject negative chunk sizes with ValueError before consuming input and produce no chunks for size zero.",
+    "source": "https://github.com/more-itertools/more-itertools/commit/fbd55137fe47b44f55190c3714c75f1b21bf834d",
+    "status": "reproduced",
+    "audit": {
+      "base": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+      "issue": "chunked_even should reject negative chunk sizes with ValueError before consuming input and produce no chunks for size zero.",
+      "proposal": {
+        "control": "import sys\nsys.path[:0] = ['.', 'src']\nfrom more_itertools import chunked_even\n\nresult = None\nunexpected = None\ntry:\n    result = list(chunked_even([1, 2, 3, 4, 5, 6, 7], 3))\nexcept Exception as exc:\n    unexpected = f'{type(exc).__name__}: {exc}'\n\nassert unexpected is None\nassert result == [[1, 2, 3], [4, 5], [6, 7]]",
+        "decision": "probe",
+        "failure": "import sys\nsys.path[:0] = ['.', 'src']\nfrom more_itertools import chunked_even\n\nsource = iter([10, 20, 30, 40])\nnegative_raised = False\nnegative_unexpected = None\ntry:\n    list(chunked_even(source, -1))\nexcept ValueError:\n    negative_raised = True\nexcept Exception as exc:\n    negative_unexpected = f'{type(exc).__name__}: {exc}'\nremaining = list(source)\n\nzero_result = None\nzero_unexpected = None\ntry:\n    zero_result = list(chunked_even([10, 20, 30], 0))\nexcept Exception as exc:\n    zero_unexpected = f'{type(exc).__name__}: {exc}'\n\nassert (negative_raised, negative_unexpected, remaining, zero_result, zero_unexpected) == (True, None, [10, 20, 30, 40], [], None)",
+        "kind": "python",
+        "reason": "The stated contract requires negative sizes to raise ValueError before input consumption and zero to yield no chunks. In more_itertools/more.py:4616, chunked_even creates and fills a buffer before validating n; its zero-step islice also raises ValueError for n=0. The documented positive case n=3 provides a related working control."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The failure test directly matches the issue contract: n=-1 must raise ValueError while leaving the finite input iterator entirely unconsumed, and n=0 must return no chunks without error. The supplied chunked_even source currently constructs an iterator and performs islice-based processing without prior n validation, so the probe can expose both behaviors. The control uses the public chunked_even API and asserts the exact n=3 output documented in the supplied source. Both tests use bounded in-memory inputs with no mocking, source inspection, or external I/O."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+      "head": "fbd55137fe47b44f55190c3714c75f1b21bf834d",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 38.72
+  },
+  {
+    "id": 3,
+    "project": "more-itertools/more-itertools",
+    "base": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+    "fix": "af341af7fd98bd77246930eed7260ee64f83201e",
+    "issue": "replace on an empty iterable with window_size greater than one should produce no output and never call the predicate with padding.",
+    "source": "https://github.com/more-itertools/more-itertools/commit/af341af7fd98bd77246930eed7260ee64f83201e",
+    "status": "not_reproduced",
+    "audit": {
+      "base": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+      "issue": "replace on an empty iterable with window_size greater than one should produce no output and never call the predicate with padding.",
+      "proposal": {
+        "decision": "not_reproduced",
+        "reason": "The supplied replace implementation already prevents the stated behavior: it calls pred only under `if args and pred(*args)`, and yields only under `if args:`. For an empty iterable, the padding contains only `window_size - 1` markers, which is insufficient to form a window of size `window_size`, so it produces no output and never calls the predicate."
+      },
+      "review": null,
+      "runs": [],
+      "status": "not_reproduced"
+    },
+    "elapsed_s": 5.41
+  },
+  {
+    "id": 4,
+    "project": "more-itertools/more-itertools",
+    "base": "b21ec4ee8e139ebe297e2221980a694bebb69523",
+    "fix": "e6ce1b0f65a57c459fc5004ad84158447b65b0ac",
+    "issue": "peekable slicing with a negative step and omitted stop should match list slicing without consuming the entire source for a bounded starting index.",
+    "source": "https://github.com/more-itertools/more-itertools/commit/e6ce1b0f65a57c459fc5004ad84158447b65b0ac",
+    "status": "reproduced",
+    "audit": {
+      "base": "b21ec4ee8e139ebe297e2221980a694bebb69523",
+      "issue": "peekable slicing with a negative step and omitted stop should match list slicing without consuming the entire source for a bounded starting index.",
+      "proposal": {
+        "control": "from more_itertools import peekable\n\nseen = []\n\ndef source():\n    for value in range(20):\n        seen.append(value)\n        yield value\n\nsubject = peekable(source())\ntry:\n    actual = subject[5:0:-2]\nexcept BaseException as exc:\n    assert False, f'unexpected exception from peekable slicing: {exc!r}'\nassert actual == list(range(20))[5:0:-2]\nassert seen == list(range(6))",
+        "decision": "probe",
+        "failure": "from more_itertools import peekable\n\nseen = []\n\ndef source():\n    for value in range(20):\n        seen.append(value)\n        yield value\n\nsubject = peekable(source())\ntry:\n    actual = subject[5::-2]\nexcept BaseException as exc:\n    assert False, f'unexpected exception from peekable slicing: {exc!r}'\nassert actual == list(range(20))[5::-2]\nassert seen == list(range(6))",
+        "kind": "python",
+        "reason": "The supplied more_itertools/more.py excerpt documents that indexing caches values only up to the requested index, while _get_slice treats an omitted stop for a negative-step slice as a negative index and therefore exhausts the source. For a bounded nonnegative start, list-slice semantics require only values through that start; p[5::-2] should equal list(range(20))[5::-2] without reading beyond index 5."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The issue explicitly requires p[5::-2] to match list slicing without exhausting the source when start=5 is bounded; the failure asserts both list(range(20))[5::-2] and consumption only through index 5, while the control p[5:0:-2] validly exercises the same negative-step API with an explicit nonnegative stop and expects the source-defined cache bound of six items."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "b21ec4ee8e139ebe297e2221980a694bebb69523",
+      "head": "e6ce1b0f65a57c459fc5004ad84158447b65b0ac",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 30.2
+  },
+  {
+    "id": 5,
+    "project": "more-itertools/more-itertools",
+    "base": "81c21a8db1c922260cd673841257fb9b112c1318",
+    "fix": "71e070b35d8c136484e91189719c2a4eccd36fc3",
+    "issue": "all_unique should honor a callable key even when that callable is falsey.",
+    "source": "https://github.com/more-itertools/more-itertools/commit/71e070b35d8c136484e91189719c2a4eccd36fc3",
+    "status": "reproduced",
+    "audit": {
+      "base": "81c21a8db1c922260cd673841257fb9b112c1318",
+      "issue": "all_unique should honor a callable key even when that callable is falsey.",
+      "proposal": {
+        "control": "try:\n    from more_itertools import all_unique\nexcept Exception as exc:\n    assert False, f\"import failed: {exc!r}\"\n\ntry:\n    result = all_unique([\"A\", \"a\"], key=str.lower)\nexcept Exception as exc:\n    assert False, f\"all_unique raised unexpectedly: {exc!r}\"\n\nassert result is False",
+        "decision": "probe",
+        "failure": "try:\n    from more_itertools import all_unique\nexcept Exception as exc:\n    assert False, f\"import failed: {exc!r}\"\n\nclass FalseyKey:\n    def __bool__(self):\n        return False\n\n    def __call__(self, value):\n        return value.lower()\n\ntry:\n    result = all_unique([\"A\", \"a\"], key=FalseyKey())\nexcept Exception as exc:\n    assert False, f\"all_unique raised unexpectedly: {exc!r}\"\n\nassert result is False",
+        "kind": "python",
+        "reason": "more_itertools/more.py:4256 states that a specified key function is used for comparisons, but line 4267 selects key application by truthiness (`if key`), so a callable whose Boolean value is false is incorrectly ignored."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The documented contract says a specified key function is used for comparisons. The failure test supplies a bounded, in-memory falsey callable key that lowercases both distinct inputs to the same value, so the expected result is False; the shown implementation instead gates key application on truthiness. The control uses the public API with ordinary str.lower and confirms the established keyed-duplicate behavior."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "81c21a8db1c922260cd673841257fb9b112c1318",
+      "head": "71e070b35d8c136484e91189719c2a4eccd36fc3",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 18.91
+  },
+  {
+    "id": 6,
+    "project": "more-itertools/more-itertools",
+    "base": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+    "fix": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+    "issue": "bucket should honor a falsey callable validator instead of treating it as absent.",
+    "source": "https://github.com/more-itertools/more-itertools/commit/67fcf640477c78605580f5ee703a54c73c1e7a8a",
+    "status": "reproduced",
+    "audit": {
+      "base": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+      "issue": "bucket should honor a falsey callable validator instead of treating it as absent.",
+      "proposal": {
+        "control": "from more_itertools import bucket\n\nclass TruthyRejectAll:\n    def __bool__(self):\n        return True\n\n    def __call__(self, value):\n        return False\n\ntry:\n    result = list(bucket([2], key=lambda value: value, validator=TruthyRejectAll())[2])\nexcept Exception as exc:\n    assert False, f\"bucket raised an unexpected exception: {exc!r}\"\n\nassert result == []",
+        "decision": "probe",
+        "failure": "from more_itertools import bucket\n\nclass FalseyRejectAll:\n    def __bool__(self):\n        return False\n\n    def __call__(self, value):\n        return False\n\ntry:\n    result = 2 in bucket([2], key=lambda value: value, validator=FalseyRejectAll())\nexcept Exception as exc:\n    assert False, f\"bucket raised an unexpected exception: {exc!r}\"\n\nassert result is False",
+        "kind": "python",
+        "reason": "more_itertools/more.py:1159 documents that selected buckets are checked against a supplied validator, but bucket.__init__ assigns `validator or (lambda x: True)`, replacing any callable whose truth value is false."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The issue requires a supplied falsey callable validator to be honored. The failure test uses a finite in-memory iterable and a falsey callable that rejects key 2, then asserts `2 in bucket(...)` is False; the supplied source shows `__contains__` must return False when the validator rejects the value, while `__init__` currently replaces that validator via `validator or (lambda x: True)`. The control uses the same public API with a truthy reject-all callable and confirms rejection through `__getitem__`, establishing the validator contract without depending on the reported falsey bug."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "1ea82a711c69f590054987b5cb194157f8ce8ac4",
+      "head": "67fcf640477c78605580f5ee703a54c73c1e7a8a",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 21.31
+  },
+  {
+    "id": 7,
+    "project": "more-itertools/more-itertools",
+    "base": "9ed3dbb0ae527230cd156d91d0af305478558fba",
+    "fix": "def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+    "issue": "one and only should raise the supplied exception even when its instance is falsey.",
+    "source": "https://github.com/more-itertools/more-itertools/commit/def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+    "status": "reproduced",
+    "audit": {
+      "base": "9ed3dbb0ae527230cd156d91d0af305478558fba",
+      "issue": "one and only should raise the supplied exception even when its instance is falsey.",
+      "proposal": {
+        "control": "from more_itertools import only\n\nclass TruthyError(Exception):\n    pass\n\nsupplied = TruthyError('sentinel')\ntry:\n    only(['first', 'second'], too_long=supplied)\nexcept TruthyError as exc:\n    assert exc is supplied\nexcept BaseException as exc:\n    assert False, f'unexpected exception: {type(exc).__name__}: {exc}'\nelse:\n    assert False, 'only() did not raise the supplied exception'",
+        "decision": "probe",
+        "failure": "from more_itertools import only\n\nclass FalseyError(Exception):\n    def __bool__(self):\n        return False\n\nsupplied = FalseyError('sentinel')\ntry:\n    only([1, 2], too_long=supplied)\nexcept FalseyError as exc:\n    assert exc is supplied\nexcept BaseException as exc:\n    assert False, f'unexpected exception: {type(exc).__name__}: {exc}'\nelse:\n    assert False, 'only() did not raise the supplied exception'",
+        "kind": "python",
+        "reason": "more_itertools/more.py:3668 documents that inputs with more than one item raise the exception supplied by too_long, but `raise too_long or ValueError(msg)` replaces a falsey supplied exception instance with ValueError."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The documented contract says an iterable with more than one item raises the exception supplied by too_long. The failure test uses a falsey exception instance and requires that exact supplied instance, exposing `raise too_long or ValueError(msg)` substituting ValueError; the control validly confirms the same API behavior for a truthy supplied instance."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "9ed3dbb0ae527230cd156d91d0af305478558fba",
+      "head": "def2dabea858b6ecb84ee0c52e6e07929f2c409c",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 19.27
+  },
+  {
+    "id": 8,
+    "project": "more-itertools/more-itertools",
+    "base": "19ddb972845ab0e5b9b7449d3fd5930781407441",
+    "fix": "d032cab7798c7a072ecbb8ade4dfa50030c75cb5",
+    "issue": "constrained_batches should reject nonpositive max_count values instead of yielding oversized batches.",
+    "source": "https://github.com/more-itertools/more-itertools/commit/d032cab7798c7a072ecbb8ade4dfa50030c75cb5",
+    "status": "reproduced",
+    "audit": {
+      "base": "19ddb972845ab0e5b9b7449d3fd5930781407441",
+      "issue": "constrained_batches should reject nonpositive max_count values instead of yielding oversized batches.",
+      "proposal": {
+        "control": "from more_itertools import constrained_batches\n\ntry:\n    result = list(constrained_batches([b'a', b'b', b'c'], 10, max_count=2))\nexcept Exception as exc:\n    assert False, f'unexpected exception: {type(exc).__name__}: {exc}'\nassert result == [(b'a', b'b'), (b'c',)]",
+        "decision": "probe",
+        "failure": "from more_itertools import constrained_batches\n\ntry:\n    list(constrained_batches([b'a', b'b'], 10, max_count=0))\nexcept ValueError:\n    pass\nexcept Exception as exc:\n    assert False, f'unexpected exception: {type(exc).__name__}: {exc}'\nelse:\n    assert False, 'max_count=0 must raise ValueError'",
+        "kind": "python",
+        "reason": "more_itertools/more.py:4910 documents max_count as limiting the number of items per batch, while the supplied issue states that nonpositive values must be rejected. The shown equality check cannot enforce a zero limit after items are added, so max_count=0 can yield an oversized batch."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The issue explicitly requires rejecting nonpositive max_count values; the failure test specifically verifies max_count=0 raises ValueError, and the control verifies the documented positive max_count=2 API behavior and exact batching output shown by the supplied implementation contract."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "19ddb972845ab0e5b9b7449d3fd5930781407441",
+      "head": "d032cab7798c7a072ecbb8ade4dfa50030c75cb5",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 15.98
+  },
+  {
+    "id": 9,
+    "project": "more-itertools/more-itertools",
+    "base": "ca711220a6657a22655f6fa497524d006a735c5f",
+    "fix": "6b1907de293a655fb77881bf81948f95fd15bd7c",
+    "issue": "seekable peek and boolean conversion must not drop source items when maxlen is zero.",
+    "source": "https://github.com/more-itertools/more-itertools/commit/6b1907de293a655fb77881bf81948f95fd15bd7c",
+    "status": "reproduced",
+    "audit": {
+      "base": "ca711220a6657a22655f6fa497524d006a735c5f",
+      "issue": "seekable peek and boolean conversion must not drop source items when maxlen is zero.",
+      "proposal": {
+        "control": "from more_itertools import seekable\n\npeeked = seekable([\"a\", \"b\", \"c\"], maxlen=1)\nchecked = seekable([1, 2, 3], maxlen=1)\ntry:\n    first = peeked.peek()\n    after_peek = list(peeked)\n    truth = bool(checked)\n    after_bool = list(checked)\nexcept Exception as exc:\n    raise AssertionError(f\"unexpected seekable API exception: {exc!r}\") from exc\nassert (first, after_peek, truth, after_bool) == (\"a\", [\"a\", \"b\", \"c\"], True, [1, 2, 3])",
+        "decision": "probe",
+        "failure": "from more_itertools import seekable\n\npeeked = seekable([\"a\", \"b\", \"c\"], maxlen=0)\nchecked = seekable([1, 2, 3], maxlen=0)\ntry:\n    first = peeked.peek()\n    after_peek = list(peeked)\n    truth = bool(checked)\n    after_bool = list(checked)\nexcept Exception as exc:\n    raise AssertionError(f\"unexpected seekable API exception: {exc!r}\") from exc\nassert (first, after_peek, truth, after_bool) == (\"a\", [\"a\", \"b\", \"c\"], True, [1, 2, 3])",
+        "kind": "python",
+        "reason": "more_itertools/more.py:2964 documents that peek() looks ahead without advancing and bool() reports availability without consuming the first item; maxlen is documented only as limiting how far backward one can seek. With maxlen=0, both operations must therefore preserve all source items."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The issue explicitly requires seekable.peek() and bool() not to drop source items when maxlen=0. The source documents peek() as looking ahead without advancing, bool() as reporting whether items remain, and maxlen only as limiting backward seeking. The failure test directly verifies both contracts with bounded in-memory inputs, while the maxlen=1 control exercises the same public API and expected behavior under a working cache size."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "ca711220a6657a22655f6fa497524d006a735c5f",
+      "head": "6b1907de293a655fb77881bf81948f95fd15bd7c",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 23.22
+  },
+  {
+    "id": 10,
+    "project": "msiemens/tinydb",
+    "base": "2c7c1ef0610212db355f3799415b7fd659aa224f",
+    "fix": "8acf76cc753a0a2d9d7e607de0a921f905800453",
+    "issue": "Query.fragment with a nonempty fragment should return false for nonmapping values rather than raising TypeError.",
+    "source": "https://github.com/msiemens/tinydb/commit/8acf76cc753a0a2d9d7e607de0a921f905800453",
+    "status": "reproduced",
+    "audit": {
+      "base": "2c7c1ef0610212db355f3799415b7fd659aa224f",
+      "issue": "Query.fragment with a nonempty fragment should return false for nonmapping values rather than raising TypeError.",
+      "proposal": {
+        "control": "from tinydb import Query, TinyDB\nfrom tinydb.storages import MemoryStorage\n\ndb = TinyDB(storage=MemoryStorage)\ndb.insert({'payload': {'kind': 'ok', 'extra': 1}})\ndb.insert({'payload': {'kind': 'other', 'extra': 2}})\nquery = Query().payload.fragment({'kind': 'ok'})\ntry:\n    result = db.search(query)\nexcept Exception as exc:\n    assert False, f'Query.fragment raised {type(exc).__name__}: {exc}'\nassert result == [{'payload': {'kind': 'ok', 'extra': 1}}]\n",
+        "decision": "probe",
+        "failure": "from tinydb import Query, TinyDB\nfrom tinydb.storages import MemoryStorage\n\ndb = TinyDB(storage=MemoryStorage)\ndb.insert({'payload': 7})\nquery = Query().payload.fragment({'kind': 'ok'})\ntry:\n    result = db.search(query)\nexcept Exception as exc:\n    assert False, f'Query.fragment raised {type(exc).__name__}: {exc}'\nassert result == []\n",
+        "kind": "python",
+        "reason": "tinydb/queries.py:517-523 implements Query.fragment by evaluating `key not in value` without first establishing that `value` is a Mapping, so a nonmapping nested value can raise TypeError. tinydb/table.py documents Table.search as returning matching documents and applies the public query condition to stored documents; therefore a fragment mismatch should produce an empty result rather than abort the search."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The issue explicitly requires a nonempty Query.fragment to return false for nonmapping values instead of raising TypeError. The failure test exercises that contract through Table.search with payload=7 and correctly expects an empty result without an exception. The control uses the same public API with a mapping payload and verifies documented fragment subset matching, while MemoryStorage keeps all effects in memory."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "2c7c1ef0610212db355f3799415b7fd659aa224f",
+      "head": "8acf76cc753a0a2d9d7e607de0a921f905800453",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 23.48
+  },
+  {
+    "id": 11,
+    "project": "msiemens/tinydb",
+    "base": "00641c7f981fe63d19a05a07726c0a09eaa9e417",
+    "fix": "74ab5f770e819570f5071f6642a7610054868536",
+    "issue": "After insert_multiple fails midway, the next automatic document ID should reflect actual stored documents instead of skipped IDs.",
+    "source": "https://github.com/msiemens/tinydb/commit/74ab5f770e819570f5071f6642a7610054868536",
+    "status": "reproduced",
+    "audit": {
+      "base": "00641c7f981fe63d19a05a07726c0a09eaa9e417",
+      "issue": "After insert_multiple fails midway, the next automatic document ID should reflect actual stored documents instead of skipped IDs.",
+      "proposal": {
+        "control": "from tinydb import TinyDB\nfrom tinydb.storages import MemoryStorage\n\ndb = TinyDB(storage=MemoryStorage)\nassert db.insert({\"name\": \"stored\"}) == 1\ntry:\n    db.insert_multiple([7, {\"name\": \"never-visited\"}])\nexcept ValueError as exc:\n    assert str(exc) == \"Document is not a Mapping\"\nexcept Exception as exc:\n    assert False, f\"unexpected exception from insert_multiple: {type(exc).__name__}: {exc}\"\nelse:\n    assert False, \"insert_multiple accepted a non-Mapping document\"\nassert [document.doc_id for document in db.all()] == [1]\ntry:\n    next_id = db.insert({\"name\": \"next\"})\nexcept Exception as exc:\n    assert False, f\"unexpected exception from insert: {type(exc).__name__}: {exc}\"\nassert next_id == 2\nassert [document.doc_id for document in db.all()] == [1, 2]",
+        "decision": "probe",
+        "failure": "from tinydb import TinyDB\nfrom tinydb.storages import MemoryStorage\n\ndb = TinyDB(storage=MemoryStorage)\nassert db.insert({\"name\": \"stored\"}) == 1\ntry:\n    db.insert_multiple([{\"name\": \"not-committed\"}, 7])\nexcept ValueError as exc:\n    assert str(exc) == \"Document is not a Mapping\"\nexcept Exception as exc:\n    assert False, f\"unexpected exception from insert_multiple: {type(exc).__name__}: {exc}\"\nelse:\n    assert False, \"insert_multiple accepted a non-Mapping document\"\nassert [document.doc_id for document in db.all()] == [1]\ntry:\n    next_id = db.insert({\"name\": \"next\"})\nexcept Exception as exc:\n    assert False, f\"unexpected exception from insert: {type(exc).__name__}: {exc}\"\nassert next_id == 2\nassert [document.doc_id for document in db.all()] == [1, 2]",
+        "kind": "python",
+        "reason": "tinydb/table.py:160 documents that automatic IDs use the next free ID, while insert_multiple advances the cached ID during its updater. If a later non-Mapping raises ValueError before storage is updated, the cache can retain an ID based on an unstored document. The next insert should therefore derive ID 2 from the sole stored document, not skip to 3."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The failure test allocates an automatic ID for a valid document before a later non-Mapping raises the documented ValueError, then verifies the failed batch stored nothing and the next insert uses ID 2 from the sole stored document rather than the cached skipped ID 3. The control places the invalid document first, so no batch ID is allocated, and confirms the same public API baseline using MemoryStorage only."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "00641c7f981fe63d19a05a07726c0a09eaa9e417",
+      "head": "74ab5f770e819570f5071f6642a7610054868536",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 31.32
+  },
+  {
+    "id": 12,
+    "project": "msiemens/tinydb",
+    "base": "8cbc439dcc9ef6601473d0d818aa78b3138a6cc4",
+    "fix": "00641c7f981fe63d19a05a07726c0a09eaa9e417",
+    "issue": "Query objects should support copy.copy, copy.deepcopy and pickle without recursion or Empty query errors.",
+    "source": "https://github.com/msiemens/tinydb/commit/00641c7f981fe63d19a05a07726c0a09eaa9e417",
+    "status": "reproduced",
+    "audit": {
+      "base": "8cbc439dcc9ef6601473d0d818aa78b3138a6cc4",
+      "issue": "Query objects should support copy.copy, copy.deepcopy and pickle without recursion or Empty query errors.",
+      "proposal": {
+        "control": "from tinydb import Query\n\ntry:\n    predicate = Query().profile.name == 'Ada'\n    matching = predicate({'profile': {'name': 'Ada'}})\n    different = predicate({'profile': {'name': 'Grace'}})\n    missing = predicate({'profile': {}})\nexcept Exception as exc:\n    assert False, (type(exc).__name__, str(exc))\n\nassert matching is True\nassert different is False\nassert missing is False",
+        "decision": "probe",
+        "failure": "import copy\nimport pickle\nfrom tinydb import Query\n\noriginal = Query().name\nerrors = []\nresults = []\noperations = (\n    ('copy', lambda: copy.copy(original)),\n    ('deepcopy', lambda: copy.deepcopy(original)),\n    ('pickle', lambda: pickle.loads(pickle.dumps(original))),\n)\nfor label, operation in operations:\n    try:\n        restored = operation()\n        predicate = restored == 'Ada'\n        results.append((\n            label,\n            predicate({'name': 'Ada'}),\n            predicate({'name': 'Grace'}),\n        ))\n    except Exception as exc:\n        errors.append((label, type(exc).__name__, str(exc)))\n\nassert errors == [], errors\nassert results == [\n    ('copy', True, False),\n    ('deepcopy', True, False),\n    ('pickle', True, False),\n]",
+        "kind": "python",
+        "reason": "The contract states that Query objects support copy.copy, copy.deepcopy, and pickle. In tinydb/queries.py around line 127, Query.__getattr__ treats every missing attribute as a document-field path, including special attributes requested by copying and serialization protocols, while Query.__init__ installs a test that raises RuntimeError('Empty query was evaluated'). This can turn protocol lookup into an erroneous field query. The documented public behavior says Query builds callable predicates, so the probe verifies that copied and unpickled field queries retain that behavior."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The issue explicitly requires Query objects to support copy.copy, copy.deepcopy, and pickle without recursion or Empty query errors. The failure test applies exactly those three in-memory operations to Query().name and verifies the restored Query still builds a callable equality predicate with correct matching and nonmatching results, consistent with Query.__getattr__, __eq__, and _generate_test. The control independently verifies the documented nested-field predicate API, including matching, differing, and missing paths."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "8cbc439dcc9ef6601473d0d818aa78b3138a6cc4",
+      "head": "00641c7f981fe63d19a05a07726c0a09eaa9e417",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 39.71
+  },
+  {
+    "id": 13,
+    "project": "msiemens/tinydb",
+    "base": "a2b81f6553a2b17d952ff295d84e7779aa3d6547",
+    "fix": "96239f3b122c940e163a6576cb1a4957b6c2a88b",
+    "issue": "Query.one_of supplied a generator should give repeatable results across documents and repeated searches after cache invalidation.",
+    "source": "https://github.com/msiemens/tinydb/commit/96239f3b122c940e163a6576cb1a4957b6c2a88b",
+    "status": "reproduced",
+    "audit": {
+      "base": "a2b81f6553a2b17d952ff295d84e7779aa3d6547",
+      "issue": "Query.one_of supplied a generator should give repeatable results across documents and repeated searches after cache invalidation.",
+      "proposal": {
+        "control": "from tinydb import Query, TinyDB\nfrom tinydb.storages import MemoryStorage\n\ntry:\n    db = TinyDB(storage=MemoryStorage)\n    db.insert_multiple([\n        {'value': 2},\n        {'value': 1},\n        {'value': 3},\n    ])\n    condition = Query().value.one_of([1, 2])\n    first = [doc['value'] for doc in db.search(condition)]\n    cached = [doc['value'] for doc in db.search(condition)]\n    db.insert({'value': 2})\n    after_invalidation = [doc['value'] for doc in db.search(condition)]\nexcept Exception as exc:\n    assert False, f'unexpected TinyDB exception: {type(exc).__name__}: {exc}'\n\nassert first == [2, 1]\nassert cached == [2, 1]\nassert after_invalidation == [2, 1, 2]",
+        "decision": "probe",
+        "failure": "from tinydb import Query, TinyDB\nfrom tinydb.storages import MemoryStorage\n\ntry:\n    db = TinyDB(storage=MemoryStorage)\n    db.insert_multiple([\n        {'value': 2},\n        {'value': 1},\n        {'value': 3},\n    ])\n    condition = Query().value.one_of(item for item in [1, 2])\n    first = [doc['value'] for doc in db.search(condition)]\n    cached = [doc['value'] for doc in db.search(condition)]\n    db.insert({'value': 1})\n    after_invalidation = [doc['value'] for doc in db.search(condition)]\nexcept Exception as exc:\n    assert False, f'unexpected TinyDB exception: {type(exc).__name__}: {exc}'\n\nassert first == [2, 1]\nassert cached == [2, 1]\nassert after_invalidation == [2, 1, 1]",
+        "kind": "python",
+        "reason": "tinydb/queries.py documents one_of as accepting a \u201clist or generator,\u201d while its predicate directly performs `value in items`; a generator is stateful and becomes consumed across document evaluations. tinydb/table.py states that repeated searches may use a query cache, which writes invalidate, so the same public query must remain repeatable after invalidation."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "Query.one_of explicitly accepts a list or generator, and Table.search evaluates one condition across all documents and caches only until writes invalidate the cache. The failure test boundedly verifies that one generator-backed condition matches every eligible document initially, repeats through the cache, and produces the same membership behavior after insertion invalidates that cache; the list-backed control validates the same public API and insertion-order results."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "a2b81f6553a2b17d952ff295d84e7779aa3d6547",
+      "head": "96239f3b122c940e163a6576cb1a4957b6c2a88b",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 30.16
+  },
+  {
+    "id": 14,
+    "project": "msiemens/tinydb",
+    "base": "811910ccf6eeb84a76bf5fdd8ce36800737edf22",
+    "fix": "a2b81f6553a2b17d952ff295d84e7779aa3d6547",
+    "issue": "Table update and remove should accept string document IDs consistently with get.",
+    "source": "https://github.com/msiemens/tinydb/commit/a2b81f6553a2b17d952ff295d84e7779aa3d6547",
+    "status": "reproduced",
+    "audit": {
+      "base": "811910ccf6eeb84a76bf5fdd8ce36800737edf22",
+      "issue": "Table update and remove should accept string document IDs consistently with get.",
+      "proposal": {
+        "control": "import sys\nsys.path[:0] = [\".\", \"src\"]\nfrom tinydb import TinyDB\nfrom tinydb.storages import MemoryStorage\n\ntry:\n    db = TinyDB(storage=MemoryStorage)\n    first_id = db.insert({\"name\": \"first\", \"state\": \"old\"})\n    second_id = db.insert({\"name\": \"second\", \"state\": \"old\"})\n    updated_ids = db.update({\"state\": \"new\"}, doc_ids=[first_id])\n    removed_ids = db.remove(doc_ids=[second_id])\n    first_after = db.get(doc_id=first_id)\n    second_after = db.get(doc_id=second_id)\nexcept Exception as exc:\n    assert False, f\"unexpected TinyDB exception: {type(exc).__name__}: {exc}\"\n\nassert first_id == 1\nassert second_id == 2\nassert updated_ids == [1]\nassert first_after is not None\nassert first_after[\"state\"] == \"new\"\nassert removed_ids == [2]\nassert second_after is None",
+        "decision": "probe",
+        "failure": "import sys\nsys.path[:0] = [\".\", \"src\"]\nfrom tinydb import TinyDB\nfrom tinydb.storages import MemoryStorage\n\ntry:\n    db = TinyDB(storage=MemoryStorage)\n    first_id = db.insert({\"name\": \"first\", \"state\": \"old\"})\n    second_id = db.insert({\"name\": \"second\", \"state\": \"old\"})\n    found_by_string = db.get(doc_id=\"1\")\n    updated_ids = db.update({\"state\": \"new\"}, doc_ids=[\"1\"])\n    removed_ids = db.remove(doc_ids=[\"2\"])\n    first_after = db.get(doc_id=first_id)\n    second_after = db.get(doc_id=second_id)\nexcept Exception as exc:\n    assert False, f\"unexpected TinyDB exception: {type(exc).__name__}: {exc}\"\n\nassert found_by_string is not None\nassert found_by_string[\"name\"] == \"first\"\nassert updated_ids == [1]\nassert first_after is not None\nassert first_after[\"state\"] == \"new\"\nassert removed_ids == [2]\nassert second_after is None",
+        "kind": "python",
+        "reason": "The issue states that update and remove should accept string document IDs consistently with get. In tinydb/table.py:605, remove compares requested IDs directly against table keys, while _update_table converts stored keys through document_id_class first; therefore string \"1\" will not match integer 1. The failure test verifies the public string-ID contract for get, update, and remove; the control verifies the related integer-ID behavior."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The issue explicitly requires update and remove to accept string document IDs consistently with get. The failure test establishes get(doc_id=\"1\") succeeds, then checks the same string IDs update and remove the corresponding documents; expected returned IDs remain integers, consistent with remove's list[int] contract and _update_table's document_id_class key conversion. The control validates the same public operations with native integer IDs using only MemoryStorage."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "811910ccf6eeb84a76bf5fdd8ce36800737edf22",
+      "head": "a2b81f6553a2b17d952ff295d84e7779aa3d6547",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 39.66
+  },
+  {
+    "id": 15,
+    "project": "msiemens/tinydb",
+    "base": "f296847b2440f24b595e0b2c9751875179363ef6",
+    "fix": "811910ccf6eeb84a76bf5fdd8ce36800737edf22",
+    "issue": "Query.fragment on two different document paths must not share cached search results.",
+    "source": "https://github.com/msiemens/tinydb/commit/811910ccf6eeb84a76bf5fdd8ce36800737edf22",
+    "status": "reproduced",
+    "audit": {
+      "base": "f296847b2440f24b595e0b2c9751875179363ef6",
+      "issue": "Query.fragment on two different document paths must not share cached search results.",
+      "proposal": {
+        "control": "from tinydb import Query, TinyDB\nfrom tinydb.storages import MemoryStorage\n\ndb = TinyDB(storage=MemoryStorage)\ntry:\n    db.insert_multiple([\n        {'name': 'one', 'payload': {'x': 1}},\n        {'name': 'two', 'payload': {'x': 2}},\n    ])\n    first_results = db.search(Query().payload.fragment({'x': 1}))\n    second_results = db.search(Query().payload.fragment({'x': 2}))\nexcept Exception as exc:\n    assert False, f'unexpected TinyDB API exception: {exc!r}'\n\nassert [document['name'] for document in first_results] == ['one']\nassert [document['name'] for document in second_results] == ['two']",
+        "decision": "probe",
+        "failure": "from tinydb import Query, TinyDB\nfrom tinydb.storages import MemoryStorage\n\ndb = TinyDB(storage=MemoryStorage)\ntry:\n    db.insert_multiple([\n        {'name': 'left-match', 'left': {'x': 1}, 'right': {'x': 0}},\n        {'name': 'right-match', 'left': {'x': 0}, 'right': {'x': 1}},\n    ])\n    left_results = db.search(Query().left.fragment({'x': 1}))\n    right_results = db.search(Query().right.fragment({'x': 1}))\nexcept Exception as exc:\n    assert False, f'unexpected TinyDB API exception: {exc!r}'\n\nassert [document['name'] for document in left_results] == ['left-match']\nassert [document['name'] for document in right_results] == ['right-match']",
+        "kind": "python",
+        "reason": "tinydb/queries.py:493 builds fragment cache identity as ('fragment', freeze(document)) without self._path, while nearby cacheable query identities include self._path. tinydb/table.py:242-271 uses the condition itself as the search-cache key. Therefore equal fragments on different document paths can collide, contrary to the stated contract that their cached results remain distinct."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The failure test directly exercises the issue: fragment() builds its cache identity as ('fragment', freeze(document)) without self._path, so identical fragments on Query().left and Query().right compare as the same search-cache key, while Table.search caches by the condition and can incorrectly reuse left_results. The asserted distinct matches follow from fragment() evaluating the selected path value. The control uses the same payload path with different fragment documents, producing distinct freeze(document) identities and correctly checks ordinary fragment searching through the same public in-memory API."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "f296847b2440f24b595e0b2c9751875179363ef6",
+      "head": "811910ccf6eeb84a76bf5fdd8ce36800737edf22",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 27.31
+  },
+  {
+    "id": 16,
+    "project": "msiemens/tinydb",
+    "base": "9c861c410f1069b51a4da8e49aa969230c47d306",
+    "fix": "6d7c4fc3e04d398b1282876514660a33a7897b41",
+    "issue": "Query.any and Query.all should treat strings and bytes as scalar values rather than lists of characters.",
+    "source": "https://github.com/msiemens/tinydb/commit/6d7c4fc3e04d398b1282876514660a33a7897b41",
+    "status": "reproduced",
+    "audit": {
+      "base": "9c861c410f1069b51a4da8e49aa969230c47d306",
+      "issue": "Query.any and Query.all should treat strings and bytes as scalar values rather than lists of characters.",
+      "proposal": {
+        "control": "from tinydb import TinyDB, Query\nfrom tinydb.storages import MemoryStorage\n\ndb = TinyDB(storage=MemoryStorage)\ntry:\n    db.insert({'name': 'first', 'value': [1, 2, 3]})\n    db.insert({'name': 'second', 'value': [3, 4]})\n    any_matches = db.search(Query().value.any([2]))\n    all_matches = db.search(Query().value.all([1, 2]))\n    assert [doc['name'] for doc in any_matches] == ['first']\n    assert [doc['name'] for doc in all_matches] == ['first']\nexcept AssertionError:\n    raise\nexcept Exception as exc:\n    assert False, f'unexpected TinyDB exception: {type(exc).__name__}: {exc}'\n",
+        "decision": "probe",
+        "failure": "from tinydb import TinyDB, Query\nfrom tinydb.storages import MemoryStorage\n\ndb = TinyDB(storage=MemoryStorage)\ntry:\n    db.insert({'value': 'ab'})\n    db.insert({'value': b'ab'})\n    assert db.search(Query().value.any(['a', 97])) == []\n    assert db.search(Query().value.all(['a'])) == []\n    assert db.search(Query().value.all([97])) == []\nexcept AssertionError:\n    raise\nexcept Exception as exc:\n    assert False, f'unexpected TinyDB exception: {type(exc).__name__}: {exc}'\n",
+        "kind": "python",
+        "reason": "The Query.any/all contract in tinydb/queries.py says they operate on documents contained in a list. Their tests gate on is_sequence(value) and then iterate value; therefore accepting str or bytes incorrectly interprets scalar fields as character/byte collections. The stated contract requires those scalar fields not to match list-oriented any/all queries."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The issue explicitly requires Query.any and Query.all to treat str and bytes as scalars, so the failure test correctly expects no matches for string/byte fields while exercising both methods; the control uses the documented list API and confirms ordinary list membership behavior with MemoryStorage only."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "9c861c410f1069b51a4da8e49aa969230c47d306",
+      "head": "6d7c4fc3e04d398b1282876514660a33a7897b41",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 39.39
+  },
+  {
+    "id": 17,
+    "project": "msiemens/tinydb",
+    "base": "18d73a15066a04c77f19ae9a8c03d582bd344c0d",
+    "fix": "e83efcdf7df0a57db52c650f4bdf4fd9ae084f87",
+    "issue": "Regex queries using different flags must not share cached Table.search results.",
+    "source": "https://github.com/msiemens/tinydb/commit/e83efcdf7df0a57db52c650f4bdf4fd9ae084f87",
+    "status": "reproduced",
+    "audit": {
+      "base": "18d73a15066a04c77f19ae9a8c03d582bd344c0d",
+      "issue": "Regex queries using different flags must not share cached Table.search results.",
+      "proposal": {
+        "control": "from tinydb import Query, TinyDB\nfrom tinydb.storages import MemoryStorage\n\ntry:\n    db = TinyDB(storage=MemoryStorage)\n    table = db.table('items')\n    table.insert_multiple([{'name': 'alpha'}, {'name': 'beta'}])\n    alpha_results = table.search(Query().name.search(r'^alpha$'))\n    beta_results = table.search(Query().name.search(r'^beta$'))\nexcept Exception as exc:\n    assert False, f'unexpected TinyDB exception: {exc!r}'\n\nassert [doc['name'] for doc in alpha_results] == ['alpha']\nassert [doc['name'] for doc in beta_results] == ['beta']",
+        "decision": "probe",
+        "failure": "import re\nfrom tinydb import Query, TinyDB\nfrom tinydb.storages import MemoryStorage\n\ntry:\n    db = TinyDB(storage=MemoryStorage)\n    table = db.table('items')\n    table.insert_multiple([{'name': 'alpha'}, {'name': 'ALPHA'}])\n    case_sensitive = table.search(Query().name.search(r'^alpha$'))\n    case_insensitive = table.search(\n        Query().name.search(r'^alpha$', flags=re.IGNORECASE)\n    )\nexcept Exception as exc:\n    assert False, f'unexpected TinyDB exception: {exc!r}'\n\nassert [doc['name'] for doc in case_sensitive] == ['alpha']\nassert [doc['name'] for doc in case_insensitive] == ['alpha', 'ALPHA']",
+        "kind": "python",
+        "reason": "tinydb/queries.py:337 documents that flags are passed to re.search, but the generated cache identity is ('search', path, regex) and omits flags. tinydb/table.py:227 caches Table.search results by the query condition, so otherwise-identical regex queries with different flags must have distinct identities."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The failure test directly exercises the issue: Query.search passes flags to re.search, so '^alpha$' must match only 'alpha' without flags and both 'alpha' and 'ALPHA' with re.IGNORECASE; Table.search caches by condition, while the supplied query identity omits flags, causing an invalid cache collision. The control uses the same in-memory TinyDB API with distinct regex patterns, whose stated cache identities differ, and verifies ordinary searches remain independent."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "18d73a15066a04c77f19ae9a8c03d582bd344c0d",
+      "head": "e83efcdf7df0a57db52c650f4bdf4fd9ae084f87",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 25.07
+  },
+  {
+    "id": 18,
+    "project": "msiemens/tinydb",
+    "base": "4aa53111d72c9cbaafcdc039211caf49f4face6f",
+    "fix": "19066e03139e904c24410e23901e4b069d715a2e",
+    "issue": "LRUCache must distinguish a stored None from a missing key, including subscription and get with a default.",
+    "source": "https://github.com/msiemens/tinydb/commit/19066e03139e904c24410e23901e4b069d715a2e",
+    "status": "reproduced",
+    "audit": {
+      "base": "4aa53111d72c9cbaafcdc039211caf49f4face6f",
+      "issue": "LRUCache must distinguish a stored None from a missing key, including subscription and get with a default.",
+      "proposal": {
+        "control": "import sys\nfrom pathlib import Path\n\nroot = Path.cwd()\nfor path in (root, root / \"src\"):\n    if str(path) not in sys.path:\n        sys.path.insert(0, str(path))\n\nfrom tinydb.utils import LRUCache\n\ncache = LRUCache(2)\ncache[\"present\"] = \"value\"\nsentinel = object()\ntry:\n    subscribed = cache[\"present\"]\n    fetched = cache.get(\"present\", sentinel)\n    missing = cache.get(\"missing\", sentinel)\nexcept Exception as exc:\n    assert False, f\"ordinary cache lookup raised {type(exc).__name__}: {exc}\"\n\nassert subscribed == \"value\"\nassert fetched == \"value\"\nassert missing is sentinel\nassert \"missing\" not in cache",
+        "decision": "probe",
+        "failure": "import sys\nfrom pathlib import Path\n\nroot = Path.cwd()\nfor path in (root, root / \"src\"):\n    if str(path) not in sys.path:\n        sys.path.insert(0, str(path))\n\nfrom tinydb.utils import LRUCache\n\ncache = LRUCache(2)\ncache[\"present\"] = None\nsentinel = object()\ntry:\n    subscribed = cache[\"present\"]\n    fetched = cache.get(\"present\", sentinel)\nexcept Exception as exc:\n    assert False, f\"stored None raised {type(exc).__name__}: {exc}\"\n\nassert \"present\" in cache\nassert subscribed is None\nassert fetched is None",
+        "kind": "python",
+        "reason": "tinydb/utils.py defines LRUCache as a MutableMapping, but __getitem__ raises KeyError when get returns None and get treats a cached None as absent, violating dictionary-style behavior for stored values and explicit defaults."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The failure test directly exercises the stated contract: after storing None, membership remains true, subscription returns None without KeyError, and get(key, sentinel) returns the stored None rather than the default. The control verifies ordinary stored-value subscription/get behavior and that a genuinely missing key returns the supplied sentinel without insertion, matching the MutableMapping-style API."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "4aa53111d72c9cbaafcdc039211caf49f4face6f",
+      "head": "19066e03139e904c24410e23901e4b069d715a2e",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 21.98
+  },
+  {
+    "id": 19,
+    "project": "theskumar/python-dotenv",
+    "base": "49515afee2d50c33cad9419b3800b3a0dc93fc59",
+    "fix": "f5485a61eefa5e686d6d5bdc7aa9ad6b104b1e92",
+    "issue": "An empty unquoted dotenv value followed by whitespace and an inline comment should parse as an empty string. A hash without preceding whitespace remains literal.",
+    "source": "https://github.com/theskumar/python-dotenv/commit/f5485a61eefa5e686d6d5bdc7aa9ad6b104b1e92",
+    "status": "reproduced",
+    "audit": {
+      "base": "49515afee2d50c33cad9419b3800b3a0dc93fc59",
+      "issue": "An empty unquoted dotenv value followed by whitespace and an inline comment should parse as an empty string. A hash without preceding whitespace remains literal.",
+      "proposal": {
+        "control": "import io\nimport sys\n\nsys.path.insert(0, \".\")\nsys.path.insert(0, \"src\")\n\ntry:\n    from dotenv import dotenv_values\nexcept Exception as exc:\n    assert False, f\"failed to import public API: {exc!r}\"\n\ntry:\n    result = dotenv_values(stream=io.StringIO(\"VALUE=#literal\\n\"))\nexcept Exception as exc:\n    assert False, f\"dotenv_values raised unexpectedly: {exc!r}\"\n\nassert result == {\"VALUE\": \"#literal\"}, result\n",
+        "decision": "probe",
+        "failure": "import io\nimport sys\n\nsys.path.insert(0, \".\")\nsys.path.insert(0, \"src\")\n\ntry:\n    from dotenv import dotenv_values\nexcept Exception as exc:\n    assert False, f\"failed to import public API: {exc!r}\"\n\ntry:\n    result = dotenv_values(stream=io.StringIO(\"EMPTY=   # inline comment\\n\"))\nexcept Exception as exc:\n    assert False, f\"dotenv_values raised unexpectedly: {exc!r}\"\n\nassert result == {\"EMPTY\": \"\"}, result\n",
+        "kind": "python",
+        "reason": "The issue specifies the parsing contract, and src/dotenv/main.py documents dotenv_values(stream=...) as the public API that parses dotenv content into a dict, distinguishing empty assigned values from keys without values."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The failure test directly checks the stated contract that `EMPTY=   # inline comment` parses through the public in-memory `dotenv_values(stream=...)` API as `{\"EMPTY\": \"\"}`; the control verifies the issue\u2019s explicit boundary that a hash without preceding whitespace remains literal, expecting `VALUE=#literal` to produce `{\"VALUE\": \"#literal\"}`."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "49515afee2d50c33cad9419b3800b3a0dc93fc59",
+      "head": "f5485a61eefa5e686d6d5bdc7aa9ad6b104b1e92",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 16.36
+  },
+  {
+    "id": 20,
+    "project": "theskumar/python-dotenv",
+    "base": "68ea2d10dd8e97e6dea67c32742085f27729e3fe",
+    "fix": "bca6644d9aedbe287b792b756b3ae3d650cd0d3a",
+    "issue": "Parsing dotenv text with a UTF-8 BOM should preserve the intended first variable name.",
+    "source": "https://github.com/theskumar/python-dotenv/commit/bca6644d9aedbe287b792b756b3ae3d650cd0d3a",
+    "status": "reproduced",
+    "audit": {
+      "base": "68ea2d10dd8e97e6dea67c32742085f27729e3fe",
+      "issue": "Parsing dotenv text with a UTF-8 BOM should preserve the intended first variable name.",
+      "proposal": {
+        "control": "import io\nimport sys\n\nsys.path.insert(0, \"src\")\nsys.path.insert(0, \".\")\n\ntry:\n    from dotenv import dotenv_values\n    result = dotenv_values(stream=io.StringIO(\"FIRST=one\\nSECOND=two\\n\"))\nexcept Exception as exc:\n    assert False, f\"dotenv_values unexpectedly raised {type(exc).__name__}: {exc}\"\n\nassert dict(result) == {\"FIRST\": \"one\", \"SECOND\": \"two\"}\nassert list(result.keys()) == [\"FIRST\", \"SECOND\"]\n",
+        "decision": "probe",
+        "failure": "import io\nimport sys\n\nsys.path.insert(0, \"src\")\nsys.path.insert(0, \".\")\n\ntry:\n    from dotenv import dotenv_values\n    result = dotenv_values(stream=io.StringIO(\"\\ufeffFIRST=one\\nSECOND=two\\n\"))\nexcept Exception as exc:\n    assert False, f\"dotenv_values unexpectedly raised {type(exc).__name__}: {exc}\"\n\nassert dict(result) == {\"FIRST\": \"one\", \"SECOND\": \"two\"}\nassert \"\\ufeffFIRST\" not in result\n",
+        "kind": "python",
+        "reason": "The issue defines the intended contract, and src/dotenv/cli.py demonstrates that dotenv_values(stream=...) is the public text-stream parsing API; src/dotenv/main.py shows streams are passed to parse_stream and resulting keys are returned in a dictionary. The supplied data does not establish that a leading UTF-8 BOM is removed, so public-behavior probes are warranted."
+      },
+      "review": {
+        "decision": "accept",
+        "reason": "The failure test directly checks the issue\u2019s contract that a leading UTF-8 BOM must not become part of the first variable name, while preserving FIRST=one and SECOND=two; the control uses the same public dotenv_values(stream=...) API with equivalent BOM-free in-memory text and verifies normal parsing and key order. Both tests are bounded, deterministic, in-memory, and avoid mocking, external I/O, source inspection, and side effects beyond local sys.path changes."
+      },
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "fail"
+        },
+        {
+          "control": "pass",
+          "failure": "fail"
+        }
+      ],
+      "status": "reproduced"
+    },
+    "reference": {
+      "base": "68ea2d10dd8e97e6dea67c32742085f27729e3fe",
+      "head": "bca6644d9aedbe287b792b756b3ae3d650cd0d3a",
+      "runs": [
+        {
+          "control": "pass",
+          "failure": "pass"
+        },
+        {
+          "control": "pass",
+          "failure": "pass"
+        }
+      ],
+      "status": "passed"
+    },
+    "elapsed_s": 20.17
+  },
+  {
+    "id": 21,
+    "project": "tailhook/humantime",
+    "base": "fc092817fa8689298eaac28ff49bd8bede4ff605",
+    "fix": "ed7cc7dcd2566facfce2a1a6af8087993d1887c3",
+    "issue": "parse_duration must return an overflow error instead of panicking when adding nanoseconds carries beyond the maximum seconds.",
+    "source": "https://github.com/tailhook/humantime/commit/ed7cc7dcd2566facfce2a1a6af8087993d1887c3",
+    "status": "error",
+    "error": "swarm: audit rustc probe error (exit Some(1), timeout false): error[E0603]: module `duration` is private\n  --> <anon>:3:14\n   |\n3  | use subject::duration::{parse_duration, Error};\n   |              ^^^^^^^^ private module\n   |\nnote: the module `duration` is defined here\n  --> $TMPDIR/swarm-audit-gate-75884-6/tree/src/lib.rs:22:1\n   |\n22 | mod duration;\n   | ^^^^^^^^^^^^\n\nerror[E0603]: module `duration` is private\n  --> <anon>:3:14\n   |\n3  | use subject::duration::{parse_duration, Error};\n   |              ^^^^^^^^ private module    ----- enum `Error` is not publicly re-exported\n   |\nnote: the module `dura\n",
+    "elapsed_s": 32.35
+  }
+]

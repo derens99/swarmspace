@@ -1,0 +1,120 @@
+{
+  "model": "codex:gpt-6-luna@medium",
+  "order": [
+    [
+      "W3",
+      1,
+      "solo"
+    ],
+    [
+      "W3",
+      1,
+      "one"
+    ],
+    [
+      "W4",
+      1,
+      "one"
+    ],
+    [
+      "W4",
+      1,
+      "solo"
+    ],
+    [
+      "W5",
+      1,
+      "solo"
+    ],
+    [
+      "W5",
+      1,
+      "one"
+    ],
+    [
+      "W6",
+      1,
+      "one"
+    ],
+    [
+      "W6",
+      1,
+      "solo"
+    ],
+    [
+      "W1",
+      1,
+      "solo"
+    ],
+    [
+      "W1",
+      1,
+      "one"
+    ],
+    [
+      "W2",
+      1,
+      "one"
+    ],
+    [
+      "W2",
+      1,
+      "solo"
+    ],
+    [
+      "R1",
+      1,
+      "solo"
+    ],
+    [
+      "R1",
+      1,
+      "one"
+    ],
+    [
+      "H2",
+      1,
+      "one"
+    ],
+    [
+      "H2",
+      1,
+      "solo"
+    ],
+    [
+      "H3",
+      1,
+      "solo"
+    ],
+    [
+      "H3",
+      1,
+      "one"
+    ],
+    [
+      "H4",
+      1,
+      "one"
+    ],
+    [
+      "H4",
+      1,
+      "solo"
+    ]
+  ],
+  "hashes": {
+    "race.py": "0b5683db1aab050b59cfb0818a2b43ebc7c0ba4e110213c0e54a99d2bc1b6927",
+    "run.py": "c82f43636264599be1f0e2891e5a7f3a732ec66725df28d948a9f5771f67e4e5",
+    "hard_goals.py": "763c8afdb54b2c9045d62617d680820fb341b43d6278b6760b3deef80d24db8d",
+    "goals.py": "71370767ba5a5d52f0cb4bf952cf61629c3d42c559b0f61fe11abdd0ea3b7b49",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "replay.py": "cfba35f61b9a412f70d3dacf5a75b70f134c02c3243a313d93d06a122342ea30",
+    "swarm": "d673964ab0688ebb52a3cb6f9a93a4561750ca13ae51d1cf08a1c852d771716a"
+  },
+  "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+  "historical_base": "1b4377d35e9beaa5d609db075db4f6c59172f5f2",
+  "limit_s": 360,
+  "limit_units": 2500000,
+  "anchored_edits": true,
+  "public_check_feedback": true
+}

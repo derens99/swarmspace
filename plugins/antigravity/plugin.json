@@ -1,0 +1,12 @@
+{
+  "name": "swarmspace",
+  "displayName": "Swarmspace",
+  "version": "0.4.0-dev",
+  "description": "Parallel coding-agent swarm runtime with warm CoW workspaces, transactional merge-queue guards, automated merge into main, and live Swarm Blocks visualization.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Plan 4 parallel tasks with acceptance checks and run them on a local review branch with automatic merging off",
+    "Open Swarm Blocks to inspect the latest swarm run and file overlaps",
+    "Run a safe-profile swarm with semantic test protection on my current backlog"
+  ]
+}

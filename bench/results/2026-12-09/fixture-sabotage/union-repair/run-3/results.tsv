@@ -1,0 +1,7 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	ffc47437adebc0d3439b9bdfcfc37e56d8c06b9a	test_s=0.131	status=true
+agent-1	accepted	0.339	10.616	0.000	0.208	0.162	671d9c83b6a89466aae764dec466291823c9786a	-	0.000
+agent-2	accepted	0.339	15.634	0.000	0.675	0.167	3813d5f230d6684842b85df94e67d0e72f08239b	union+repair	20.987
+agent-3	accepted	0.339	16.191	21.749	0.726	0.174	e7538ff0377ea528c3ce2067bf2e1180096b9c3b	union+repair	16.460
+agent-4	accepted	0.339	25.338	30.460	0.665	0.172	f5aa18a9680099fc8e4f18f5c64f4e918928709d	union+repair	35.915
+# published	refs/heads/repeat/union-repair-3	f5aa18a9680099fc8e4f18f5c64f4e918928709d	landed=4	submitted=4	conflicts=3	conflict_rate=0.7500	rejected=0	unioned=3	repaired=3	self_landed=0	land_calls=0	gates=8	wall_s=93.916	agent_s_total=67.779	queue_s_max=30.460	landed_per_hour=153.3

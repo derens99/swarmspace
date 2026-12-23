@@ -1,0 +1,415 @@
+{
+  "base": "5e468133b67b6edd9ef96af44546b66cb875f6cc",
+  "tip": "8632c6993a78ad43e249fdbb0d250d00c0c14c2f",
+  "investigators": {
+    "interface-1": {
+      "control": {
+        "absent": [
+          "not a directory"
+        ],
+        "args": [
+          "memory",
+          "repo",
+          "--memory-dir",
+          "repo"
+        ],
+        "contains": [
+          "Memory directory: repo",
+          "No run memory recorded for this repository yet."
+        ],
+        "exit": 0,
+        "files": {
+          "task.md": "Edit README.md.\n"
+        }
+      },
+      "failure": {
+        "absent": [
+          "No run memory recorded"
+        ],
+        "args": [
+          "memory",
+          "repo",
+          "--memory-dir",
+          "task.md"
+        ],
+        "contains": [
+          "task.md",
+          "not a directory"
+        ],
+        "exit": 1,
+        "files": {
+          "task.md": "Edit README.md.\n"
+        }
+      },
+      "impact": "high",
+      "paths": [
+        "crates/swarm-cli/src/main.rs"
+      ],
+      "reason": "The memory option in main.rs promises to read the specified directory. MemorySummary::load in assist.rs ignores read failures, so an existing regular file makes every lookup fail and produces the same successful no-history claim as an empty directory. Users checking a saved memory location cannot tell that nothing could be read. The filesystem refusal convention in docs/standalone-guide.md lines 270-274 calls for status 1 and a named cause.",
+      "title": "Memory reports an empty history when the selected directory is a regular file"
+    },
+    "interface-2": {
+      "control": {
+        "absent": [
+          "given more than once",
+          "usage: swarm plan"
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "--json",
+          "task.md"
+        ],
+        "contains": [
+          "\"waves\":[[\"manual\"]]",
+          "\"tasks_without_accept\":[\"manual\"]"
+        ],
+        "exit": 0,
+        "files": {
+          "task.md": "---\nname: manual\n---\nEdit README.md.\n"
+        }
+      },
+      "failure": {
+        "absent": [
+          "\"waves\":"
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "--json",
+          "task.md",
+          "--json"
+        ],
+        "contains": [
+          "swarm plan: --json given more than once",
+          "usage: swarm plan"
+        ],
+        "exit": 2,
+        "files": {
+          "task.md": "---\nname: manual\n---\nEdit README.md.\n"
+        }
+      },
+      "impact": "low",
+      "paths": [
+        "crates/swarm-cli/src/main.rs"
+      ],
+      "reason": "CHANGELOG.md lines 619-621 classifies a repeated option as a usage error. The inspect case in crates/swarm-cli/tests/help.rs explicitly requires this for --json. In main.rs init, calibrate, verify and goal use once_switch for --json, but plan simply sets json to true each time and proceeds to repository analysis. This hides duplicate options in generated argument lists.",
+      "title": "Plan silently accepts duplicate JSON switches"
+    },
+    "planning-1": {
+      "control": {
+        "absent": [
+          "\"direct_files\":[\"README.md\"]"
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "docs.md",
+          "intro.md",
+          "--json"
+        ],
+        "contains": [
+          "\"mentioned_files\":[\"CONTRIBUTING.md\"],\"referenced_files\":[\"README.md\"]",
+          "\"cliques\":[],\"risk\":\"low\""
+        ],
+        "exit": 0,
+        "files": {
+          "docs.md": "Edit CONTRIBUTING.md and do not edit `README.md`.\n",
+          "intro.md": "Edit README.md.\n"
+        }
+      },
+      "failure": {
+        "absent": [
+          "No concurrent tasks overlap."
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "docs.md",
+          "intro.md",
+          "--json"
+        ],
+        "contains": [
+          "\"mentioned_files\":[\"CONTRIBUTING.md\",\"README.md\"],\"referenced_files\":[]",
+          "\"direct_files\":[\"README.md\"],\"tasks\":[\"docs\",\"intro\"]"
+        ],
+        "exit": 0,
+        "files": {
+          "docs.md": "CONTRIBUTING.md and `README.md` do not list the minimum version. Add it to both.\n",
+          "intro.md": "Edit README.md.\n"
+        }
+      },
+      "impact": "high",
+      "paths": [
+        "crates/swarm-queue/src/plan.rs"
+      ],
+      "reason": "The plan.rs test read_only_and_forbidden_mentions_are_references_not_changes treats two files followed by 'do not list' as the subjects of a description. Both need edits. Scan::span omits the second filename from the words used by clause_use, so formatting README.md as inline code turns the description into a prohibition. The CLI silently recommends fast with no overlap. Removing only the backticks restores the direct README.md collision and medium risk.",
+      "title": "Inline formatting hides a direct README edit conflict"
+    },
+    "planning-2": {
+      "control": {
+        "absent": [],
+        "args": [
+          "plan",
+          "repo",
+          "api.md",
+          "client.md",
+          "peer.md",
+          "--json"
+        ],
+        "contains": [
+          "\"waves\":[[\"api\",\"client\",\"peer\"]]",
+          "\"writer_task\":\"api\",\"reader_tasks\":[\"client\",\"peer\"],\"symbols\":[\"ParcelCode\"],\"strategy\":\"contract-first\""
+        ],
+        "exit": 0,
+        "files": {
+          "api.md": "Define new interface `ParcelCode`.\n",
+          "client.md": "Use `ParcelCode`.\n",
+          "peer.md": "Use `ParcelCode`.\n"
+        }
+      },
+      "failure": {
+        "absent": [
+          "\"writer_task\":\"api\",\"reader_tasks\":[\"client\"",
+          "\"writer_task\":\"api\",\"reader_tasks\":[\"peer\",\"client\"]",
+          "in parallel across api and client"
+        ],
+        "args": [
+          "plan",
+          "repo",
+          "api.md",
+          "client.md",
+          "peer.md",
+          "--json"
+        ],
+        "contains": [
+          "\"waves\":[[\"api\",\"peer\"],[\"client\"]]",
+          "\"symbols\":[\"ParcelCode\"],\"strategy\":\"contract-first\""
+        ],
+        "exit": 0,
+        "files": {
+          "api.md": "Define new interface `ParcelCode`.\n",
+          "client.md": "---\ndepends_on: [api]\n---\nUse `ParcelCode`.\n",
+          "peer.md": "Use `ParcelCode`.\n"
+        }
+      },
+      "impact": "high",
+      "paths": [
+        "crates/swarm-queue/src/contract.rs"
+      ],
+      "reason": "contract.rs defines InterfaceHazard for unordered tasks without a dependency path. The plan.rs test interface_hazards_respect_filename_stem_dependencies confirms that ordering suppresses the hazard. The CLI places client after api in waves but advises implementing api and client in parallel when peer also uses ParcelCode. The symbol_participants union merges two unordered pairs and incorrectly lists client as a concurrent reader of api. The independent peer still warrants a warning.",
+      "title": "A shared third task puts dependent tasks back into parallel interface advice"
+    },
+    "review-1": {
+      "control": {
+        "absent": [
+          "repeated manual work"
+        ],
+        "args": [
+          "next",
+          "repo",
+          "--observation",
+          "a.json",
+          "--observation",
+          "b.json"
+        ],
+        "contains": [
+          "Highest priority · isolated friction",
+          "Alternative · Missing timing",
+          "Paths · README.md",
+          "Paths · src/lib.rs"
+        ],
+        "exit": 0,
+        "files": {
+          "a.json": "{\"goal\":\"run-clarity\",\"id\":\"timing\",\"problem\":\"Missing timing\",\"paths\":[\"src/lib.rs\"],\"evidence\":\"First report\",\"improvement\":\"Show timing\",\"check\":\"Compare timings\"}",
+          "b.json": "{\"goal\":\"run-clarity\",\"id\":\"timing\",\"problem\":\"Missing timing\",\"paths\":[\"README.md\"],\"evidence\":\"Second report\",\"improvement\":\"Show timing\",\"check\":\"Compare timings\"}"
+        }
+      },
+      "failure": {
+        "absent": [
+          "Alternative ·",
+          "isolated friction"
+        ],
+        "args": [
+          "next",
+          "repo",
+          "--observation",
+          "a.json",
+          "--observation",
+          "b.json"
+        ],
+        "contains": [
+          "Next · Missing timing",
+          "Highest priority · repeated manual work",
+          "Evidence · First report",
+          "Evidence · Second report"
+        ],
+        "exit": 0,
+        "files": {
+          "a.json": "{\"goal\":\"run-clarity\",\"id\":\"timing\",\"problem\":\"Missing timing\",\"paths\":[\"src/lib.rs\"],\"evidence\":\"First report\",\"improvement\":\"Show timing\",\"check\":\"Compare timings\"}",
+          "b.json": "{\"goal\":\"run-clarity\",\"id\":\"timing\",\"problem\":\"Missing timing\",\"paths\":[\"src/./lib.rs\"],\"evidence\":\"Second report\",\"improvement\":\"Show timing\",\"check\":\"Compare timings\"}"
+        }
+      },
+      "impact": "high",
+      "paths": [
+        "crates/swarm-queue/src/review.rs"
+      ],
+      "reason": "docs/local-review.md lines 105–114 groups related observations by affected paths and ranks repeated friction above isolated friction. Both notes identify the same file and differ only in evidence after path normalization. parse_observation validates path components but keeps raw strings for the target. Consequently next reports two isolated proposals and consumes an alternative slot. Distinct files should still yield separate proposals.",
+      "title": "Equivalent observation paths split repeated evidence into isolated proposals"
+    },
+    "review-2": {
+      "control": {
+        "absent": [],
+        "args": [
+          "memory",
+          "repo",
+          "--memory-dir",
+          "repo"
+        ],
+        "contains": [
+          "Memory directory: repo",
+          "No run memory recorded for this repository yet."
+        ],
+        "exit": 0
+      },
+      "failure": {
+        "absent": [
+          "No run memory recorded"
+        ],
+        "args": [
+          "memory",
+          "repo",
+          "--memory-dir",
+          "sample.txt"
+        ],
+        "contains": [
+          "sample.txt"
+        ],
+        "exit": 1,
+        "files": {
+          "sample.txt": "history"
+        }
+      },
+      "impact": "medium",
+      "paths": [
+        "crates/swarm-cli/src/main.rs",
+        "crates/swarm-queue/src/assist.rs"
+      ],
+      "reason": "The memory command in main.rs promises to read the directory selected by --memory-dir. MemorySummary::load ignores read errors, so a regular file produces the same successful no-history statement as an empty directory. This hides a misconfigured history location. The existing CLI dispatch returns exit 1 for filesystem errors and the diagnostic should identify the offending path.",
+      "title": "Memory reports an empty history when its directory is a regular file"
+    }
+  },
+  "reproduced": [
+    "interface-1",
+    "interface-2",
+    "planning-1",
+    "planning-2",
+    "review-1",
+    "review-2"
+  ],
+  "triage": [
+    {
+      "accept": true,
+      "id": "planning-1",
+      "reason": "crates/swarm-queue/src/plan.rs tests that 'do not list' describes two files. Scan::span hides the second subject from clause_use, so backticks alone suppress a direct README.md edit conflict."
+    },
+    {
+      "accept": true,
+      "id": "planning-2",
+      "reason": "crates/swarm-queue/src/contract.rs:203-251 unions unordered pairs by symbol, putting client back into parallel advice with its prerequisite api. This contradicts plan.rs::interface_hazards_respect_filename_stem_dependencies while peer still warrants a warning."
+    },
+    {
+      "accept": true,
+      "id": "interface-1",
+      "reason": "crates/swarm-cli/src/main.rs:4457-4477 promises a memory directory but returns success even when a file prevents every lookup. The named filesystem error follows docs/standalone-guide.md:270-274 and distinguishes an invalid location from empty history."
+    },
+    {
+      "accept": true,
+      "id": "review-1",
+      "reason": "crates/swarm-queue/src/review.rs:268-288 validates path components but groups by original spelling. An internal ./ splits evidence for the same file, losing the repeated-friction priority described in docs/local-review.md:110-114."
+    },
+    {
+      "accept": true,
+      "id": "interface-2",
+      "reason": "crates/swarm-cli/src/main.rs:1834-1844 silently accepts repeated --json. CHANGELOG.md:619-621 and crates/swarm-cli/tests/help.rs:185 support a usage error for duplicate switches, though the duplicate leaves plan output unchanged."
+    },
+    {
+      "accept": false,
+      "id": "review-2",
+      "reason": "Duplicates interface-1 with a weaker diagnostic check. The memory branch in crates/swarm-cli/src/main.rs:4457-4477 can reject the file before calling the shared best-effort loader in assist.rs."
+    }
+  ],
+  "selected": [
+    "planning-1",
+    "planning-2",
+    "interface-1",
+    "review-1",
+    "interface-2"
+  ],
+  "repairs": [
+    {
+      "after": [
+        "review-1",
+        "interface-2"
+      ],
+      "before": [
+        "planning-1",
+        "planning-2",
+        "interface-1",
+        "review-1",
+        "interface-2"
+      ],
+      "errors": [],
+      "paths": [
+        [
+          "crates/swarm-queue/src/contract.rs"
+        ],
+        [
+          "crates/swarm-queue/src/plan.rs"
+        ],
+        [
+          "crates/swarm-cli/src/main.rs"
+        ]
+      ],
+      "round": 1,
+      "tip": "f5d3cde44bc450c8606026a7f4cce162a61369cf"
+    },
+    {
+      "after": [],
+      "before": [
+        "review-1",
+        "interface-2"
+      ],
+      "errors": [],
+      "paths": [
+        [
+          "crates/swarm-cli/src/main.rs"
+        ],
+        [
+          "crates/swarm-queue/src/review.rs"
+        ]
+      ],
+      "round": 2,
+      "tip": "8632c6993a78ad43e249fdbb0d250d00c0c14c2f"
+    }
+  ],
+  "status": "verified",
+  "checks": [
+    "planning-1",
+    "planning-1-control",
+    "planning-2",
+    "planning-2-control",
+    "interface-1",
+    "interface-1-control",
+    "review-1",
+    "review-1-control",
+    "interface-2",
+    "interface-2-control"
+  ],
+  "policy_hash": "48e0b2718668cfdaa31d5f2495c539a623946a73d36f0c0491ed4451804724d3",
+  "estimated_usd": {
+    "discovery": 0.417515,
+    "triage": 0.065683,
+    "repairs": 0.193281
+  }
+}

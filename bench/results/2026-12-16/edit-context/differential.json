@@ -1,0 +1,176 @@
+{
+  "B01": {
+    "cases": 48,
+    "differences": {
+      "one1": {
+        "count": 0,
+        "first": []
+      },
+      "solo1": {
+        "count": 0,
+        "first": []
+      }
+    }
+  },
+  "B02": {
+    "cases": 16,
+    "differences": {
+      "solo1": {
+        "count": 0,
+        "first": []
+      },
+      "one1": {
+        "count": 0,
+        "first": []
+      }
+    }
+  },
+  "B03": {
+    "cases": 36,
+    "differences": {
+      "one1": {
+        "count": 0,
+        "first": []
+      },
+      "solo1": {
+        "count": 16,
+        "first": [
+          {
+            "input": "(0, 1, '^')",
+            "expected": [
+              [
+                {
+                  "filepath": "foo.py",
+                  "lineno": "4",
+                  "funcname": "add",
+                  "source_line": "answer = a + b",
+                  "source_line_anchor": " ^"
+                }
+              ],
+              "Traceback (most recent call last):\n  File \"foo.py\", line 4, in add\n    answer = a + b\n     ^\nValueError: fail"
+            ],
+            "actual": [
+              [
+                {
+                  "filepath": "foo.py",
+                  "lineno": "4",
+                  "funcname": "add",
+                  "source_line": "answer = a + b",
+                  "source_line_anchor": "^"
+                }
+              ],
+              "Traceback (most recent call last):\n  File \"foo.py\", line 4, in add\n    answer = a + b\n    ^\nValueError: fail"
+            ]
+          },
+          {
+            "input": "(0, 1, '~~^^')",
+            "expected": [
+              [
+                {
+                  "filepath": "foo.py",
+                  "lineno": "4",
+                  "funcname": "add",
+                  "source_line": "answer = a + b",
+                  "source_line_anchor": " ~~^^"
+                }
+              ],
+              "Traceback (most recent call last):\n  File \"foo.py\", line 4, in add\n    answer = a + b\n     ~~^^\nValueError: fail"
+            ],
+            "actual": [
+              [
+                {
+                  "filepath": "foo.py",
+                  "lineno": "4",
+                  "funcname": "add",
+                  "source_line": "answer = a + b",
+                  "source_line_anchor": "~~^^"
+                }
+              ],
+              "Traceback (most recent call last):\n  File \"foo.py\", line 4, in add\n    answer = a + b\n    ~~^^\nValueError: fail"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "B04": {
+    "cases": 256,
+    "differences": {
+      "solo1": {
+        "count": 0,
+        "first": []
+      },
+      "one1": {
+        "count": 0,
+        "first": []
+      }
+    }
+  },
+  "B05": {
+    "cases": 200,
+    "differences": {
+      "one1": {
+        "count": 28,
+        "first": [
+          {
+            "input": "(Eastern, 2023, 11, 5, 0, 1)",
+            "expected": [
+              "-1 day, 20:00:00",
+              "1:00:00",
+              "EDT"
+            ],
+            "actual": [
+              "-1 day, 19:00:00",
+              "0:00:00",
+              "EST"
+            ]
+          },
+          {
+            "input": "(Eastern, 2023, 11, 5, 1, 1)",
+            "expected": [
+              "-1 day, 20:00:00",
+              "1:00:00",
+              "EDT"
+            ],
+            "actual": [
+              "-1 day, 19:00:00",
+              "0:00:00",
+              "EST"
+            ]
+          }
+        ]
+      },
+      "solo1": {
+        "count": 40,
+        "first": [
+          {
+            "input": "(Eastern, 2023, 11, 5, 2, 0)",
+            "expected": [
+              "-1 day, 20:00:00",
+              "1:00:00",
+              "EDT"
+            ],
+            "actual": [
+              "-1 day, 19:00:00",
+              "0:00:00",
+              "EST"
+            ]
+          },
+          {
+            "input": "(Eastern, 2023, 11, 5, 2, 1)",
+            "expected": [
+              "-1 day, 19:00:00",
+              "0:00:00",
+              "EST"
+            ],
+            "actual": [
+              "-1 day, 20:00:00",
+              "1:00:00",
+              "EDT"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

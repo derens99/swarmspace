@@ -1,0 +1,112 @@
+[
+  {
+    "variant": "clean",
+    "binary_sha256": "63dafe29ee0efc2c376d7e9eac5c466858eacdb6c77da00c9e37bfcf8e1ca72c",
+    "patch_sha256": "7e62ea6ef3568a055d67881482983936f2699affadf5ad499f2be031e607056a",
+    "resume_wall_s": 18.342,
+    "pair": "W6",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "16055fbbda9fadc510ed73de8620b29d834ba4e5",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 23.26,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "resume_pending",
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 51868,
+        "cached": 33082,
+        "output": 601,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 250992,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 51868,
+    "cached": 33082,
+    "output": 601,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 250992,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  {
+    "variant": "restored",
+    "binary_sha256": "2805b2932c8bbcebb53dfe95135d3666ae7a0f9419aec65cf48ec22b8e1055be",
+    "patch_sha256": "7e62ea6ef3568a055d67881482983936f2699affadf5ad499f2be031e607056a",
+    "resume_wall_s": 12.347,
+    "pair": "W6",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "f3683782205156e3b250dbbbfa65ff354f089656",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 17.31,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "resume_pending",
+      "review_branch"
+    ],
+    "usage": [
+      {
+        "input": 50747,
+        "cached": 32698,
+        "output": 277,
+        "reasoning": 12,
+        "turns": 1,
+        "known": true,
+        "units": 227038,
+        "role": "worker",
+        "code": 0
+      }
+    ],
+    "input": 50747,
+    "cached": 32698,
+    "output": 277,
+    "reasoning": 12,
+    "turns": 1,
+    "known": true,
+    "units": 227038,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  }
+]

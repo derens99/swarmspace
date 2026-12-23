@@ -1,0 +1,63 @@
+diff --git a/boltons/iterutils.py b/boltons/iterutils.py
+index 4e7a37f..148bc6b 100644
+--- a/boltons/iterutils.py
++++ b/boltons/iterutils.py
+@@ -626,7 +626,9 @@ def backoff_iter(start, stop, count=None, factor=2.0, jitter=False):
+             *stop*. Pass the string, `'repeat'`, to continue iteration
+             indefinitely.
+         factor (float): Rate of exponential increase. Defaults to `2.0`,
+-            e.g., `[1, 2, 4, 8, 16]`.
++            e.g., `[1, 2, 4, 8, 16]`. Use `1.0` for constant backoff.
++            With `1.0` and no *count*, equal bounds yield one value and
++            a greater *stop* raises :exc:`ValueError`.
+         jitter (float): A factor between `-1.0` and `1.0`, used to
+             uniformly randomize and thus spread out timeouts in a distributed
+             system, avoiding rhythm effects. Positive values use the base
+@@ -647,9 +649,14 @@ def backoff_iter(start, stop, count=None, factor=2.0, jitter=False):
+     if stop < start:
+         raise ValueError('expected stop >= start, not %r' % stop)
+     if count is None:
+-        denom = start if start else 1
+-        count = 1 + math.ceil(math.log(stop/denom, factor))
+-        count = count if start else count + 1
++        if factor == 1.0:
++            if start != stop:
++                raise ValueError('factor=1.0 requires a count when start and stop differ')
++            count = 1
++        else:
++            denom = start if start else 1
++            count = 1 + math.ceil(math.log(stop/denom, factor))
++            count = count if start else count + 1
+     if count != 'repeat' and count < 0:
+         raise ValueError('count must be positive or "repeat", not %r' % count)
+     if jitter:
+@@ -665,7 +672,7 @@ def backoff_iter(start, stop, count=None, factor=2.0, jitter=False):
+             cur_ret = cur - (cur * jitter * random.random())
+         yield cur_ret
+         i += 1
+-        if cur == 0:
++        if cur == 0 and factor != 1.0:
+             cur = 1
+         elif cur < stop:
+             cur *= factor
+diff --git a/tests/test_iterutils.py b/tests/test_iterutils.py
+index e62e36c..2bfc234 100644
+--- a/tests/test_iterutils.py
++++ b/tests/test_iterutils.py
+@@ -464,6 +464,16 @@ def test_backoff_repeat():
+     assert fives == [5] * 1000
+ 
+ 
++def test_backoff_constant_factor():
++    from boltons.iterutils import backoff
++
++    assert backoff(2, 8, count=3, factor=1.0) == [2.0, 2.0, 2.0]
++    assert backoff(0, 8, count=3, factor=1.0) == [0.0, 0.0, 0.0]
++    assert backoff(2, 2, factor=1.0) == [2.0]
++    with pytest.raises(ValueError, match='requires a count'):
++        backoff(2, 8, factor=1.0)
++
++
+ def test_backoff_zero_start():
+     from boltons.iterutils import backoff
+ 

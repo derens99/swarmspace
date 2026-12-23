@@ -1,0 +1,4849 @@
+{
+  "plan": {
+    "plan": [
+      [
+        1,
+        "toolz",
+        "luna-high",
+        "solo"
+      ],
+      [
+        1,
+        "toolz",
+        "luna-high",
+        "swarm"
+      ],
+      [
+        1,
+        "toolz",
+        "terra-low",
+        "swarm"
+      ],
+      [
+        1,
+        "toolz",
+        "terra-low",
+        "solo"
+      ],
+      [
+        1,
+        "toolz",
+        "terra-medium",
+        "solo"
+      ],
+      [
+        1,
+        "toolz",
+        "terra-medium",
+        "swarm"
+      ],
+      [
+        1,
+        "toolz",
+        "hybrid",
+        "swarm"
+      ],
+      [
+        1,
+        "toolz",
+        "hybrid",
+        "solo"
+      ],
+      [
+        1,
+        "funcy",
+        "terra-medium",
+        "swarm"
+      ],
+      [
+        1,
+        "funcy",
+        "terra-medium",
+        "solo"
+      ],
+      [
+        1,
+        "funcy",
+        "hybrid",
+        "solo"
+      ],
+      [
+        1,
+        "funcy",
+        "hybrid",
+        "swarm"
+      ],
+      [
+        1,
+        "funcy",
+        "luna-high",
+        "swarm"
+      ],
+      [
+        1,
+        "funcy",
+        "luna-high",
+        "solo"
+      ],
+      [
+        1,
+        "funcy",
+        "terra-low",
+        "solo"
+      ],
+      [
+        1,
+        "funcy",
+        "terra-low",
+        "swarm"
+      ],
+      [
+        2,
+        "toolz",
+        "terra-low",
+        "solo"
+      ],
+      [
+        2,
+        "toolz",
+        "terra-low",
+        "swarm"
+      ],
+      [
+        2,
+        "toolz",
+        "terra-medium",
+        "swarm"
+      ],
+      [
+        2,
+        "toolz",
+        "terra-medium",
+        "solo"
+      ],
+      [
+        2,
+        "toolz",
+        "hybrid",
+        "solo"
+      ],
+      [
+        2,
+        "toolz",
+        "hybrid",
+        "swarm"
+      ],
+      [
+        2,
+        "toolz",
+        "luna-high",
+        "swarm"
+      ],
+      [
+        2,
+        "toolz",
+        "luna-high",
+        "solo"
+      ],
+      [
+        2,
+        "funcy",
+        "hybrid",
+        "swarm"
+      ],
+      [
+        2,
+        "funcy",
+        "hybrid",
+        "solo"
+      ],
+      [
+        2,
+        "funcy",
+        "luna-high",
+        "solo"
+      ],
+      [
+        2,
+        "funcy",
+        "luna-high",
+        "swarm"
+      ],
+      [
+        2,
+        "funcy",
+        "terra-low",
+        "swarm"
+      ],
+      [
+        2,
+        "funcy",
+        "terra-low",
+        "solo"
+      ],
+      [
+        2,
+        "funcy",
+        "terra-medium",
+        "solo"
+      ],
+      [
+        2,
+        "funcy",
+        "terra-medium",
+        "swarm"
+      ],
+      [
+        3,
+        "toolz",
+        "terra-medium",
+        "solo"
+      ],
+      [
+        3,
+        "toolz",
+        "terra-medium",
+        "swarm"
+      ],
+      [
+        3,
+        "toolz",
+        "hybrid",
+        "swarm"
+      ],
+      [
+        3,
+        "toolz",
+        "hybrid",
+        "solo"
+      ],
+      [
+        3,
+        "toolz",
+        "luna-high",
+        "solo"
+      ],
+      [
+        3,
+        "toolz",
+        "luna-high",
+        "swarm"
+      ],
+      [
+        3,
+        "toolz",
+        "terra-low",
+        "swarm"
+      ],
+      [
+        3,
+        "toolz",
+        "terra-low",
+        "solo"
+      ],
+      [
+        3,
+        "funcy",
+        "luna-high",
+        "swarm"
+      ],
+      [
+        3,
+        "funcy",
+        "luna-high",
+        "solo"
+      ],
+      [
+        3,
+        "funcy",
+        "terra-low",
+        "solo"
+      ],
+      [
+        3,
+        "funcy",
+        "terra-low",
+        "swarm"
+      ],
+      [
+        3,
+        "funcy",
+        "terra-medium",
+        "swarm"
+      ],
+      [
+        3,
+        "funcy",
+        "terra-medium",
+        "solo"
+      ],
+      [
+        3,
+        "funcy",
+        "hybrid",
+        "solo"
+      ],
+      [
+        3,
+        "funcy",
+        "hybrid",
+        "swarm"
+      ]
+    ],
+    "policies": {
+      "luna-high": [
+        [
+          "gpt-6-luna",
+          "high"
+        ],
+        [
+          "gpt-6-luna",
+          "high"
+        ]
+      ],
+      "terra-low": [
+        [
+          "gpt-6.1-terra",
+          "low"
+        ],
+        [
+          "gpt-6.1-terra",
+          "low"
+        ]
+      ],
+      "terra-medium": [
+        [
+          "gpt-6.1-terra",
+          "medium"
+        ],
+        [
+          "gpt-6.1-terra",
+          "medium"
+        ]
+      ],
+      "hybrid": [
+        [
+          "gpt-6-luna",
+          "high"
+        ],
+        [
+          "gpt-6.1-terra",
+          "high"
+        ]
+      ]
+    },
+    "credits_per_million": {
+      "gpt-6-luna": [
+        2.5,
+        0.25,
+        12.5
+      ],
+      "gpt-6.1-terra": [
+        25,
+        1.25,
+        125
+      ]
+    },
+    "references": {
+      "toolz": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "funcy": "b006b995f5923e75710aac6aa860b6b46fd261f9"
+    },
+    "timeout_s": 180,
+    "issues": {
+      "toolz": [
+        "stride",
+        "prefix",
+        "skip",
+        "values",
+        "keys",
+        "default",
+        "swap",
+        "compose"
+      ],
+      "funcy": [
+        "previous",
+        "following",
+        "second",
+        "nth",
+        "omit",
+        "none",
+        "one",
+        "prefix",
+        "suffix",
+        "order",
+        "negate",
+        "constant"
+      ]
+    },
+    "swarm_sha256": "24da2f7708f35ecbf7637406a8ceefb6bf0377ed4e87b82121cf3ed9ae46de53",
+    "helper_sha256": "5c65e62b6dc633105f6db1c83f3ca40a72f738051aeb1833d4cc05b668ea47d6",
+    "python": "3.12.16",
+    "codex": "codex-cli 0.179.0"
+  },
+  "trials": [
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 92686,
+            "cached_input_tokens": 75654,
+            "output_tokens": 1083
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.14131287497002631,
+      "run_s": 30.2983500410337,
+      "grading_s": 7.429049041937105,
+      "total_s": 37.86871199996676,
+      "policy": "luna-high",
+      "round": 1,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 95117,
+            "cached_input_tokens": 78367,
+            "output_tokens": 829
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 64025,
+            "cached_input_tokens": 47084,
+            "output_tokens": 474
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.16954599996097386,
+      "run_s": 26.58331704104785,
+      "grading_s": 7.310496791964397,
+      "total_s": 34.063359915977344,
+      "policy": "luna-high",
+      "round": 1,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 24.921,
+          "landed_agent_s": {
+            "agent-2": 15.726,
+            "agent-1": 22.624
+          }
+        }
+      ]
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 65967,
+            "cached_input_tokens": 48721,
+            "output_tokens": 410
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60815,
+            "cached_input_tokens": 45191,
+            "output_tokens": 419
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "536ef04acf9b8a1c3bf928a0ff7f13d63fa71773",
+      "setup_s": 0.1407200830290094,
+      "run_s": 18.785393750062212,
+      "grading_s": 6.735669999965467,
+      "total_s": 25.66178387508262,
+      "policy": "terra-low",
+      "round": 1,
+      "diff_sha256": "0e5f3f03fc97074d3409abdee4c28401c74d7e9337a5f49141153dfa08e8f73b",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 17.2,
+          "landed_agent_s": {
+            "agent-2": 13.996,
+            "agent-1": 14.206
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 88423,
+            "cached_input_tokens": 69510,
+            "output_tokens": 542
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13245445804204792,
+      "run_s": 19.380103667033836,
+      "grading_s": 6.660793915973045,
+      "total_s": 26.173352124984376,
+      "policy": "terra-low",
+      "round": 1,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 72107,
+            "cached_input_tokens": 61869,
+            "output_tokens": 490
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13152808393351734,
+      "run_s": 18.458125457982533,
+      "grading_s": 6.622418542043306,
+      "total_s": 25.21207216696348,
+      "policy": "terra-medium",
+      "round": 1,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 66207,
+            "cached_input_tokens": 58233,
+            "output_tokens": 390
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60242,
+            "cached_input_tokens": 54178,
+            "output_tokens": 344
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "536ef04acf9b8a1c3bf928a0ff7f13d63fa71773",
+      "setup_s": 0.12949366692919284,
+      "run_s": 17.836757292039692,
+      "grading_s": 6.581551415962167,
+      "total_s": 24.547802416956984,
+      "policy": "terra-medium",
+      "round": 1,
+      "diff_sha256": "0e5f3f03fc97074d3409abdee4c28401c74d7e9337a5f49141153dfa08e8f73b",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 16.248,
+          "landed_agent_s": {
+            "agent-2": 13.0,
+            "agent-1": 13.491
+          }
+        }
+      ]
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 95418,
+            "cached_input_tokens": 78566,
+            "output_tokens": 816
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 59093,
+            "cached_input_tokens": 43823,
+            "output_tokens": 424
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.1367163750110194,
+      "run_s": 27.123098958050832,
+      "grading_s": 6.527563833980821,
+      "total_s": 33.7873792500468,
+      "policy": "hybrid",
+      "round": 1,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 25.515,
+          "landed_agent_s": {
+            "agent-2": 15.774,
+            "agent-1": 23.359
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 81598,
+            "cached_input_tokens": 72742,
+            "output_tokens": 886
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13229391595814377,
+      "run_s": 26.95390991703607,
+      "grading_s": 6.587000916944817,
+      "total_s": 33.673204790917225,
+      "policy": "hybrid",
+      "round": 1,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 60209,
+            "cached_input_tokens": 54205,
+            "output_tokens": 376
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 61754,
+            "cached_input_tokens": 55209,
+            "output_tokens": 515
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61170,
+            "cached_input_tokens": 54776,
+            "output_tokens": 347
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+      "setup_s": 0.1587629170389846,
+      "run_s": 21.89287362503819,
+      "grading_s": 9.249144957982935,
+      "total_s": 31.30078158399556,
+      "policy": "terra-medium",
+      "round": 1,
+      "diff_sha256": "291efc2d08eb06308a55109ba76f0ef885fbca3eb03d6cae774da6f84c7cb38c",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 19.212,
+          "landed_agent_s": {
+            "agent-3": 13.299,
+            "agent-1": 14.254,
+            "agent-2": 16.802
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 66927,
+            "cached_input_tokens": 58562,
+            "output_tokens": 729
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "0c1aa929c87c15334d9878cf7283a283dcf89934",
+      "setup_s": 0.15314987499732524,
+      "run_s": 25.711972500081174,
+      "grading_s": 10.02610979101155,
+      "total_s": 35.891232207999565,
+      "policy": "terra-medium",
+      "round": 1,
+      "diff_sha256": "351c6cce1de8985058566dc9a65babbff90959ef936af0ad814009bc954fece3"
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 121700,
+            "cached_input_tokens": 101896,
+            "output_tokens": 1388
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "fd85a472d244ce1476c3edb07646687502b04965",
+      "setup_s": 0.1483739169780165,
+      "run_s": 40.41834500001278,
+      "grading_s": 10.67694749997463,
+      "total_s": 51.243666458060034,
+      "policy": "hybrid",
+      "round": 1,
+      "diff_sha256": "7f91fe9018db9b7d0421d338179dac3dca486b7d4d24c49bf8ce26bb85df4f11"
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 58359,
+            "cached_input_tokens": 51986,
+            "output_tokens": 730
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 77857,
+            "cached_input_tokens": 61271,
+            "output_tokens": 1027
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 59293,
+            "cached_input_tokens": 43832,
+            "output_tokens": 702
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+      "setup_s": 0.16904083301778883,
+      "run_s": 31.246978541952558,
+      "grading_s": 9.277130707981996,
+      "total_s": 40.693150124978274,
+      "policy": "hybrid",
+      "round": 1,
+      "diff_sha256": "291efc2d08eb06308a55109ba76f0ef885fbca3eb03d6cae774da6f84c7cb38c",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 28.929,
+          "landed_agent_s": {
+            "agent-1": 19.876,
+            "agent-3": 21.9,
+            "agent-2": 26.61
+          }
+        }
+      ]
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 78264,
+            "cached_input_tokens": 61610,
+            "output_tokens": 900
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60412,
+            "cached_input_tokens": 44708,
+            "output_tokens": 709
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 59296,
+            "cached_input_tokens": 43841,
+            "output_tokens": 690
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "f51eabb6505926e420fa2599d1b64120b10db8b8",
+      "setup_s": 0.15532579110004008,
+      "run_s": 32.04675274994224,
+      "grading_s": 9.337822583969682,
+      "total_s": 41.53990120801609,
+      "policy": "luna-high",
+      "round": 1,
+      "diff_sha256": "a7da892502e276c5005939121b38e449be61b742465a45d59353a27d74f61efd",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 29.827,
+          "landed_agent_s": {
+            "agent-3": 23.996,
+            "agent-2": 24.004,
+            "agent-1": 27.659
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 78982,
+            "cached_input_tokens": 70393,
+            "output_tokens": 1409
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "201e2da8865946a966517a806b1f32e672e8a875",
+      "setup_s": 0.14947545796167105,
+      "run_s": 37.65300979197491,
+      "grading_s": 9.481745250057429,
+      "total_s": 47.2842305409722,
+      "policy": "luna-high",
+      "round": 1,
+      "diff_sha256": "18a3f7cbe222087948e57fe74cd8da781a4719b77e0bd0ddafe3f709cb1d5fd6"
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 65871,
+            "cached_input_tokens": 48509,
+            "output_tokens": 717
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "0c1aa929c87c15334d9878cf7283a283dcf89934",
+      "setup_s": 0.15062533400487155,
+      "run_s": 23.731613541021943,
+      "grading_s": 9.240540916915052,
+      "total_s": 33.12277987494599,
+      "policy": "terra-low",
+      "round": 1,
+      "diff_sha256": "351c6cce1de8985058566dc9a65babbff90959ef936af0ad814009bc954fece3"
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 60338,
+            "cached_input_tokens": 54270,
+            "output_tokens": 447
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 61476,
+            "cached_input_tokens": 55026,
+            "output_tokens": 509
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61171,
+            "cached_input_tokens": 45432,
+            "output_tokens": 332
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+      "setup_s": 0.15246170805767179,
+      "run_s": 23.36669566691853,
+      "grading_s": 9.22694487508852,
+      "total_s": 32.74610233306885,
+      "policy": "terra-low",
+      "round": 1,
+      "diff_sha256": "291efc2d08eb06308a55109ba76f0ef885fbca3eb03d6cae774da6f84c7cb38c",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 21.195,
+          "landed_agent_s": {
+            "agent-3": 12.947,
+            "agent-1": 15.622,
+            "agent-2": 18.924
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 88709,
+            "cached_input_tokens": 79047,
+            "output_tokens": 568
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13225441705435514,
+      "run_s": 24.60502858296968,
+      "grading_s": 6.589742750045843,
+      "total_s": 31.32702579209581,
+      "policy": "terra-low",
+      "round": 2,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 66492,
+            "cached_input_tokens": 58423,
+            "output_tokens": 389
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60420,
+            "cached_input_tokens": 54296,
+            "output_tokens": 337
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "536ef04acf9b8a1c3bf928a0ff7f13d63fa71773",
+      "setup_s": 0.13557325000874698,
+      "run_s": 18.765303750056773,
+      "grading_s": 6.498025666922331,
+      "total_s": 25.398902707966045,
+      "policy": "terra-low",
+      "round": 2,
+      "diff_sha256": "0e5f3f03fc97074d3409abdee4c28401c74d7e9337a5f49141153dfa08e8f73b",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 17.125,
+          "landed_agent_s": {
+            "agent-2": 13.751,
+            "agent-1": 14.936
+          }
+        }
+      ]
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 65925,
+            "cached_input_tokens": 58045,
+            "output_tokens": 393
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 58894,
+            "cached_input_tokens": 53279,
+            "output_tokens": 360
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "536ef04acf9b8a1c3bf928a0ff7f13d63fa71773",
+      "setup_s": 0.13547195901628584,
+      "run_s": 17.72090479102917,
+      "grading_s": 6.526824458967894,
+      "total_s": 24.383201249991544,
+      "policy": "terra-medium",
+      "round": 2,
+      "diff_sha256": "0e5f3f03fc97074d3409abdee4c28401c74d7e9337a5f49141153dfa08e8f73b",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 16.117,
+          "landed_agent_s": {
+            "agent-2": 12.766,
+            "agent-1": 14.001
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 88771,
+            "cached_input_tokens": 79076,
+            "output_tokens": 651
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.12724287493620068,
+      "run_s": 23.40958195901476,
+      "grading_s": 6.519565875059925,
+      "total_s": 30.056390791898593,
+      "policy": "terra-medium",
+      "round": 2,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 108909,
+            "cached_input_tokens": 91695,
+            "output_tokens": 1123
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13207550009246916,
+      "run_s": 39.314360124990344,
+      "grading_s": 6.5121264579938725,
+      "total_s": 45.9585621249862,
+      "policy": "hybrid",
+      "round": 2,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 60346,
+            "cached_input_tokens": 44712,
+            "output_tokens": 531
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 61745,
+            "cached_input_tokens": 45580,
+            "output_tokens": 521
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.129750291001983,
+      "run_s": 21.805339834070764,
+      "grading_s": 6.602140333037823,
+      "total_s": 28.537230500020087,
+      "policy": "hybrid",
+      "round": 2,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 20.203,
+          "landed_agent_s": {
+            "agent-1": 15.722,
+            "agent-2": 18.14
+          }
+        }
+      ]
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 94515,
+            "cached_input_tokens": 77918,
+            "output_tokens": 754
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 59510,
+            "cached_input_tokens": 52785,
+            "output_tokens": 513
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.130813124938868,
+      "run_s": 26.846333167050034,
+      "grading_s": 6.473263999912888,
+      "total_s": 33.450410374905914,
+      "policy": "luna-high",
+      "round": 2,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 25.207,
+          "landed_agent_s": {
+            "agent-2": 16.608,
+            "agent-1": 23.062
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 107659,
+            "cached_input_tokens": 90861,
+            "output_tokens": 1114
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13074549997691065,
+      "run_s": 34.71693758293986,
+      "grading_s": 6.601209084037691,
+      "total_s": 41.44889224995859,
+      "policy": "luna-high",
+      "round": 2,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 63077,
+            "cached_input_tokens": 55181,
+            "output_tokens": 636
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60108,
+            "cached_input_tokens": 44452,
+            "output_tokens": 856
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 59186,
+            "cached_input_tokens": 43787,
+            "output_tokens": 612
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "ccd7b0b2a8c419087cbebc9dce9fe0e38dc4a2d7",
+      "setup_s": 0.15319029206875712,
+      "run_s": 27.216874166042544,
+      "grading_s": 9.506569791934453,
+      "total_s": 36.876634292071685,
+      "policy": "hybrid",
+      "round": 2,
+      "diff_sha256": "633752bf8669c1563639ea0af0441e1096a478de5b37addc811c4c4479c954f4",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 24.952,
+          "landed_agent_s": {
+            "agent-1": 18.214,
+            "agent-3": 18.356,
+            "agent-2": 22.707
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 78479,
+            "cached_input_tokens": 61198,
+            "output_tokens": 1475
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "201e2da8865946a966517a806b1f32e672e8a875",
+      "setup_s": 0.15264895802829415,
+      "run_s": 38.955975624965504,
+      "grading_s": 9.215702792047523,
+      "total_s": 48.324327416019514,
+      "policy": "hybrid",
+      "round": 2,
+      "diff_sha256": "18a3f7cbe222087948e57fe74cd8da781a4719b77e0bd0ddafe3f709cb1d5fd6"
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 96289,
+            "cached_input_tokens": 78597,
+            "output_tokens": 1474
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "201e2da8865946a966517a806b1f32e672e8a875",
+      "setup_s": 0.14762466598767787,
+      "run_s": 41.02020549995359,
+      "grading_s": 9.275362792075612,
+      "total_s": 50.443193041021004,
+      "policy": "luna-high",
+      "round": 2,
+      "diff_sha256": "18a3f7cbe222087948e57fe74cd8da781a4719b77e0bd0ddafe3f709cb1d5fd6"
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 58757,
+            "cached_input_tokens": 52259,
+            "output_tokens": 763
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 75888,
+            "cached_input_tokens": 68553,
+            "output_tokens": 1066
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 75939,
+            "cached_input_tokens": 68645,
+            "output_tokens": 838
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "e56020654bbf6a29922440fc4c1c261008eeebf9",
+      "setup_s": 0.15270762494765222,
+      "run_s": 32.15185054205358,
+      "grading_s": 9.21836604096461,
+      "total_s": 41.522924249991775,
+      "policy": "luna-high",
+      "round": 2,
+      "diff_sha256": "84c8680e886971ab93c98747d34cc8ae9819680ccfdfff756bb81e5ed3497df5",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 29.868,
+          "landed_agent_s": {
+            "agent-1": 20.845,
+            "agent-3": 24.089,
+            "agent-2": 27.611
+          }
+        }
+      ]
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 60211,
+            "cached_input_tokens": 54206,
+            "output_tokens": 385
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60801,
+            "cached_input_tokens": 54576,
+            "output_tokens": 439
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61182,
+            "cached_input_tokens": 45439,
+            "output_tokens": 335
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+      "setup_s": 0.15502229193225503,
+      "run_s": 20.55835875007324,
+      "grading_s": 9.120808749925345,
+      "total_s": 29.83418983395677,
+      "policy": "terra-low",
+      "round": 2,
+      "diff_sha256": "291efc2d08eb06308a55109ba76f0ef885fbca3eb03d6cae774da6f84c7cb38c",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 18.339,
+          "landed_agent_s": {
+            "agent-3": 13.829,
+            "agent-1": 14.212,
+            "agent-2": 15.642
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 103425,
+            "cached_input_tokens": 94486,
+            "output_tokens": 870
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "3adbda84216b303abbbdbf8a82df068088b4d9bc",
+      "setup_s": 0.14892050006892532,
+      "run_s": 31.772380249924026,
+      "grading_s": 9.341436375048943,
+      "total_s": 41.26273720804602,
+      "policy": "terra-low",
+      "round": 2,
+      "diff_sha256": "034cb65f329a6bd81147a3c4def1c72e87a8e67849278ee2435d776cf2c15450"
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 86221,
+            "cached_input_tokens": 77119,
+            "output_tokens": 820
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "3e6ab425ad908e1fb41879a68928dd076e6c366d",
+      "setup_s": 0.15807470807339996,
+      "run_s": 29.498286625021137,
+      "grading_s": 9.43540612491779,
+      "total_s": 39.09176750003826,
+      "policy": "terra-medium",
+      "round": 2,
+      "diff_sha256": "fc875c320a1ad491cad14e2335d36e611cd6687cf9d0f114d1d30f48535a7466"
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 60293,
+            "cached_input_tokens": 54240,
+            "output_tokens": 456
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 61204,
+            "cached_input_tokens": 54824,
+            "output_tokens": 583
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61185,
+            "cached_input_tokens": 54786,
+            "output_tokens": 353
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+      "setup_s": 0.15402570890728384,
+      "run_s": 24.318745458032936,
+      "grading_s": 9.177398708066903,
+      "total_s": 33.65016991691664,
+      "policy": "terra-medium",
+      "round": 2,
+      "diff_sha256": "291efc2d08eb06308a55109ba76f0ef885fbca3eb03d6cae774da6f84c7cb38c",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 22.075,
+          "landed_agent_s": {
+            "agent-3": 14.372,
+            "agent-1": 17.951,
+            "agent-2": 19.826
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 88489,
+            "cached_input_tokens": 78898,
+            "output_tokens": 586
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13123004196677357,
+      "run_s": 24.080495625035837,
+      "grading_s": 6.528909957967699,
+      "total_s": 30.74063566699624,
+      "policy": "terra-medium",
+      "round": 3,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 66210,
+            "cached_input_tokens": 58236,
+            "output_tokens": 387
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60419,
+            "cached_input_tokens": 54298,
+            "output_tokens": 340
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.1359954159706831,
+      "run_s": 18.632734833983704,
+      "grading_s": 6.521766041056253,
+      "total_s": 25.290496374946088,
+      "policy": "terra-medium",
+      "round": 3,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 17.08,
+          "landed_agent_s": {
+            "agent-2": 13.893,
+            "agent-1": 14.649
+          }
+        }
+      ]
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 93107,
+            "cached_input_tokens": 85557,
+            "output_tokens": 768
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 58399,
+            "cached_input_tokens": 52053,
+            "output_tokens": 509
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.1337315000128001,
+      "run_s": 29.81948795891367,
+      "grading_s": 6.472889916040003,
+      "total_s": 36.426109459018335,
+      "policy": "hybrid",
+      "round": 3,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 28.24,
+          "landed_agent_s": {
+            "agent-2": 18.186,
+            "agent-1": 26.156
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 110115,
+            "cached_input_tokens": 92800,
+            "output_tokens": 962
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13279591710306704,
+      "run_s": 30.055692832916975,
+      "grading_s": 6.666719916975126,
+      "total_s": 36.8552087090211,
+      "policy": "hybrid",
+      "round": 3,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 107905,
+            "cached_input_tokens": 99614,
+            "output_tokens": 1041
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "6ee5e147142492c8cd7d182878aa2da5fbf2aa0f",
+      "setup_s": 0.13442016707267612,
+      "run_s": 31.9640972079942,
+      "grading_s": 6.476640291977674,
+      "total_s": 38.575157750048675,
+      "policy": "luna-high",
+      "round": 3,
+      "diff_sha256": "cefdff9690a92c7f3115d9baef10b19b11a36ce3afd0929f2bd73396170e522b"
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 93549,
+            "cached_input_tokens": 85797,
+            "output_tokens": 827
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 59293,
+            "cached_input_tokens": 43946,
+            "output_tokens": 448
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13045987498480827,
+      "run_s": 28.911090124980547,
+      "grading_s": 6.49026562506333,
+      "total_s": 35.531815667054616,
+      "policy": "luna-high",
+      "round": 3,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 27.331,
+          "landed_agent_s": {
+            "agent-2": 15.058,
+            "agent-1": 25.116
+          }
+        }
+      ]
+    },
+    {
+      "groups": [
+        [
+          "stride",
+          "prefix",
+          "skip",
+          "swap",
+          "compose"
+        ],
+        [
+          "values",
+          "keys",
+          "default"
+        ]
+      ],
+      "project": "toolz",
+      "arm": "swarm",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 65404,
+            "cached_input_tokens": 57698,
+            "output_tokens": 380
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 60250,
+            "cached_input_tokens": 54184,
+            "output_tokens": 340
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "536ef04acf9b8a1c3bf928a0ff7f13d63fa71773",
+      "setup_s": 0.13195974996779114,
+      "run_s": 19.305733749992214,
+      "grading_s": 6.520990791032091,
+      "total_s": 25.958684333018027,
+      "policy": "terra-low",
+      "round": 3,
+      "diff_sha256": "0e5f3f03fc97074d3409abdee4c28401c74d7e9337a5f49141153dfa08e8f73b",
+      "queues": [
+        {
+          "landed": 2,
+          "submitted": 2,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 2,
+          "gates": 3,
+          "wall_s": 17.631,
+          "landed_agent_s": {
+            "agent-2": 12.885,
+            "agent-1": 15.413
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "toolz",
+      "arm": "solo",
+      "base": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-stride",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 88486,
+            "cached_input_tokens": 78898,
+            "output_tokens": 538
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "hidden": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        },
+        "independent": {
+          "stride": true,
+          "prefix": true,
+          "skip": true,
+          "values": true,
+          "keys": true,
+          "default": true,
+          "swap": true,
+          "compose": true
+        }
+      },
+      "scope": true,
+      "tree": "fb99f2dc0c8fd04a3bdecec81e28b58d9647e2ee",
+      "setup_s": 0.13128979096654803,
+      "run_s": 21.279725125059485,
+      "grading_s": 6.530047999927774,
+      "total_s": 27.94106295797974,
+      "policy": "terra-low",
+      "round": 3,
+      "diff_sha256": "7e16012cab1bde5a3efc3e003a8a1e1c9f6858161aaddbc2808b1418ee46a3bc"
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 59053,
+            "cached_input_tokens": 43736,
+            "output_tokens": 845
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 59980,
+            "cached_input_tokens": 44369,
+            "output_tokens": 928
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 64770,
+            "cached_input_tokens": 56231,
+            "output_tokens": 632
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "08c6025470c8009d68b9932e58716dd10a1c41bd",
+      "setup_s": 0.15044229198247194,
+      "run_s": 28.840874165995046,
+      "grading_s": 9.357625292032026,
+      "total_s": 38.348941792035475,
+      "policy": "luna-high",
+      "round": 3,
+      "diff_sha256": "d02cc964691956d701927fba24373e8a35c786ef0f666bc0f30018a1f02d4e42",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 26.529,
+          "landed_agent_s": {
+            "agent-3": 19.279,
+            "agent-1": 22.457,
+            "agent-2": 24.293
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 82399,
+            "cached_input_tokens": 72687,
+            "output_tokens": 1182
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "1d816fc46d20a09727107d09af3c9304b12beaa5",
+      "setup_s": 0.15894650004338473,
+      "run_s": 34.07011099997908,
+      "grading_s": 9.297107749967836,
+      "total_s": 43.52616533404216,
+      "policy": "luna-high",
+      "round": 3,
+      "diff_sha256": "a646a97f14fa68c39e8def2ae32b1a5f2d58ae3d26e3cc0a5a67968b53ff876a"
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 86621,
+            "cached_input_tokens": 77383,
+            "output_tokens": 782
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "0c1aa929c87c15334d9878cf7283a283dcf89934",
+      "setup_s": 0.1578775419620797,
+      "run_s": 27.559107208042406,
+      "grading_s": 9.238873666967265,
+      "total_s": 36.955858457949944,
+      "policy": "terra-low",
+      "round": 3,
+      "diff_sha256": "351c6cce1de8985058566dc9a65babbff90959ef936af0ad814009bc954fece3"
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 44875,
+            "cached_input_tokens": 38931,
+            "output_tokens": 364
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 61448,
+            "cached_input_tokens": 55008,
+            "output_tokens": 498
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61185,
+            "cached_input_tokens": 54785,
+            "output_tokens": 335
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "low"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+      "setup_s": 0.15578250004909933,
+      "run_s": 21.37375620799139,
+      "grading_s": 9.357445999979973,
+      "total_s": 30.886984750046395,
+      "policy": "terra-low",
+      "round": 3,
+      "diff_sha256": "291efc2d08eb06308a55109ba76f0ef885fbca3eb03d6cae774da6f84c7cb38c",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 19.173,
+          "landed_agent_s": {
+            "agent-3": 13.338,
+            "agent-1": 14.009,
+            "agent-2": 16.905
+          }
+        }
+      ]
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 60206,
+            "cached_input_tokens": 54203,
+            "output_tokens": 358
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 58664,
+            "cached_input_tokens": 52901,
+            "output_tokens": 579
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 61167,
+            "cached_input_tokens": 54773,
+            "output_tokens": 349
+          },
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "74f08961c6ae0415a9f0f873e7637e172dcd1c88",
+      "setup_s": 0.16850141598843038,
+      "run_s": 22.704400416929275,
+      "grading_s": 9.281493999995291,
+      "total_s": 32.15439587493893,
+      "policy": "terra-medium",
+      "round": 3,
+      "diff_sha256": "291efc2d08eb06308a55109ba76f0ef885fbca3eb03d6cae774da6f84c7cb38c",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 20.512,
+          "landed_agent_s": {
+            "agent-1": 14.474,
+            "agent-3": 14.586,
+            "agent-2": 18.262
+          }
+        }
+      ]
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 67554,
+            "cached_input_tokens": 58962,
+            "output_tokens": 753
+          },
+          "result": "accepted",
+          "model": "gpt-6.1-terra",
+          "effort": "medium"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "0c1aa929c87c15334d9878cf7283a283dcf89934",
+      "setup_s": 0.15410670801065862,
+      "run_s": 25.862968541914597,
+      "grading_s": 9.191042000078596,
+      "total_s": 35.208117333007976,
+      "policy": "terra-medium",
+      "round": 3,
+      "diff_sha256": "351c6cce1de8985058566dc9a65babbff90959ef936af0ad814009bc954fece3"
+    },
+    {
+      "groups": null,
+      "project": "funcy",
+      "arm": "solo",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-previous",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 101712,
+            "cached_input_tokens": 82402,
+            "output_tokens": 1403
+          },
+          "result": "accepted",
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "1aaad682cf39d627c6b966b121915bf19e9c0088",
+      "setup_s": 0.16137220803648233,
+      "run_s": 39.07494845800102,
+      "grading_s": 9.235485541983508,
+      "total_s": 48.47180625004694,
+      "policy": "hybrid",
+      "round": 3,
+      "diff_sha256": "ae1899a4f1a782306433115fb8ede2f09cca54f1868dd7530cfbc1943ea7273d"
+    },
+    {
+      "groups": [
+        [
+          "previous",
+          "following",
+          "second",
+          "nth"
+        ],
+        [
+          "omit",
+          "none",
+          "one",
+          "prefix",
+          "suffix"
+        ],
+        [
+          "order",
+          "negate",
+          "constant"
+        ]
+      ],
+      "project": "funcy",
+      "arm": "swarm",
+      "base": "5c7f52591297cc9534d9a1491db5943c46832325",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 60359,
+            "cached_input_tokens": 53396,
+            "output_tokens": 591
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-2",
+          "usage": {
+            "input_tokens": 62219,
+            "cached_input_tokens": 54557,
+            "output_tokens": 733
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        },
+        {
+          "attempt": 1,
+          "worker": "agent-3",
+          "usage": {
+            "input_tokens": 94921,
+            "cached_input_tokens": 78007,
+            "output_tokens": 813
+          },
+          "model": "gpt-6-luna",
+          "effort": "high"
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "hidden": {
+          "previous": true,
+          "following": true,
+          "second": true,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        },
+        "independent": {
+          "previous": true,
+          "following": true,
+          "second": false,
+          "nth": true,
+          "omit": true,
+          "none": true,
+          "one": true,
+          "prefix": true,
+          "suffix": true,
+          "order": true,
+          "negate": true,
+          "constant": true
+        }
+      },
+      "scope": true,
+      "tree": "201e2da8865946a966517a806b1f32e672e8a875",
+      "setup_s": 0.15707491606008261,
+      "run_s": 31.048164999927394,
+      "grading_s": 9.214262542081997,
+      "total_s": 40.41950249997899,
+      "policy": "hybrid",
+      "round": 3,
+      "diff_sha256": "18a3f7cbe222087948e57fe74cd8da781a4719b77e0bd0ddafe3f709cb1d5fd6",
+      "queues": [
+        {
+          "landed": 3,
+          "submitted": 3,
+          "conflicts": 0,
+          "rejected": 0,
+          "accept_runs": 3,
+          "gates": 4,
+          "wall_s": 28.852,
+          "landed_agent_s": {
+            "agent-1": 18.123,
+            "agent-2": 21.325,
+            "agent-3": 26.774
+          }
+        }
+      ]
+    }
+  ]
+}

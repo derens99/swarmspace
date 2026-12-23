@@ -1,0 +1,76 @@
+{
+  "metadata": {
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "logical_cpus": 10,
+    "swarm": "swarm 0.2.0",
+    "swarm_sha256": "63add84711695c581547b07879e9c2d52fef432a17de6dba53f4a3fc5522a5a2",
+    "source_head": "dcc170e3abc83295e3f9d6a6dc7622d9a9634991",
+    "base": "db63b9e1eeab88959578a018865673d01bab8124",
+    "bases": {
+      "train": "08ba8ccef15bf48e68c09f3e267748e953b312c0"
+    },
+    "workers": "replay",
+    "jobs": 4,
+    "gate": "cargo fmt --all --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked --all",
+    "common_flags": [
+      "--union=append-only",
+      "--warm-workers",
+      "--no-broker",
+      "--timeout",
+      "2400"
+    ],
+    "arms": {
+      "train": [
+        "--train",
+        "--max-train-size",
+        "4"
+      ]
+    },
+    "model": null,
+    "replay_scale": 1.0,
+    "tasks": [
+      "test-linux-platform-option",
+      "broker-tests-ignore-ambient-lease",
+      "viz-http-resume-route",
+      "plan-flags-tasks-without-accept",
+      "gate-sandbox-wrapper-script",
+      "self-hosting-guide",
+      "self-host-disk-preflight",
+      "calibrate-disk-floor-option",
+      "process-table-without-ps-on-macos"
+    ]
+  },
+  "trials": [
+    {
+      "workers": "replay",
+      "arm": "train",
+      "code": 0,
+      "requested": 9,
+      "landed": 9,
+      "verified": 9,
+      "verified_by_task": {
+        "test-linux-platform-option": true,
+        "broker-tests-ignore-ambient-lease": true,
+        "viz-http-resume-route": true,
+        "plan-flags-tasks-without-accept": true,
+        "gate-sandbox-wrapper-script": true,
+        "self-hosting-guide": true,
+        "self-host-disk-preflight": true,
+        "calibrate-disk-floor-option": true,
+        "process-table-without-ps-on-macos": true
+      },
+      "audit_gate": false,
+      "gates": 8,
+      "conflicts": 0,
+      "rejected": 0,
+      "unioned": 0,
+      "repaired": 0,
+      "wall_s": 1481.6,
+      "audit_s": 214.8,
+      "agent_s_total": 1589.894,
+      "queue_s_max": 408.722,
+      "cost_usd": 0.0,
+      "tip": "fecd3aa757a135cacce1cca4f5e071ba77c57f76"
+    }
+  ]
+}

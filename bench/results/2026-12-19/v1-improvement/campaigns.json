@@ -1,0 +1,174 @@
+[
+  {
+    "status": "verified",
+    "base": "1c088fdcd6ed506c7cd6e12cb964f1717a831f29",
+    "tip": "163f0c4297c2064e0a73db6bb5657906ef6d4b6a",
+    "rounds": 2,
+    "passed": [
+      "iteration-cap",
+      "baseline-error",
+      "policy-selection",
+      "help-arity",
+      "cli-controls"
+    ],
+    "failed": [],
+    "policy_hash": "d171f92d0ccb82a75e5475212b1e1388104385bae9b4ab773acbc7de65072d19",
+    "baseline": {
+      "iteration-cap": "failed",
+      "baseline-error": "failed",
+      "policy-selection": "failed",
+      "help-arity": "failed",
+      "cli-controls": "passed"
+    },
+    "waves": [
+      {
+        "tip": "0a0e4d99d2a5399ac7a10820d4f995b8d55d6606",
+        "landed": 1,
+        "submitted": 1,
+        "queue_seconds": 73.886,
+        "estimated_usd": 0.039609,
+        "checks": {
+          "iteration-cap": "passed",
+          "baseline-error": "passed",
+          "policy-selection": "failed",
+          "help-arity": "failed",
+          "cli-controls": "passed"
+        }
+      },
+      {
+        "tip": "163f0c4297c2064e0a73db6bb5657906ef6d4b6a",
+        "landed": 2,
+        "submitted": 2,
+        "queue_seconds": 28.91,
+        "estimated_usd": 0.056714,
+        "checks": {
+          "iteration-cap": "passed",
+          "baseline-error": "passed",
+          "policy-selection": "passed",
+          "help-arity": "passed",
+          "cli-controls": "passed"
+        }
+      }
+    ]
+  },
+  {
+    "status": "verified",
+    "base": "2543da87a5e9d082f5a4f1e1648eded7603bceca",
+    "tip": "884a56c9f52c1441b90a32e9c27d7174420b911c",
+    "rounds": 1,
+    "passed": [
+      "iteration-cap",
+      "baseline-error",
+      "policy-selection",
+      "help-arity",
+      "project-baseline",
+      "report-policy",
+      "cli-controls"
+    ],
+    "failed": [],
+    "policy_hash": "6d4d06adc1a2d6fbef5119717d0994293cb90717df1166e0ecd8e082a2dd9454",
+    "baseline": {
+      "iteration-cap": "passed",
+      "baseline-error": "passed",
+      "policy-selection": "passed",
+      "help-arity": "passed",
+      "project-baseline": "failed",
+      "report-policy": "failed",
+      "cli-controls": "passed"
+    },
+    "waves": [
+      {
+        "tip": "884a56c9f52c1441b90a32e9c27d7174420b911c",
+        "landed": 2,
+        "submitted": 2,
+        "queue_seconds": 101.294,
+        "estimated_usd": 0.096636,
+        "checks": {
+          "iteration-cap": "passed",
+          "baseline-error": "passed",
+          "policy-selection": "passed",
+          "help-arity": "passed",
+          "project-baseline": "passed",
+          "report-policy": "passed",
+          "cli-controls": "passed"
+        }
+      }
+    ]
+  },
+  {
+    "status": "verified",
+    "base": "5ca4bb24fe59185fd957ff2f9deaa046479a7cb9",
+    "tip": "46a9e68de166f3b36772f97e2c981889ec428297",
+    "rounds": 3,
+    "passed": [
+      "iteration-cap",
+      "baseline-error",
+      "policy-selection",
+      "help-arity",
+      "project-baseline",
+      "report-policy",
+      "cli-controls"
+    ],
+    "failed": [],
+    "policy_hash": "519c41af610fe48e463f5aa7bf6d4158b2fcf0c4d2650379d0e0e7cc46595eb7",
+    "baseline": {
+      "iteration-cap": "failed",
+      "baseline-error": "failed",
+      "policy-selection": "failed",
+      "help-arity": "failed",
+      "project-baseline": "failed",
+      "report-policy": "failed",
+      "cli-controls": "passed"
+    },
+    "waves": [
+      {
+        "tip": "b408a60eed88b80311d709681437c13caec9ef5d",
+        "landed": 1,
+        "submitted": 1,
+        "queue_seconds": 74.099,
+        "estimated_usd": 0.040555,
+        "checks": {
+          "iteration-cap": "passed",
+          "baseline-error": "passed",
+          "policy-selection": "failed",
+          "help-arity": "failed",
+          "project-baseline": "failed",
+          "report-policy": "failed",
+          "cli-controls": "passed"
+        }
+      },
+      {
+        "tip": "9f6526a3a42b8c1e641665b242ed42bb9876792a",
+        "landed": 2,
+        "submitted": 2,
+        "queue_seconds": 34.552,
+        "estimated_usd": 0.063305,
+        "checks": {
+          "iteration-cap": "passed",
+          "baseline-error": "passed",
+          "policy-selection": "passed",
+          "help-arity": "passed",
+          "project-baseline": "failed",
+          "report-policy": "failed",
+          "cli-controls": "passed"
+        }
+      },
+      {
+        "tip": "46a9e68de166f3b36772f97e2c981889ec428297",
+        "landed": 2,
+        "submitted": 2,
+        "queue_seconds": 73.062,
+        "estimated_usd": 0.088528,
+        "checks": {
+          "iteration-cap": "passed",
+          "baseline-error": "passed",
+          "policy-selection": "passed",
+          "help-arity": "passed",
+          "project-baseline": "passed",
+          "report-policy": "passed",
+          "cli-controls": "passed"
+        }
+      }
+    ]
+  }
+]

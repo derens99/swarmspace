@@ -1,0 +1,102 @@
+{
+  "binary": "8f35a168ab54e01b970e9ea1bfd11e7f0c861352a4bc217daf1d359f8c268af8",
+  "rows": [
+    {
+      "group": "A",
+      "rev": "base",
+      "commit": "1d525271754ed7aea7f2347ed16ddbcedb1097a3",
+      "expected": {
+        "B01": "failed",
+        "B02": "failed",
+        "B03": "failed",
+        "B04": "failed",
+        "B05": "failed"
+      },
+      "isolated": 1.73,
+      "suite": 0.581
+    },
+    {
+      "group": "A",
+      "rev": "tip",
+      "commit": "95e5793bf31de1b6cb4f9dba61c3226bb2b4b362",
+      "expected": {
+        "B01": "passed",
+        "B02": "passed",
+        "B03": "passed",
+        "B04": "passed",
+        "B05": "failed"
+      },
+      "suite": 0.566,
+      "isolated": 1.356
+    },
+    {
+      "group": "B",
+      "rev": "tip",
+      "commit": "869d1de486ec692be3684ae06ca6999b6f25df2d",
+      "expected": {
+        "B06": "passed",
+        "B07": "passed",
+        "B08": "passed",
+        "B09": "passed",
+        "B10": "passed",
+        "B14": "passed",
+        "B15": "passed"
+      },
+      "isolated": 2.176,
+      "suite": 1.016
+    },
+    {
+      "group": "C",
+      "rev": "tip",
+      "commit": "ac161f0308815f166111bd26ef6095e72542e156",
+      "expected": {
+        "B11": "passed",
+        "B12": "passed",
+        "B13": "passed",
+        "B16": "passed",
+        "B17": "passed",
+        "B18": "passed",
+        "B19": "passed",
+        "B20": "passed"
+      },
+      "suite": 0.967,
+      "isolated": 2.135
+    },
+    {
+      "group": "F",
+      "rev": "base",
+      "commit": "0c462e20a9dff0c1b68e8503098f1f08eae8a1c0",
+      "expected": {
+        "F03": "failed",
+        "F04": "failed",
+        "F05": "failed",
+        "F06": "failed",
+        "F07": "failed",
+        "F08": "failed",
+        "F10": "failed",
+        "F11": "failed",
+        "F13": "failed"
+      },
+      "isolated": 6.748,
+      "suite": 2.998
+    },
+    {
+      "group": "F",
+      "rev": "tip",
+      "commit": "8a2a9318a0c40851d781a9f6c268d68838319840",
+      "expected": {
+        "F03": "failed",
+        "F04": "failed",
+        "F05": "passed",
+        "F06": "passed",
+        "F07": "passed",
+        "F08": "passed",
+        "F10": "passed",
+        "F11": "failed",
+        "F13": "passed"
+      },
+      "suite": 2.962,
+      "isolated": 6.583
+    }
+  ]
+}

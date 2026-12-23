@@ -1,0 +1,40 @@
+{
+  "model": "codex:gpt-6-luna@medium",
+  "order": [
+    [
+      "W3",
+      1,
+      "one"
+    ],
+    [
+      "W4",
+      1,
+      "one"
+    ],
+    [
+      "W5",
+      1,
+      "one"
+    ],
+    [
+      "R1",
+      1,
+      "one"
+    ]
+  ],
+  "hashes": {
+    "race.py": "9258b02d7ef7c16ac1261c23a6a997c4434b24b307494484f1d9d37b98872d12",
+    "run.py": "e5078a02c4873d198c13119b52b08adf94cffa151d2cd8b5dea5c1f2c5aa59e9",
+    "hard_goals.py": "763c8afdb54b2c9045d62617d680820fb341b43d6278b6760b3deef80d24db8d",
+    "goals.py": "71370767ba5a5d52f0cb4bf952cf61629c3d42c559b0f61fe11abdd0ea3b7b49",
+    "gate-sandbox.sh": "bd8034fb446e869a67e65d4d299e9b5d561ae12b5e67c426bee3b33df75e4820",
+    "replay.py": "cfba35f61b9a412f70d3dacf5a75b70f134c02c3243a313d93d06a122342ea30",
+    "swarm": "3ffae627d0236739156e8dd6d2a73e16804bea8b838207236fe5404f6ced19b4"
+  },
+  "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+  "historical_base": "1b4377d35e9beaa5d609db075db4f6c59172f5f2",
+  "limit_s": 360,
+  "limit_units": 2500000,
+  "edit_context": true,
+  "public_check_feedback": true
+}

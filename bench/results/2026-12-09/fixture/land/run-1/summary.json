@@ -1,0 +1,1 @@
+{"branch": "repeat/land-1", "tip": "984a5a07ea39cfec07db88f52e6351ef00d60e36", "landed": 6, "submitted": 6, "conflicts": 0, "rejected": 0, "unioned": 0, "repaired": 0, "wall_s": 67.738, "self_landed": 6, "land_calls": 11, "gates": 12, "agent_s_total": 201.907, "queue_s_max": 0.000, "interrupted": false}

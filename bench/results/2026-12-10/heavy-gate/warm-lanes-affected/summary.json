@@ -1,0 +1,13 @@
+{
+  "arm": "warm-lanes-affected",
+  "status": "ok",
+  "runs": 2,
+  "wall_s": 24.834,
+  "repeat_wall_s": null,
+  "median_gate_s": 3.534,
+  "gate_runs": 18,
+  "narrowed_gates": 14,
+  "cache_hits": null,
+  "full_suite_pass": "2/2",
+  "speedup_vs_cold_serial": 2.89
+}

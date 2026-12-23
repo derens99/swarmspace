@@ -1,0 +1,14 @@
+{
+  "base_revision": "eef2d7ebf512c28301052021c561b8c6e9bc78fd",
+  "platform": "macOS arm64",
+  "model": "gpt-5.6-sol (CLI default observed in preflight)",
+  "effort": "medium",
+  "cli_version": "0.144.3",
+  "rust": "1.87.0",
+  "python": "3.14.10",
+  "source_state": "uncommitted prototype on base revision",
+  "fixture_manifest_sha256": "fcf557392ddd3bc83c7da2a9bdb26711731e51db8820f673c9121d5b8c1ca722",
+  "elapsed_s": 542.55,
+  "estimated_model_cost_usd": null,
+  "binary_sha256": "bd9d34724fe94cc2f12c9eedab87738278579dc5fc005bd18a015ce8c404460a"
+}

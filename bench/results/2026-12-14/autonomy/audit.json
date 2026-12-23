@@ -1,0 +1,715 @@
+[
+  {
+    "pair": "S1",
+    "arm": "solo",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "d6b418bf1c803723caf293b593bdbf6de8d8aaf0569c09785c5701c0ffc1665f",
+    "calls": [
+      {
+        "input": 110475,
+        "cached": 90339,
+        "output": 605,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 321949,
+        "role": "solo",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S1",
+    "arm": "swarm",
+    "base_tests": 361,
+    "passing": 363,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "5901ab0d0549f4790353fcf0b36aa4824d4e8915fa80b1b4c75fa30df5f0e692",
+    "calls": [
+      {
+        "input": 17968,
+        "cached": 0,
+        "output": 464,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 202880,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 63283,
+        "cached": 46392,
+        "output": 365,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 233552,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 86241,
+        "cached": 66920,
+        "output": 733,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 296780,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 85788,
+        "cached": 66770,
+        "output": 697,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 291800,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 98911,
+        "cached": 80784,
+        "output": 1082,
+        "reasoning": 35,
+        "turns": 1,
+        "known": true,
+        "units": 316154,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S2",
+    "arm": "swarm",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "calls": [
+      {
+        "input": 17983,
+        "cached": 8576,
+        "output": 569,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 131096,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 105245,
+        "cached": 85849,
+        "output": 1219,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 340759,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 47208,
+        "cached": 30011,
+        "output": 254,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 214681,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 83628,
+        "cached": 64756,
+        "output": 1295,
+        "reasoning": 31,
+        "turns": 1,
+        "known": true,
+        "units": 318226,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S2",
+    "arm": "solo",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "1f807f4e0e294bb3c1eeb9fbb3bb633557da149baf86f6cfbb7f402264dbb4da",
+    "calls": [
+      {
+        "input": 89684,
+        "cached": 69785,
+        "output": 875,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 312525,
+        "role": "solo",
+        "code": 0
+      },
+      {
+        "input": 89970,
+        "cached": 78852,
+        "output": 726,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 226332,
+        "role": "correction",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S3",
+    "arm": "solo",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "ff45cea3e5ba013a2decf38434509d9d7dc308e58f7c0c80d432803e62ab4484",
+    "calls": [
+      {
+        "input": 112747,
+        "cached": 91937,
+        "output": 788,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 339437,
+        "role": "solo",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S3",
+    "arm": "swarm",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "74697f176e7b4e047553a91cb4555c3d1417d8232383bcb89067eab9851c727f",
+    "calls": [
+      {
+        "input": 17961,
+        "cached": 0,
+        "output": 439,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 201560,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 47851,
+        "cached": 39741,
+        "output": 348,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 138241,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 47910,
+        "cached": 39782,
+        "output": 340,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 138062,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 93358,
+        "cached": 81497,
+        "output": 808,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 240507,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S4",
+    "arm": "swarm",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "ffc1e146507b1c4db8618d47f5cfddf6b7aca9aea3a8dcaa15bb85ab705359d7",
+    "calls": [
+      {
+        "input": 17991,
+        "cached": 0,
+        "output": 461,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 202960,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 47954,
+        "cached": 39671,
+        "output": 559,
+        "reasoning": 101,
+        "turns": 1,
+        "known": true,
+        "units": 150451,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 62718,
+        "cached": 54557,
+        "output": 280,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 150167,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 31174,
+        "cached": 23231,
+        "output": 155,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 110411,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 48098,
+        "cached": 39898,
+        "output": 362,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 139998,
+        "role": "repair",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S4",
+    "arm": "solo",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "ffc1e146507b1c4db8618d47f5cfddf6b7aca9aea3a8dcaa15bb85ab705359d7",
+    "calls": [
+      {
+        "input": 61450,
+        "cached": 53511,
+        "output": 364,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 151101,
+        "role": "solo",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S5",
+    "arm": "solo",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "calls": [
+      {
+        "input": 30189,
+        "cached": 22758,
+        "output": 81,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 101118,
+        "role": "solo",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "S5",
+    "arm": "swarm",
+    "base_tests": 361,
+    "passing": 361,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "calls": []
+  },
+  {
+    "pair": "P1",
+    "arm": "swarm",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "007cf60343d80e175aaf6a0520bd9f819c964c75f6168cd9f6aaed5b7221affa",
+    "calls": [
+      {
+        "input": 19524,
+        "cached": 0,
+        "output": 447,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 217590,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 49814,
+        "cached": 41134,
+        "output": 599,
+        "reasoning": 76,
+        "turns": 1,
+        "known": true,
+        "units": 157884,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 101771,
+        "cached": 92719,
+        "output": 781,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 222289,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 32835,
+        "cached": 15824,
+        "output": 179,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 194884,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P1",
+    "arm": "solo",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "calls": [
+      {
+        "input": 31695,
+        "cached": 15331,
+        "output": 172,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 187571,
+        "role": "solo",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P2",
+    "arm": "solo",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "758a4a185394d8d3f85798f79f12bb66a3ad0e88cd826333a331aa53ca30d05a",
+    "calls": [
+      {
+        "input": 73609,
+        "cached": 53848,
+        "output": 614,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 282158,
+        "role": "solo",
+        "code": 0
+      },
+      {
+        "input": 34595,
+        "cached": 23944,
+        "output": 184,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 139654,
+        "role": "correction",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P2",
+    "arm": "swarm",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "750fb81f9e2418fc83ddbcd6fce575a90471b3281bcdd1018bdc54ac2ab3b43e",
+    "calls": [
+      {
+        "input": 19562,
+        "cached": 0,
+        "output": 512,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 221220,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 56191,
+        "cached": 35764,
+        "output": 753,
+        "reasoning": 199,
+        "turns": 1,
+        "known": true,
+        "units": 277684,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 48396,
+        "cached": 40556,
+        "output": 336,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 135756,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P3",
+    "arm": "swarm",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "cc5b573a6dbd77a6d20138aabbb30374fdbe292ddc0775b190fee41a618a505b",
+    "calls": [
+      {
+        "input": 19480,
+        "cached": 0,
+        "output": 479,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 218750,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 49924,
+        "cached": 32636,
+        "output": 642,
+        "reasoning": 210,
+        "turns": 1,
+        "known": true,
+        "units": 237616,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 49793,
+        "cached": 41272,
+        "output": 430,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 147982,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 48082,
+        "cached": 40124,
+        "output": 403,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 139854,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P3",
+    "arm": "solo",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "ea52b294a1430fdeb2b322903fae88bb8818ccbfa2e25daa74decc4d59fc5267",
+    "calls": [
+      {
+        "input": 48513,
+        "cached": 40281,
+        "output": 513,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 148251,
+        "role": "solo",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P4",
+    "arm": "solo",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "18f933d476c452cbdb912192555e01dfaa5dfaa143d48e953023d26973dba717",
+    "calls": [
+      {
+        "input": 47497,
+        "cached": 39695,
+        "output": 500,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 142715,
+        "role": "solo",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P4",
+    "arm": "swarm",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "bed83f72e192b84da047013a515c1dae220f2dff3ce7cbfd17c292e45b518732",
+    "calls": [
+      {
+        "input": 19434,
+        "cached": 0,
+        "output": 499,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 219290,
+        "role": "planner",
+        "code": 0
+      },
+      {
+        "input": 48841,
+        "cached": 40533,
+        "output": 702,
+        "reasoning": 62,
+        "turns": 1,
+        "known": true,
+        "units": 158713,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 48940,
+        "cached": 32081,
+        "output": 609,
+        "reasoning": 0,
+        "turns": 1,
+        "known": true,
+        "units": 231121,
+        "role": "worker",
+        "code": 0
+      },
+      {
+        "input": 32285,
+        "cached": 24262,
+        "output": 297,
+        "reasoning": 90,
+        "turns": 1,
+        "known": true,
+        "units": 119342,
+        "role": "worker",
+        "code": 0
+      }
+    ]
+  },
+  {
+    "pair": "P5",
+    "arm": "swarm",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "calls": []
+  },
+  {
+    "pair": "P5",
+    "arm": "solo",
+    "base_tests": 41,
+    "passing": 41,
+    "missing": 0,
+    "suite_passed": true,
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "calls": [
+      {
+        "input": 30262,
+        "cached": 23641,
+        "output": 113,
+        "reasoning": 31,
+        "turns": 1,
+        "known": true,
+        "units": 95501,
+        "role": "solo",
+        "code": 0
+      }
+    ]
+  }
+]

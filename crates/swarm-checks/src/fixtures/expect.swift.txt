@@ -1,0 +1,1 @@
+print("🐝 #expect(false)"); #expect(true) // 値

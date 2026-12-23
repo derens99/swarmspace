@@ -1,0 +1,5 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	57b27eed7097613e2614a09c485ae81a4a61b90e	test_s=0.174	status=true
+agent-2	accepted	0.121	0.163	0.000	0.230	0.154	c22e91f5d3bdda6b8c3a8ad92964eb8de9438178	-	0.000
+agent-1	accepted	0.140	0.166	0.061	0.760	0.158	986b931373bd2317fc0da0308c17371fd3e68ba6	union	0.000
+# published	refs/heads/planted/c1-commut-probe	986b931373bd2317fc0da0308c17371fd3e68ba6	landed=2	submitted=2	conflicts=1	conflict_rate=0.5000	rejected=0	unioned=1	repaired=0	self_landed=0	land_calls=0	gates=3	wall_s=2.581	agent_s_total=0.330	queue_s_max=0.061	landed_per_hour=2789.4

@@ -1,0 +1,5 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	57b27eed7097613e2614a09c485ae81a4a61b90e	test_s=0.179	status=true
+agent-1	accepted	0.198	0.214	0.000	0.316	0.148	2886f7b4321bee47680777c04fcb0b77f2d4b4b8	land	0.000
+agent-2	cross_audit	0.198	243.191	0.000	0.204	0.149	0d6171e008bfb79fa82929e49250ab8ea7da6e2d	-	0.000
+# published	refs/heads/planted/d-audit-2	2886f7b4321bee47680777c04fcb0b77f2d4b4b8	landed=1	submitted=2	conflicts=0	conflict_rate=0.0000	rejected=1	unioned=0	repaired=0	self_landed=1	land_calls=13	gates=26	wall_s=264.702	agent_s_total=243.405	queue_s_max=0.000	landed_per_hour=13.6

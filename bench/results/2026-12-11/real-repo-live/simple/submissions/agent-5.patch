@@ -1,0 +1,151 @@
+diff --git a/boltons/timeutils.py b/boltons/timeutils.py
+index 82f201e..6272400 100644
+--- a/boltons/timeutils.py
++++ b/boltons/timeutils.py
+@@ -505,8 +505,22 @@ DSTSTART_1967_1986 = datetime(1, 4, 24, 2)
+ DSTEND_1967_1986 = DSTEND_1987_2006
+ 
+ 
++def _us_dst_range(year):
++    if year >= 2007:
++        start, end = DSTSTART_2007, DSTEND_2007
++    elif year >= 1987:
++        start, end = DSTSTART_1987_2006, DSTEND_1987_2006
++    elif year >= 1967:
++        start, end = DSTSTART_1967_1986, DSTEND_1967_1986
++    else:
++        return None
++
++    return (_first_sunday_on_or_after(start.replace(year=year)),
++            _first_sunday_on_or_after(end.replace(year=year)))
++
++
+ class USTimeZone(tzinfo):
+-    """Copied directly from the Python docs, the ``USTimeZone`` is a
++    """Based on the Python docs, the ``USTimeZone`` is a
+     :class:`datetime.tzinfo` subtype used to create the
+     :data:`Eastern`, :data:`Central`, :data:`Mountain`, and
+     :data:`Pacific` tzinfo types.
+@@ -531,33 +545,44 @@ class USTimeZone(tzinfo):
+ 
+     def dst(self, dt):
+         if dt is None or dt.tzinfo is None:
+-            # An exception may be sensible here, in one or both cases.
+-            # It depends on how you want to treat them.  The default
+-            # fromutc() implementation (called by the default astimezone()
+-            # implementation) passes a datetime with dt.tzinfo is self.
+             return ZERO
+         assert dt.tzinfo is self
+ 
+-        # Find start and end times for US DST. For years before 1967, return
+-        # ZERO for no DST.
+-        if 2006 < dt.year:
+-            dststart, dstend = DSTSTART_2007, DSTEND_2007
+-        elif 1986 < dt.year < 2007:
+-            dststart, dstend = DSTSTART_1987_2006, DSTEND_1987_2006
+-        elif 1966 < dt.year < 1987:
+-            dststart, dstend = DSTSTART_1967_1986, DSTEND_1967_1986
+-        else:
++        dst_range = _us_dst_range(dt.year)
++        if dst_range is None:
+             return ZERO
++        start, end = dst_range
+ 
+-        start = _first_sunday_on_or_after(dststart.replace(year=dt.year))
+-        end = _first_sunday_on_or_after(dstend.replace(year=dt.year))
+-
+-        # Can't compare naive to aware objects, so strip the timezone
+-        # from dt first.
+-        if start <= dt.replace(tzinfo=None) < end:
++        wall_time = dt.replace(tzinfo=None)
++        if start <= wall_time < start + HOUR:
++            # In the spring gap, fold=1 selects the offset after the jump.
++            return HOUR if dt.fold else ZERO
++        if start + HOUR <= wall_time < end:
+             return HOUR
+-        else:
+-            return ZERO
++        if end <= wall_time < end + HOUR:
++            # The first occurrence of the repeated hour is still in DST.
++            return ZERO if dt.fold else HOUR
++        return ZERO
++
++    def fromutc(self, dt):
++        if not isinstance(dt, datetime):
++            raise TypeError('fromutc() requires a datetime argument')
++        if dt.tzinfo is not self:
++            raise ValueError('fromutc: dt.tzinfo is not self')
++
++        standard_time = dt + self.stdoffset
++        dst_range = _us_dst_range(standard_time.year)
++        if dst_range is None:
++            return standard_time
++        start, end = dst_range
++
++        # Both transition times are expressed in local standard time.
++        wall_time = standard_time.replace(tzinfo=None)
++        if start <= wall_time < end:
++            return standard_time + HOUR
++        if end <= wall_time < end + HOUR:
++            return standard_time.replace(fold=1)
++        return standard_time
+ 
+ 
+ Eastern = USTimeZone(-5, "Eastern",  "EST", "EDT")
+diff --git a/tests/test_timeutils.py b/tests/test_timeutils.py
+index b30fdf3..59ef95a 100644
+--- a/tests/test_timeutils.py
++++ b/tests/test_timeutils.py
+@@ -1,8 +1,8 @@
+-from datetime import timedelta, date
++from datetime import timedelta, date, datetime, timezone
+ 
+ import pytest
+ 
+-from boltons.timeutils import daterange
++from boltons.timeutils import Central, Eastern, Mountain, Pacific, daterange
+ 
+ 
+ def test_daterange_years():
+@@ -56,3 +56,41 @@ def test_daterange_with_same_start_stop():
+     assert next(date_range_inclusive) == today
+     with pytest.raises(StopIteration):
+         next(date_range_inclusive)
++
++
++@pytest.mark.parametrize('wall_time, fold, dst_hours, name', [
++    (datetime(2024, 3, 10, 2, 30), 0, 0, 'EST'),
++    (datetime(2024, 3, 10, 2, 30), 1, 1, 'EDT'),
++    (datetime(2024, 11, 3, 1, 30), 0, 1, 'EDT'),
++    (datetime(2024, 11, 3, 1, 30), 1, 0, 'EST'),
++])
++def test_us_timezone_wall_time_fold(wall_time, fold, dst_hours, name):
++    local_time = wall_time.replace(tzinfo=Eastern, fold=fold)
++    assert local_time.dst() == timedelta(hours=dst_hours)
++    assert local_time.utcoffset() == timedelta(hours=-5 + dst_hours)
++    assert local_time.tzname() == name
++
++
++@pytest.mark.parametrize('zone, transition_hour', [
++    (Eastern, 6), (Central, 7), (Mountain, 8), (Pacific, 9),
++])
++def test_us_timezone_utc_fall_back(zone, transition_hour):
++    transition = datetime(2024, 11, 3, transition_hour, tzinfo=timezone.utc)
++    for minutes, hour, minute, fold in [
++        (-60, 1, 0, 0), (-1, 1, 59, 0), (0, 1, 0, 1),
++        (59, 1, 59, 1), (60, 2, 0, 0),
++    ]:
++        utc_time = transition + timedelta(minutes=minutes)
++        local_time = utc_time.astimezone(zone)
++        assert local_time.replace(tzinfo=None) == datetime(2024, 11, 3, hour, minute)
++        assert local_time.fold == fold
++        assert local_time.astimezone(timezone.utc) == utc_time
++
++
++def test_us_timezone_utc_spring_forward():
++    transition = datetime(2024, 3, 10, 7, tzinfo=timezone.utc)
++    before = (transition - timedelta(microseconds=1)).astimezone(Eastern)
++    after = transition.astimezone(Eastern)
++    assert before.replace(tzinfo=None) == datetime(2024, 3, 10, 1, 59, 59, 999999)
++    assert after.replace(tzinfo=None) == datetime(2024, 3, 10, 3)
++    assert before.fold == after.fold == 0

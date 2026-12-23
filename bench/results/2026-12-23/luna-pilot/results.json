@@ -1,0 +1,1813 @@
+{
+  "plan": {
+    "issues": {
+      "pydash": [
+        "chunk",
+        "compact"
+      ],
+      "underscore": [
+        "range",
+        "groupby"
+      ]
+    },
+    "plan": [
+      [
+        "low",
+        "pydash",
+        "solo"
+      ],
+      [
+        "low",
+        "pydash",
+        "script"
+      ],
+      [
+        "low",
+        "pydash",
+        "swarm"
+      ],
+      [
+        "low",
+        "underscore",
+        "script"
+      ],
+      [
+        "low",
+        "underscore",
+        "swarm"
+      ],
+      [
+        "low",
+        "underscore",
+        "solo"
+      ],
+      [
+        "medium",
+        "underscore",
+        "swarm"
+      ],
+      [
+        "medium",
+        "underscore",
+        "solo"
+      ],
+      [
+        "medium",
+        "underscore",
+        "script"
+      ],
+      [
+        "medium",
+        "pydash",
+        "solo"
+      ],
+      [
+        "medium",
+        "pydash",
+        "script"
+      ],
+      [
+        "medium",
+        "pydash",
+        "swarm"
+      ],
+      [
+        "high",
+        "pydash",
+        "script"
+      ],
+      [
+        "high",
+        "pydash",
+        "swarm"
+      ],
+      [
+        "high",
+        "pydash",
+        "solo"
+      ],
+      [
+        "high",
+        "underscore",
+        "swarm"
+      ],
+      [
+        "high",
+        "underscore",
+        "solo"
+      ],
+      [
+        "high",
+        "underscore",
+        "script"
+      ],
+      [
+        "xhigh",
+        "underscore",
+        "solo"
+      ],
+      [
+        "xhigh",
+        "underscore",
+        "script"
+      ],
+      [
+        "xhigh",
+        "underscore",
+        "swarm"
+      ],
+      [
+        "xhigh",
+        "pydash",
+        "script"
+      ],
+      [
+        "xhigh",
+        "pydash",
+        "swarm"
+      ],
+      [
+        "xhigh",
+        "pydash",
+        "solo"
+      ],
+      [
+        "max",
+        "pydash",
+        "swarm"
+      ],
+      [
+        "max",
+        "pydash",
+        "solo"
+      ],
+      [
+        "max",
+        "pydash",
+        "script"
+      ],
+      [
+        "max",
+        "underscore",
+        "solo"
+      ],
+      [
+        "max",
+        "underscore",
+        "script"
+      ],
+      [
+        "max",
+        "underscore",
+        "swarm"
+      ]
+    ],
+    "model": "gpt-6-luna",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "attempts": 1,
+    "limit": 45,
+    "timeout_s": 180,
+    "credits_per_million": [
+      2.5,
+      0.25,
+      12.5
+    ],
+    "qualification": {
+      "pydash": "cf372f4b905b0cd76164ac19b002e5dcc6157f0938c25163bb0f7287dd382826",
+      "underscore": "e2539bcf054fdd9f7a626ab11b75eee2675199a7172a62b8306c7365f7a92f17"
+    },
+    "platform": "darwin",
+    "helper_sha256": "ebaf6f5a892ec7e03ab14f52654eb15e3e74e2fa4d508e71d452f8d30bc42119",
+    "independent_sha256": {
+      "checks/pydash/chunk.md": "c978cf1f6c1fd0bfa01d6bc7ab83ef94a536286a2828c62d7eb7c2ae8690358c",
+      "checks/pydash/compact.md": "0c677dd400f5c87434781d53932d413a67412f0b765be8d096584527d81a9e6b",
+      "checks/underscore/groupby.md": "9a35dbd8388426e25a5293538591b331d76c6c1a862b2d2d1359dc6797763b14",
+      "checks/underscore/range.md": "eb12895aab7d5b5b2baf26bbc6a05d35d5051fa7603e8cc90f754a9de7467ba4"
+    },
+    "swarm_sha256": "732bad05419d70d10a9da7ec3693bbee9eee9b20b4af75a561f3368b8e283e89",
+    "version": "swarm 0.4.0-dev (c08992fc70e1)",
+    "codex": "codex-cli 0.180.0-alpha.5",
+    "python": "3.12.16",
+    "node": "v25.6.1"
+  },
+  "qualification": {
+    "pydash": {
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "reference": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "before": {
+        "controls": true,
+        "public": {
+          "chunk": false,
+          "compact": false
+        },
+        "hidden": {
+          "chunk": false,
+          "compact": false
+        }
+      },
+      "after": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "fingerprint": "cf372f4b905b0cd76164ac19b002e5dcc6157f0938c25163bb0f7287dd382826"
+    },
+    "underscore": {
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "reference": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "before": {
+        "controls": true,
+        "public": {
+          "range": false,
+          "groupby": false
+        },
+        "hidden": {
+          "range": false,
+          "groupby": false
+        }
+      },
+      "after": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "fingerprint": "e2539bcf054fdd9f7a626ab11b75eee2675199a7172a62b8306c7365f7a92f17"
+    }
+  },
+  "launch_limit": 41,
+  "trials": [
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "solo",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 58201,
+            "cached_input_tokens": 42784,
+            "output_tokens": 400
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.14308083395007998,
+      "run_s": 17.99331270798575,
+      "grading_s": 6.057898583007045,
+      "total_s": 24.19429220899474,
+      "effort": "low",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "script",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63670,
+            "cached_input_tokens": 50557,
+            "output_tokens": 337
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-compact",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63222,
+            "cached_input_tokens": 50257,
+            "output_tokens": 382
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.17844725004397333,
+      "run_s": 19.833833207958378,
+      "grading_s": 6.289739208063111,
+      "total_s": 26.302019666065462,
+      "effort": "low",
+      "reserved": 2
+    },
+    {
+      "groups": [
+        [
+          "chunk",
+          "compact"
+        ]
+      ],
+      "project": "pydash",
+      "arm": "swarm",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 53046,
+            "cached_input_tokens": 39502,
+            "output_tokens": 339
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.1545106250559911,
+      "run_s": 16.329706790973432,
+      "grading_s": 6.114831499988213,
+      "total_s": 22.599048999953084,
+      "effort": "low",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "script",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-groupby",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63374,
+            "cached_input_tokens": 50374,
+            "output_tokens": 356
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 62769,
+            "cached_input_tokens": 49968,
+            "output_tokens": 358
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.4156084170099348,
+      "run_s": 15.97604474995751,
+      "grading_s": 2.491430583060719,
+      "total_s": 18.883083833032288,
+      "effort": "low",
+      "reserved": 2
+    },
+    {
+      "groups": [
+        [
+          "range",
+          "groupby"
+        ]
+      ],
+      "project": "underscore",
+      "arm": "swarm",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 52122,
+            "cached_input_tokens": 38671,
+            "output_tokens": 508
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.40105816593859345,
+      "run_s": 17.728524292004295,
+      "grading_s": 2.4598088749917224,
+      "total_s": 20.58939137496054,
+      "effort": "low",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "solo",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 50922,
+            "cached_input_tokens": 37912,
+            "output_tokens": 485
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.3836043330375105,
+      "run_s": 16.032703708973713,
+      "grading_s": 2.400015249964781,
+      "total_s": 18.816323332954198,
+      "effort": "low",
+      "reserved": 1
+    },
+    {
+      "groups": [
+        [
+          "range",
+          "groupby"
+        ]
+      ],
+      "project": "underscore",
+      "arm": "swarm",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 58037,
+            "cached_input_tokens": 42661,
+            "output_tokens": 657
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.4052174160024151,
+      "run_s": 24.914217250072397,
+      "grading_s": 2.3854155000299215,
+      "total_s": 27.70485025004018,
+      "effort": "medium",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "solo",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 64579,
+            "cached_input_tokens": 51193,
+            "output_tokens": 676
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.40741604194045067,
+      "run_s": 24.022078708047047,
+      "grading_s": 2.403334958013147,
+      "total_s": 26.832829791936092,
+      "effort": "medium",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "script",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-groupby",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63032,
+            "cached_input_tokens": 50139,
+            "output_tokens": 416
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 50322,
+            "cached_input_tokens": 37477,
+            "output_tokens": 426
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.41903275006916374,
+      "run_s": 17.0810527499998,
+      "grading_s": 2.398503458010964,
+      "total_s": 19.898588999989443,
+      "effort": "medium",
+      "reserved": 2
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "solo",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 65389,
+            "cached_input_tokens": 51827,
+            "output_tokens": 467
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.15893650008365512,
+      "run_s": 19.997544958954677,
+      "grading_s": 5.855146415997297,
+      "total_s": 26.01162795908749,
+      "effort": "medium",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "script",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-compact",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 50299,
+            "cached_input_tokens": 37499,
+            "output_tokens": 358
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63956,
+            "cached_input_tokens": 50739,
+            "output_tokens": 363
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.14551916590426117,
+      "run_s": 18.327996709034778,
+      "grading_s": 6.000092708040029,
+      "total_s": 24.473608625005,
+      "effort": "medium",
+      "reserved": 2
+    },
+    {
+      "groups": [
+        [
+          "chunk",
+          "compact"
+        ]
+      ],
+      "project": "pydash",
+      "arm": "swarm",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 53156,
+            "cached_input_tokens": 48288,
+            "output_tokens": 324
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.1614917500410229,
+      "run_s": 17.247735041892156,
+      "grading_s": 5.998671833076514,
+      "total_s": 23.407898667035624,
+      "effort": "medium",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "script",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-compact",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63390,
+            "cached_input_tokens": 50365,
+            "output_tokens": 320
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 65518,
+            "cached_input_tokens": 51756,
+            "output_tokens": 395
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.14833970798645169,
+      "run_s": 19.18256691703573,
+      "grading_s": 5.988592582987621,
+      "total_s": 25.319499291013926,
+      "effort": "high",
+      "reserved": 2
+    },
+    {
+      "groups": [
+        [
+          "chunk",
+          "compact"
+        ]
+      ],
+      "project": "pydash",
+      "arm": "swarm",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 53300,
+            "cached_input_tokens": 39598,
+            "output_tokens": 522
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.15551637497264892,
+      "run_s": 20.467261707992293,
+      "grading_s": 5.92431866703555,
+      "total_s": 26.547096833004616,
+      "effort": "high",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "solo",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 54988,
+            "cached_input_tokens": 40613,
+            "output_tokens": 468
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.14507487509399652,
+      "run_s": 19.36856254201848,
+      "grading_s": 5.910371832898818,
+      "total_s": 25.42400933301542,
+      "effort": "high",
+      "reserved": 1
+    },
+    {
+      "groups": [
+        [
+          "range",
+          "groupby"
+        ]
+      ],
+      "project": "underscore",
+      "arm": "swarm",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 66288,
+            "cached_input_tokens": 61212,
+            "output_tokens": 850
+          },
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.40658683294896036,
+      "run_s": 24.37969025003258,
+      "grading_s": 2.4240728749427944,
+      "total_s": 27.21035004092846,
+      "effort": "high",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "solo",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 51146,
+            "cached_input_tokens": 37990,
+            "output_tokens": 633
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.4264453339856118,
+      "run_s": 18.760785833001137,
+      "grading_s": 2.4350892499787733,
+      "total_s": 21.622320499969646,
+      "effort": "high",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "script",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 50420,
+            "cached_input_tokens": 37540,
+            "output_tokens": 467
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-groupby",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63557,
+            "cached_input_tokens": 50455,
+            "output_tokens": 553
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.4116796659072861,
+      "run_s": 18.772549625020474,
+      "grading_s": 2.489019750035368,
+      "total_s": 21.673249124898575,
+      "effort": "high",
+      "reserved": 2
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "solo",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 51501,
+            "cached_input_tokens": 38185,
+            "output_tokens": 787
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.3885363331064582,
+      "run_s": 21.220946416957304,
+      "grading_s": 2.445467208046466,
+      "total_s": 24.054950041114353,
+      "effort": "xhigh",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "script",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-groupby",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63608,
+            "cached_input_tokens": 50476,
+            "output_tokens": 574
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 50991,
+            "cached_input_tokens": 37823,
+            "output_tokens": 756
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.3809652500785887,
+      "run_s": 21.517122708959505,
+      "grading_s": 2.4733628750545904,
+      "total_s": 24.37145091709681,
+      "effort": "xhigh",
+      "reserved": 2
+    },
+    {
+      "groups": [
+        [
+          "range",
+          "groupby"
+        ]
+      ],
+      "project": "underscore",
+      "arm": "swarm",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 52618,
+            "cached_input_tokens": 39000,
+            "output_tokens": 895
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.40736391698010266,
+      "run_s": 24.329481000080705,
+      "grading_s": 2.4352637078845873,
+      "total_s": 27.172108708997257,
+      "effort": "xhigh",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "script",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 64754,
+            "cached_input_tokens": 51329,
+            "output_tokens": 445
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-compact",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 51134,
+            "cached_input_tokens": 37985,
+            "output_tokens": 541
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.15620900003705174,
+      "run_s": 21.01622295798734,
+      "grading_s": 5.919573749997653,
+      "total_s": 27.092005791026168,
+      "effort": "xhigh",
+      "reserved": 2
+    },
+    {
+      "groups": [
+        [
+          "chunk",
+          "compact"
+        ]
+      ],
+      "project": "pydash",
+      "arm": "swarm",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 53463,
+            "cached_input_tokens": 39717,
+            "output_tokens": 540
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.15350062504876405,
+      "run_s": 21.017422250006348,
+      "grading_s": 5.941695290966891,
+      "total_s": 27.112618250073865,
+      "effort": "xhigh",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "solo",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 58428,
+            "cached_input_tokens": 42870,
+            "output_tokens": 543
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.1443757910747081,
+      "run_s": 21.200623375014402,
+      "grading_s": 5.924799875007011,
+      "total_s": 27.269799125031568,
+      "effort": "xhigh",
+      "reserved": 1
+    },
+    {
+      "groups": [
+        [
+          "chunk",
+          "compact"
+        ]
+      ],
+      "project": "pydash",
+      "arm": "swarm",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 53470,
+            "cached_input_tokens": 39730,
+            "output_tokens": 583
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.14900166692677885,
+      "run_s": 21.29675333306659,
+      "grading_s": 5.912748959031887,
+      "total_s": 27.35850404202938,
+      "effort": "max",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "solo",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 55550,
+            "cached_input_tokens": 40886,
+            "output_tokens": 799
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.14463800005614758,
+      "run_s": 25.718490374973044,
+      "grading_s": 6.064120749942958,
+      "total_s": 31.92724916699808,
+      "effort": "max",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "pydash",
+      "arm": "script",
+      "base": "a1b9b287a3004ccd0291575cf17aab5291cb6c84",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-chunk",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 51133,
+            "cached_input_tokens": 38037,
+            "output_tokens": 481
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-compact",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 51092,
+            "cached_input_tokens": 37984,
+            "output_tokens": 543
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "chunk": true,
+          "compact": true
+        },
+        "hidden": {
+          "chunk": true,
+          "compact": true
+        },
+        "independent": {
+          "chunk": true,
+          "compact": true
+        }
+      },
+      "scope": true,
+      "tree": "71c73a0ea09d54880a0f56987bbe04a2201d4437",
+      "setup_s": 0.1474539580522105,
+      "run_s": 20.901855875039473,
+      "grading_s": 6.207323666894808,
+      "total_s": 27.2566335410811,
+      "effort": "max",
+      "reserved": 2
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "solo",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 51631,
+            "cached_input_tokens": 46976,
+            "output_tokens": 877
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.41127866704482585,
+      "run_s": 22.640696833026595,
+      "grading_s": 2.4446984169771895,
+      "total_s": 25.496674000052735,
+      "effort": "max",
+      "reserved": 1
+    },
+    {
+      "groups": null,
+      "project": "underscore",
+      "arm": "script",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "worker": "1-groupby",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 63654,
+            "cached_input_tokens": 50538,
+            "output_tokens": 609
+          },
+          "result": "accepted",
+          "commands": 3,
+          "denials": 0,
+          "accept_ok": true
+        },
+        {
+          "worker": "1-range",
+          "attempt": 1,
+          "code": 0,
+          "usage": {
+            "input_tokens": 51095,
+            "cached_input_tokens": 37889,
+            "output_tokens": 840
+          },
+          "result": "accepted",
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.39547354192472994,
+      "run_s": 24.04356258304324,
+      "grading_s": 2.400678667007014,
+      "total_s": 26.839714834000915,
+      "effort": "max",
+      "reserved": 2
+    },
+    {
+      "groups": [
+        [
+          "range",
+          "groupby"
+        ]
+      ],
+      "project": "underscore",
+      "arm": "swarm",
+      "base": "6b47c22d0271cc166391de342a71b024a609a48c",
+      "mode": "live",
+      "calls": [
+        {
+          "attempt": 1,
+          "worker": "agent-1",
+          "usage": {
+            "input_tokens": 53363,
+            "cached_input_tokens": 39392,
+            "output_tokens": 1276
+          },
+          "commands": 2,
+          "denials": 0,
+          "accept_ok": true
+        }
+      ],
+      "score": {
+        "controls": true,
+        "public": {
+          "range": true,
+          "groupby": true
+        },
+        "hidden": {
+          "range": true,
+          "groupby": true
+        },
+        "independent": {
+          "range": true,
+          "groupby": true
+        }
+      },
+      "scope": true,
+      "tree": "e26f2a8062ccb895340d80faead1eaf7a019865f",
+      "setup_s": 0.39020208397414535,
+      "run_s": 32.29406429105438,
+      "grading_s": 2.431871874956414,
+      "total_s": 35.116138334036805,
+      "effort": "max",
+      "reserved": 1
+    }
+  ],
+  "early_exit": {
+    "launches": 1,
+    "reason": "sandbox blocked CLI before session creation",
+    "usage": null
+  }
+}

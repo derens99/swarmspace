@@ -1,0 +1,15 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	d93d8e6f5575259612eb87ffd1ab9fbf1bd68f55	test_s=0.100	status=true
+agent-2	accepted	0.837	8.801	0.000	0.180	0.087	577c32401d30bf56828ffa3257a0a7ec36969003	land	0.000
+agent-1	accepted	0.889	11.085	0.000	0.221	0.134	642839615da19014488985e68c79f855fdbe0cdd	land	0.000
+agent-3	accepted	0.797	11.899	0.000	0.257	0.143	b59382cb0904a4a79b803d4c1382006d4d44f038	land	0.000
+agent-4	accepted	0.853	12.294	0.000	0.206	0.137	6a393038b3e646bbdde65cbcedd3656883744e7a	land	0.000
+agent-5	accepted	0.864	13.027	0.000	0.256	0.143	5fe385aba740d29ed10b3cfdd1b99c0d9efd06a0	land	0.000
+agent-6	accepted	0.883	14.759	0.000	0.253	0.141	80bfd07738f71f55817ebcaf2f19978be23b1619	land	0.000
+agent-8	accepted	0.895	21.411	0.000	0.216	0.085	9a044f0200134ba7ed33f2b741d55d553a0d10b5	land	0.000
+agent-11	accepted	0.814	30.384	0.000	0.218	0.138	32cd01fce9384760d2b323e42f97656df379c35f	land	0.000
+agent-10	accepted	0.866	42.992	0.000	0.248	0.136	14ffa4a03df8daf5083d4b5509b066c95db23785	land	0.000
+agent-7	accepted	0.810	50.115	0.000	0.221	0.130	1b2e3f612825666edcb80473d017922fdc637b80	land	0.000
+agent-12	accepted	0.838	77.397	0.000	0.242	0.137	10ffbdf48996994803224579088b8b6b3de9df7f	land	0.000
+agent-9	accepted	0.903	132.514	0.000	0.249	0.141	86fea6d6e73086c99a378dd611e5ec9eb6aab423	land	0.000
+# published	refs/heads/repeat/gate-lanes-2	86fea6d6e73086c99a378dd611e5ec9eb6aab423	landed=12	submitted=12	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=12	land_calls=14	gates=13	wall_s=137.517	agent_s_total=426.677	queue_s_max=0.000	landed_per_hour=314.1

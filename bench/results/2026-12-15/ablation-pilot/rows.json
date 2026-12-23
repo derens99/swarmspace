@@ -1,0 +1,452 @@
+[
+  {
+    "pair": "W4",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "d57fc7d3f976f187051a1913ef73860c14cafef5",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 28.1,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "passed"
+    ],
+    "input": 128678,
+    "cached": 108640,
+    "output": 811,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 349570,
+    "calls": 1,
+    "roles": [
+      "solo"
+    ]
+  },
+  {
+    "pair": "W4",
+    "rep": 1,
+    "arm": "team",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "deac9d199b9f25290aaeda1f3001f4b5cbf1b6d1",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 39.07,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "input": 109691,
+    "cached": 72151,
+    "output": 1031,
+    "reasoning": 0,
+    "turns": 2,
+    "known": true,
+    "units": 499101,
+    "calls": 2,
+    "roles": [
+      "planner",
+      "worker"
+    ]
+  },
+  {
+    "pair": "W4",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "coupled",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "06d8ccfcf6c87def412f4e42daa536e283bbd13f",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 28.22,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "input": 111954,
+    "cached": 91854,
+    "output": 828,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 334254,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  {
+    "pair": "K4",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swift-app",
+    "category": "coupled",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "781d2317e9d3fdebb701b205ee43c7919f202e51",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 21.54,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "passed"
+    ],
+    "input": 63922,
+    "cached": 47495,
+    "output": 560,
+    "reasoning": 77,
+    "turns": 1,
+    "known": true,
+    "units": 239765,
+    "calls": 1,
+    "roles": [
+      "solo"
+    ]
+  },
+  {
+    "pair": "K4",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swift-app",
+    "category": "coupled",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "7be2aae936e098abe655763e3cfbe1b31b936ae2",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 29.71,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "input": 49409,
+    "cached": 32486,
+    "output": 556,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 229516,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  {
+    "pair": "K4",
+    "rep": 1,
+    "arm": "team",
+    "repo": "swift-app",
+    "category": "coupled",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "2c1548abc447211d4b02858a774589fde6af6ac5",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 41.98,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "input": 68979,
+    "cached": 41058,
+    "output": 900,
+    "reasoning": 0,
+    "turns": 2,
+    "known": true,
+    "units": 365268,
+    "calls": 2,
+    "roles": [
+      "planner",
+      "worker"
+    ]
+  },
+  {
+    "pair": "K1",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swift-app",
+    "category": "separable",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "55a1710fba79611d16016133c835ad3c36ef74af",
+    "correct": false,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 36.73,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": false
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "input": 51103,
+    "cached": 41839,
+    "output": 706,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 169779,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  {
+    "pair": "K1",
+    "rep": 1,
+    "arm": "team",
+    "repo": "swift-app",
+    "category": "separable",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "0e785bfe4858644c79402260207f837c018e30ee",
+    "correct": false,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 50.63,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": false
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "input": 115105,
+    "cached": 71969,
+    "output": 1426,
+    "reasoning": 0,
+    "turns": 3,
+    "known": true,
+    "units": 574629,
+    "calls": 3,
+    "roles": [
+      "planner",
+      "worker",
+      "worker"
+    ]
+  },
+  {
+    "pair": "K1",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swift-app",
+    "category": "separable",
+    "base": "ccf9e020aa5bd944446cb2059ac68743771d8cb6",
+    "tip": "9aacdafd0cfd7522d4fd53f8aca9b25d5933f7d4",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 30.06,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "passed"
+    ],
+    "input": 66574,
+    "cached": 49002,
+    "output": 999,
+    "reasoning": 82,
+    "turns": 1,
+    "known": true,
+    "units": 274672,
+    "calls": 1,
+    "roles": [
+      "solo"
+    ]
+  },
+  {
+    "pair": "W1",
+    "rep": 1,
+    "arm": "team",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "fdf6f80c6bd721ebe0af9abee931579ef7316d4b",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 42.93,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "input": 116418,
+    "cached": 80667,
+    "output": 2117,
+    "reasoning": 0,
+    "turns": 3,
+    "known": true,
+    "units": 544027,
+    "calls": 3,
+    "roles": [
+      "planner",
+      "worker",
+      "worker"
+    ]
+  },
+  {
+    "pair": "W1",
+    "rep": 1,
+    "arm": "one",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "7b76a5526709ddcadd3365e7148a02d08c02aa3a",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 32.16,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "review_branch"
+    ],
+    "input": 74077,
+    "cached": 53990,
+    "output": 1175,
+    "reasoning": 0,
+    "turns": 1,
+    "known": true,
+    "units": 313610,
+    "calls": 1,
+    "roles": [
+      "worker"
+    ]
+  },
+  {
+    "pair": "W1",
+    "rep": 1,
+    "arm": "solo",
+    "repo": "swarmspace",
+    "category": "separable",
+    "base": "b79e3345e43b683e9eb1c86405f9da2d4cff18c2",
+    "tip": "627e508bcea22e7e4d366ff69cbbb6bcb142bb59",
+    "correct": true,
+    "claimed": true,
+    "rescued": false,
+    "safe_stop": false,
+    "seconds": 30.67,
+    "limit_s": 360,
+    "limit_units": 2500000,
+    "checks": {
+      "gate": true,
+      "example": true,
+      "hidden": true
+    },
+    "scope": true,
+    "changed": 2,
+    "actions": [
+      "passed"
+    ],
+    "input": 71460,
+    "cached": 51940,
+    "output": 1289,
+    "reasoning": 110,
+    "turns": 1,
+    "known": true,
+    "units": 311590,
+    "calls": 1,
+    "roles": [
+      "solo"
+    ]
+  }
+]

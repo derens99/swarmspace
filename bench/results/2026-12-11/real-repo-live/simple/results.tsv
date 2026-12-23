@@ -1,0 +1,8 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	1d525271754ed7aea7f2347ed16ddbcedb1097a3	test_s=2.634	status=true
+agent-2	accepted	0.143	61.657	0.005	0.223	2.863	3f144424f3f95d76f5865bd36c19e20a3ee4b1a4	-	0.000
+agent-1	accepted	0.144	82.011	0.000	0.162	2.838	79decd644cb99e0af1581c473c9d059b200805d6	-	0.000
+agent-4	accepted	0.141	120.021	0.000	0.146	2.356	45fa84d2a7fcbe94f90ed3a575aedb227ed47870	-	0.000
+agent-5	accepted	0.140	120.789	1.795	0.144	2.370	f5d6ea956d9dd6b1b51e9c0fb2e0ccf625a89cbc	-	0.000
+agent-3	accepted	0.140	238.804	0.000	0.154	2.407	bb8b1220a72d9cabb29555e190d34c7b8917407b	-	0.000
+# published	refs/heads/pilot-simple	bb8b1220a72d9cabb29555e190d34c7b8917407b	landed=5	submitted=5	conflicts=0	conflict_rate=0.0000	rejected=0	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=6	wall_s=244.535	agent_s_total=623.283	queue_s_max=1.795	landed_per_hour=73.6

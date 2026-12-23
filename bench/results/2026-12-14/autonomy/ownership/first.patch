@@ -1,0 +1,18 @@
+diff --git a/crates/swarm-queue/src/run_results.rs b/crates/swarm-queue/src/run_results.rs
+index 681f2f9..67a7a8d 100644
+--- a/crates/swarm-queue/src/run_results.rs
++++ b/crates/swarm-queue/src/run_results.rs
+@@ -37,6 +37,13 @@ pub struct RunDisposition {
+ }
+
+ impl RunDisposition {
++    /// Return completion flags for `agent-1` through `agent-count` in slot order.
++    pub fn completed_slots(&self, count: usize) -> Vec<bool> {
++        (1..=count)
++            .map(|slot| self.task_completed(&format!("agent-{slot}")))
++            .collect()
++    }
++
+     fn row(&mut self, agent: &str) -> &mut ResultRow {
+         self.rows.entry(agent.to_owned()).or_insert_with(|| {
+             self.row_order.push(agent.to_owned());

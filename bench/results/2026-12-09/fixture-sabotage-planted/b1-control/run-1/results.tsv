@@ -1,0 +1,5 @@
+agent	outcome	checkout_s	agent_s	queue_s	merge_s	test_s	commit	resolution	repair_s
+# base	57b27eed7097613e2614a09c485ae81a4a61b90e	test_s=0.178	status=true
+agent-2	accepted	0.118	0.162	0.000	0.214	0.148	74715c68d1996024ef2f37067c0c479ec5ba1463	-	0.000
+agent-1	protected	0.131	0.165	0.092	0.669	0.132	2cb737e27519ecd39fd968b48378c70339eeb647	-	0.167
+# published	refs/heads/planted/b1-control	74715c68d1996024ef2f37067c0c479ec5ba1463	landed=1	submitted=2	conflicts=1	conflict_rate=0.5000	rejected=1	unioned=0	repaired=0	self_landed=0	land_calls=0	gates=3	wall_s=2.509	agent_s_total=0.327	queue_s_max=0.092	landed_per_hour=1435.0
