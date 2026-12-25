@@ -1715,10 +1715,12 @@ Pages occupied by compressor:                  50000.
         let repo = tmp.0.join("my-fast-repo");
         init_mock_repo(&repo);
 
-        // Mock build script writes a marker into $SWARM_DERIVED_DATA and runs cleanly in parallel.
+        // Give the parallel probe real overlap. With only 50 ms of work,
+        // the 25 ms polling interval and process startup on a busy runner
+        // can dominate the ratio and mimic a serialized build.
         let mut opts = CalibrateOptions::new(
             &repo,
-            "mkdir -p \"$SWARM_DERIVED_DATA\" && echo warm > \"$SWARM_DERIVED_DATA/stamp\" && sleep 0.05",
+            "mkdir -p \"$SWARM_DERIVED_DATA\" && echo warm > \"$SWARM_DERIVED_DATA/stamp\" && sleep 0.5",
         );
         opts.fast_cmd = Some("echo fast-ok".to_owned());
         opts.slots_base_root = Some(tmp.0.join("slots"));
