@@ -4,8 +4,13 @@ Swarmspace runs coding agents in parallel on one Git repository. Each worker
 gets a private clone. The `swarm` CLI tests each proposed change on top of
 the work already accepted and publishes the passing changes to a local branch.
 
-Start with [a scripted run](#try-a-local-run) to see what happens when one
-task fails. It uses a temporary repository and needs no model credentials.
+**Try it locally** with Git, Rust and a POSIX shell. From a checkout, run
+`sh scripts/try-local.sh`. The [demo](#try-a-local-run) creates a temporary
+repository and needs no model credentials. One task deliberately fails its
+acceptance check so you can see how the queue handles dependent work.
+
+[Compare measured results](docs/status.md) across real and synthetic backlogs,
+or [measure hands-on time](docs/field-trial.md) with your own workflow.
 
 [Install](#quick-install) · [Run agents](#run-agents) ·
 [Full CLI reference](docs/standalone-guide.md#commands) ·
